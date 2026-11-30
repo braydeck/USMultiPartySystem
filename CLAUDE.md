@@ -72,8 +72,8 @@ adds ideologically shifted variant candidates and is reachable only via `?lab=cr
 | **Overview** | Headline results, turnout robustness, the case for the whole thing |
 | **Party Quiz** | Answer real CES items, get scored on the 5 factors, land in a party |
 | **Parties** | Party platforms, factor positions, comparison against today's DEM/IND/REP |
-| **Presidency** | *Primary:* 27 candidates (9 parties × 3) through a 4-stage rolling-electorate STV winnow (Retail 27→12, Pod A 12→9, Pod C 9→7, Pod B/D 7→5). *General:* national IRV, per-state IRV, and Ranked Pairs Condorcet over the 5 finalists, plus an electoral-college cartogram and a top-two reduction |
-| **Senate** | Two stages per state: a rank-7 STV winnow of ~20 candidates to 5 finalists, then IRV or Condorcet over those 5 **fully ranked**. No depth toggle |
+| **Presidency** | *Primary:* 27 candidates (9 parties × 3) through a 4-stage rolling-electorate STV winnow (Retail 27→12, Pod A 12→9, Pod C 9→7, Pod B/D 7→5). *General:* national IRV, per-state IRV, and Ranked Pairs Condorcet over the 5 finalists, plus an electoral-college cartogram and a top-two reduction. *Count: Plurality + fusion* swaps in party endorsements, a plurality per state and the college under current law |
+| **Senate** | Two stages per state: a rank-7 STV winnow of ~20 candidates to 5 finalists, then IRV or Condorcet over those 5 **fully ranked**. No depth toggle. *Method: Plurality + fusion* elects by plurality with party endorsements instead |
 | **House** | Four systems on the same ballots: **STV** (multi-member, Droop quota, weighted inclusive Gregory), **Party List** (Sainte-Laguë), **MMP** (compensatory, real 119th districts + per-state top-off), and a **~20% per-state reserve** tier layered on STV or List. Toggles: system, magnitude, depth, turnout, reserve |
 | **Single Race** | FPTP head-to-head in a real 119th district, with opinion and turnout sliders |
 | **Legislation** | Bill-by-bill floor-vote probabilities for House and Senate, baked at rank-7 chambers and depth-7 president. Two models: **chamber vote model** (sum of independent binomials over observed per-party support) and **candidate vote model** (per-bill logistic regression on the 5 factors, predicting from party centroids). Their disagreement is the "divergence" finding |
@@ -112,6 +112,12 @@ than special-case views; only bootstrap ranges are missing. Dev serves the store
 `viz/functions/data/dissolve/[[path]].ts`. A dissolved party's posterior column is zeroed and
 renormalized, slates resize to the new shares, turnout stays per person. A new typology means
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
+
+**Plurality + fusion** (Senate method, Presidency count): every setting (closeness measure ×
+nominee rule × 7 endorsement thresholds × DSA and Solidarity willingness) at every turnout stop is
+precomputed by `analysis/fusion/fusion_plurality.py` into `viz/public/data/fusion/fusionL<stop>.json`;
+`viz/src/lib/fusion.ts` looks settings up. Party-line, full field only. Write-up
+`docs/analysis/fusion_plurality.md`.
 
 **Trace a number to its JSON, then to the script that writes that JSON, before explaining it.**
 Reading a script in `pipeline/` is not evidence the app uses it. Use

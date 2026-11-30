@@ -14,9 +14,12 @@ Inputs
   scripts/sim_data.agreement_matrices                whipped legislative agreement (% of bills same side)
   viz/public/data/generalDepth.json, viz/src/data/uncertaintyTurnoutL5.json   payload baselines
 Outputs
-  viz/src/data/fusionPlurality.json, docs/analysis/fusion_plurality.md
+  viz/src/data/fusionPlurality.json, docs/analysis/fusion_plurality.md   (5% turnout stop)
+  viz/public/data/fusion/fusionL{0,5,...,30}.json   per-state detail for every setting, one file per
+                                                    turnout stop, lazy-loaded by the Senate and
+                                                    Presidency fusion views
 
-Defaults: top-7 depth, 5% turnout gap (the app defaults). Seed 42.
+Top-7 depth throughout. Seed 42.
 
     python3 analysis/fusion/fusion_plurality.py
 """
@@ -37,8 +40,8 @@ import sim_data as S  # noqa: E402
 
 SEED = 42
 N_BOOT = 200
-LAMBDA = 0.05                      # 5% turnout gap stop
-STOP = "5"
+STOP = "5"                         # the stop the analysis write-up reports
+APP_STOPS = ["0", "5", "10", "15", "20", "25", "30"]
 DEPTH = "top7"
 AGREE_TAUS = [60, 65, 70, 75, 80, 85, 90]
 W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]
@@ -47,7 +50,12 @@ BLOCS = {"left": ["DSA", "PRG", "LBR"], "center": ["CUP", "STY", "OAO"], "right"
 SENATE_MAJORITY = 52
 OUT_JSON = S.src("fusionPlurality.json")
 OUT_MD = ROOT / "docs" / "analysis" / "fusion_plurality.md"
-FINALISTS_CSV = ROOT / "data/outputs/pure_multi_turnout_l5_top7/senate/senate_stv_buckets.csv"
+APP_DIR = S.PUB_DATA / "fusion"
+
+
+def finalists_csv(stop: str) -> Path:
+    suffix = f"_l{stop}" if stop != "0" else ""
+    return ROOT / f"data/outputs/pure_multi_turnout{suffix}_top7/senate/senate_stv_buckets.csv"
 
 ORDER = S.parties()
 P = len(ORDER)
@@ -59,7 +67,8 @@ if sorted(BLOC_OF) != sorted(ORDER):
 
 # ── Voters ────────────────────────────────────────────────────────────────────
 
-def load_voters():
+def load_ballots():
+    """Party ranks (N×P, 0 = first), post-stratification weights, turnout propensity, states."""
     ballots = pd.read_csv(ROOT / "data/outputs/pure_multi/presidential_ballots.csv", index_col="respondent_id")
     efa = pd.read_csv(ROOT / "data/processed/efa_factor_scores.csv", usecols=["caseid", "commonpostweight", "inputstate"])
     turn = pd.read_csv(ROOT / "data/processed/turnout_propensity.csv")
@@ -79,9 +88,20 @@ def load_voters():
                 rank[i, j] = seen
                 seen += 1
     t = turn["turnout_cluster"].values.astype(float)
-    w = efa["commonpostweight"].values.astype(float) * (t + LAMBDA * (1 - t))
     state = efa["inputstate"].astype(int).map(lambda f: f"{f:02d}").values
-    return rank, w, state
+    return rank, efa["commonpostweight"].values.astype(float), t, state
+
+
+def stop_weights(post: np.ndarray, t: np.ndarray, stop: str) -> np.ndarray:
+    """Post weight × cluster turnout compressed toward parity by the stop (pipeline turnout_weights.py)."""
+    lam = int(stop) / 100
+    return post * (t + lam * (1 - t))
+
+
+def lines_str(lines: dict[int, list[int]]) -> str:
+    """'CON:NAT,LP|STY:OAO|PRG' — nominee, then the parties endorsing that nominee's line."""
+    return "|".join(ORDER[n] + (":" + ",".join(ORDER[m] for m in ms if m != n) if len(ms) > 1 else "")
+                    for n, ms in sorted(lines.items(), key=lambda kv: IDX[ORDER[kv[0]]]))
 
 
 # ── Counting ─────────────────────────────────────────────────────────────────
@@ -210,17 +230,18 @@ def majorities(seats: dict[str, int], majority: int) -> list[str]:
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 
-def main() -> None:
+def compute(stop: str, ballots) -> dict:
+    rank, post, turnout, state = ballots
+    w = stop_weights(post, turnout, stop)
     rng = np.random.default_rng(SEED)
-    rank, w, state = load_voters()
     states = sorted(set(state))
     sidx = {s: np.flatnonzero(state == s) for s in states}
     boot = {s: rng.multinomial(len(ix), np.full(len(ix), 1 / len(ix)), size=N_BOOT) for s, ix in sidx.items()}
     thr = S.split_threshold_pp()
     ev = S.ec_weights()
 
-    # Validation: national head-to-heads against generalDepth.json at top-7 / 5%.
-    gen = S.general(DEPTH, STOP)
+    # Validation: national head-to-heads against generalDepth.json at top-7 and this stop.
+    gen = S.general(DEPTH, stop)
     val = []
     for mu in gen["condorcetMatchups"]:
         a, b = S.party_of(mu["candidateA"]), S.party_of(mu["candidateB"])
@@ -230,7 +251,7 @@ def main() -> None:
         val.append({"a": a, "b": b, "payload": mu["aWinsPct"], "here": round(mine, 3)})
     worst = max(abs(v["payload"] - v["here"]) for v in val)
     if worst > 0.01:
-        raise SystemExit(f"head-to-heads do not reproduce generalDepth.json (worst gap {worst:.3f} points)")
+        raise SystemExit(f"stop {stop}: head-to-heads do not reproduce generalDepth.json (worst gap {worst:.3f} points)")
 
     # Affinity inputs, all oriented A[p, q] = how much p's side is drawn to q's nominee, 0-100.
     aff = S.load(S.src("crossPartyAffinity.json"))["matrix"]
@@ -266,7 +287,7 @@ def main() -> None:
             tallies = boot[s] @ onehot
             wins = Counter(ORDER[k] for k in tallies.argmax(axis=1))
             point = ORDER[int(np.bincount(votes, weights=w[ix], minlength=P).argmax())]
-            memo[key] = ({p: n / N_BOOT for p, n in wins.items()}, point)
+            memo[key] = ({p: n / N_BOOT for p, n in sorted(wins.items(), key=lambda kv: -kv[1])}, point)
         return memo[key]
 
     scenarios = []
@@ -286,15 +307,17 @@ def main() -> None:
                     for s, ix in sidx.items():
                         t = np.bincount(votes[ix], weights=w[ix], minlength=P)
                         sw[s] = {"shares": {ORDER[n]: t[n] / t.sum() for n in noms}, "winner": None, "condorcetWinner": None}
+                    state_winner = [S.plurality_winner(sw[s]["shares"]) for s in states]
                     ec = S.allocate_ec(sw, ev, "fptp")
                     # Senate: one race per state.
                     seats: Counter = Counter()
-                    cyc_s, nonconv, splits, st_lines = 0, 0, 0, {}
+                    cyc_s, nonconv, splits, st_lines, st_app = 0, 0, 0, {}, []
                     for s in states:
                         sl, c, conv = form_lines(st_fp[s], A, wp, tau, rule, rank[sidx[s]], w[sidx[s]])
                         cyc_s += c
                         nonconv += not conv
-                        dist, _ = senate_dist(s, list(sl))
+                        dist, point = senate_dist(s, list(sl))
+                        st_app.append([{p: round(v, 3) for p, v in dist.items() if v >= 0.005}, point, lines_str(sl)])
                         dl = delegation(dist, thr)
                         splits += dl[0] != dl[1]
                         seats.update(dl)
@@ -317,12 +340,18 @@ def main() -> None:
                     }
                     if wd == 1.0 and ws == 1.0:
                         scen["senate"]["lines"] = st_lines
+                    scen["app"] = {
+                        "seats": {p: n for p, n in seats_full.items() if n}, "blocs": bloc_totals(seats_full),
+                        "maj": majorities(seats_full, SENATE_MAJORITY), "st": st_app,
+                        "pl": lines_str(lines), "pv": pv, "pw": state_winner,
+                        "ec": ec["byParty"], "ew": ec["winner"],
+                    }
                     scenarios.append(scen)
-        print(f"  {name}: done")
+        print(f"  stop {stop} {name}: done")
 
     # Baselines on the same voters and resamples: party-level IRV and ranked pairs over each state's
     # five Senate finalists, then the national general over the five presidential finalists.
-    fin = pd.read_csv(FINALISTS_CSV, dtype={"state_fips": int})
+    fin = pd.read_csv(finalists_csv(stop), dtype={"state_fips": int})
     fin_by_state = {f"{f:02d}": sorted({IDX[p] for p in g["finalist_party"]}) for f, g in fin.groupby("state_fips")}
     if set(fin_by_state) != set(states):
         raise SystemExit("Senate finalist states do not match respondent states")
@@ -347,10 +376,10 @@ def main() -> None:
         for meth, wins in (("irv", win_irv), ("rankedPairs", win_rp)):
             base_seats[meth].update(delegation({p: n / N_BOOT for p, n in wins.items()}, thr))
     # The payload's observed state winners, for a harness check.
-    obs = {"irv": {x["stateFips"]: x["senatorParty"] for x in S.senate("irv", STOP)},
-           "rankedPairs": {x["stateFips"]: x["senatorParty"] for x in S.senate("cond", STOP)}}
+    obs = {"irv": {x["stateFips"]: x["senatorParty"] for x in S.senate("irv", stop)},
+           "rankedPairs": {x["stateFips"]: x["senatorParty"] for x in S.senate("cond", stop)}}
     harness_match = {m: sum(base_point[s][m] == obs[m][s] for s in states) for m in obs}
-    U = S.uncertainty(STOP)["senate"]
+    U = S.uncertainty(stop)["senate"]
     payload_seats = {"irv": S.delegation_seats(U["irv"]["states"]), "rankedPairs": S.delegation_seats(U["cond"]["states"])}
 
     # Presidential baselines from the payload, with a cycle count over the five finalists.
@@ -374,7 +403,7 @@ def main() -> None:
     payload = {
         "meta": {
             "blocStrength": cohesion,
-            "depth": DEPTH, "turnoutStop": STOP, "seed": SEED, "bootstrapDraws": N_BOOT,
+            "depth": DEPTH, "turnoutStop": stop, "seed": SEED, "bootstrapDraws": N_BOOT,
             "splitThresholdPp": thr, "senateMajority": SENATE_MAJORITY, "electors": sum(ev.values()),
             "blocs": BLOCS, "wGrid": W_GRID, "swept": list(SWEPT), "tauQuantiles": q_levels,
             "taus": {k: [round(t, 2) for t in v] for k, v in taus.items()},
@@ -388,12 +417,48 @@ def main() -> None:
             "president": pres_base,
         },
         "scenarios": scenarios,
+        "states": states,
     }
     payload["summary"] = summarise(scenarios)
-    OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
-    print(f"wrote {S.rel(OUT_JSON)} ({OUT_JSON.stat().st_size / 1e6:.2f} MB), {len(scenarios)} scenarios")
-    write_md(payload)
-    print(f"wrote {S.rel(OUT_MD)}")
+    return payload
+
+
+def cell_key(c: dict) -> str:
+    """Matches the app's lookup: input|rule|tauLevel|wDSA|wSTY, willingness as JS prints it."""
+    return f"{c['input']}|{c['rule']}|{c['tauLevel']}|{c['w']['DSA']:g}|{c['w']['STY']:g}"
+
+
+def write_app(stop: str, payload: dict) -> Path:
+    """Lazy payload for the Senate and Presidency fusion views at one turnout stop."""
+    m = payload["meta"]
+    app = {
+        "stop": stop, "states": payload["states"],
+        "abbr": [S.general(DEPTH, stop)["irvStateWinners"][f]["stateAbbr"] for f in payload["states"]],
+        "taus": m["taus"], "wGrid": m["wGrid"],
+        "blocs": m["blocs"], "senateMajority": m["senateMajority"], "bootstrapDraws": m["bootstrapDraws"],
+        "cells": {cell_key(c): c["app"] for c in payload["scenarios"]},
+    }
+    APP_DIR.mkdir(parents=True, exist_ok=True)
+    out = APP_DIR / f"fusionL{stop}.json"
+    out.write_text(json.dumps(app, separators=(",", ":")) + "\n")
+    return out
+
+
+def main() -> None:
+    ballots = load_ballots()
+    for stop in APP_STOPS:
+        payload = compute(stop, ballots)
+        out = write_app(stop, payload)
+        print(f"stop {stop}: wrote {S.rel(out)} ({out.stat().st_size / 1e6:.2f} MB)")
+        if stop != STOP:
+            continue
+        for c in payload["scenarios"]:
+            del c["app"]
+        del payload["states"]
+        OUT_JSON.write_text(json.dumps(payload, separators=(",", ":")) + "\n")
+        print(f"wrote {S.rel(OUT_JSON)} ({OUT_JSON.stat().st_size / 1e6:.2f} MB), {len(payload['scenarios'])} scenarios")
+        write_md(payload)
+        print(f"wrote {S.rel(OUT_MD)}")
 
 
 def _shares(cells: list[dict]) -> dict:

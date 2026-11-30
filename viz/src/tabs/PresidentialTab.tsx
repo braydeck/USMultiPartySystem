@@ -34,6 +34,7 @@ import { PresidentRangeCard } from '../components/presidential/PresidentRangeCar
 import { CollapsibleSection } from '../components/shared/CollapsibleSection';
 import { ECScenarioCards, ContingentVoteCard } from '../components/presidential/ECScenarioCards';
 import { ECCartogram } from '../components/presidential/ECCartogram';
+import { FusionPresidencyView } from '../components/fusion/FusionPresidencyView';
 import { TopTwoScenarioCards } from '../components/presidential/TopTwoScenarioCards';
 import { TopTwoCartogram, type TopTwoAlloc, type TopTwoMethod } from '../components/presidential/TopTwoCartogram';
 import {
@@ -129,6 +130,10 @@ function PresCell({ signs, partyCode }: { signs: string | undefined; partyCode: 
   );
 }
 
+type Count = 'ranked' | 'fusion';
+const COUNTS: readonly Count[] = ['ranked', 'fusion'];
+const COUNT_LABELS: Record<Count, string> = { ranked: 'Ranked ballots', fusion: 'Plurality + fusion' };
+
 export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
                                   clusters, senateVotes, houseStateMap,
                                   controlBarExtra }: Props) {
@@ -139,6 +144,11 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
   const scenario: PresidentialScenario = dzd ? 'rawMulti' : scenarioSel;
   // Participation: gap-compression stop (0 = observed 2024 turnout … 100 = full parity).
   const [part, setPart] = useUrlState<string>('part', '5', { allowed: ['0', '5', '10', '15', '20', '25', '30'] });
+  // Plurality with fusion swaps the ranked-ballot sections for its own view. Party-line, full
+  // field only: Crossover and dissolved fields have no fusion payload.
+  const [count, setCount] = useUrlState<Count>('count', 'ranked', { allowed: [...COUNTS] });
+  const fusionAvailable = scenario === 'rawMulti' && !dzd;
+  const fusionOn = count === 'fusion' && fusionAvailable;
   const gi = Math.max(0, GAP_STOPS.indexOf(Number(part) as typeof GAP_STOPS[number]));
   const rmStops = dzd ? GAP_STOPS.map(st => dzd[String(st)]) : [rawMultiTurnout, presTL5, presTL10, presTL15, presTL20, presTL25, presTL30] as unknown as PresidentialElection[];
   // The general is a 5-finalist IRV/Condorcet contest — voters rank all 5, so there is no ballot-
@@ -298,8 +308,17 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         {scenario === 'rawMulti' && (
           <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         )}
+        {fusionAvailable && (
+          <ToggleGroup label="Count" value={fusionOn ? 'fusion' : 'ranked'} onChange={setCount}
+            options={COUNTS} labels={COUNT_LABELS} />
+        )}
         <DissolveMenu status={dz.status} />
       </StickyControlBar>
+
+      {fusionOn ? (
+        <FusionPresidencyView stop={part} houseStateMap={houseStateMap}
+          ranked={{ irv: rmIrvParty, condorcet: rmCondParty }} />
+      ) : (<>
 
       {/* Presidential Outcomes — scenario-dependent */}
       {scenario === 'rawMulti' ? (
@@ -479,6 +498,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
           <PresidentRangeCard gi={gi} nDraws={ud.nDraws} />
         </Card>
       )}
+      </>)}
     </div>
   );
 }
