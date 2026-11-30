@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { useLazyData, fetchJson } from '../hooks/useDissolve';
 import { useUrlState } from '../hooks/useUrlState';
-import { PARTY_NAMES, partyOrder } from '../constants/parties';
+import { partyOrder } from '../constants/parties';
 
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Which parties share a
@@ -165,18 +165,4 @@ export function gatesText(s: FusionSetting): string {
 /** The party holding a Senate majority alone, or null when it takes a coalition. */
 export function majorityParty(maj: string[]): string | null {
   return maj.length && !maj[0].includes('+') ? maj[0] : null;
-}
-
-const pname = (p: string) => PARTY_NAMES[p] ?? p;
-
-/** The coalitions that clear the majority line, in words. */
-export function majorityText(maj: string[], seats: Record<string, number>, majority: number): string {
-  const solo = majorityParty(maj);
-  if (solo) return `The ${pname(solo)} line holds a majority alone, ${seats[solo]} seats with ${majority} needed`;
-  if (!maj.length) return `No combination of up to three lines reaches ${majority}`;
-  const sets = maj.slice(0, 3).map(m => {
-    const ps = m.split('+');
-    return `${ps.map(pname).join(' + ')} (${ps.reduce((a, p) => a + (seats[p] ?? 0), 0)})`;
-  });
-  return `No line reaches ${majority} alone. Coalitions that do: ${sets.join('; ')}${maj.length > 3 ? `; and ${maj.length - 3} more` : ''}`;
 }

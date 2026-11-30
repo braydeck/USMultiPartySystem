@@ -11,7 +11,7 @@ import { delegationSeats, delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
 import {
-  gatesText, useFusionCell, majorityText, parseLines, parseTickets, useFusionData, useFusionSetting,
+  gatesText, useFusionCell, parseLines, parseTickets, useFusionData, useFusionSetting,
 } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
@@ -95,10 +95,7 @@ export function FusionSenateView({ stop, cond, irv }: {
       </Card>
 
       <Card className="p-4 space-y-3">
-        <div>
-          <h4 className={`${CARD_HEADING} mb-1`}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
-          <p className="text-sm font-medium text-foreground">{majorityText(cell.maj, cell.seats, data.senateMajority)}.</p>
-        </div>
+        <h4 className={CARD_HEADING}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
         <ChamberBar label="Plurality with fusion" seats={cell.seats} total={total} majority={data.senateMajority} />
         {condSeats && <ChamberBar label="Condorcet" seats={condSeats} total={total} majority={data.senateMajority} />}
         {irvSeats && <ChamberBar label="IRV" seats={irvSeats} total={total} majority={data.senateMajority} />}
