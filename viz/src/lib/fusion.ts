@@ -19,7 +19,7 @@ export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
   electability: 'Most electable', size: 'Largest party',
 };
 
-/** Coalition bar: lines keep merging until each holds at least this % of first preferences. */
+/** Coalition size: coalitions keep merging until each is the favorite of at least this % of voters. */
 export const FUSION_V = ['5', '10', '15', '20', '25', '30', '40'] as const;
 export type FusionV = typeof FUSION_V[number];
 
@@ -60,6 +60,9 @@ export interface FusionData {
   axes: [string, (string | number)[]][];
   senateMajority: number;
   bootstrapDraws: number;
+  /** % of voters whose favorite (first-choice) party is each party: national, then per state in `states` order. */
+  support: Record<string, number>;
+  supportSt: Record<string, number>[];
   nat: NatRow[];
   st: StRow[][];
   cells: number[][];
@@ -156,8 +159,8 @@ export function parseTickets(s: string): Ticket[] {
 
 /** How the lines formed, in one sentence, for the views' intro cards. */
 export function gatesText(s: FusionSetting): string {
-  return `Parties team up with the parties closest to them in factor space until each candidate is backed by `
-    + `parties that are the favorite of at least ${s.V}% of voters.`;
+  return `Parties team up with the parties closest to them in factor space until each coalition has the support `
+    + `of at least ${s.V}% of voters.`;
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

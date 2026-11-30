@@ -34,7 +34,7 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
   );
 }
 
-/** The nominee rule and the coalition bar, for the sticky bar's main row. */
+/** The nominee rule and coalition size, for the sticky bar's main row. */
 export function FusionMainControls({ ctl }: { ctl: Ctl }) {
   const { setting, setRule, setV } = ctl;
   return (
@@ -45,10 +45,10 @@ export function FusionMainControls({ ctl }: { ctl: Ctl }) {
         <ToggleGroup label="Nominee" value={setting.rule} onChange={setRule}
           options={FUSION_RULES} labels={FUSION_RULE_LABELS} />
       </span>
-      <StepSlider label="Coalition bar" value={setting.V} options={FUSION_V} onChange={setV}
+      <StepSlider label="Coalition size" value={setting.V} options={FUSION_V} onChange={setV}
         ends={[`${FUSION_V[0]}%`, `${FUSION_V[FUSION_V.length - 1]}%`]}
-        aria="Share of first preferences each ballot line must hold"
-        text={`Each candidate's backing parties must be the favorite of ${setting.V}% of voters.`} />
+        aria="Share of voters each coalition must have"
+        text={`Each coalition must have the support of ${setting.V}% of voters.`} />
     </>
   );
 }

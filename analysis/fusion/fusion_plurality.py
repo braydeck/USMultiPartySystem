@@ -544,7 +544,9 @@ def compute(stop: str, ballots) -> dict:
         "legacy": legacy,
         "scenarios": scenarios,
         "summary": summarise(scenarios),
-        "_app": {"states": states, "nat": nat_rows, "st": st_rows, "cells": cells},
+        "_app": {"states": states, "nat": nat_rows, "st": st_rows, "cells": cells, "support": nat_share,
+                 "supportSt": [{ORDER[p]: round(float(v), 2) for p, v in enumerate(st_race[s][rules[0]].fp) if v > 0}
+                               for s in states]},
     }
 
 
@@ -592,6 +594,7 @@ def write_app(stop: str, payload: dict) -> Path:
         "stop": stop, "states": a["states"], "abbr": [gen[f]["stateAbbr"] for f in a["states"]],
         "axes": [[k, v] for k, v in GRID.items()],
         "senateMajority": SENATE_MAJORITY, "bootstrapDraws": N_BOOT,
+        "support": a["support"], "supportSt": a["supportSt"],
         "nat": [[r["pl"], r["plv"], r["pv"], r["pw"], r["ec"], r["ew"]] for r in a["nat"]],
         "st": [[[r["dist"], r["point"], r["lines"], r["lineVotes"], r["seats"]] for r in a["st"][s]] for s in a["states"]],
         "cells": a["cells"],

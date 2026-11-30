@@ -85,7 +85,7 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
           </p>
           <p className={`${CARD_HINT} mt-1`}>{rankedText}</p>
         </div>
-        <TicketBars tickets={parseTickets(cell.plv)} />
+        <TicketBars tickets={parseTickets(cell.plv)} support={data.support} />
       </Card>
 
       <Card className="p-4">

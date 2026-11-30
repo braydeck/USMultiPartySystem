@@ -39,19 +39,19 @@ export function FusionGridCard({ data, ctl, office }: {
     <Card className="p-4">
       <h4 className={`${CARD_HEADING} mb-1`}>How Much the Settings Matter</h4>
       <p className={`${CARD_HINT} mb-3 max-w-3xl`}>
-        Across both nominee rules and all {FUSION_V.length} coalition bars, the party winning {what}:{' '}
+        Across both nominee rules and all {FUSION_V.length} coalition sizes, the party winning {what}:{' '}
         {winners.map(p => `${name(p)} ${pct(counts[p])}`).join(', ') || 'none'}
         {counts.none ? `; ${noneLabel.toLowerCase()} ${pct(counts.none)}` : ''}. The outlined cell is the one shown.
       </p>
       <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${FUSION_V.length}, 1.75rem)` }}>
-        <span className="text-4xs text-muted-foreground pr-1 self-end">Nominee ↓ · Bar →</span>
+        <span className="text-4xs text-muted-foreground pr-1 self-end">Nominee ↓ · Size →</span>
         {FUSION_V.map(V => <span key={V} className="text-4xs text-center text-muted-foreground">{V}%</span>)}
         {FUSION_RULES.map(rule => (
           <Row key={rule} label={FUSION_RULE_LABELS[rule]}>
             {FUSION_V.map(V => {
               const b = winner({ ...setting, rule, V });
               const current = rule === setting.rule && V === setting.V;
-              const label = `${FUSION_RULE_LABELS[rule]}, ${V}% bar: ${title(b)}`;
+              const label = `${FUSION_RULE_LABELS[rule]}, ${V}% coalition size: ${title(b)}`;
               return (
                 <button key={V} type="button" onClick={() => { setRule(rule); setV(V); }}
                   className={`h-5 rounded-sm ${current ? 'ring-2 ring-foreground ring-offset-1' : ''}`}
