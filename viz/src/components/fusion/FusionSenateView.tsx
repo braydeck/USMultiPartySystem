@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
-import { TicketBars, TicketChip } from './BallotLines';
+import { TicketBars } from './BallotLines';
+import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
 import { ChamberBar, PartySeatList } from './ChamberBar';
 import { CARD_HEADING, CARD_HINT, FIELD_LABEL } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
@@ -43,24 +44,24 @@ export function FusionSenateView({ stop, cond, irv }: {
     return { seats, states };
   }, [data, cell]);
 
-  // Seats grouped by the ticket that won them: a nominee plus the parties whose lines carried it.
-  const tickets = useMemo(() => {
+  // Seats by the party that won them, and how many each other party's line helped carry.
+  const carried = useMemo((): CarriedRow[] => {
     if (!data || !cell) return [];
-    const byKey: Record<string, { nominee: string; endorsers: string[]; seats: number; states: Set<string> }> = {};
+    const by: Record<string, { seats: number; states: Set<string>; carried: Record<string, number> }> = {};
     const idx = Object.fromEntries(data.states.map((f, i) => [f, i]));
     for (const d of delegations(states)) {
       const i = idx[d.fips];
       const lines = parseLines(cell.st[i][2]);
       for (const p of d.seats) {
         const line = lines.find(l => l.nominee === p) ?? { nominee: p, endorsers: [] };
-        const endorsers = [...line.endorsers].sort();
-        const key = [line.nominee, ...endorsers].join('+');
-        byKey[key] ??= { nominee: line.nominee, endorsers, seats: 0, states: new Set() };
-        byKey[key].seats += 1;
-        byKey[key].states.add(data.abbr[i]);
+        const row = (by[p] ??= { seats: 0, states: new Set(), carried: {} });
+        row.seats += 1;
+        row.states.add(data.abbr[i]);
+        for (const e of line.endorsers) row.carried[e] = (row.carried[e] ?? 0) + 1;
       }
     }
-    return Object.values(byKey).sort((a, b) => b.seats - a.seats);
+    return Object.entries(by).map(([nominee, r]) => ({ nominee, seats: r.seats, states: r.states.size, carried: r.carried }))
+      .sort((a, b) => b.seats - a.seats);
   }, [data, cell, states]);
 
   // Default to the closest race: the state whose leading party wins the fewest resamples.
@@ -84,7 +85,6 @@ export function FusionSenateView({ stop, cond, irv }: {
   const condSeats = cond ? delegationSeats(cond) : undefined;
   const irvSeats = irv ? delegationSeats(irv) : undefined;
   const [stDist, stPoint, , stVotes] = cell.st[si];
-  const maxSeats = Math.max(...tickets.map(t => t.seats), 1);
 
   return (
     <>
@@ -106,21 +106,11 @@ export function FusionSenateView({ stop, cond, irv }: {
       </Card>
 
       <Card className="p-4">
-        <h4 className={`${CARD_HEADING} mb-1`}>Winning Tickets</h4>
-        <p className={`${CARD_HINT} mb-3`}>Seats by the nominee who won them and the parties whose lines carried that nominee.</p>
-        <div className="space-y-1.5">
-          {tickets.map(t => (
-            <div key={[t.nominee, ...t.endorsers].join('+')} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-3">
-              <TicketChip nominee={t.nominee} endorsers={t.endorsers} />
-              <div className="flex items-center gap-2">
-                <div className="h-4 rounded-sm bg-slate-400" style={{ width: `${(t.seats / maxSeats) * 100}%`, minWidth: '0.5rem' }} />
-                <span className="text-xs tabular-nums text-foreground whitespace-nowrap">
-                  {t.seats} seat{t.seats === 1 ? '' : 's'} · {t.states.size} state{t.states.size === 1 ? '' : 's'}
-                </span>
-              </div>
-            </div>
-          ))}
-        </div>
+        <h4 className={`${CARD_HEADING} mb-1`}>Who Carried the Winners</h4>
+        <p className={`${CARD_HINT} mb-3`}>
+          Seats each party won (outlined), and how many of them each allied party's ballot line helped carry.
+        </p>
+        <CarriedMatrix rows={carried} />
       </Card>
 
       <Card className="p-4">
