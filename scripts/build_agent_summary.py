@@ -464,21 +464,23 @@ def main() -> None:
     fu = S.load(S.src("fusionPlurality.json"))
     sm, fb = fu["summary"], fu["baselines"]
     dflt = [c for c in fu["scenarios"] if c["w"] == {"DSA": 1.0, "STY": 1.0}]
-    right = sum("right" in c["senate"]["majorities"] for c in dflt)
-    hb = {m: {b: sum(fb["senate"]["harness"][m].get(p, 0) for p in ps) for b, ps in fu["meta"]["blocs"].items()}
-          for m in ("irv", "rankedPairs")}
+    solo = [c["senate"]["majorities"][0] for c in dflt
+            if c["senate"]["majorities"] and "+" not in c["senate"]["majorities"][0]]
+    shares = lambda d: ", ".join(f"{k} {v:g}%" for k, v in d.items())  # noqa: E731
+    seats = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda kv: -kv[1]))  # noqa: E731
     w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up "
-      "`docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general):")
+      "`docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general; a party endorses a "
+      "stronger ally when enough of its voters also sit in the ally's factor space). Coalitions are the seat-holding "
+      "lines that clear 52 of 102, not fixed blocs.")
     w("")
     w(S.table(["Measure", "Value"], [
-        ["Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats", f"{right} / {len(dflt)}"],
-        ["Grid cells, right bloc Senate majority alone", f"{sm['all']['senateMajority']['right']}% of {sm['all']['cells']}"],
-        ["Grid cells, presidential popular vote won by left / center / right",
-         " / ".join(f"{sm['all']['popularVote'][b]}%" for b in ("left", "center", "right"))],
-        ["Senate seats left / center / right, IRV on the same resamples",
-         " / ".join(str(hb["irv"][b]) for b in ("left", "center", "right"))],
-        ["Senate seats left / center / right, ranked pairs on the same resamples",
-         " / ".join(str(hb["rankedPairs"][b]) for b in ("left", "center", "right"))],
+        ["Runs with every party endorsing where one line holds 52+ Senate seats alone",
+         f"{len(solo)} / {len(dflt)}" + (f" ({', '.join(f'{p} {solo.count(p)}' for p in dict.fromkeys(solo))})" if solo else "")],
+        ["Grid cells by party holding a Senate majority alone", f"{shares(sm['all']['senateMajority'])} of {sm['all']['cells']}"],
+        ["Grid cells by presidential popular-vote winner", shares(sm["all"]["popularVote"])],
+        ["Grid cells by Electoral College winner", shares(sm["all"]["electoralCollege"])],
+        ["Senate seats, IRV on the same resamples", seats(fb["senate"]["harness"]["irv"])],
+        ["Senate seats, ranked pairs on the same resamples", seats(fb["senate"]["harness"]["rankedPairs"])],
         ["Presidency, IRV / ranked pairs", f"{fb['president']['irvWinner']} / {fb['president']['rankedPairsWinner']}"],
     ], "lr"))
     w("")

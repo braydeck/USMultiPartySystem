@@ -3,7 +3,7 @@ import { Card } from '@/components/ui/card';
 import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
 import { TicketBars, TicketChip } from './BallotLines';
-import { BlocBar, BlocKey, PartySeatList } from './FusionBlocs';
+import { ChamberBar, PartySeatList } from './ChamberBar';
 import { CARD_HEADING, CARD_HINT, FIELD_LABEL } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
 import { delegationSeats, delegations } from '../../lib/senateDelegations';
@@ -99,12 +99,11 @@ export function FusionSenateView({ stop, cond, irv }: {
       <Card className="p-4 space-y-3">
         <div>
           <h4 className={`${CARD_HEADING} mb-1`}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
-          <p className="text-sm font-medium text-foreground">{majorityText(cell.maj)} ({data.senateMajority} of {total}).</p>
+          <p className="text-sm font-medium text-foreground">{majorityText(cell.maj, cell.seats, data.senateMajority)}.</p>
         </div>
-        <BlocKey blocs={data.blocs} majority={data.senateMajority} />
-        <BlocBar label="Plurality with fusion" seats={cell.seats} blocs={data.blocs} total={total} majority={data.senateMajority} />
-        {condSeats && <BlocBar label="Condorcet" seats={condSeats} blocs={data.blocs} total={total} majority={data.senateMajority} />}
-        {irvSeats && <BlocBar label="IRV" seats={irvSeats} blocs={data.blocs} total={total} majority={data.senateMajority} />}
+        <ChamberBar label="Plurality with fusion" seats={cell.seats} total={total} majority={data.senateMajority} />
+        {condSeats && <ChamberBar label="Condorcet" seats={condSeats} total={total} majority={data.senateMajority} />}
+        {irvSeats && <ChamberBar label="IRV" seats={irvSeats} total={total} majority={data.senateMajority} />}
         <PartySeatList seats={cell.seats} />
       </Card>
 

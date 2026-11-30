@@ -587,15 +587,16 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general):
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general; a party endorses a stronger ally when enough of its voters also sit in the ally's factor space). Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
-| Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats | 6 / 14 |
-| Grid cells, right bloc Senate majority alone | 48.6% of 350 |
-| Grid cells, presidential popular vote won by left / center / right | 14.3% / 35.7% / 50.0% |
-| Senate seats left / center / right, IRV on the same resamples | 10 / 49 / 43 |
-| Senate seats left / center / right, ranked pairs on the same resamples | 4 / 56 / 42 |
+| Runs with every party endorsing where one line holds 52+ Senate seats alone | 5 / 14 (NAT 2, CON 3) |
+| Grid cells by party holding a Senate majority alone | CON 21.4%, NAT 14.3%, none 64.3% of 350 |
+| Grid cells by presidential popular-vote winner | STY 35.7%, NAT 28.6%, CON 21.4%, LBR 14.3% |
+| Grid cells by Electoral College winner | STY 35.7%, CON 21.4%, NAT 14.3%, LBR 1.4%, none 27.1% |
+| Senate seats, IRV on the same resamples | CON 41, STY 37, CUP 12, LBR 8, PRG 2, NAT 2 |
+| Senate seats, ranked pairs on the same resamples | CON 42, STY 34, CUP 22, LBR 4 |
 | Presidency, IRV / ranked pairs | STY / STY |
 
 IRV vs Condorcet on real ballots (`analysis/australia/`, write-up `docs/analysis/irv_vs_condorcet_real_ballots.md`): contests where IRV and ranked pairs pick different winners.

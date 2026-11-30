@@ -1,6 +1,6 @@
 import { useLazyData, fetchJson } from '../hooks/useDissolve';
 import { useUrlState } from '../hooks/useUrlState';
-import { PARTY_COLORS } from '../constants/parties';
+import { PARTY_NAMES } from '../constants/parties';
 
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Every setting is
@@ -26,15 +26,11 @@ export const FUSION_W_LABELS: Record<FusionW, string> = { '1': 'Normally', '0.5'
 export const FUSION_TAU_LEVELS = ['0', '1', '2', '3', '4', '5', '6'] as const;
 export type FusionTau = typeof FUSION_TAU_LEVELS[number];
 
-export type Bloc = 'left' | 'center' | 'right';
-export const BLOCS: readonly Bloc[] = ['left', 'center', 'right'];
-export const BLOC_LABELS: Record<Bloc, string> = { left: 'Left', center: 'Center', right: 'Right' };
-
 /** One setting: Senate seats per state and the national presidential race. */
 export interface FusionCell {
   seats: Record<string, number>;
-  blocs: Record<Bloc, number>;
-  /** Smallest bloc combinations clearing the Senate majority, e.g. ["right"] or ["left+center", …]. */
+  /** The line holding a Senate majority alone, e.g. ["CON"], or each smallest set of up to three
+   *  seat-holding lines that clears it together, e.g. ["STY+CON", "CUP+CON"]. */
   maj: string[];
   /** Per state, in `states` order: resample win shares, full-sample winner, ballot lines, votes by line. */
   st: [Record<string, number>, string, string, string][];
@@ -56,7 +52,6 @@ export interface FusionData {
   abbr: string[];
   taus: Record<FusionInput, number[]>;
   wGrid: number[];
-  blocs: Record<Bloc, string[]>;
   senateMajority: number;
   bootstrapDraws: number;
   cells: Record<string, FusionCell>;
@@ -114,27 +109,21 @@ export function cutoffText(tau: number): string {
   return `when at least ${Math.round(tau)}% of its voters also sit in the ally's factor space`;
 }
 
-export function blocOf(blocs: Record<Bloc, string[]>, party: string): Bloc | undefined {
-  return BLOCS.find(b => blocs[b].includes(party));
+/** The party holding a Senate majority alone, or null when it takes a coalition. */
+export function majorityParty(maj: string[]): string | null {
+  return maj.length && !maj[0].includes('+') ? maj[0] : null;
 }
 
-/** The bloc holding a majority alone, or null when it takes two. */
-export function majorityBloc(maj: string[]): Bloc | null {
-  const alone = maj.find(m => !m.includes('+'));
-  return (alone as Bloc | undefined) ?? null;
-}
+const pname = (p: string) => PARTY_NAMES[p] ?? p;
 
-/** A bloc takes the colour of its middle party, so it reads as that family of parties. */
-export const BLOC_COLORS: Record<Bloc | 'none', string> = {
-  left: PARTY_COLORS.LBR, center: PARTY_COLORS.STY, right: PARTY_COLORS.CON, none: '#cbd5e1',
-};
-
-/** "Right alone" / "Any two blocs" — the coalitions that clear the majority line. */
-export function majorityText(maj: string[]): string {
-  if (maj.length === 0) return 'No coalition of blocs clears the majority';
-  const alone = maj.filter(m => !m.includes('+'));
-  if (alone.length) return `The ${BLOC_LABELS[alone[0] as Bloc].toLowerCase()} bloc holds a majority alone`;
-  if (maj.length === 3) return 'No bloc holds a majority alone; any two blocs together do';
-  const pairs = maj.map(m => m.split('+').map(b => BLOC_LABELS[b as Bloc].toLowerCase()).join(' + '));
-  return `No bloc holds a majority alone; it takes ${pairs.join(' or ')}`;
+/** The coalitions that clear the majority line, in words. */
+export function majorityText(maj: string[], seats: Record<string, number>, majority: number): string {
+  const solo = majorityParty(maj);
+  if (solo) return `The ${pname(solo)} line holds a majority alone, ${seats[solo]} of the ${majority} needed`;
+  if (!maj.length) return `No combination of up to three lines reaches ${majority}`;
+  const sets = maj.slice(0, 3).map(m => {
+    const ps = m.split('+');
+    return `${ps.map(pname).join(' + ')} (${ps.reduce((a, p) => a + (seats[p] ?? 0), 0)})`;
+  });
+  return `No line reaches ${majority} alone. Coalitions that do: ${sets.join('; ')}${maj.length > 3 ? `; and ${maj.length - 3} more` : ''}`;
 }
