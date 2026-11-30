@@ -26,7 +26,7 @@ import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { CurrentPartyDistance } from '../components/parties/CurrentPartyDistance';
 // Parked with the Party Overlap section below.
-// import { PartyOverlapMatrix } from '../components/parties/PartyOverlapMatrix';
+import { PartyOverlapMatrix } from '../components/parties/PartyOverlapMatrix';
 // import { FactorPairGrid } from '../components/parties/FactorPairGrid';
 import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, MINOR_HEADING, TABLE_HEADER, CARD_HINT } from '../constants/typography';
 import { rawToZ } from '../lib/factorScale';
@@ -1060,18 +1060,12 @@ export function CompareTab({ clusters, fdProfiles, clusterSpreads }: Props) {
           </Card>
 
           {constellationCard}
+          <PartyOverlapMatrix selected={selected} />
           </div>
 
-          {/* Party Overlap, parked while the 3D constellation covers it. Restore with the two
-              imports at the top of the file.
-          <div className="space-y-4">
-            <div>
-              <h3 className={SECTION_HEADING}>Party Overlap</h3>
-              <p className={`${CARD_HINT} mt-1`}>Which parties share voters, and on which factors they part ways.</p>
-            </div>
-            <PartyOverlapMatrix />
-            <FactorPairGrid factors={FACTORS_BY_DISCRIMINATION} selected={selected} />
-          </div>
+          {/* Factor-pair grid, parked while the 3D constellation covers it. Restore with the
+              import at the top of the file.
+          <FactorPairGrid factors={FACTORS_BY_DISCRIMINATION} selected={selected} />
           */}
 
           {/* Sections */}

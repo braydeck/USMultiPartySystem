@@ -109,13 +109,16 @@ export function PartyFlowBars({ rows, axes, extras = [] }: {
  *
  *  Columns follow the row order, so the self cells fall on the diagonal and leave it empty.
  *  Any party that lends votes without holding a row of its own is appended after them. */
-export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [] }: {
+export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected = [] }: {
   rows: FlowRow[];
   axes: FlowAxes;
   extras?: FlowExtra[];
   /** Header for the separated own-share column. Omit when rows carry no `selfShare`. */
   selfLabel?: string;
+  /** Parties to emphasize; the rest fade but stay for context. Empty fades nothing. */
+  selected?: string[];
 }) {
+  const dim = (p: string) => selected.length > 0 && !selected.includes(p);
   const rowOrder = rows.map(r => r.party);
   // Parties that lend votes without holding a row of their own (possible under the state filter).
   const lenderOnly = [...new Set(rows.flatMap(r => r.segments.filter(s => s.share > 0).map(s => s.party)))]
@@ -139,7 +142,8 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [] }: {
           {hasSelf && <span className={`w-11 shrink-0 text-center ${TABLE_HEADER}`}>{selfLabel ?? 'Own'}</span>}
           {hasSelf && <span className="w-2 shrink-0" />}
           {cols.map(c => (
-            <span key={c} className="flex-1 min-w-6 flex justify-center text-3xs font-bold" title={name(c)}>
+            <span key={c} className="flex-1 min-w-6 flex justify-center text-3xs font-bold transition-opacity"
+              style={{ opacity: dim(c) ? 0.28 : 1 }} title={name(c)}>
               <PartyCode code={c} />
             </span>
           ))}
@@ -149,7 +153,8 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [] }: {
           const byParty: Record<string, number> = {};
           for (const s of row.segments) byParty[s.party] = s.share;
           return (
-            <div key={row.party} className="flex items-stretch gap-px mb-px">
+            <div key={row.party} className="flex items-stretch gap-px mb-px transition-opacity"
+              style={{ opacity: dim(row.party) ? 0.28 : 1 }}>
               <span className={`${LABEL_COL} text-xs font-medium truncate self-center`}
                 style={{ color: color(row.party) }} title={row.hint ? `${name(row.party)} — ${row.hint}` : name(row.party)}>
                 {name(row.party)}
@@ -169,7 +174,9 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [] }: {
                 if (c === row.party) {
                   return (
                     <span key={c} className="flex-1 min-w-6 h-7 rounded-sm bg-muted/40"
-                      title={`${name(row.party)} — own votes are in the ${selfLabel ?? 'Own'} column`} />
+                      title={hasSelf
+                        ? `${name(row.party)} — own votes are in the ${selfLabel ?? 'Own'} column`
+                        : `${name(row.party)} — own share left out`} />
                   );
                 }
                 const share = byParty[c] && byParty[c] >= 0.005 ? byParty[c] : undefined;

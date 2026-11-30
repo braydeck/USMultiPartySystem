@@ -9,15 +9,21 @@ const MATRIX = (affinity as { matrix: Record<string, Record<string, number>> }).
 
 /** One row per party: the average membership a party's own first-choice voters give each party.
  *  Dividing a row by its sum turns electorate points into that party's voters' average posterior,
- *  so the row reads "a typical Progressive voter is 76% Progressive, 13% Liberal, 8% DSA". */
-export function overlapRows(): FlowRow[] {
+ *  so the row reads "a typical Progressive voter is 76% Progressive, 13% Liberal, 8% DSA".
+ *
+ *  `spillover` drops the diagonal and divides by the off-diagonal sum instead, so a row reads as
+ *  where that party's voters' partial fit to other parties goes, and each row sums to 100%. */
+export function overlapRows(spillover = false): FlowRow[] {
   return F5_ORDER.filter(p => MATRIX[p]).map(p => {
     const row = MATRIX[p];
-    const total = Object.values(row).reduce((a, b) => a + b, 0) || 1;
+    const others = Object.entries(row).filter(([k]) => k !== p);
+    const total = (spillover
+      ? others.reduce((a, [, v]) => a + v, 0)
+      : Object.values(row).reduce((a, b) => a + b, 0)) || 1;
     return {
       party: p,
-      selfShare: (row[p] ?? 0) / total,
-      segments: Object.entries(row).filter(([k]) => k !== p).map(([k, v]) => ({ party: k, share: v / total })),
+      selfShare: spillover ? undefined : (row[p] ?? 0) / total,
+      segments: others.map(([k, v]) => ({ party: k, share: v / total })),
     };
   });
 }
