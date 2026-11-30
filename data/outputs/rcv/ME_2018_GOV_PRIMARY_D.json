@@ -72,7 +72,7 @@
     {
       "round": 3,
       "totals": {
-        "Janet Mills": 49944,
+        "Janet Mills": 49945,
         "Adam Cote": 42623,
         "Betsy Sweet": 29944
       },
@@ -84,22 +84,22 @@
       "eliminated": [
         "Betsy Sweet"
       ],
-      "continuingBallots": 122511,
-      "inactiveBallots": 9739
+      "continuingBallots": 122512,
+      "inactiveBallots": 9738
     },
     {
       "round": 4,
       "totals": {
-        "Janet Mills": 63378,
-        "Adam Cote": 53863
+        "Janet Mills": 63387,
+        "Adam Cote": 53866
       },
       "pcts": {
         "Janet Mills": 54.06,
         "Adam Cote": 45.94
       },
       "eliminated": [],
-      "continuingBallots": 117241,
-      "inactiveBallots": 15009
+      "continuingBallots": 117253,
+      "inactiveBallots": 14997
     }
   ],
   "irvWinner": "Janet Mills",
@@ -107,56 +107,56 @@
     "Mark Dion": {
       "Janet Mills": 0.213,
       "Adam Cote": 0.2472,
-      "Mark Eves": 0.2877,
+      "Mark Eves": 0.2878,
       "Betsy Sweet": 0.2863,
       "Diane Russell": 0.6195,
       "Donna Dion": 0.667,
-      "Write-in": 0.9787
+      "Write-in": 0.9785
     },
     "Janet Mills": {
       "Mark Dion": 0.787,
       "Adam Cote": 0.5406,
       "Mark Eves": 0.6043,
       "Betsy Sweet": 0.6127,
-      "Diane Russell": 0.8395,
+      "Diane Russell": 0.8394,
       "Donna Dion": 0.8739,
-      "Write-in": 0.9866
+      "Write-in": 0.9867
     },
     "Adam Cote": {
       "Mark Dion": 0.7528,
       "Janet Mills": 0.4594,
-      "Mark Eves": 0.5633,
+      "Mark Eves": 0.5634,
       "Betsy Sweet": 0.5522,
       "Diane Russell": 0.7989,
       "Donna Dion": 0.8411,
       "Write-in": 0.9871
     },
     "Mark Eves": {
-      "Mark Dion": 0.7123,
+      "Mark Dion": 0.7122,
       "Janet Mills": 0.3957,
-      "Adam Cote": 0.4367,
+      "Adam Cote": 0.4366,
       "Betsy Sweet": 0.5043,
-      "Diane Russell": 0.7994,
+      "Diane Russell": 0.7993,
       "Donna Dion": 0.8175,
-      "Write-in": 0.9863
+      "Write-in": 0.9862
     },
     "Betsy Sweet": {
       "Mark Dion": 0.7137,
       "Janet Mills": 0.3873,
       "Adam Cote": 0.4478,
       "Mark Eves": 0.4957,
-      "Diane Russell": 0.8101,
+      "Diane Russell": 0.81,
       "Donna Dion": 0.8517,
-      "Write-in": 0.9867
+      "Write-in": 0.9866
     },
     "Diane Russell": {
       "Mark Dion": 0.3805,
-      "Janet Mills": 0.1605,
+      "Janet Mills": 0.1606,
       "Adam Cote": 0.2011,
-      "Mark Eves": 0.2006,
-      "Betsy Sweet": 0.1899,
+      "Mark Eves": 0.2007,
+      "Betsy Sweet": 0.19,
       "Donna Dion": 0.5587,
-      "Write-in": 0.9738
+      "Write-in": 0.9739
     },
     "Donna Dion": {
       "Mark Dion": 0.333,
@@ -165,90 +165,90 @@
       "Mark Eves": 0.1825,
       "Betsy Sweet": 0.1483,
       "Diane Russell": 0.4413,
-      "Write-in": 0.9702
+      "Write-in": 0.9704
     },
     "Write-in": {
-      "Mark Dion": 0.0213,
-      "Janet Mills": 0.0134,
+      "Mark Dion": 0.0215,
+      "Janet Mills": 0.0133,
       "Adam Cote": 0.0129,
-      "Mark Eves": 0.0137,
-      "Betsy Sweet": 0.0133,
-      "Diane Russell": 0.0262,
-      "Donna Dion": 0.0298
+      "Mark Eves": 0.0138,
+      "Betsy Sweet": 0.0134,
+      "Diane Russell": 0.0261,
+      "Donna Dion": 0.0296
     }
   },
   "condorcetCounts": {
     "Mark Dion": {
-      "Janet Mills": 22690,
-      "Adam Cote": 24792,
-      "Mark Eves": 27593,
-      "Betsy Sweet": 27958,
-      "Diane Russell": 45111,
-      "Donna Dion": 46259,
-      "Write-in": 63068
+      "Janet Mills": 22697,
+      "Adam Cote": 24796,
+      "Mark Eves": 27599,
+      "Betsy Sweet": 27963,
+      "Diane Russell": 45123,
+      "Donna Dion": 46263,
+      "Write-in": 63534
     },
     "Janet Mills": {
-      "Mark Dion": 83838,
-      "Adam Cote": 63378,
-      "Mark Eves": 68458,
-      "Betsy Sweet": 69680,
-      "Diane Russell": 87781,
-      "Donna Dion": 89883,
-      "Write-in": 98187
+      "Mark Dion": 83853,
+      "Adam Cote": 63387,
+      "Mark Eves": 68473,
+      "Betsy Sweet": 69693,
+      "Diane Russell": 87797,
+      "Donna Dion": 89902,
+      "Write-in": 99285
     },
     "Adam Cote": {
-      "Mark Dion": 75516,
-      "Janet Mills": 53863,
-      "Mark Eves": 61060,
-      "Betsy Sweet": 61133,
-      "Diane Russell": 78964,
-      "Donna Dion": 81087,
-      "Write-in": 91651
+      "Mark Dion": 75530,
+      "Janet Mills": 53866,
+      "Mark Eves": 61070,
+      "Betsy Sweet": 61148,
+      "Diane Russell": 78977,
+      "Donna Dion": 81102,
+      "Write-in": 92349
     },
     "Mark Eves": {
-      "Mark Dion": 68311,
-      "Janet Mills": 44834,
-      "Adam Cote": 47330,
-      "Betsy Sweet": 52581,
-      "Diane Russell": 74009,
-      "Donna Dion": 75042,
-      "Write-in": 86341
+      "Mark Dion": 68314,
+      "Janet Mills": 44838,
+      "Adam Cote": 47332,
+      "Betsy Sweet": 52584,
+      "Diane Russell": 74013,
+      "Donna Dion": 75044,
+      "Write-in": 86669
     },
     "Betsy Sweet": {
-      "Mark Dion": 69700,
-      "Janet Mills": 44048,
-      "Adam Cote": 49582,
-      "Mark Eves": 51679,
-      "Diane Russell": 74016,
-      "Donna Dion": 77674,
-      "Write-in": 87289
+      "Mark Dion": 69710,
+      "Janet Mills": 44052,
+      "Adam Cote": 49590,
+      "Mark Eves": 51689,
+      "Diane Russell": 74026,
+      "Donna Dion": 77692,
+      "Write-in": 87826
     },
     "Diane Russell": {
-      "Mark Dion": 27708,
-      "Janet Mills": 16787,
-      "Adam Cote": 19873,
-      "Mark Eves": 18572,
-      "Betsy Sweet": 17355,
-      "Donna Dion": 34138,
-      "Write-in": 53741
+      "Mark Dion": 27719,
+      "Janet Mills": 16793,
+      "Adam Cote": 19879,
+      "Mark Eves": 18579,
+      "Betsy Sweet": 17362,
+      "Donna Dion": 34157,
+      "Write-in": 54575
     },
     "Donna Dion": {
-      "Mark Dion": 23094,
-      "Janet Mills": 12968,
-      "Adam Cote": 15318,
-      "Mark Eves": 16753,
-      "Betsy Sweet": 13522,
-      "Diane Russell": 26962,
-      "Write-in": 49648
+      "Mark Dion": 23102,
+      "Janet Mills": 12971,
+      "Adam Cote": 15324,
+      "Mark Eves": 16758,
+      "Betsy Sweet": 13527,
+      "Diane Russell": 26975,
+      "Write-in": 50497
     },
     "Write-in": {
-      "Mark Dion": 1375,
-      "Janet Mills": 1335,
-      "Adam Cote": 1196,
-      "Mark Eves": 1200,
-      "Betsy Sweet": 1180,
-      "Diane Russell": 1444,
-      "Donna Dion": 1523
+      "Mark Dion": 1393,
+      "Janet Mills": 1342,
+      "Adam Cote": 1205,
+      "Mark Eves": 1210,
+      "Betsy Sweet": 1189,
+      "Diane Russell": 1461,
+      "Donna Dion": 1540
     }
   },
   "condorcetWinner": "Janet Mills",
