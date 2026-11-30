@@ -156,8 +156,8 @@ export function parseTickets(s: string): Ticket[] {
 
 /** How the lines formed, in one sentence, for the views' intro cards. */
 export function gatesText(s: FusionSetting): string {
-  return `Parties join the parties closest to them in factor space until every candidate has ${s.V}% of first `
-    + `choices behind it.`;
+  return `Parties team up with the parties closest to them in factor space until each candidate is backed by `
+    + `parties that are the favorite of at least ${s.V}% of voters.`;
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

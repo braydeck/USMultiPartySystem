@@ -48,7 +48,7 @@ export function FusionMainControls({ ctl }: { ctl: Ctl }) {
       <StepSlider label="Coalition bar" value={setting.V} options={FUSION_V} onChange={setV}
         ends={[`${FUSION_V[0]}%`, `${FUSION_V[FUSION_V.length - 1]}%`]}
         aria="Share of first preferences each ballot line must hold"
-        text={`Every candidate needs ${setting.V}% of first choices behind it.`} />
+        text={`Each candidate's backing parties must be the favorite of ${setting.V}% of voters.`} />
     </>
   );
 }
