@@ -17,7 +17,7 @@ type View = typeof VIEWS[number];
 const VIEW_LABELS: Record<View, string> = { all: 'All voters', spillover: 'Spillover only' };
 
 /** How much each party's voters also fit every other party, read off the same cluster
- *  membership probabilities that build the ranked ballots. Uses all five factors at once, so
+ *  membership probabilities that build the ranked ballots. Uses all four factors at once, so
  *  no overlap is created or hidden by projecting onto two axes. */
 export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
   const [sort, setSort] = useUrlState<Sort>('ovsort', 'similarity', { allowed: [...SORTS] });
@@ -36,8 +36,8 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
     const top = prg && [...prg.segments].sort((a, b) => b.share - a.share)[0];
     if (!prg || !top) return '';
     return view === 'spillover'
-      ? `Of Progressive voters' fit to other parties, ${Math.round(top.share * 100)}% goes to ${PARTY_NAMES[top.party]}.`
-      : `Progressive voters average ${Math.round((prg.selfShare ?? 0) * 100)}% Progressive and ${Math.round(top.share * 100)}% ${PARTY_NAMES[top.party]}.`;
+      ? `Of Progressive voters' fit outside their party, ${Math.round(top.share * 100)}% goes to ${PARTY_NAMES[top.party]}.`
+      : `Progressive voters fit Progressive ${Math.round((prg.selfShare ?? 0) * 100)}% on average and ${PARTY_NAMES[top.party]} ${Math.round(top.share * 100)}%.`;
   }, [rows, view]);
 
   return (
@@ -46,10 +46,10 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
         <div className="max-w-2xl">
           <h4 className={`${CARD_HEADING} mb-1`}>Party Overlap</h4>
           <p className={`${CARD_HINT} leading-relaxed`}>
-            Each row is one party's voters. The model gives every voter a probability of belonging to
-            each party, and a cell is the average of those probabilities across the row party's
-            voters.{view === 'spillover' && ' Spillover only leaves out each party\'s own share, so a row shows where its voters\' partial fit to other parties goes and sums to 100%.'}{' '}
-            {example} Overlap here counts all five factors at once.
+            {view === 'spillover'
+              ? 'Each row shows where a party\'s voters fit outside it, summing to 100%.'
+              : 'Home is each party\'s voters\' average fit to their own party.'}{' '}
+            {example}
           </p>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -57,7 +57,7 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
           <ToggleGroup label="Order" value={sort} onChange={setSort} options={SORTS} labels={SORT_LABELS} />
         </div>
       </div>
-      <PartyFlowHeatmap rows={ordered} axes={AXES} selfLabel="Own" selected={selected} />
+      <PartyFlowHeatmap rows={ordered} axes={AXES} selfLabel="Home" selected={selected} />
     </Card>
   );
 }

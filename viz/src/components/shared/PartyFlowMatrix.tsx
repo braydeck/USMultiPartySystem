@@ -164,7 +164,7 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
                 <span
                   className="w-11 shrink-0 h-7 flex items-center justify-center rounded-sm text-3xs font-bold tabular-nums"
                   style={{ backgroundColor: color(row.party), color: getContrastText(color(row.party)) }}
-                  title={`${name(row.party)}: ${pct(row.selfShare ?? 0)}% own`}
+                  title={`${name(row.party)}: ${pct(row.selfShare ?? 0)}% ${(selfLabel ?? 'Own').toLowerCase()}`}
                 >
                   {pct(row.selfShare ?? 0)}%
                 </span>
@@ -203,7 +203,7 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
           <span className="h-2 w-24 rounded-sm"
             style={{ backgroundImage: `linear-gradient(90deg, ${CIVIDIS_COLORS.join(', ')})` }} />
           <span>{pct(max)}%</span>
-          {hasSelf && <span className="normal-case tracking-normal">own share on its own scale</span>}
+          {hasSelf && <span className="normal-case tracking-normal">{selfLabel ?? 'Own'} column on its own scale</span>}
         </div>
       </div>
     </div>
