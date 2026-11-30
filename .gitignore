@@ -57,3 +57,6 @@ data/bootstrap_cache/
 
 # Dissolve-a-party scenarios: ~800 MB, hosted outside git (pipeline/build_dissolve_scenarios.py)
 data/dissolve_store/
+
+# Real-ballot IRV vs Condorcet sources (AEC, NSWEC); scripts in analysis/australia/
+data/raw/irv_real/
