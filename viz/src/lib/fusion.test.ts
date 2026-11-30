@@ -7,12 +7,11 @@ const app = l5 as unknown as FusionData;
 
 const str = (s: Record<string, unknown>): FusionSetting => ({
   rule: s.rule as FusionSetting['rule'], V: String(s.V) as FusionSetting['V'], S: String(s.S) as FusionSetting['S'],
-  F: String(s.F) as FusionSetting['F'], wDSA: String(s.wDSA) as FusionSetting['wDSA'],
-  wSTY: String(s.wSTY) as FusionSetting['wSTY'], extra: s.extra as FusionSetting['extra'],
+  F: String(s.F) as FusionSetting['F'], extra: s.extra as FusionSetting['extra'],
 });
 
 describe('fusion payload lookup', () => {
-  it('reproduces the analysis payload at every gate setting with everyone endorsing', () => {
+  it('reproduces the analysis payload at every setting', () => {
     const scen = analysis.scenarios as unknown as Array<Record<string, unknown> & {
       senate: { seats: Record<string, number>; majorities: string[] }; president: { ecWinner: string | null };
     }>;
@@ -27,7 +26,7 @@ describe('fusion payload lookup', () => {
   });
 
   it('seats 102 senators in every cell', () => {
-    for (const row of app.cells.slice(0, 200)) {
+    for (const row of app.cells) {
       const n = row.slice(1).reduce((a, i, j) => a + app.st[j][i][4].length, 0);
       expect(n).toBe(102);
     }

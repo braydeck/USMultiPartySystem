@@ -470,9 +470,10 @@ def main() -> None:
     lines = lambda L: "; ".join(n + (f" ← {', '.join(ms[1:])}" if len(ms) > 1 else "") for n, ms in L.items())  # noqa: E731
     w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → "
       "`viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout "
-      "weights as the general). A party joins an ally's line when the ally's party has at least V% of first "
-      "preferences (viability), at least S × the line's largest member (senior partner), and at least F% of the "
-      f"party's own voters would vote for the nominee (followability). Defaults: {dft['rule']}, V {dft['V']}%, "
+      "weights as the general). A party under V% of first preferences fields no nominee and endorses an ally or "
+      "stays off the ballot (viability; the two largest parties always can). A shared line's nominee has at least "
+      "S × the first preferences of the line's largest party (senior partner), and a party endorses only when at "
+      f"least F% of its own voters would vote for the nominee (followability). Defaults: {dft['rule']}, V {dft['V']}%, "
       f"S {dft['S']:g}, F {dft['F']}%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.")
     w("")
     w(S.table(["Measure", "Value"], [

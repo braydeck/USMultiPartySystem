@@ -320,7 +320,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
           options={fusionAvailable ? SENATE_METHODS : SENATE_METHODS.slice(0, 2)} labels={SENATE_METHOD_LABELS} />
         {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
-        <DissolveMenu status={dz.status} />
+        {!fusionOn && <DissolveMenu status={dz.status} />}
       </StickyControlBar>
 
       {fusionOn && (

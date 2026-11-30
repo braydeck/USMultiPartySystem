@@ -114,9 +114,10 @@ renormalized, slates resize to the new shares, turnout stays per person. A new t
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
 
 **Plurality + fusion** (Senate method, Presidency count): a party joins an ally's ballot line when three
-gates hold (`analysis/fusion/coalitions.py`): the nominee's party has at least V% of first preferences
-(viability), at least S × the line's largest member (senior partner), and at least F% of the joining party's
-own voters would vote for the nominee against every party off the line (followability). Formation iterates
+gates hold (`analysis/fusion/coalitions.py`). Viability: a party under V% of first preferences fields no
+nominee, so it endorses an ally or stays off the ballot (the two largest always can). Senior partner: a shared
+line's nominee has at least S × the line's largest member. Followability: at least F% of the joining party's
+own voters would vote for the nominee against every party off the line that fields one. Formation iterates
 until no party switches; factor-space overlap (`alsoIn`) and bloc vote agreement are optional extra filters.
 Every setting at every turnout stop is precomputed by `analysis/fusion/fusion_plurality.py` into
 `viz/public/data/fusion/fusionL<stop>.json`; `viz/src/lib/fusion.ts` looks settings up. Party-line, full

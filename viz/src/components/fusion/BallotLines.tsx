@@ -1,4 +1,4 @@
-import { PARTY_COLORS, PARTY_NAMES, getContrastText } from '../../constants/parties';
+import { PARTY_COLORS, PARTY_NAMES, getContrastText, partyOrder } from '../../constants/parties';
 import { TABLE_HEADER } from '../../constants/typography';
 import type { Ticket } from '../../lib/fusion';
 
@@ -9,7 +9,7 @@ const color = (p: string) => PARTY_COLORS[p] ?? '#6b7280';
  *  larger, then each endorsing party's line. */
 export function TicketChip({ nominee, endorsers }: { nominee: string; endorsers: string[] }) {
   return (
-    <span className="inline-flex items-center gap-1 align-middle">
+    <span className="inline-flex flex-wrap items-center gap-1 align-middle min-w-0">
       <span className="rounded px-1.5 py-0.5 text-xs font-semibold"
         style={{ backgroundColor: color(nominee), color: getContrastText(color(nominee)) }}>
         {name(nominee)}
@@ -25,9 +25,11 @@ export function TicketChip({ nominee, endorsers }: { nominee: string; endorsers:
 }
 
 /** Each nominee's vote as one bar, split by the ballot line it was cast on. A voter whose own party
- *  endorsed the nominee is counted on that party's line. */
+ *  endorsed the nominee is counted on that party's line. Parties on no line are listed underneath. */
 export function TicketBars({ tickets }: { tickets: Ticket[] }) {
   const max = Math.max(...tickets.map(t => t.total), 1);
+  const onBallot = new Set(tickets.flatMap(t => t.lines.map(l => l.party)));
+  const off = partyOrder().filter(p => !onBallot.has(p));
   return (
     <div className="space-y-2">
       <div className={`${TABLE_HEADER}`}>Vote by ballot line, % of all votes</div>
@@ -53,6 +55,11 @@ export function TicketBars({ tickets }: { tickets: Ticket[] }) {
           </div>
         </div>
       ))}
+      {off.length > 0 && (
+        <p className="text-xs text-muted-foreground">
+          Not on the ballot: {off.map(name).join(', ')}. Their voters choose among the candidates above.
+        </p>
+      )}
     </div>
   );
 }
