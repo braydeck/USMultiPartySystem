@@ -18,7 +18,7 @@ Generated 2026-11-29 by `scripts/build_agent_summary.py` from the site's payload
 | Legislation bills | 37 | `viz/src/data/candidateVoteModel.json` |
 | Legislation default vote model | free | app default (`voteModel`) |
 
-Sections: [Parties](#parties) · [House](#house) · [Presidency](#presidency) · [Senate](#senate) · [Legislation](#legislation) · [Coalitions by domain](#coalitions-by-domain) · [Budget priorities](#budget-priorities)
+Sections: [Parties](#parties) · [House](#house) · [Presidency](#presidency) · [Senate](#senate) · [Legislation](#legislation) · [Coalitions by domain](#coalitions-by-domain) · [Budget priorities](#budget-priorities) · [Further analyses](#further-analyses)
 
 ## Parties
 
@@ -584,3 +584,26 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 | Education | 65 | 1.00 | passes, pivotal STY | DSA PRG OAO LBR CUP STY CON | 1.00 | passes, pivotal STY | LBR CUP STY CON |
 | Law enforcement | 55 | 1.00 | passes, pivotal CUP | OAO NAT CON CUP | 0.99 | passes, pivotal CUP | CON CUP |
 | Transportation & infrastructure | 66 | 1.00 | passes, pivotal CON | DSA PRG OAO LBR CUP CON NAT STY | 0.99 | passes, pivotal CON | LBR CUP CON STY |
+
+## Further analyses
+
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general):
+
+| Measure | Value |
+| --- | ---: |
+| Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats | 26 / 42 |
+| Grid cells, right bloc Senate majority alone | 67.6% of 1050 |
+| Grid cells, presidential popular vote won by left / center / right | 4.2% / 29.7% / 66.1% |
+| Senate seats left / center / right, IRV on the same resamples | 10 / 49 / 43 |
+| Senate seats left / center / right, ranked pairs on the same resamples | 4 / 56 / 42 |
+| Presidency, IRV / ranked pairs | STY / STY |
+
+IRV vs Condorcet on real ballots (`analysis/australia/`, write-up `docs/analysis/irv_vs_condorcet_real_ballots.md`): contests where IRV and ranked pairs pick different winners.
+
+| Ballots | Divergent / contests |
+| --- | ---: |
+| NSW Assembly + Alaska, as cast | 1 / 376 (cycles 0) |
+| NSW Assembly + Alaska, truncated ballots completed | 4 / 376 (cycles 0) |
+| AEC Senate, statewide party-level | 1 / 32 (cycles 0) |
+| AEC Senate ballots by House division, raw | 1 / 602 (cycles 2) |
+| AEC Senate ballots by House division, reweighted to House first preferences | 2 / 602 (cycles 0) |

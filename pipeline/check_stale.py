@@ -126,6 +126,19 @@ GROUPS = [
         "pipeline/build_hex_mmp_cartogram.py", "pipeline/build_hex_seat_cartogram.py",
         "pipeline/hexmap_io.py", PROCESSED + "voter_county_fips.csv",
         "viz/public/data/houseMmp.json"]),
+    # Analyses that read the payloads above and write their own (docs/analysis/*.md).
+    ("house enpp", [
+        "analysis/enpp/house_enpp.py", "scripts/sim_data.py",
+        "viz/public/data/housePartyList.json", "viz/src/data/houseDepthNational.json"]),
+    ("fusion plurality", SURVEY + TURNOUT + [
+        "analysis/fusion/fusion_plurality.py", "scripts/sim_data.py",
+        "data/outputs/pure_multi/presidential_ballots.csv",
+        "data/outputs/pure_multi_turnout_l5_top7/senate/senate_stv_buckets.csv",
+        "viz/src/data/crossPartyAffinity.json", "viz/src/data/candidateVoteModel.json",
+        "viz/public/data/generalDepth.json", "viz/src/data/uncertaintyTurnoutL5.json",
+        "viz/src/data/pureMultiSenateIRVTurnoutL5.json",
+        "viz/src/data/pureMultiSenateCondorcetTurnoutL5.json",
+        "viz/src/data/houseStateMap.json", "viz/src/lib/senateDelegations.ts"]),
 ]
 
 # Full rebuild in dependency order. resync stage 3 covers the 74 house trees; the rest are the
@@ -148,6 +161,8 @@ REGEN = [
     ("party factor ellipses", ["python3", "pipeline/build_party_factor_ellipses.py"]),
     ("mmp cartogram (2)", ["python3", "pipeline/build_hex_mmp_cartogram.py"]),
     ("mmp cartogram (2)", ["python3", "pipeline/build_hex_mmp_cartogram.py", "--triple"]),
+    ("house enpp", ["python3", "analysis/enpp/house_enpp.py"]),
+    ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
 ]
 
 

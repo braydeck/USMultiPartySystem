@@ -61,7 +61,7 @@ def main() -> None:
     w("")
     w("Sections: [Parties](#parties) · [House](#house) · [Presidency](#presidency) · "
       "[Senate](#senate) · [Legislation](#legislation) · [Coalitions by domain](#coalitions-by-domain) · "
-      "[Budget priorities](#budget-priorities)")
+      "[Budget priorities](#budget-priorities) · [Further analyses](#further-analyses)")
     w("")
 
     # ── Parties ──────────────────────────────────────────────────────────────
@@ -456,6 +456,47 @@ def main() -> None:
         rows.append(row)
     w(S.table(["Category", "Nation %", "House free", "House whipped", "House yes side",
                "Senate free", "Senate whipped", "Senate yes side"], rows, "lrrllrll"))
+    w("")
+
+    # ── Further analyses ─────────────────────────────────────────────────────
+    w("## Further analyses")
+    w("")
+    fu = S.load(S.src("fusionPlurality.json"))
+    sm, fb = fu["summary"], fu["baselines"]
+    dflt = [c for c in fu["scenarios"] if c["w"] == {"DSA": 1.0, "STY": 1.0}]
+    right = sum("right" in c["senate"]["majorities"] for c in dflt)
+    hb = {m: {b: sum(fb["senate"]["harness"][m].get(p, 0) for p in ps) for b, ps in fu["meta"]["blocs"].items()}
+          for m in ("irv", "rankedPairs")}
+    w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up "
+      "`docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general):")
+    w("")
+    w(S.table(["Measure", "Value"], [
+        ["Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats", f"{right} / {len(dflt)}"],
+        ["Grid cells, right bloc Senate majority alone", f"{sm['all']['senateMajority']['right']}% of {sm['all']['cells']}"],
+        ["Grid cells, presidential popular vote won by left / center / right",
+         " / ".join(f"{sm['all']['popularVote'][b]}%" for b in ("left", "center", "right"))],
+        ["Senate seats left / center / right, IRV on the same resamples",
+         " / ".join(str(hb["irv"][b]) for b in ("left", "center", "right"))],
+        ["Senate seats left / center / right, ranked pairs on the same resamples",
+         " / ".join(str(hb["rankedPairs"][b]) for b in ("left", "center", "right"))],
+        ["Presidency, IRV / ranked pairs", f"{fb['president']['irvWinner']} / {fb['president']['rankedPairsWinner']}"],
+    ], "lr"))
+    w("")
+    rc = S.ROOT / "data" / "outputs" / "irv_condorcet"
+    real = {n: S.load(rc / f"{n}.json")["contests"] for n in ("nsw_la", "alaska", "aec_senate", "aec_divisions")}
+    pooled = real["nsw_la"] + real["alaska"]
+    row = lambda cs: f"{sum(c['divergent'] for c in cs)} / {len(cs)} (cycles {sum(c['cycle'] for c in cs)})"  # noqa: E731
+    w("IRV vs Condorcet on real ballots (`analysis/australia/`, write-up "
+      "`docs/analysis/irv_vs_condorcet_real_ballots.md`): contests where IRV and ranked pairs pick different winners.")
+    w("")
+    w(S.table(["Ballots", "Divergent / contests"], [
+        ["NSW Assembly + Alaska, as cast", row([c for c in pooled if c["version"] == "as_cast"])],
+        ["NSW Assembly + Alaska, truncated ballots completed", row([c for c in pooled if c["version"] == "completed"])],
+        ["AEC Senate, statewide party-level", row(real["aec_senate"])],
+        ["AEC Senate ballots by House division, raw", row([c for c in real["aec_divisions"] if c["version"] == "raw"])],
+        ["AEC Senate ballots by House division, reweighted to House first preferences",
+         row([c for c in real["aec_divisions"] if c["version"] == "reweighted"])],
+    ], "lr"))
     w("")
 
     OUT.write_text("\n".join(out))
