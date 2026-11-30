@@ -591,9 +591,9 @@ Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusi
 
 | Measure | Value |
 | --- | ---: |
-| Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats | 26 / 42 |
-| Grid cells, right bloc Senate majority alone | 67.6% of 1050 |
-| Grid cells, presidential popular vote won by left / center / right | 4.2% / 29.7% / 66.1% |
+| Runs at w = 1 where the right bloc alone holds 52+ of 102 Senate seats | 6 / 14 |
+| Grid cells, right bloc Senate majority alone | 48.6% of 350 |
+| Grid cells, presidential popular vote won by left / center / right | 14.3% / 35.7% / 50.0% |
 | Senate seats left / center / right, IRV on the same resamples | 10 / 49 / 43 |
 | Senate seats left / center / right, ranked pairs on the same resamples | 4 / 56 / 42 |
 | Presidency, IRV / ranked pairs | STY / STY |

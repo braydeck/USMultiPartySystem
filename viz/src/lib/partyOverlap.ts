@@ -1,19 +1,6 @@
-import affinity from '../data/crossPartyAffinity.json';
 import ellipses from '../data/partyFactorEllipses.json';
 import { F5_ORDER } from '../constants/parties';
 import type { FlowRow } from './partyFlow';
-
-/** SECOND[j][k]: % of party j's voters whose second choice (second-highest membership
- *  probability) is party k. Rows sum to 100. Written by pipeline/build_cross_party_affinity.py. */
-const SECOND = (affinity as { secondChoice: Record<string, Record<string, number>> }).secondChoice;
-
-/** One row per party: how its voters split by second-choice party. */
-export function secondChoiceRows(): FlowRow[] {
-  return F5_ORDER.filter(p => SECOND[p]).map(p => ({
-    party: p,
-    segments: Object.entries(SECOND[p]).map(([k, v]) => ({ party: k, share: v / 100 })),
-  }));
-}
 
 /** Leaf order of an average-linkage tree on the symmetrised overlap, so parties that share
  *  voters sit next to each other and the strong cells fall in blocks along the diagonal. When
@@ -57,9 +44,24 @@ export interface PartyEllipse {
   coverage50: Record<string, number>;
 }
 
-const ELLIPSE_DATA = ellipses as unknown as { factors: string[]; parties: Record<string, PartyEllipse> };
+const ELLIPSE_DATA = ellipses as unknown as {
+  factors: string[];
+  parties: Record<string, PartyEllipse>;
+  /** alsoIn[a][b]: % of party a's voters who also sit in party b's factor space (inside b's 90%
+   *  shape on all four factors). Written by pipeline/build_party_factor_ellipses.py. */
+  alsoIn: Record<string, Record<string, number>>;
+};
 export const ELLIPSE_FACTORS = ELLIPSE_DATA.factors;
 export const PARTY_ELLIPSES = ELLIPSE_DATA.parties;
+
+/** One row per party: the share of its voters who also sit in each other party's factor space.
+ *  Rows need not sum to 100: a voter can sit in several parties' space, or only their own. */
+export function alsoInRows(): FlowRow[] {
+  return F5_ORDER.filter(p => ELLIPSE_DATA.alsoIn[p]).map(p => ({
+    party: p,
+    segments: Object.entries(ELLIPSE_DATA.alsoIn[p]).map(([k, v]) => ({ party: k, share: v / 100 })),
+  }));
+}
 
 /** Squared Mahalanobis radius that holds half of a 2-D Gaussian: −2 ln(0.5). */
 const R2_HALF = 2 * Math.LN2;

@@ -2,23 +2,22 @@ import { useMemo } from 'react';
 import { PartyFlowHeatmap } from '../shared/PartyFlowMatrix';
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { useUrlState } from '../../hooks/useUrlState';
-import { secondChoiceRows, similarityOrder } from '../../lib/partyOverlap';
+import { alsoInRows, similarityOrder } from '../../lib/partyOverlap';
 import { orderRows } from '../../lib/partyFlow';
 import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
 import { Card } from '@/components/ui/card';
 
-const AXES = { row: 'voters of', col: 'second choice' };
+const AXES = { row: 'voters of', col: 'also sit in' };
 const SORTS = ['similarity', 'ideology'] as const;
 type Sort = typeof SORTS[number];
 const SORT_LABELS: Record<Sort, string> = { similarity: 'Similarity', ideology: 'Ideology' };
 
-/** Which party each party's voters fit next best after their own, as a share of those voters.
- *  Second choices come from the same cluster membership probabilities that build the ranked
- *  ballots, so they use all four factors at once. */
+/** Where parties overlap in factor space: the share of each party's voters who also sit in another
+ *  party's space, on all four factors at once. */
 export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
   const [sort, setSort] = useUrlState<Sort>('ovsort', 'similarity', { allowed: [...SORTS] });
-  const rows = useMemo(() => secondChoiceRows(), []);
+  const rows = useMemo(() => alsoInRows(), []);
   const ordered = useMemo(() => {
     if (sort === 'ideology') return orderRows(rows, 'ideology');
     const seq = similarityOrder(rows);
@@ -28,7 +27,7 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
     const prg = rows.find(r => r.party === 'PRG');
     const top = prg && [...prg.segments].sort((a, b) => b.share - a.share)[0];
     return prg && top
-      ? `${Math.round(top.share * 100)}% of Progressive voters have ${PARTY_NAMES[top.party]} as their second choice.`
+      ? `${Math.round(top.share * 100)}% of Progressive voters also sit in ${PARTY_NAMES[top.party]}'s factor space.`
       : '';
   }, [rows]);
 
@@ -38,8 +37,8 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
         <div className="max-w-2xl">
           <h4 className={`${CARD_HEADING} mb-1`}>Party Overlap</h4>
           <p className={`${CARD_HINT} leading-relaxed`}>
-            Each row splits one party's voters by their second choice, the party they fit best after
-            their own. {example}
+            Each cell is the share of the row party&apos;s voters who also sit in the column party&apos;s
+            factor space. {example}
           </p>
         </div>
         <ToggleGroup label="Order" value={sort} onChange={setSort} options={SORTS} labels={SORT_LABELS} />

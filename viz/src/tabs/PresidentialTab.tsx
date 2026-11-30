@@ -302,7 +302,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
 
       <MechanismStrip items={PRESIDENCY_RULES} />
 
-      <StickyControlBar label="Presidency settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} stop={part} /> : undefined}>
+      <StickyControlBar label="Presidency settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} /> : undefined}>
         {controlBarExtra}
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={scenario} onChange={setScenario}
@@ -315,7 +315,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
           <ToggleGroup label="Count" value={fusionOn ? 'fusion' : 'ranked'} onChange={setCount}
             options={COUNTS} labels={COUNT_LABELS} />
         )}
-        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
+        {fusionOn && <FusionMainControls ctl={fusionCtl} stop={part} />}
         <DissolveMenu status={dz.status} />
       </StickyControlBar>
 

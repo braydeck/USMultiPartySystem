@@ -8,16 +8,9 @@ import { PARTY_COLORS } from '../constants/parties';
  * the page only looks a setting up. Write-up: docs/analysis/fusion_plurality.md.
  */
 
-export const FUSION_INPUTS = ['agreement', 'attitude', 'blend'] as const;
-export type FusionInput = typeof FUSION_INPUTS[number];
-export const FUSION_INPUT_LABELS: Record<FusionInput, string> = {
-  agreement: 'Votes', attitude: 'Voters', blend: 'Both',
-};
-export const FUSION_INPUT_HINTS: Record<FusionInput, string> = {
-  agreement: 'Parties endorse partners whose legislators vote the same way on the 37 bills.',
-  attitude: 'Parties endorse partners their own voters also partly fit.',
-  blend: 'The average of voting record and voter overlap.',
-};
+/** Closeness is one measure: the share of a party's voters who also sit in the ally's factor space
+ *  (partyFactorEllipses.json alsoIn, the same numbers as the Parties tab's Party Overlap chart). */
+export type FusionInput = 'overlap';
 
 export const FUSION_RULES = ['electability', 'size'] as const;
 export type FusionRule = typeof FUSION_RULES[number];
@@ -80,15 +73,15 @@ export interface FusionSetting {
 export const cellKey = (s: FusionSetting) => `${s.input}|${s.rule}|${s.tau}|${s.wDSA}|${s.wSTY}`;
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: voting record, most electable nominee, middle threshold, full willingness. */
+ *  Defaults: most electable nominee, middle cutoff (20%), every party endorsing normally. */
 export function useFusionSetting() {
-  const [input, setInput] = useUrlState<FusionInput>('fin', 'agreement', { allowed: [...FUSION_INPUTS] });
+  const input: FusionInput = 'overlap';
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'electability', { allowed: [...FUSION_RULES] });
   const [tau, setTau] = useUrlState<FusionTau>('ftau', '3', { allowed: [...FUSION_TAU_LEVELS] });
   const [wDSA, setWDSA] = useUrlState<FusionW>('fwd', '1', { allowed: [...FUSION_W] });
   const [wSTY, setWSTY] = useUrlState<FusionW>('fws', '1', { allowed: [...FUSION_W] });
   const setting: FusionSetting = { input, rule, tau, wDSA, wSTY };
-  return { setting, setInput, setRule, setTau, setWDSA, setWSTY };
+  return { setting, setRule, setTau, setWDSA, setWSTY };
 }
 
 export function useFusionData(stop: string): FusionData | null {
@@ -116,12 +109,9 @@ export function parseTickets(s: string): Ticket[] {
   }).sort((a, b) => b.total - a.total);
 }
 
-/** What the endorsement cutoff means on the current closeness measure, as the end of the sentence
- *  "A party endorses an ally …". */
-export function cutoffText(input: FusionInput, tau: number): string {
-  if (input === 'agreement') return `when they vote the same way on at least ${Math.round(tau)}% of the 37 bills`;
-  if (input === 'attitude') return `when at least ${Math.round(tau)}% of its voters' fit outside the party goes to that ally`;
-  return `when their average closeness score is at least ${Math.round(tau)} out of 100`;
+/** The endorsement cutoff in words, ending the sentence "A party endorses an ally …". */
+export function cutoffText(tau: number): string {
+  return `when at least ${Math.round(tau)}% of its voters also sit in the ally's factor space`;
 }
 
 export function blocOf(blocs: Record<Bloc, string[]>, party: string): Bloc | undefined {

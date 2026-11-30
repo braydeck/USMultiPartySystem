@@ -10,8 +10,8 @@ Inputs
                                                      pipeline runners read them)
   data/processed/turnout_propensity.csv              per-cluster validated 2024 turnout, joined by caseid
   data/outputs/pure_multi_turnout_l5_top7/senate/senate_stv_buckets.csv   each state's 5 Senate finalists
-  viz/src/data/crossPartyAffinity.json               attitude affinity (spillover-normalised rows)
-  scripts/sim_data.agreement_matrices                whipped legislative agreement (% of bills same side)
+  viz/src/data/partyFactorEllipses.json alsoIn      closeness: % of a party's voters who also sit in another
+                                                     party's factor space (pipeline/build_party_factor_ellipses.py)
   viz/public/data/generalDepth.json, viz/src/data/uncertaintyTurnoutL5.json   payload baselines
 Outputs
   viz/src/data/fusionPlurality.json, docs/analysis/fusion_plurality.md   (5% turnout stop)
@@ -44,7 +44,7 @@ STOP = "5"                         # the stop the analysis write-up reports
 APP_STOPS = ["0", "5", "10", "15", "20", "25", "30"]
 APP_W = (0.0, 0.5, 1.0)            # the app offers Never / Reluctantly / Normally
 DEPTH = "top7"
-AGREE_TAUS = [60, 65, 70, 75, 80, 85, 90]
+CUTOFFS = [5, 10, 15, 20, 25, 30, 40]  # % of a party's voters who must also sit in the ally's space, widest first
 W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]
 SWEPT = ("DSA", "STY")
 BLOCS = {"left": ["DSA", "PRG", "LBR"], "center": ["CUP", "STY", "OAO"], "right": ["CON", "LP", "NAT"]}
@@ -184,14 +184,51 @@ def irv(rank, w, cand) -> int:
 
 # ── Coalition formation ──────────────────────────────────────────────────────
 
-def form_lines(first_pref, A, wp, tau, rule, rank, w):
-    """Lines (coalitions) for one race. Parties are taken in descending first-preference order; each
-    joins the existing line whose nominee it has the most affinity for, if willingness × affinity ≥ τ,
-    and otherwise runs its own nominee. Size rule: the nominee is the line's largest party (the one
-    that opened it). Electability rule: the nominee is the ranked-pairs winner among the line's
-    parties on all of the race's ballots; members re-choose lines against the new nominees until
-    nothing changes. Returns (lines as {nominee: members}, cycles hit, converged)."""
-    order = sorted(range(P), key=lambda p: -first_pref[p])
+def strength_order(first_pref, rule, rank, w) -> tuple[list[int], bool]:
+    """Parties strongest first under the nominee rule. Size: most first preferences. Electability:
+    the race's ranked-pairs order over all parties on all of its ballots (pairs locked by margin,
+    then sources taken in turn). Returns (order, whether the majority relation has a cycle)."""
+    if rule == "size":
+        return sorted(range(P), key=lambda p: -first_pref[p]), False
+    cand = list(range(P))
+    m = pairwise(rank, w, cand)
+    _, cycle = ranked_pairs(m, cand)
+    pairs = sorted(((m[a, b] - m[b, a], a, b) for a, b in itertools.permutations(cand, 2) if m[a, b] > m[b, a]),
+                   reverse=True)
+    locked: dict[int, set] = {c: set() for c in cand}
+
+    def reaches(x, y):
+        stack, seen = [x], set()
+        while stack:
+            n = stack.pop()
+            if n == y:
+                return True
+            if n not in seen:
+                seen.add(n)
+                stack.extend(locked[n])
+        return False
+
+    for _, a, b in pairs:
+        if not reaches(b, a):
+            locked[a].add(b)
+    order, left = [], set(cand)
+    while left:
+        beaten = {b for a in left for b in locked[a] if b in left}
+        src = min((c for c in left if c not in beaten), key=lambda c: -first_pref[c])
+        order.append(src)
+        left.remove(src)
+    return order, cycle
+
+
+def form_lines(strength, A, wp, tau):
+    """Lines (coalitions) for one race. Parties are taken strongest first under the nominee rule
+    (`strength_order`). Each party endorses the existing nominee whose factor space its own voters
+    overlap most, if willingness × closeness clears the cutoff, and otherwise runs its own nominee.
+    So a party only ever endorses a stronger ally, and each line's nominee is its strongest member:
+    the largest party under the size rule, the best head-to-head under the electability rule.
+    `strength` is the race's (order, cycle) from strength_order, computed once per race and rule.
+    Returns (lines as {nominee: members}, cycles hit, converged)."""
+    order, cycle = strength
     ok = lambda p, n: wp[p] * A[p, n] >= tau  # noqa: E731
     lines: dict[int, list[int]] = {}
     for p in order:
@@ -200,35 +237,7 @@ def form_lines(first_pref, A, wp, tau, rule, rank, w):
             lines[p] = [p]
         else:
             lines[best].append(p)
-    if rule == "size":
-        return lines, 0, True
-    cycles = 0
-    for _ in range(25):
-        new: dict[int, list[int]] = {}
-        for members in lines.values():
-            if len(members) == 1:
-                new[members[0]] = members
-                continue
-            nom, cyc = ranked_pairs(pairwise(rank, w, members), members)
-            cycles += cyc
-            new[nom] = members
-        moved = False
-        placed = {n: [n] for n in new}
-        for nom, members in new.items():
-            for p in members:
-                if p == nom:
-                    continue
-                best = max((n for n in placed if n != p and ok(p, n)), key=lambda n: A[p, n], default=None)
-                if best is None:
-                    placed[p] = [p]
-                    moved = True
-                else:
-                    placed[best].append(p)
-                    moved |= best != nom
-        if not moved and set(placed) == set(lines):
-            return placed, cycles, True
-        lines = placed
-    return lines, cycles, False
+    return lines, int(cycle), True
 
 
 # ── Delegations (the app's two-per-state convention) ──────────────────────────
@@ -280,27 +289,20 @@ def compute(stop: str, ballots) -> dict:
     if worst > 0.01:
         raise SystemExit(f"stop {stop}: head-to-heads do not reproduce generalDepth.json (worst gap {worst:.3f} points)")
 
-    # Affinity inputs, all oriented A[p, q] = how much p's side is drawn to q's nominee, 0-100.
-    aff = S.load(S.src("crossPartyAffinity.json"))["matrix"]
-    att = np.zeros((P, P))
-    for p in ORDER:
-        off = {q: v for q, v in aff[p].items() if q != p}
-        tot = sum(off.values())
-        for q, v in off.items():
-            att[IDX[p], IDX[q]] = v / tot * 100
-    _, whip = S.agreement_matrices(ORDER)
-    agr = np.array([[whip[p][q] if p != q else 0.0 for q in ORDER] for p in ORDER])
-    inputs = {"attitude": att, "agreement": agr, "blend": (att + agr) / 2}
-    off = ~np.eye(P, dtype=bool)
-    q_levels = [float((agr[off] < t).mean()) for t in AGREE_TAUS]
-    taus = {name: ([float(t) for t in AGREE_TAUS] if name == "agreement"
-                   else [float(np.quantile(M[off], q)) for q in q_levels]) for name, M in inputs.items()}
+    # Closeness, oriented A[p, q] = % of p's voters who also sit in q's factor space. A party endorses
+    # an ally when willingness × closeness clears the cutoff.
+    also = S.load(S.src("partyFactorEllipses.json"))["alsoIn"]
+    inputs = {"overlap": np.array([[also[p][q] if p != q else 0.0 for q in ORDER] for p in ORDER])}
+    taus = {"overlap": [float(c) for c in CUTOFFS]}
 
     # First preferences per race.
     def first_pref(ix):
         return np.bincount(np.argmin(rank[ix], axis=1), weights=w[ix], minlength=P)
     nat_fp = first_pref(np.arange(len(w)))
     st_fp = {s: first_pref(ix) for s, ix in sidx.items()}
+    rules = ("size", "electability")
+    nat_order = {r: strength_order(nat_fp, r, rank, w) for r in rules}
+    st_order = {s: {r: strength_order(st_fp[s], r, rank[ix], w[ix]) for r in rules} for s, ix in sidx.items()}
 
     memo: dict = {}
     lv_memo: dict = {}
@@ -332,7 +334,7 @@ def compute(stop: str, ballots) -> dict:
                     wp = np.ones(P)
                     wp[IDX["DSA"]], wp[IDX["STY"]] = wd, ws
                     # Presidency: one national race.
-                    lines, cyc_p, conv_p = form_lines(nat_fp, A, wp, tau, rule, rank, w)
+                    lines, cyc_p, conv_p = form_lines(nat_order[rule], A, wp, tau)
                     noms = sorted(lines)
                     votes = plurality_votes(rank, noms)
                     nat = np.bincount(votes, weights=w, minlength=P)
@@ -347,7 +349,7 @@ def compute(stop: str, ballots) -> dict:
                     seats: Counter = Counter()
                     cyc_s, nonconv, splits, st_lines, st_app = 0, 0, 0, {}, []
                     for s in states:
-                        sl, c, conv = form_lines(st_fp[s], A, wp, tau, rule, rank[sidx[s]], w[sidx[s]])
+                        sl, c, conv = form_lines(st_order[s][rule], A, wp, tau)
                         cyc_s += c
                         nonconv += not conv
                         dist, point = senate_dist(s, list(sl))
@@ -441,7 +443,7 @@ def compute(stop: str, ballots) -> dict:
             "blocStrength": cohesion,
             "depth": DEPTH, "turnoutStop": stop, "seed": SEED, "bootstrapDraws": N_BOOT,
             "splitThresholdPp": thr, "senateMajority": SENATE_MAJORITY, "electors": sum(ev.values()),
-            "blocs": BLOCS, "wGrid": W_GRID, "swept": list(SWEPT), "tauQuantiles": q_levels,
+            "blocs": BLOCS, "wGrid": W_GRID, "swept": list(SWEPT),
             "taus": {k: [round(t, 2) for t in v] for k, v in taus.items()},
             "affinity": {k: {p: {q: round(float(M[IDX[p], IDX[q]]), 2) for q in ORDER if q != p} for p in ORDER}
                          for k, M in inputs.items()},
@@ -510,7 +512,7 @@ def _shares(cells: list[dict]) -> dict:
 
 def summarise(scenarios: list[dict]) -> dict:
     by_ir = {f"{i}|{r}": _shares([c for c in scenarios if c["input"] == i and c["rule"] == r])
-             for i in ("attitude", "agreement", "blend") for r in ("size", "electability")}
+             for i in ("overlap",) for r in ("size", "electability")}
     sweeps = {p: {str(v): _shares([c for c in scenarios if c["w"][p] == v and c["w"][q] == 1.0])
                   for v in W_GRID}
               for p, q in (("DSA", "STY"), ("STY", "DSA"))}
@@ -558,7 +560,7 @@ def write_md(d: dict) -> None:
     w("")
     pairs_all = sum(set(c["senate"]["majorities"]) == {"left+center", "left+right", "center+right"} for c in sc)
     w(f"With every party willing to endorse (w = 1), the right bloc alone clears the {m['senateMajority']}-seat "
-      f"Senate majority in {right_alone} of {n_def} runs (3 affinity inputs × 2 nomination rules × 7 thresholds): "
+      f"Senate majority in {right_alone} of {n_def} runs (2 nomination rules × 7 closeness cutoffs): "
       f"{ra['electability']} of {len(by_rule['electability'])} under the electability rule and {ra['size']} of "
       f"{len(by_rule['size'])} under the size rule. The center bloc alone clears it in {center_alone}. In the other "
       f"{no_bloc}, no bloc holds 52 alone, and in {pairs_all} of those any two blocs together clear it. Across the "
@@ -566,9 +568,9 @@ def write_md(d: dict) -> None:
       f"alone in {_pct(sm['all']['senateMajority']['right'])} of cells and wins the presidential popular vote in "
       f"{_pct(sm['all']['popularVote']['right'])}.")
     w("")
-    most = max(bs, key=lambda b: bs[b]["agreement"])
-    w(f"The {most} bloc is the most cohesive on both inputs (attitude {bs[most]['attitude']:.1f}, agreement "
-      f"{bs[most]['agreement']:.1f}) and holds a Senate majority alone in {_pct(sm['all']['senateMajority'][most])} of "
+    most = max(bs, key=lambda b: bs[b]["overlap"])
+    w(f"The {most} bloc overlaps most in factor space (on average {bs[most]['overlap']:.0f}% of one member's voters "
+      f"also sit in another member's space) and holds a Senate majority alone in {_pct(sm['all']['senateMajority'][most])} of "
       f"cells. The right bloc holds {bs['right']['firstPref']:.1f}% of first preferences, the center "
       f"{bs['center']['firstPref']:.1f}% and the left {bs['left']['firstPref']:.1f}%.")
     w("")
@@ -580,11 +582,12 @@ def write_md(d: dict) -> None:
     won, lost = [p for p in others if beats("CON", p)], [p for p in others if not beats("CON", p)]
     size_winners = sorted({c["president"]["popularWinner"] for c in by_rule["size"]})
     con_nat = sum("NAT" in c["president"]["lines"].get("CON", []) for c in by_rule["electability"])
+    con_nat_size = sum("CON" in c["president"]["lines"].get("NAT", []) for c in by_rule["size"])
     w(f"Under the electability rule NAT endorses CON for president in {con_nat} of {len(by_rule['electability'])} "
       f"default-willingness runs. Head-to-head, CON beats {_join(won)} and loses to {_join(lost)}. CON wins the presidential popular vote in "
-      f"{con_pres['electability']} of {len(by_rule['electability'])} of those runs. Under the size rule the right "
-      f"nominates NAT, its largest party, and the popular vote goes to {_join(size_winners, 'or')} depending on the "
-      "threshold.")
+      f"{con_pres['electability']} of {len(by_rule['electability'])} of those runs. Under the size rule CON endorses "
+      f"NAT, the right's largest party, in {con_nat_size} of {len(by_rule['size'])} runs, and the popular vote goes "
+      f"to {_join(size_winners, 'or')} depending on the cutoff.")
     w("")
     hb_b = {meth: {bb: sum(hb[meth].get(p, 0) for p in ps) for bb, ps in m["blocs"].items()} for meth in hb}
     w(f"On the same resamples, IRV seats left / center / right at {hb_b['irv']['left']} / {hb_b['irv']['center']} / "
@@ -593,12 +596,12 @@ def write_md(d: dict) -> None:
     w("")
     w("## Bloc strength")
     w("")
-    w("First-preference share at the 5% stop, and mean within-bloc affinity on each input (0-100; higher = "
-      "partners more willing to share a line).")
+    w("First-preference share at the 5% stop, and the average share of one member party's voters who also sit "
+      "in another member's factor space.")
     w("")
-    w(_table(["Bloc", "Parties", "First pref %", "Attitude", "Agreement", "Blend"],
-             [[b.capitalize(), ", ".join(m["blocs"][b]), f"{x['firstPref']:.1f}", f"{x['attitude']:.1f}",
-               f"{x['agreement']:.1f}", f"{x['blend']:.1f}"] for b, x in bs.items()], "llrrrr"))
+    w(_table(["Bloc", "Parties", "First pref %", "Within-bloc overlap %"],
+             [[b.capitalize(), ", ".join(m["blocs"][b]), f"{x['firstPref']:.1f}", f"{x['overlap']:.1f}"]
+              for b, x in bs.items()], "llrr"))
     w("")
     w("## Validation")
     w("")
@@ -613,19 +616,19 @@ def write_md(d: dict) -> None:
     w("")
     w("## Senate seats at w = 1")
     w("")
-    w(f"102 seats, majority {m['senateMajority']}. τ is the endorsement threshold on each input's own scale; the "
-      "seven levels sit at the same quantiles of each input's off-diagonal values as agreement τ = 60, 65 … 90. "
-      "Majorities lists the smallest bloc combinations that clear 52.")
+    w(f"102 seats, majority {m['senateMajority']}. Cutoff: the share of a party's voters who must also sit in an "
+      "ally's factor space before the party endorses that ally. Majorities lists the smallest bloc combinations "
+      "that clear 52.")
     w("")
-    O = list(m["affinity"]["attitude"].keys())
+    O = list(m["affinity"]["overlap"].keys())
     rows = []
     for c in sc:
         se = c["senate"]
-        rows.append([c["input"], c["rule"], c["tau"]] + [se["seats"][p] for p in O] +
+        rows.append([c["rule"], f"{c['tau']:g}%"] + [se["seats"][p] for p in O] +
                     [se["blocs"]["left"], se["blocs"]["center"], se["blocs"]["right"], ", ".join(se["majorities"]),
                      se["splitStates"], se["electabilityCycles"]])
-    w(_table(["Input", "Rule", "τ", *O, "Left", "Center", "Right", "Majorities", "Split states", "Cycles"], rows,
-             "llr" + "r" * len(O) + "rrrlrr"))
+    w(_table(["Rule", "Cutoff", *O, "Left", "Center", "Right", "Majorities", "Split states", "Cycles"], rows,
+             "lr" + "r" * len(O) + "rrrlrr"))
     w("")
     w("## Presidency at w = 1")
     w("")
@@ -639,14 +642,14 @@ def write_md(d: dict) -> None:
         lines = "; ".join(f"{n}: {', '.join(x for x in ms if x != n) or '—'}" for n, ms in pr["lines"].items())
         pvw = pr["popularWinner"]
         ec = ", ".join(f"{k} {v}" for k, v in sorted(pr["ec"].items(), key=lambda kv: -kv[1]))
-        rows.append([c["input"], c["rule"], c["tau"], lines, f"{pvw} {pr['popularVote'][pvw]:.1f}%", ec,
+        rows.append([c["rule"], f"{c['tau']:g}%", lines, f"{pvw} {pr['popularVote'][pvw]:.1f}%", ec,
                      pr["ecWinner"] or "no majority", pr["electabilityCycles"]])
-    w(_table(["Input", "Rule", "τ", "Lines", "Popular winner", "EC", "EC winner", "Cycles"], rows, "llrllllr"))
+    w(_table(["Rule", "Cutoff", "Lines", "Popular winner", "EC", "EC winner", "Cycles"], rows, "lrllllr"))
     w("")
-    w("## Share of the τ × w grid each bloc wins")
+    w("## Share of the cutoff × willingness grid each bloc wins")
     w("")
-    w(f"Each row is 7 thresholds × {len(m['wGrid'])} w_DSA × {len(m['wGrid'])} w_STY = "
-      f"{sm['byInputRule']['attitude|size']['cells']} cells. Senate: bloc holding 52+ seats alone. Percent of cells.")
+    w(f"Each row is 7 cutoffs × {len(m['wGrid'])} w_DSA × {len(m['wGrid'])} w_STY = "
+      f"{sm['byInputRule']['overlap|size']['cells']} cells. Senate: bloc holding 52+ seats alone. Percent of cells.")
     w("")
     hdr = ["Input", "Rule", "Senate L", "Senate C", "Senate R", "Senate none", "Pop. L", "Pop. C", "Pop. R",
            "EC L", "EC C", "EC R", "EC none"]
@@ -658,7 +661,7 @@ def write_md(d: dict) -> None:
                     + [x["electoralCollege"][b] for b in ("left", "center", "right", "none")])
     w(_table(hdr, rows, "ll" + "r" * 11))
     w("")
-    w("Willingness sweeps, each with the other swept party at w = 1, pooled over inputs, rules and thresholds "
+    w("Willingness sweeps, each with the other swept party at w = 1, pooled over rules and cutoffs "
       f"({sm['sweeps']['DSA']['1.0']['cells']} cells per row):")
     w("")
     rows = []
@@ -669,14 +672,14 @@ def write_md(d: dict) -> None:
                         + [x["electoralCollege"][b] for b in ("left", "center", "right", "none")])
     w(_table(["Setting"] + hdr[2:], rows, "l" + "r" * 11))
     w("")
-    w(f"Ranked pairs cycles in electability nominations across the grid: {sm['electabilityCycles']}. Race "
-      f"formations that did not settle within 25 rounds: {sm['nonConverged']}.")
+    w(f"Races whose majority relation has a cycle when ordering parties by electability, summed across the grid: "
+      f"{sm['electabilityCycles']}.")
     w("")
     w("## Against IRV and ranked pairs")
     w("")
     w("Senate baselines use the same respondent resamples and the app's two-per-state rule; the payload columns "
       "are the app's own delegations, built on re-clustering draws. Plurality columns are mean seats over the "
-      "21 default-willingness runs of each rule.")
+      f"{len(by_rule['size'])} default-willingness runs of each rule.")
     w("")
     modal = {}
     for r, cs in by_rule.items():
@@ -711,14 +714,13 @@ def write_md(d: dict) -> None:
     w("- Ballots: each voter's party order from `data/outputs/pure_multi/presidential_ballots.csv` (posterior "
       "order; slates are fixed, so the order is the same for every office). Weights: post-stratification weight × "
       "cluster turnout compressed 5% toward parity, as in `pipeline/pure_only/turnout_weights.py`.")
-    w("- Affinity: attitude is each row of `crossPartyAffinity.json` with the diagonal dropped and the rest "
-      "rescaled to 100 (where a party's voters' partial fit goes). Agreement is the whipped matrix, % of the 37 "
-      "bills on which two parties' majorities vote the same way. Blend is their mean.")
-    w("- Coalitions, per race: parties in descending first-preference order; each joins the existing line whose "
-      "nominee it has the most affinity for if w_p × affinity ≥ τ, otherwise it runs its own nominee. Size rule: "
-      "the line's largest party nominates. Electability rule: the ranked-pairs winner among the line's parties "
-      "on all of the race's ballots nominates; members then re-choose lines against the new nominees until "
-      "nothing moves.")
+    w("- Closeness: the share of a party's voters who also sit in the ally's factor space, meaning inside the "
+      "ally's 90% shape on all four factors at once (`alsoIn` in `viz/src/data/partyFactorEllipses.json`). It is "
+      "directional: 40% of Nationalist voters sit in Conservative space, 15% of Conservative voters in Nationalist space.")
+    w("- Coalitions, per race: parties go strongest first (by first preferences under the size rule, by the "
+      "race's ranked-pairs order on all ballots under the electability rule). Each joins the existing line whose "
+      "nominee's space its voters overlap most, if w_p × closeness clears the cutoff; otherwise it runs its own "
+      "nominee. So a party only endorses a stronger ally, and each line's nominee is its strongest member.")
     w("- Voting: plurality, each voter choosing their highest-ranked nominee on the ballot. Under fusion a sincere "
       "voter's choice depends only on which nominees run, so line-by-line vote counts are not modelled.")
     w(f"- Senate seats: {m['bootstrapDraws']} respondent resamples per state (seed {m['seed']}, parties held fixed), "

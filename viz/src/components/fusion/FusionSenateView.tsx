@@ -91,7 +91,8 @@ export function FusionSenateView({ stop, cond, irv }: {
       <Card className="p-4">
         <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
           Each voter marks one candidate. A party can skip running its own nominee and put an ally&apos;s
-          nominee on its ballot line instead, when the two are close enough. Each state elects by plurality.
+          nominee on its ballot line instead, when enough of its voters also sit in the ally&apos;s factor
+          space (the Party Overlap chart on the Parties tab). Each state elects by plurality.
         </p>
       </Card>
 

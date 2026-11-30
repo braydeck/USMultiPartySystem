@@ -113,8 +113,10 @@ than special-case views; only bootstrap ranges are missing. Dev serves the store
 renormalized, slates resize to the new shares, turnout stays per person. A new typology means
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
 
-**Plurality + fusion** (Senate method, Presidency count): every setting (closeness measure ×
-nominee rule × 7 endorsement thresholds × DSA and Solidarity willingness) at every turnout stop is
+**Plurality + fusion** (Senate method, Presidency count): a party endorses a stronger ally when
+enough of its voters also sit in the ally's factor space (`alsoIn` in `partyFactorEllipses.json`, the
+numbers the Party Overlap chart shows). Every setting (nominee rule × 7 overlap cutoffs × how DSA and
+Solidarity endorse) at every turnout stop is
 precomputed by `analysis/fusion/fusion_plurality.py` into `viz/public/data/fusion/fusionL<stop>.json`;
 `viz/src/lib/fusion.ts` looks settings up. Party-line, full field only. Write-up
 `docs/analysis/fusion_plurality.md`.

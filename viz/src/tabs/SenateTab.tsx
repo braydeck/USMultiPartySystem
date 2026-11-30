@@ -311,14 +311,14 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
 
       <MechanismStrip items={SENATE_RULES} />
 
-      <StickyControlBar label="Senate settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} stop={part} /> : undefined}>
+      <StickyControlBar label="Senate settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} /> : undefined}>
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={pipeline} onChange={setPipeline}
             options={PIPELINE_OPTIONS} labels={PIPELINE_LABELS} />
         )}
         <ToggleGroup label="Method" value={fusionOn ? 'fusion' : method} onChange={setMethod}
           options={fusionAvailable ? SENATE_METHODS : SENATE_METHODS.slice(0, 2)} labels={SENATE_METHOD_LABELS} />
-        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
+        {fusionOn && <FusionMainControls ctl={fusionCtl} stop={part} />}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         <DissolveMenu status={dz.status} />
       </StickyControlBar>

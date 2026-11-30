@@ -41,7 +41,7 @@ export function FusionGridCard({ data, ctl, office }: {
         <span />
         {FUSION_W.map(w => <span key={w} className="text-3xs text-center text-muted-foreground px-1">{FUSION_W_LABELS[w]}</span>)}
         {FUSION_TAU_LEVELS.map((tau, ti) => (
-          <Row key={tau} label={ti === 0 ? 'Less closeness needed' : ti === FUSION_TAU_LEVELS.length - 1 ? 'More needed' : ''}>
+          <Row key={tau} label={`${data.taus.overlap[ti]}% overlap`}>
             {FUSION_W.map(w => {
               const s: FusionSetting = party === 'DSA' ? { ...setting, tau, wDSA: w } : { ...setting, tau, wSTY: w };
               const b = winnerBloc(data, at(s), office);
@@ -52,7 +52,7 @@ export function FusionGridCard({ data, ctl, office }: {
                   className={`h-5 rounded-sm ${current ? 'ring-2 ring-foreground ring-offset-1' : ''}`}
                   style={{ backgroundColor: BLOC_COLORS[b] }}
                   title={b === 'none' ? noneLabel : `${BLOC_LABELS[b]} wins`}
-                  aria-label={`Closeness level ${ti + 1}, endorses ${FUSION_W_LABELS[w]}: ${b === 'none' ? 'no bloc alone' : BLOC_LABELS[b]}`} />
+                  aria-label={`${data.taus.overlap[ti]}% overlap needed, endorses ${FUSION_W_LABELS[w]}: ${b === 'none' ? 'no bloc alone' : BLOC_LABELS[b]}`} />
               );
             })}
           </Row>
