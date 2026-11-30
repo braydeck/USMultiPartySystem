@@ -3,29 +3,16 @@ import ellipses from '../data/partyFactorEllipses.json';
 import { F5_ORDER } from '../constants/parties';
 import type { FlowRow } from './partyFlow';
 
-/** matrix[j][k]: share of the electorate's posterior mass on party k held by voters whose first
- *  choice is party j, in points. Written by pipeline/build_cross_party_affinity.py. */
-const MATRIX = (affinity as { matrix: Record<string, Record<string, number>> }).matrix;
+/** SECOND[j][k]: % of party j's voters whose second choice (second-highest membership
+ *  probability) is party k. Rows sum to 100. Written by pipeline/build_cross_party_affinity.py. */
+const SECOND = (affinity as { secondChoice: Record<string, Record<string, number>> }).secondChoice;
 
-/** One row per party: the average membership a party's own first-choice voters give each party.
- *  Dividing a row by its sum turns electorate points into that party's voters' average posterior,
- *  so the row reads "a typical Progressive voter is 76% Progressive, 13% Liberal, 8% DSA".
- *
- *  `spillover` drops the diagonal and divides by the off-diagonal sum instead, so a row reads as
- *  where that party's voters' partial fit to other parties goes, and each row sums to 100%. */
-export function overlapRows(spillover = false): FlowRow[] {
-  return F5_ORDER.filter(p => MATRIX[p]).map(p => {
-    const row = MATRIX[p];
-    const others = Object.entries(row).filter(([k]) => k !== p);
-    const total = (spillover
-      ? others.reduce((a, [, v]) => a + v, 0)
-      : Object.values(row).reduce((a, b) => a + b, 0)) || 1;
-    return {
-      party: p,
-      selfShare: spillover ? undefined : (row[p] ?? 0) / total,
-      segments: others.map(([k, v]) => ({ party: k, share: v / total })),
-    };
-  });
+/** One row per party: how its voters split by second-choice party. */
+export function secondChoiceRows(): FlowRow[] {
+  return F5_ORDER.filter(p => SECOND[p]).map(p => ({
+    party: p,
+    segments: Object.entries(SECOND[p]).map(([k, v]) => ({ party: k, share: v / 100 })),
+  }));
 }
 
 /** Leaf order of an average-linkage tree on the symmetrised overlap, so parties that share

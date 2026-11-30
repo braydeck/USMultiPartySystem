@@ -1,5 +1,5 @@
 {
-  "commit": "1f22b332",
+  "commit": "85a55f56",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
     "analysis/fusion/fusion_plurality.py": "cdaa2a9c01570bae",
@@ -30,6 +30,7 @@
     "data/processed/typology_cluster_assignments.csv": "08d224f739b1e1f9",
     "data/processed/voter_county_fips.csv": "7fe8c50ec52fb763",
     "pipeline/build_budget_priorities.py": "90ce012a3769945f",
+    "pipeline/build_cross_party_affinity.py": "300a784aa8c13d56",
     "pipeline/build_hex_mmp_cartogram.py": "b9bd628bc5a3de9b",
     "pipeline/build_hex_seat_cartogram.py": "cc149353de20a6f9",
     "pipeline/build_house_mmp.py": "f6a16677636e87b1",
@@ -64,7 +65,7 @@
     "viz/scripts/prepare_data.py": "1dc54c0731197bf0",
     "viz/src/constants/parties.ts": "bc09d16477273b8c",
     "viz/src/data/candidateVoteModel.json": "5f8f5ac479a7eead",
-    "viz/src/data/crossPartyAffinity.json": "d6bc79439e9dea34",
+    "viz/src/data/crossPartyAffinity.json": "493f5c35ebd0fb98",
     "viz/src/data/districtStvResults.json": "3dc5f9c321e2db8b",
     "viz/src/data/districtStvResultsTriple.json": "ee72be566c7cdc63",
     "viz/src/data/houseDepthNational.json": "d95b3713137b1af3",
@@ -75,5 +76,5 @@
     "viz/src/lib/senateDelegations.ts": "13adb113c7778705"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-11-30T00:22:00Z"
+  "verified_at": "2026-11-30T00:58:38Z"
 }

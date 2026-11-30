@@ -126,6 +126,7 @@ GROUPS = [
         "pipeline/build_hex_mmp_cartogram.py", "pipeline/build_hex_seat_cartogram.py",
         "pipeline/hexmap_io.py", PROCESSED + "voter_county_fips.csv",
         "viz/public/data/houseMmp.json"]),
+    ("cross-party affinity", SURVEY + ["pipeline/build_cross_party_affinity.py"]),
     # Analyses that read the payloads above and write their own (docs/analysis/*.md).
     ("house enpp", [
         "analysis/enpp/house_enpp.py", "scripts/sim_data.py",
@@ -161,6 +162,7 @@ REGEN = [
     ("party factor ellipses", ["python3", "pipeline/build_party_factor_ellipses.py"]),
     ("mmp cartogram (2)", ["python3", "pipeline/build_hex_mmp_cartogram.py"]),
     ("mmp cartogram (2)", ["python3", "pipeline/build_hex_mmp_cartogram.py", "--triple"]),
+    ("cross-party affinity", ["python3", "pipeline/build_cross_party_affinity.py"]),
     ("house enpp", ["python3", "analysis/enpp/house_enpp.py"]),
     ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
 ]

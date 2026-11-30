@@ -88,6 +88,19 @@ def main():
     row_err = float(np.abs(mass.sum(axis=1) - hard).max())
     assert row_err < 1e-9, f"matrix rows do not reproduce hard share (max err {row_err:.2e} pp)"
 
+    # second[j][k] — % of first-choice-j voters whose second-highest posterior is party k. A count
+    # of people, not an average of posterior slices, so each row sums to 100 and a cell reads as
+    # "this share of party j's voters have k as their second choice". Feeds the Party Overlap chart.
+    sc = np.argsort(-P, axis=1, kind="stable")[:, 1]
+    second = np.zeros((10, 10))
+    for j in range(10):
+        own = fc == j
+        if own.any():
+            second[j] = np.bincount(sc[own], weights=w[own], minlength=10) / w[own].sum() * 100.0
+    live = [j for j in range(10) if (fc == j).any()]
+    sc_err = float(np.abs(second[live].sum(axis=1) - 100.0).max())
+    assert sc_err < 1e-9, f"second-choice rows do not sum to 100 (max err {sc_err:.2e})"
+
     idx = {p: PARTIES.index(p) for p in F5_ORDER}
     payload = {
         "order": F5_ORDER,
@@ -102,6 +115,10 @@ def main():
                 "retained": round(float(mass[idx[p], idx[p]]), 3),
             }
             for p in F5_ORDER
+        },
+        "secondChoice": {
+            src: {dst: round(float(second[idx[src], idx[dst]]), 3) for dst in F5_ORDER if dst != src}
+            for src in F5_ORDER
         },
         # matrix[from][to] in F5 order; diagonal = retained mass.
         "matrix": {
