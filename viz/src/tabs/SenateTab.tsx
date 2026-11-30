@@ -318,7 +318,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         )}
         <ToggleGroup label="Method" value={fusionOn ? 'fusion' : method} onChange={setMethod}
           options={fusionAvailable ? SENATE_METHODS : SENATE_METHODS.slice(0, 2)} labels={SENATE_METHOD_LABELS} />
-        {fusionOn && <FusionMainControls ctl={fusionCtl} stop={part} />}
+        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         <DissolveMenu status={dz.status} />
       </StickyControlBar>

@@ -315,7 +315,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
           <ToggleGroup label="Count" value={fusionOn ? 'fusion' : 'ranked'} onChange={setCount}
             options={COUNTS} labels={COUNT_LABELS} />
         )}
-        {fusionOn && <FusionMainControls ctl={fusionCtl} stop={part} />}
+        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         <DissolveMenu status={dz.status} />
       </StickyControlBar>
 

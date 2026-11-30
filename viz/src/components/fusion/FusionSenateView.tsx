@@ -10,7 +10,7 @@ import { delegationSeats, delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
 import {
-  cellKey, majorityText, parseLines, parseTickets, useFusionData, useFusionSetting,
+  gatesText, useFusionCell, majorityText, parseLines, parseTickets, useFusionData, useFusionSetting,
 } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
@@ -25,7 +25,7 @@ export function FusionSenateView({ stop, cond, irv }: {
 }) {
   const ctl = useFusionSetting();
   const data = useFusionData(stop);
-  const cell = data?.cells[cellKey(ctl.setting)];
+  const cell = useFusionCell(data, ctl.setting);
 
   // The map reads the same shape as the bootstrap payload, so the app's two-seat rule (leader
   // twice, or leader and runner-up when their resample win shares are close) applies unchanged.
@@ -90,9 +90,7 @@ export function FusionSenateView({ stop, cond, irv }: {
     <>
       <Card className="p-4">
         <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
-          Each voter marks one candidate. A party can skip running its own nominee and put an ally&apos;s
-          nominee on its ballot line instead, when enough of its voters also sit in the ally&apos;s factor
-          space (the Party Overlap chart on the Parties tab). Each state elects by plurality.
+          Each voter marks one candidate. {gatesText(ctl.setting)} Each state elects by plurality.
         </p>
       </Card>
 

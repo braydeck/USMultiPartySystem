@@ -1,6 +1,6 @@
 # Agent summary: the nine-party simulation
 
-Generated 2026-11-29 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
+Generated 2026-11-30 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
 
 | Setting | Value | Source |
 | --- | --- | --- |
@@ -587,14 +587,18 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general; a party endorses a stronger ally when enough of its voters also sit in the ally's factor space). Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). A party joins an ally's line when the ally's party has at least V% of first preferences (viability), at least S × the line's largest member (senior partner), and at least F% of the party's own voters would vote for the nominee (followability). Defaults: electability, V 10%, S 0.5, F 60%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
-| Runs with every party endorsing where one line holds 52+ Senate seats alone | 5 / 14 (NAT 2, CON 3) |
-| Grid cells by party holding a Senate majority alone | CON 21.4%, NAT 14.3%, none 64.3% of 350 |
-| Grid cells by presidential popular-vote winner | STY 35.7%, NAT 28.6%, CON 21.4%, LBR 14.3% |
-| Grid cells by Electoral College winner | STY 35.7%, CON 21.4%, NAT 14.3%, LBR 1.4%, none 27.1% |
+| National lines at the defaults (nominee ← endorsers) | STY; CUP; LP; OAO; CON ← NAT; LBR ← PRG, DSA |
+| Electoral College at the defaults | CON 878, LBR 97 |
+| Senate seats at the defaults | CON 77, LBR 21, STY 2, NAT 2 |
+| Lines clearing 52 at the defaults | CON |
+| Gate combinations (V × S × F, most electable, 80) by party holding a Senate majority alone | CON 47.5%, NAT 17.5%, none 35% |
+| Same, by Electoral College winner | CON 60%, NAT 26.2%, LBR 3.8%, none 10% |
+| Full grid (4320 settings) by Electoral College winner | CON 60%, NAT 32.5%, LBR 2.1%, none 5.4% |
+| Races that did not settle | 0 of 224,640 |
 | Senate seats, IRV on the same resamples | CON 41, STY 37, CUP 12, LBR 8, PRG 2, NAT 2 |
 | Senate seats, ranked pairs on the same resamples | CON 42, STY 34, CUP 22, LBR 4 |
 | Presidency, IRV / ranked pairs | STY / STY |

@@ -113,13 +113,14 @@ than special-case views; only bootstrap ranges are missing. Dev serves the store
 renormalized, slates resize to the new shares, turnout stays per person. A new typology means
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
 
-**Plurality + fusion** (Senate method, Presidency count): a party endorses a stronger ally when
-enough of its voters also sit in the ally's factor space (`alsoIn` in `partyFactorEllipses.json`, the
-numbers the Party Overlap chart shows). Every setting (nominee rule × 7 overlap cutoffs × how DSA and
-Solidarity endorse) at every turnout stop is
-precomputed by `analysis/fusion/fusion_plurality.py` into `viz/public/data/fusion/fusionL<stop>.json`;
-`viz/src/lib/fusion.ts` looks settings up. Party-line, full field only. Write-up
-`docs/analysis/fusion_plurality.md`.
+**Plurality + fusion** (Senate method, Presidency count): a party joins an ally's ballot line when three
+gates hold (`analysis/fusion/coalitions.py`): the nominee's party has at least V% of first preferences
+(viability), at least S × the line's largest member (senior partner), and at least F% of the joining party's
+own voters would vote for the nominee against every party off the line (followability). Formation iterates
+until no party switches; factor-space overlap (`alsoIn`) and bloc vote agreement are optional extra filters.
+Every setting at every turnout stop is precomputed by `analysis/fusion/fusion_plurality.py` into
+`viz/public/data/fusion/fusionL<stop>.json`; `viz/src/lib/fusion.ts` looks settings up. Party-line, full
+field only. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up `docs/analysis/fusion_plurality.md`.
 
 **Trace a number to its JSON, then to the script that writes that JSON, before explaining it.**
 Reading a script in `pipeline/` is not evidence the app uses it. Use

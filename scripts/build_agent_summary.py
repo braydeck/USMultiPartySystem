@@ -462,23 +462,29 @@ def main() -> None:
     w("## Further analyses")
     w("")
     fu = S.load(S.src("fusionPlurality.json"))
-    sm, fb = fu["summary"], fu["baselines"]
-    dflt = [c for c in fu["scenarios"] if c["w"] == {"DSA": 1.0, "STY": 1.0}]
-    solo = [c["senate"]["majorities"][0] for c in dflt
-            if c["senate"]["majorities"] and "+" not in c["senate"]["majorities"][0]]
+    sm, fb, fm = fu["summary"], fu["baselines"], fu["meta"]
+    dft = fm["default"]
+    d0 = next(c for c in fu["scenarios"] if all(c[k] == v for k, v in dft.items()))
     shares = lambda d: ", ".join(f"{k} {v:g}%" for k, v in d.items())  # noqa: E731
-    seats = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda kv: -kv[1]))  # noqa: E731
-    w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` → `viz/src/data/fusionPlurality.json`, write-up "
-      "`docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general; a party endorses a "
-      "stronger ally when enough of its voters also sit in the ally's factor space). Coalitions are the seat-holding "
-      "lines that clear 52 of 102, not fixed blocs.")
+    seats = lambda d: ", ".join(f"{k} {v}" for k, v in sorted(d.items(), key=lambda kv: -kv[1]) if v)  # noqa: E731
+    lines = lambda L: "; ".join(n + (f" ← {', '.join(ms[1:])}" if len(ms) > 1 else "") for n, ms in L.items())  # noqa: E731
+    w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → "
+      "`viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout "
+      "weights as the general). A party joins an ally's line when the ally's party has at least V% of first "
+      "preferences (viability), at least S × the line's largest member (senior partner), and at least F% of the "
+      f"party's own voters would vote for the nominee (followability). Defaults: {dft['rule']}, V {dft['V']}%, "
+      f"S {dft['S']:g}, F {dft['F']}%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.")
     w("")
     w(S.table(["Measure", "Value"], [
-        ["Runs with every party endorsing where one line holds 52+ Senate seats alone",
-         f"{len(solo)} / {len(dflt)}" + (f" ({', '.join(f'{p} {solo.count(p)}' for p in dict.fromkeys(solo))})" if solo else "")],
-        ["Grid cells by party holding a Senate majority alone", f"{shares(sm['all']['senateMajority'])} of {sm['all']['cells']}"],
-        ["Grid cells by presidential popular-vote winner", shares(sm["all"]["popularVote"])],
-        ["Grid cells by Electoral College winner", shares(sm["all"]["electoralCollege"])],
+        ["National lines at the defaults (nominee ← endorsers)", lines(d0["president"]["lines"])],
+        ["Electoral College at the defaults", seats(d0["president"]["ec"])],
+        ["Senate seats at the defaults", seats(d0["senate"]["seats"])],
+        ["Lines clearing 52 at the defaults", "; ".join(m.replace("+", " + ") for m in d0["senate"]["majorities"]) or "none"],
+        [f"Gate combinations (V × S × F, most electable, {sm['byRule']['electability']['cells']}) by party holding a "
+         "Senate majority alone", shares(sm["byRule"]["electability"]["senateMajority"])],
+        ["Same, by Electoral College winner", shares(sm["byRule"]["electability"]["electoralCollege"])],
+        [f"Full grid ({sm['all']['cells']} settings) by Electoral College winner", shares(sm["all"]["electoralCollege"])],
+        ["Races that did not settle", f"{sm['unsettledRaces']} of {sm['races']:,}"],
         ["Senate seats, IRV on the same resamples", seats(fb["senate"]["harness"]["irv"])],
         ["Senate seats, ranked pairs on the same resamples", seats(fb["senate"]["harness"]["rankedPairs"])],
         ["Presidency, IRV / ranked pairs", f"{fb['president']['irvWinner']} / {fb['president']['rankedPairsWinner']}"],

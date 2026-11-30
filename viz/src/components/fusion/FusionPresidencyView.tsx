@@ -7,7 +7,7 @@ import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
 import { allocateEC, ecWeights } from '../../lib/ecAllocation';
 import type { HouseStateEntry, PresidentialStateWinner } from '../../types';
-import { cellKey, parseTickets, useFusionData, useFusionSetting } from '../../lib/fusion';
+import { gatesText, useFusionCell, parseTickets, useFusionData, useFusionSetting } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
@@ -21,7 +21,7 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
 }) {
   const ctl = useFusionSetting();
   const data = useFusionData(stop);
-  const cell = data?.cells[cellKey(ctl.setting)];
+  const cell = useFusionCell(data, ctl.setting);
   const weights = useMemo(() => ecWeights(houseStateMap), [houseStateMap]);
 
   const tally = useMemo(() => {
@@ -68,10 +68,8 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
     <>
       <Card className="p-4">
         <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
-          Each voter marks one candidate. A party can skip running its own nominee and put an ally&apos;s
-          nominee on its ballot line instead, when enough of its voters also sit in the ally&apos;s factor
-          space (the Party Overlap chart on the Parties tab). Each state gives all its
-          electors to its plurality winner.
+          Each voter marks one candidate. {gatesText(ctl.setting)} Each state gives all its electors to
+          its plurality winner.
         </p>
       </Card>
 
