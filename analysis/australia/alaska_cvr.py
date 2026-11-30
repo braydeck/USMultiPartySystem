@@ -174,8 +174,7 @@ def main() -> None:
             "exhausts the ballot, two consecutive skipped ranks exhaust it, repeat rankings of a candidate are ignored. "
             "Modified session records supersede Original; ambiguous marks are dropped.",
             "Contest occurrences flagged InvalidContest (outstack condition, present in the 2024 export only) are "
-            "dropped, matching the Division's RCV detailed reports. pipeline/rcv/process_dominion_cvr.py does not "
-            "drop them, so data/outputs/rcv/AK_2024_*.json count these ballots.",
+            "dropped, matching the Division's RCV detailed reports and pipeline/rcv/process_dominion_cvr.py.",
             "Write-ins stay as a single 'Write-in' candidate. Contests with one named candidate are skipped "
             "(skippedUncontested) even though the write-in line makes the ballot technically two-way.",
             "IRV here eliminates one candidate per round with ties broken by earlier rounds then candidate order "

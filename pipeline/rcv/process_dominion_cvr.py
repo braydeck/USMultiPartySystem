@@ -68,6 +68,13 @@ def load_contest(cvr_dir: Path, contest_desc: str) -> tuple[list[Ballot], list[s
         if c["ContestId"] == contest_id
     }
 
+    # 2024 exports flag contest occurrences the voter was not eligible to vote (for example a card
+    # cast for the wrong district) with the InvalidContest outstack condition. The Division's
+    # tabulation drops them; older exports lack the flag. Keeping them ran 2024 counts 1-2% high.
+    invalid_path = cvr_dir / "OutstackConditionManifest.json"
+    invalid = next((o["Id"] for o in json.loads(invalid_path.read_text())["List"]
+                    if o["Description"] == "InvalidContest"), None) if invalid_path.exists() else None
+
     ballots: list[Ballot] = []
     n_with_contest = 0
 
@@ -78,6 +85,8 @@ def load_contest(cvr_dir: Path, contest_desc: str) -> tuple[list[Ballot], list[s
             for card in record.get("Cards", []):
                 for contest in card.get("Contests", []):
                     if contest["Id"] != contest_id:
+                        continue
+                    if invalid is not None and invalid in contest.get("OutstackConditionIds", ()):
                         continue
                     n_with_contest += 1
                     by_rank: dict[int, list[str]] = {}

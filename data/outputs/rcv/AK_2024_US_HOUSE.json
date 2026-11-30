@@ -12,143 +12,143 @@
     "Eric Hafner",
     "Write-in"
   ],
-  "totalBallots": 340778,
-  "activeBallots": 333946,
+  "totalBallots": 335853,
+  "activeBallots": 329897,
   "irvRounds": [
     {
       "round": 1,
       "totals": {
-        "Nick Begich III": 161842,
-        "Mary Peltola": 154178,
-        "John Wayne Howe": 13502,
-        "Eric Hafner": 3652,
-        "Write-in": 772
+        "Nick Begich III": 159659,
+        "Mary Peltola": 152837,
+        "John Wayne Howe": 13133,
+        "Eric Hafner": 3523,
+        "Write-in": 745
       },
       "pcts": {
-        "Nick Begich III": 48.46,
-        "Mary Peltola": 46.17,
-        "John Wayne Howe": 4.04,
-        "Eric Hafner": 1.09,
+        "Nick Begich III": 48.4,
+        "Mary Peltola": 46.33,
+        "John Wayne Howe": 3.98,
+        "Eric Hafner": 1.07,
         "Write-in": 0.23
       },
       "eliminated": [
         "Write-in"
       ],
-      "continuingBallots": 333946
+      "continuingBallots": 329897
     },
     {
       "round": 2,
       "totals": {
-        "Nick Begich III": 161966,
-        "Mary Peltola": 154292,
-        "John Wayne Howe": 13583,
-        "Eric Hafner": 3687
+        "Nick Begich III": 159777,
+        "Mary Peltola": 152948,
+        "John Wayne Howe": 13210,
+        "Eric Hafner": 3558
       },
       "pcts": {
-        "Nick Begich III": 48.56,
-        "Mary Peltola": 46.26,
-        "John Wayne Howe": 4.07,
-        "Eric Hafner": 1.11
+        "Nick Begich III": 48.49,
+        "Mary Peltola": 46.42,
+        "John Wayne Howe": 4.01,
+        "Eric Hafner": 1.08
       },
       "eliminated": [
         "Eric Hafner"
       ],
-      "continuingBallots": 333528
+      "continuingBallots": 329493
     },
     {
       "round": 3,
       "totals": {
-        "Nick Begich III": 162250,
-        "Mary Peltola": 155660,
-        "John Wayne Howe": 14264
+        "Nick Begich III": 160044,
+        "Mary Peltola": 154263,
+        "John Wayne Howe": 13872
       },
       "pcts": {
-        "Nick Begich III": 48.84,
-        "Mary Peltola": 46.86,
-        "John Wayne Howe": 4.29
+        "Nick Begich III": 48.77,
+        "Mary Peltola": 47.01,
+        "John Wayne Howe": 4.23
       },
       "eliminated": [
         "John Wayne Howe"
       ],
-      "continuingBallots": 332174
+      "continuingBallots": 328179
     },
     {
       "round": 4,
       "totals": {
-        "Nick Begich III": 167226,
-        "Mary Peltola": 158474
+        "Nick Begich III": 164870,
+        "Mary Peltola": 156992
       },
       "pcts": {
-        "Nick Begich III": 51.34,
-        "Mary Peltola": 48.66
+        "Nick Begich III": 51.22,
+        "Mary Peltola": 48.78
       },
       "eliminated": [],
-      "continuingBallots": 325700
+      "continuingBallots": 321862
     }
   ],
   "irvWinner": "Nick Begich III",
   "condorcetMatrix": {
     "Nick Begich III": {
-      "Mary Peltola": 0.5134,
-      "John Wayne Howe": 0.7822,
-      "Eric Hafner": 0.7684,
+      "Mary Peltola": 0.5122,
+      "John Wayne Howe": 0.7826,
+      "Eric Hafner": 0.7681,
       "Write-in": 0.9816
     },
     "Mary Peltola": {
-      "Nick Begich III": 0.4866,
-      "John Wayne Howe": 0.7947,
-      "Eric Hafner": 0.8992,
-      "Write-in": 0.9814
+      "Nick Begich III": 0.4878,
+      "John Wayne Howe": 0.7966,
+      "Eric Hafner": 0.9007,
+      "Write-in": 0.9815
     },
     "John Wayne Howe": {
-      "Nick Begich III": 0.2178,
-      "Mary Peltola": 0.2053,
-      "Eric Hafner": 0.5318,
-      "Write-in": 0.9628
+      "Nick Begich III": 0.2174,
+      "Mary Peltola": 0.2034,
+      "Eric Hafner": 0.5307,
+      "Write-in": 0.9627
     },
     "Eric Hafner": {
-      "Nick Begich III": 0.2316,
-      "Mary Peltola": 0.1008,
-      "John Wayne Howe": 0.4682,
-      "Write-in": 0.9497
+      "Nick Begich III": 0.2319,
+      "Mary Peltola": 0.0993,
+      "John Wayne Howe": 0.4693,
+      "Write-in": 0.9496
     },
     "Write-in": {
       "Nick Begich III": 0.0184,
-      "Mary Peltola": 0.0186,
-      "John Wayne Howe": 0.0372,
-      "Eric Hafner": 0.0503
+      "Mary Peltola": 0.0185,
+      "John Wayne Howe": 0.0373,
+      "Eric Hafner": 0.0504
     }
   },
   "condorcetCounts": {
     "Nick Begich III": {
-      "Mary Peltola": 167226,
-      "John Wayne Howe": 175649,
-      "Eric Hafner": 179777,
-      "Write-in": 201137
+      "Mary Peltola": 164870,
+      "John Wayne Howe": 173259,
+      "Eric Hafner": 177269,
+      "Write-in": 198293
     },
     "Mary Peltola": {
-      "Nick Begich III": 158474,
-      "John Wayne Howe": 162735,
-      "Eric Hafner": 166805,
-      "Write-in": 178733
+      "Nick Begich III": 156992,
+      "John Wayne Howe": 161170,
+      "Eric Hafner": 165153,
+      "Write-in": 176705
     },
     "John Wayne Howe": {
-      "Nick Begich III": 48900,
-      "Mary Peltola": 42035,
-      "Eric Hafner": 58219,
-      "Write-in": 85469
+      "Nick Begich III": 48137,
+      "Mary Peltola": 41143,
+      "Eric Hafner": 57167,
+      "Write-in": 83991
     },
     "Eric Hafner": {
-      "Nick Begich III": 54188,
-      "Mary Peltola": 18696,
-      "John Wayne Howe": 51260,
-      "Write-in": 78421
+      "Nick Begich III": 53527,
+      "Mary Peltola": 18198,
+      "John Wayne Howe": 50563,
+      "Write-in": 77167
     },
     "Write-in": {
-      "Nick Begich III": 3763,
-      "Mary Peltola": 3391,
-      "John Wayne Howe": 3303,
-      "Eric Hafner": 4156
+      "Nick Begich III": 3720,
+      "Mary Peltola": 3333,
+      "John Wayne Howe": 3258,
+      "Eric Hafner": 4098
     }
   },
   "condorcetWinner": "Nick Begich III",
@@ -165,25 +165,25 @@
   "stvRounds": [
     {
       "elected": "Nick Begich III",
-      "votes": 161842.0,
-      "quota": 111315.3,
+      "votes": 159659.0,
+      "quota": 109965.7,
       "counts": {
-        "Nick Begich III": 161842.0,
-        "Mary Peltola": 154178.0,
-        "John Wayne Howe": 13502.0,
-        "Eric Hafner": 3652.0,
-        "Write-in": 772.0
+        "Nick Begich III": 159659.0,
+        "Mary Peltola": 152837.0,
+        "John Wayne Howe": 13133.0,
+        "Eric Hafner": 3523.0,
+        "Write-in": 745.0
       }
     },
     {
       "elected": "Mary Peltola",
-      "votes": 156222.3,
-      "quota": 111315.3,
+      "votes": 154829.9,
+      "quota": 109965.7,
       "counts": {
-        "Mary Peltola": 156222.3,
-        "John Wayne Howe": 21250.4,
-        "Eric Hafner": 4736.9,
-        "Write-in": 1071.4
+        "Mary Peltola": 154829.9,
+        "John Wayne Howe": 20721.8,
+        "Eric Hafner": 4581.9,
+        "Write-in": 1039.4
       }
     }
   ],
