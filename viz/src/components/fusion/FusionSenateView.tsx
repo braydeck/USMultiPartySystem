@@ -1,19 +1,23 @@
 import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { SenateMap } from '../senate/SenateMap';
-import { FusionControls } from './FusionControls';
 import { FusionGridCard } from './FusionGridCard';
-import { BallotLines } from './BallotLines';
-import { BlocBar, PartySeatList } from './FusionBlocs';
+import { TicketBars, TicketChip } from './BallotLines';
+import { BlocBar, BlocKey, PartySeatList } from './FusionBlocs';
 import { CARD_HEADING, CARD_HINT, FIELD_LABEL } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
-import { delegationSeats } from '../../lib/senateDelegations';
+import { delegationSeats, delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
-import { cellKey, majorityText, parseLines, useFusionData, useFusionSetting } from '../../lib/fusion';
+import {
+  cellKey, majorityText, parseLines, parseTickets, useFusionData, useFusionSetting,
+} from '../../lib/fusion';
+
+const name = (p: string) => PARTY_NAMES[p] ?? p;
 
 /** The Senate under plurality with fusion, in place of the ranked-ballot cards. `cond` and `irv`
- *  are this page's own Condorcet and IRV states, for the side-by-side chamber. */
+ *  are this page's own Condorcet and IRV states, for the side-by-side chamber. Settings live in the
+ *  tab's sticky bar. */
 export function FusionSenateView({ stop, cond, irv }: {
   stop: string;
   cond?: Record<string, StateUncertainty>;
@@ -39,6 +43,26 @@ export function FusionSenateView({ stop, cond, irv }: {
     return { seats, states };
   }, [data, cell]);
 
+  // Seats grouped by the ticket that won them: a nominee plus the parties whose lines carried it.
+  const tickets = useMemo(() => {
+    if (!data || !cell) return [];
+    const byKey: Record<string, { nominee: string; endorsers: string[]; seats: number; states: Set<string> }> = {};
+    const idx = Object.fromEntries(data.states.map((f, i) => [f, i]));
+    for (const d of delegations(states)) {
+      const i = idx[d.fips];
+      const lines = parseLines(cell.st[i][2]);
+      for (const p of d.seats) {
+        const line = lines.find(l => l.nominee === p) ?? { nominee: p, endorsers: [] };
+        const endorsers = [...line.endorsers].sort();
+        const key = [line.nominee, ...endorsers].join('+');
+        byKey[key] ??= { nominee: line.nominee, endorsers, seats: 0, states: new Set() };
+        byKey[key].seats += 1;
+        byKey[key].states.add(data.abbr[i]);
+      }
+    }
+    return Object.values(byKey).sort((a, b) => b.seats - a.seats);
+  }, [data, cell, states]);
+
   // Default to the closest race: the state whose leading party wins the fewest resamples.
   const closest = useMemo(() => {
     if (!data || !cell) return 0;
@@ -52,38 +76,53 @@ export function FusionSenateView({ stop, cond, irv }: {
   const [pick, setPick] = useState<string | null>(null);
 
   if (!data || !cell) {
-    return (
-      <>
-        <FusionControls ctl={ctl} />
-        <Card className="p-4"><p className={CARD_HINT}>Loading plurality results…</p></Card>
-      </>
-    );
+    return <Card className="p-4"><p className={CARD_HINT}>Loading plurality results…</p></Card>;
   }
 
   const si = pick ? Math.max(0, data.states.indexOf(pick)) : closest;
   const total = Object.values(cell.seats).reduce((a, b) => a + b, 0);
   const condSeats = cond ? delegationSeats(cond) : undefined;
   const irvSeats = irv ? delegationSeats(irv) : undefined;
-  const [stDist, stPoint, stLines] = cell.st[si];
+  const [stDist, stPoint, , stVotes] = cell.st[si];
+  const maxSeats = Math.max(...tickets.map(t => t.seats), 1);
 
   return (
     <>
-      <FusionControls ctl={ctl} />
+      <Card className="p-4">
+        <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
+          Each voter marks one candidate. A party can skip running its own nominee and put an ally&apos;s
+          nominee on its ballot line instead, when the two are close enough. Each state elects by plurality.
+        </p>
+      </Card>
 
       <Card className="p-4 space-y-3">
         <div>
           <h4 className={`${CARD_HEADING} mb-1`}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
           <p className="text-sm font-medium text-foreground">{majorityText(cell.maj)} ({data.senateMajority} of {total}).</p>
         </div>
+        <BlocKey blocs={data.blocs} majority={data.senateMajority} />
         <BlocBar label="Plurality with fusion" seats={cell.seats} blocs={data.blocs} total={total} majority={data.senateMajority} />
         {condSeats && <BlocBar label="Condorcet" seats={condSeats} blocs={data.blocs} total={total} majority={data.senateMajority} />}
         {irvSeats && <BlocBar label="IRV" seats={irvSeats} blocs={data.blocs} total={total} majority={data.senateMajority} />}
         <PartySeatList seats={cell.seats} />
-        <p className={CARD_HINT}>
-          Left: DSA, Progressive, Labor. Center: Civic Union, Solidarity, Order and Opportunity. Right:
-          Conservative, Libertarian, Nationalist. The line marks {data.senateMajority} seats. Plurality seats
-          come from {data.bootstrapDraws} resamples of each state&apos;s respondents with the parties held fixed.
-        </p>
+      </Card>
+
+      <Card className="p-4">
+        <h4 className={`${CARD_HEADING} mb-1`}>Winning Tickets</h4>
+        <p className={`${CARD_HINT} mb-3`}>Seats by the nominee who won them and the parties whose lines carried that nominee.</p>
+        <div className="space-y-1.5">
+          {tickets.map(t => (
+            <div key={[t.nominee, ...t.endorsers].join('+')} className="grid grid-cols-[minmax(0,1fr)_minmax(0,2fr)] items-center gap-3">
+              <TicketChip nominee={t.nominee} endorsers={t.endorsers} />
+              <div className="flex items-center gap-2">
+                <div className="h-4 rounded-sm bg-slate-400" style={{ width: `${(t.seats / maxSeats) * 100}%`, minWidth: '0.5rem' }} />
+                <span className="text-xs tabular-nums text-foreground whitespace-nowrap">
+                  {t.seats} seat{t.seats === 1 ? '' : 's'} · {t.states.size} state{t.states.size === 1 ? '' : 's'}
+                </span>
+              </div>
+            </div>
+          ))}
+        </div>
       </Card>
 
       <Card className="p-4">
@@ -91,7 +130,7 @@ export function FusionSenateView({ stop, cond, irv }: {
       </Card>
 
       <Card className="p-4">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
           <h4 className={CARD_HEADING}>On the Ballot in {data.abbr[si]}</h4>
           <label className="flex items-center gap-2">
             <span className={FIELD_LABEL}>State</span>
@@ -103,13 +142,11 @@ export function FusionSenateView({ stop, cond, irv }: {
             </select>
           </label>
         </div>
-        <BallotLines lines={parseLines(stLines)} />
-        <p className={`${CARD_HINT} mt-2`}>
-          {(() => {
-            const ranked = Object.entries(stDist).sort((a, b) => b[1] - a[1]);
-            const lead = ranked.map(([p, v]) => `${PARTY_NAMES[p] ?? p} ${Math.round(v * 100)}%`).join(', ');
-            return `${PARTY_NAMES[stPoint] ?? stPoint} wins the full sample. Share of resamples won: ${lead}.`;
-          })()}
+        <TicketBars tickets={parseTickets(stVotes)} />
+        <p className={`${CARD_HINT} mt-3`}>
+          {name(stPoint)} wins the full sample. Share of {data.bootstrapDraws} resamples won:{' '}
+          {Object.entries(stDist).sort((a, b) => b[1] - a[1])
+            .map(([p, v]) => `${name(p)} ${Math.round(v * 100)}%`).join(', ')}.
         </p>
       </Card>
 

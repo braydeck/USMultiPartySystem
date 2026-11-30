@@ -1,12 +1,18 @@
+import { useState } from 'react';
 import { useStickyCollapse } from '../../hooks/useStickyCollapse';
 
 interface Props {
   children: React.ReactNode;
   label?: string;
+  /** A second row of finer settings. Shown at the top of the page; once the bar sticks it folds
+   *  away behind a "More settings" toggle so the bar stays one line. */
+  advanced?: React.ReactNode;
 }
 
-export function StickyControlBar({ children, label = 'Controls' }: Props) {
+export function StickyControlBar({ children, label = 'Controls', advanced }: Props) {
   const { sentinelRef, barRef, compact, scrolled, expanded, setExpanded } = useStickyCollapse();
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const advancedOpen = advanced != null && (!scrolled || showAdvanced);
 
   return (
     <>
@@ -30,7 +36,18 @@ export function StickyControlBar({ children, label = 'Controls' }: Props) {
               className="sm:hidden text-xs font-medium text-indigo-600 w-full text-right -mb-1">▴ collapse</button>
           )}
           {children}
+          {advanced != null && scrolled && (
+            <button type="button" onClick={() => setShowAdvanced(v => !v)}
+              className="text-xs font-medium text-indigo-600">
+              {showAdvanced ? 'Fewer settings ▴' : 'More settings ▾'}
+            </button>
+          )}
         </div>
+        {advancedOpen && (
+          <div className={`flex flex-wrap items-center gap-4 mt-2 pt-2 border-t border-border/40 ${compact ? 'hidden sm:flex' : ''}`}>
+            {advanced}
+          </div>
+        )}
       </div>
     </>
   );

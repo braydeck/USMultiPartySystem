@@ -1,31 +1,58 @@
 import { PARTY_COLORS, PARTY_NAMES, getContrastText } from '../../constants/parties';
-import type { BallotLine } from '../../lib/fusion';
+import { TABLE_HEADER } from '../../constants/typography';
+import type { Ticket } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
+const color = (p: string) => PARTY_COLORS[p] ?? '#6b7280';
 
-/** Each nominee on the ballot, with the parties that endorse them on their own lines. */
-export function BallotLines({ lines, votes }: { lines: BallotLine[]; votes?: Record<string, number> }) {
+/** A nominee and the parties carrying them, as colour swatches: the nominee's party first and
+ *  larger, then each endorsing party's line. */
+export function TicketChip({ nominee, endorsers }: { nominee: string; endorsers: string[] }) {
   return (
-    <ul className="space-y-1.5">
-      {lines.map(l => {
-        const c = PARTY_COLORS[l.nominee] ?? '#6b7280';
-        return (
-          <li key={l.nominee} className="flex flex-wrap items-center gap-2 text-sm">
-            <span className="rounded px-2 py-0.5 text-xs font-semibold"
-              style={{ backgroundColor: c, color: getContrastText(c) }}>
-              {name(l.nominee)} nominee
-            </span>
-            {votes?.[l.nominee] != null && (
-              <span className="tabular-nums font-semibold text-foreground">{votes[l.nominee].toFixed(1)}%</span>
-            )}
-            <span className="text-muted-foreground text-xs">
-              {l.endorsers.length
-                ? <>also on the {l.endorsers.map(name).join(', ')} line{l.endorsers.length > 1 ? 's' : ''}</>
-                : 'own line only'}
-            </span>
-          </li>
-        );
-      })}
-    </ul>
+    <span className="inline-flex items-center gap-1 align-middle">
+      <span className="rounded px-1.5 py-0.5 text-xs font-semibold"
+        style={{ backgroundColor: color(nominee), color: getContrastText(color(nominee)) }}>
+        {name(nominee)}
+      </span>
+      {endorsers.map(e => (
+        <span key={e} className="rounded px-1 py-0.5 text-3xs font-semibold border"
+          style={{ borderColor: color(e), color: color(e) }} title={`Also on the ${name(e)} line`}>
+          + {name(e)}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/** Each nominee's vote as one bar, split by the ballot line it was cast on. A voter whose own party
+ *  endorsed the nominee is counted on that party's line. */
+export function TicketBars({ tickets }: { tickets: Ticket[] }) {
+  const max = Math.max(...tickets.map(t => t.total), 1);
+  return (
+    <div className="space-y-2">
+      <div className={`${TABLE_HEADER}`}>Vote by ballot line, % of all votes</div>
+      {tickets.map(t => (
+        <div key={t.nominee} className="space-y-1">
+          <div className="flex items-center justify-between gap-2">
+            <TicketChip nominee={t.nominee} endorsers={t.lines.slice(1).map(l => l.party)} />
+            <span className="text-sm font-semibold tabular-nums text-foreground">{t.total.toFixed(1)}%</span>
+          </div>
+          <div className="flex h-5 rounded-sm overflow-hidden bg-muted" style={{ width: `${(t.total / max) * 100}%`, minWidth: '2rem' }}>
+            {t.lines.filter(l => l.pct > 0).map((l, i) => (
+              <div key={l.party} className="h-full flex items-center justify-center text-3xs font-semibold tabular-nums whitespace-nowrap overflow-hidden"
+                style={{
+                  width: `${(l.pct / t.total) * 100}%`,
+                  backgroundColor: i === 0 ? color(l.party) : color(l.party) + '55',
+                  color: i === 0 ? getContrastText(color(l.party)) : 'var(--foreground)',
+                  borderLeft: i === 0 ? undefined : `2px solid ${color(l.party)}`,
+                }}
+                title={`${name(l.party)} line: ${l.pct.toFixed(1)}%`}>
+                {l.pct / max >= 0.12 ? `${l.party} line ${l.pct.toFixed(1)}` : ''}
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
   );
 }

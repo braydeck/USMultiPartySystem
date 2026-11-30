@@ -14,6 +14,8 @@ import { PIPELINE_LABELS, METHOD_LABELS } from '../constants/labels';
 import { SHOW_CROSSOVER, PIPELINE_OPTIONS } from '../constants/features';
 import { ToggleGroup } from '../components/shared/ToggleGroup';
 import { FusionSenateView } from '../components/fusion/FusionSenateView';
+import { FusionMainControls, FusionAdvancedControls } from '../components/fusion/FusionControls';
+import { useFusionSetting } from '../lib/fusion';
 import { ParticipationSlider, GAP_STOPS } from '../components/shared/ParticipationSlider';
 import { DEFAULT_GAP_STOP } from '../lib/participationStops';
 import { StickyControlBar } from '../components/shared/StickyControlBar';
@@ -154,6 +156,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
   const [part, setPart] = useUrlState<string>('part', String(DEFAULT_GAP_STOP), { allowed: ['0', '5', '10', '15', '20', '25', '30'] });
   const rawMultiOn = pipeline === 'rawMulti';
   const fusionAvailable = rawMultiOn && !dzd;
+  const fusionCtl = useFusionSetting();
   const fusionOn = methodSel === 'fusion' && fusionAvailable;
   const gi = Math.max(0, GAP_STOPS.indexOf(Number(part) as typeof GAP_STOPS[number]));
   // Each state elects one senator among 5 finalists via IRV/Condorcet; voters rank all 5 (full
@@ -308,13 +311,14 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
 
       <MechanismStrip items={SENATE_RULES} />
 
-      <StickyControlBar label="Senate settings">
+      <StickyControlBar label="Senate settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} stop={part} /> : undefined}>
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={pipeline} onChange={setPipeline}
             options={PIPELINE_OPTIONS} labels={PIPELINE_LABELS} />
         )}
         <ToggleGroup label="Method" value={fusionOn ? 'fusion' : method} onChange={setMethod}
           options={fusionAvailable ? SENATE_METHODS : SENATE_METHODS.slice(0, 2)} labels={SENATE_METHOD_LABELS} />
+        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         <DissolveMenu status={dz.status} />
       </StickyControlBar>

@@ -42,6 +42,7 @@ SEED = 42
 N_BOOT = 200
 STOP = "5"                         # the stop the analysis write-up reports
 APP_STOPS = ["0", "5", "10", "15", "20", "25", "30"]
+APP_W = (0.0, 0.5, 1.0)            # the app offers Never / Reluctantly / Normally
 DEPTH = "top7"
 AGREE_TAUS = [60, 65, 70, 75, 80, 85, 90]
 W_GRID = [0.0, 0.25, 0.5, 0.75, 1.0]
@@ -96,6 +97,32 @@ def stop_weights(post: np.ndarray, t: np.ndarray, stop: str) -> np.ndarray:
     """Post weight × cluster turnout compressed toward parity by the stop (pipeline turnout_weights.py)."""
     lam = int(stop) / 100
     return post * (t + lam * (1 - t))
+
+
+def line_votes(rank: np.ndarray, w: np.ndarray, lines: dict[int, list[int]]) -> dict[int, dict[int, float]]:
+    """Plurality vote per nominee, split by ballot line, as % of all votes. A voter whose first-choice
+    party endorses the nominee they vote for is counted on that party's line; everyone else on the
+    nominee's own line. Sincere voters' candidate choice does not depend on lines, so this only
+    attributes votes, it never moves them."""
+    noms = sorted(lines)
+    votes = plurality_votes(rank, noms)
+    first = np.argmin(rank, axis=1)
+    member = np.zeros((P, P), dtype=bool)
+    for n, ms in lines.items():
+        member[n, ms] = True
+    line = np.where(member[votes, first], first, votes)
+    tot = w.sum()
+    out: dict[int, dict[int, float]] = {}
+    for n in noms:
+        m = votes == n
+        out[n] = {int(l): float(w[m & (line == l)].sum() / tot * 100) for l in [n] + [x for x in lines[n] if x != n]}
+    return out
+
+
+def line_votes_str(lv: dict[int, dict[int, float]]) -> str:
+    """'CON=30.1/NAT=12.0;STY=20.0/OAO=3.1' — nominee's own line first, then each endorsing line."""
+    return ";".join("/".join(f"{ORDER[l]}={v:.1f}" for l, v in by_line.items())
+                    for n, by_line in sorted(lv.items(), key=lambda kv: IDX[ORDER[kv[0]]]))
 
 
 def lines_str(lines: dict[int, list[int]]) -> str:
@@ -276,6 +303,13 @@ def compute(stop: str, ballots) -> dict:
     st_fp = {s: first_pref(ix) for s, ix in sidx.items()}
 
     memo: dict = {}
+    lv_memo: dict = {}
+
+    def state_line_votes(s, sl):
+        key = (s, lines_str(sl))
+        if key not in lv_memo:
+            lv_memo[key] = line_votes_str(line_votes(rank[sidx[s]], w[sidx[s]], sl))
+        return lv_memo[key]
 
     def senate_dist(s, cand):
         key = (s, tuple(sorted(cand)))
@@ -317,7 +351,8 @@ def compute(stop: str, ballots) -> dict:
                         cyc_s += c
                         nonconv += not conv
                         dist, point = senate_dist(s, list(sl))
-                        st_app.append([{p: round(v, 3) for p, v in dist.items() if v >= 0.005}, point, lines_str(sl)])
+                        st_app.append([{p: round(v, 3) for p, v in dist.items() if v >= 0.005}, point, lines_str(sl),
+                                       state_line_votes(s, sl)])
                         dl = delegation(dist, thr)
                         splits += dl[0] != dl[1]
                         seats.update(dl)
@@ -344,6 +379,7 @@ def compute(stop: str, ballots) -> dict:
                         "seats": {p: n for p, n in seats_full.items() if n}, "blocs": bloc_totals(seats_full),
                         "maj": majorities(seats_full, SENATE_MAJORITY), "st": st_app,
                         "pl": lines_str(lines), "pv": pv, "pw": state_winner,
+                        "plv": line_votes_str(line_votes(rank, w, lines)),
                         "ec": ec["byParty"], "ew": ec["winner"],
                     }
                     scenarios.append(scen)
@@ -434,9 +470,10 @@ def write_app(stop: str, payload: dict) -> Path:
     app = {
         "stop": stop, "states": payload["states"],
         "abbr": [S.general(DEPTH, stop)["irvStateWinners"][f]["stateAbbr"] for f in payload["states"]],
-        "taus": m["taus"], "wGrid": m["wGrid"],
+        "taus": m["taus"], "wGrid": list(APP_W),
         "blocs": m["blocs"], "senateMajority": m["senateMajority"], "bootstrapDraws": m["bootstrapDraws"],
-        "cells": {cell_key(c): c["app"] for c in payload["scenarios"]},
+        "cells": {cell_key(c): c["app"] for c in payload["scenarios"]
+                  if c["w"]["DSA"] in APP_W and c["w"]["STY"] in APP_W},
     }
     APP_DIR.mkdir(parents=True, exist_ok=True)
     out = APP_DIR / f"fusionL{stop}.json"

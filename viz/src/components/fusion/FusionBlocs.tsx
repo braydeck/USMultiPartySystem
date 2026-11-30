@@ -38,6 +38,28 @@ export function BlocBar({ label, seats, blocs, total, majority }: {
   );
 }
 
+/** Which parties make up each bloc, as swatches, with the majority line explained once. */
+export function BlocKey({ blocs, majority }: { blocs: Record<Bloc, string[]>; majority: number }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+      {BLOCS.map(b => (
+        <span key={b} className="inline-flex items-center gap-1.5">
+          <span className="font-semibold text-foreground">{BLOC_LABELS[b]}</span>
+          {blocs[b].map(p => (
+            <span key={p} className="inline-flex items-center gap-0.5 text-muted-foreground">
+              <span className="w-2.5 h-2.5 rounded-sm" style={{ backgroundColor: PARTY_COLORS[p] ?? '#6b7280' }} />
+              {PARTY_NAMES[p] ?? p}
+            </span>
+          ))}
+        </span>
+      ))}
+      <span className="inline-flex items-center gap-1 text-muted-foreground">
+        <span className="w-0.5 h-3 bg-foreground" /> {majority} seats to win
+      </span>
+    </div>
+  );
+}
+
 /** Every party with its seat count, zeros included, in left-right order. */
 export function PartySeatList({ seats }: { seats: Record<string, number> }) {
   return (

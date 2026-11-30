@@ -1,14 +1,13 @@
 import { useMemo } from 'react';
 import { Card } from '@/components/ui/card';
 import { CartogramPanel, type CartogramView } from '../presidential/CartogramPanel';
-import { FusionControls } from './FusionControls';
 import { FusionGridCard } from './FusionGridCard';
-import { BallotLines } from './BallotLines';
+import { TicketBars } from './BallotLines';
 import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
 import { allocateEC, ecWeights } from '../../lib/ecAllocation';
 import type { HouseStateEntry, PresidentialStateWinner } from '../../types';
-import { cellKey, parseLines, useFusionData, useFusionSetting } from '../../lib/fusion';
+import { cellKey, parseTickets, useFusionData, useFusionSetting } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
@@ -56,16 +55,10 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
   }, [tally]);
 
   if (!data || !cell || !tally || !view) {
-    return (
-      <>
-        <FusionControls ctl={ctl} />
-        <Card className="p-4"><p className={CARD_HINT}>Loading plurality results…</p></Card>
-      </>
-    );
+    return <Card className="p-4"><p className={CARD_HINT}>Loading plurality results…</p></Card>;
   }
 
   const popWinner = Object.entries(cell.pv).sort((a, b) => b[1] - a[1])[0];
-  const lines = parseLines(cell.pl).sort((a, b) => (cell.pv[b.nominee] ?? 0) - (cell.pv[a.nominee] ?? 0));
   const ecWinner = tally.winner;
   const rankedText = ranked.irv === ranked.condorcet
     ? `On ranked ballots, IRV and Condorcet both elect ${name(ranked.irv)}.`
@@ -73,20 +66,27 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
 
   return (
     <>
-      <FusionControls ctl={ctl} />
+      <Card className="p-4">
+        <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
+          Each voter marks one candidate. A party can skip running its own nominee and put an ally&apos;s
+          nominee on its ballot line instead, when the two are close enough. Each state gives all its
+          electors to its plurality winner.
+        </p>
+      </Card>
 
       <Card className="p-4 space-y-3">
         <div>
           <h4 className={`${CARD_HEADING} mb-1`}>Presidency · Plurality with Fusion</h4>
           <p className="text-sm font-medium text-foreground">
-            {ecWinner
-              ? `${name(ecWinner)} wins with ${tally.byParty.find(p => p.code === ecWinner)?.ev} of ${tally.total} electors`
-              : `No nominee reaches ${tally.majority} of ${tally.total} electors, so the House decides`}
-            {'; '}{name(popWinner[0])} leads the popular vote with {popWinner[1].toFixed(1)}%.
+            {ecWinner && ecWinner === popWinner[0]
+              ? `${name(ecWinner)} wins with ${tally.byParty.find(p => p.code === ecWinner)?.ev} of ${tally.total} electors and ${popWinner[1].toFixed(1)}% of the popular vote.`
+              : `${ecWinner
+                ? `${name(ecWinner)} wins with ${tally.byParty.find(p => p.code === ecWinner)?.ev} of ${tally.total} electors`
+                : `No nominee reaches ${tally.majority} of ${tally.total} electors, so the House decides`}; ${name(popWinner[0])} leads the popular vote with ${popWinner[1].toFixed(1)}%.`}
           </p>
           <p className={`${CARD_HINT} mt-1`}>{rankedText}</p>
         </div>
-        <BallotLines lines={lines} votes={cell.pv} />
+        <TicketBars tickets={parseTickets(cell.plv)} />
       </Card>
 
       <Card className="p-4">

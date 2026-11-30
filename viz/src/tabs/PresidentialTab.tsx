@@ -35,6 +35,8 @@ import { CollapsibleSection } from '../components/shared/CollapsibleSection';
 import { ECScenarioCards, ContingentVoteCard } from '../components/presidential/ECScenarioCards';
 import { ECCartogram } from '../components/presidential/ECCartogram';
 import { FusionPresidencyView } from '../components/fusion/FusionPresidencyView';
+import { FusionMainControls, FusionAdvancedControls } from '../components/fusion/FusionControls';
+import { useFusionSetting } from '../lib/fusion';
 import { TopTwoScenarioCards } from '../components/presidential/TopTwoScenarioCards';
 import { TopTwoCartogram, type TopTwoAlloc, type TopTwoMethod } from '../components/presidential/TopTwoCartogram';
 import {
@@ -148,6 +150,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
   // field only: Crossover and dissolved fields have no fusion payload.
   const [count, setCount] = useUrlState<Count>('count', 'ranked', { allowed: [...COUNTS] });
   const fusionAvailable = scenario === 'rawMulti' && !dzd;
+  const fusionCtl = useFusionSetting();
   const fusionOn = count === 'fusion' && fusionAvailable;
   const gi = Math.max(0, GAP_STOPS.indexOf(Number(part) as typeof GAP_STOPS[number]));
   const rmStops = dzd ? GAP_STOPS.map(st => dzd[String(st)]) : [rawMultiTurnout, presTL5, presTL10, presTL15, presTL20, presTL25, presTL30] as unknown as PresidentialElection[];
@@ -299,7 +302,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
 
       <MechanismStrip items={PRESIDENCY_RULES} />
 
-      <StickyControlBar label="Presidency settings">
+      <StickyControlBar label="Presidency settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} stop={part} /> : undefined}>
         {controlBarExtra}
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={scenario} onChange={setScenario}
@@ -312,6 +315,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
           <ToggleGroup label="Count" value={fusionOn ? 'fusion' : 'ranked'} onChange={setCount}
             options={COUNTS} labels={COUNT_LABELS} />
         )}
+        {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         <DissolveMenu status={dz.status} />
       </StickyControlBar>
 

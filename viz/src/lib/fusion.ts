@@ -25,9 +25,11 @@ export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
   electability: 'Most electable', size: 'Largest party',
 };
 
-export const FUSION_W = ['0', '0.25', '0.5', '0.75', '1'] as const;
+/** Willingness multiplies a party's own closeness scores before the cutoff: Reluctantly needs twice
+ *  the closeness, Never never endorses. */
+export const FUSION_W = ['1', '0.5', '0'] as const;
 export type FusionW = typeof FUSION_W[number];
-export const FUSION_W_LABELS: Record<FusionW, string> = { '0': '0', '0.25': '¼', '0.5': '½', '0.75': '¾', '1': '1' };
+export const FUSION_W_LABELS: Record<FusionW, string> = { '1': 'Normally', '0.5': 'Reluctantly', '0': 'Never' };
 export const FUSION_TAU_LEVELS = ['0', '1', '2', '3', '4', '5', '6'] as const;
 export type FusionTau = typeof FUSION_TAU_LEVELS[number];
 
@@ -41,10 +43,12 @@ export interface FusionCell {
   blocs: Record<Bloc, number>;
   /** Smallest bloc combinations clearing the Senate majority, e.g. ["right"] or ["left+center", …]. */
   maj: string[];
-  /** Per state, in `states` order: resample win shares, full-sample winner, ballot lines. */
-  st: [Record<string, number>, string, string][];
+  /** Per state, in `states` order: resample win shares, full-sample winner, ballot lines, votes by line. */
+  st: [Record<string, number>, string, string, string][];
   /** National ballot lines. */
   pl: string;
+  /** National votes by line, 'CON=18.9/NAT=22.0;LBR=…' (% of all votes). */
+  plv: string;
   /** National popular vote, % by nominee party. */
   pv: Record<string, number>;
   /** Plurality winner per state, in `states` order. */
@@ -99,6 +103,25 @@ export function parseLines(s: string): BallotLine[] {
     const [nominee, rest] = part.split(':');
     return { nominee, endorsers: rest ? rest.split(',') : [] };
   });
+}
+
+/** One nominee's ticket: its own line first, then each endorsing party's line, as % of all votes. */
+export interface Ticket { nominee: string; lines: { party: string; pct: number }[]; total: number }
+
+/** 'CON=18.9/NAT=22.0;LBR=14.2/PRG=8.2' → tickets, largest first. */
+export function parseTickets(s: string): Ticket[] {
+  return s.split(';').filter(Boolean).map(t => {
+    const lines = t.split('/').map(x => { const [party, v] = x.split('='); return { party, pct: Number(v) }; });
+    return { nominee: lines[0].party, lines, total: lines.reduce((a, l) => a + l.pct, 0) };
+  }).sort((a, b) => b.total - a.total);
+}
+
+/** What the endorsement cutoff means on the current closeness measure, as the end of the sentence
+ *  "A party endorses an ally …". */
+export function cutoffText(input: FusionInput, tau: number): string {
+  if (input === 'agreement') return `when they vote the same way on at least ${Math.round(tau)}% of the 37 bills`;
+  if (input === 'attitude') return `when at least ${Math.round(tau)}% of its voters' fit outside the party goes to that ally`;
+  return `when their average closeness score is at least ${Math.round(tau)} out of 100`;
 }
 
 export function blocOf(blocs: Record<Bloc, string[]>, party: string): Bloc | undefined {

@@ -36,12 +36,12 @@ export function FusionGridCard({ data, ctl, office }: {
 
   const grid = (party: 'DSA' | 'STY') => (
     <div>
-      <div className={`${TABLE_HEADER} mb-1`}>{party === 'DSA' ? 'DSA' : 'Solidarity'} willingness →</div>
-      <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${FUSION_W.length}, 2rem)` }}>
+      <div className={`${TABLE_HEADER} mb-1`}>{party === 'DSA' ? 'DSA' : 'Solidarity'} endorses →</div>
+      <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${FUSION_W.length}, 4.5rem)` }}>
         <span />
-        {FUSION_W.map(w => <span key={w} className="text-3xs text-center text-muted-foreground">{FUSION_W_LABELS[w]}</span>)}
+        {FUSION_W.map(w => <span key={w} className="text-3xs text-center text-muted-foreground px-1">{FUSION_W_LABELS[w]}</span>)}
         {FUSION_TAU_LEVELS.map((tau, ti) => (
-          <Row key={tau} label={ti === 0 ? 'Endorse widely' : ti === FUSION_TAU_LEVELS.length - 1 ? 'Rarely' : ''}>
+          <Row key={tau} label={ti === 0 ? 'Less closeness needed' : ti === FUSION_TAU_LEVELS.length - 1 ? 'More needed' : ''}>
             {FUSION_W.map(w => {
               const s: FusionSetting = party === 'DSA' ? { ...setting, tau, wDSA: w } : { ...setting, tau, wSTY: w };
               const b = winnerBloc(data, at(s), office);
@@ -52,7 +52,7 @@ export function FusionGridCard({ data, ctl, office }: {
                   className={`h-5 rounded-sm ${current ? 'ring-2 ring-foreground ring-offset-1' : ''}`}
                   style={{ backgroundColor: BLOC_COLORS[b] }}
                   title={b === 'none' ? noneLabel : `${BLOC_LABELS[b]} wins`}
-                  aria-label={`Threshold level ${ti + 1}, willingness ${FUSION_W_LABELS[w]}: ${b === 'none' ? 'no bloc alone' : BLOC_LABELS[b]}`} />
+                  aria-label={`Closeness level ${ti + 1}, endorses ${FUSION_W_LABELS[w]}: ${b === 'none' ? 'no bloc alone' : BLOC_LABELS[b]}`} />
               );
             })}
           </Row>
@@ -65,11 +65,11 @@ export function FusionGridCard({ data, ctl, office }: {
     <Card className="p-4">
       <h4 className={`${CARD_HEADING} mb-1`}>How Much the Settings Matter</h4>
       <p className={`${CARD_HINT} mb-3 max-w-3xl`}>
-        Across all {all.length} combinations of endorsement bar and willingness for this closeness measure
+        Across all {all.length} combinations of closeness needed and how DSA and Solidarity endorse, for this closeness measure
         and nominee rule, the bloc winning {what}:{' '}
         {BLOCS.map(b => `${BLOC_LABELS[b].toLowerCase()} ${pct(counts[b] ?? 0)}`).join(', ')}
         {counts.none ? `, none ${pct(counts.none)}` : ''}. Each grid holds the other party&apos;s
-        willingness at its current setting; the outlined cell is the one shown.
+        setting at its current value; the outlined cell is the one shown.
       </p>
       <div className="flex flex-wrap gap-8">
         {grid('DSA')}
