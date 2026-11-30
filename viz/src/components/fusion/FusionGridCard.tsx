@@ -60,9 +60,11 @@ export function FusionGridCard({ data, ctl, office }: {
           </span>
         ))}
       </div>
-      <div className="inline-grid gap-px" style={{ gridTemplateColumns: `auto repeat(${FUSION_V.length}, 1.75rem)` }}>
-        <span className="text-4xs text-muted-foreground pr-1 self-end">Nominee ↓ · Size →</span>
-        {FUSION_V.map(V => <span key={V} className="text-4xs text-center text-muted-foreground">{V}%</span>)}
+      <div className="grid gap-1 max-w-xl" style={{ gridTemplateColumns: `auto repeat(${FUSION_V.length}, minmax(0, 1fr))` }}>
+        <span className="text-2xs text-muted-foreground pr-2 self-end">
+          <span className="hidden sm:inline">Nominee ↓ · Coalition size →</span><span className="sm:hidden">Size →</span>
+        </span>
+        {FUSION_V.map(V => <span key={V} className="text-3xs sm:text-xs font-medium text-center text-muted-foreground tabular-nums">{V}%</span>)}
         {FUSION_RULES.map(rule => (
           <Row key={rule} label={FUSION_RULE_LABELS[rule]}>
             {FUSION_V.map(V => {
@@ -71,7 +73,7 @@ export function FusionGridCard({ data, ctl, office }: {
               const label = `${FUSION_RULE_LABELS[rule]}, ${V}% coalition size: ${title(b)}`;
               return (
                 <button key={V} type="button" onClick={() => { setRule(rule); setV(V); }}
-                  className={`h-5 rounded-sm ${current ? 'ring-2 ring-foreground ring-offset-1' : ''}`}
+                  className={`h-9 rounded ${current ? 'ring-2 ring-foreground ring-offset-2' : ''}`}
                   style={{ backgroundColor: swatch(b) }} title={label} aria-label={label} />
               );
             })}
@@ -85,7 +87,7 @@ export function FusionGridCard({ data, ctl, office }: {
 function Row({ label, children }: { label: string; children: ReactNode }) {
   return (
     <>
-      <span className="text-4xs text-muted-foreground pr-1 self-center whitespace-nowrap">{label}</span>
+      <span className="text-2xs sm:text-xs font-medium text-foreground pr-2 self-center whitespace-nowrap">{label}</span>
       {children}
     </>
   );
