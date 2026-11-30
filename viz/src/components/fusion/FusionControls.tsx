@@ -1,8 +1,7 @@
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { FIELD_LABEL } from '../../constants/typography';
 import {
-  FUSION_EXTRA, FUSION_EXTRA_LABELS, FUSION_F, FUSION_RULES, FUSION_RULE_LABELS, FUSION_S, FUSION_S_LABELS,
-  FUSION_V, type FusionExtra, type useFusionSetting,
+  FUSION_F, FUSION_F_LABELS, FUSION_RULES, FUSION_RULE_LABELS, FUSION_V, type useFusionSetting,
 } from '../../lib/fusion';
 
 type Ctl = ReturnType<typeof useFusionSetting>;
@@ -35,9 +34,9 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
   );
 }
 
-/** The nominee rule and followability, for the sticky bar's main row. */
+/** The nominee rule and the coalition bar, for the sticky bar's main row. */
 export function FusionMainControls({ ctl }: { ctl: Ctl }) {
-  const { setting, setRule, setF } = ctl;
+  const { setting, setRule, setV } = ctl;
   return (
     <>
       <span title={setting.rule === 'electability'
@@ -46,39 +45,26 @@ export function FusionMainControls({ ctl }: { ctl: Ctl }) {
         <ToggleGroup label="Nominee" value={setting.rule} onChange={setRule}
           options={FUSION_RULES} labels={FUSION_RULE_LABELS} />
       </span>
-      <StepSlider label="Voters who follow" value={setting.F} options={FUSION_F} onChange={setF}
-        ends={['50%', '80%']} aria="Share of a party's voters who must vote for the nominee it endorses"
-        text={`A party endorses only if ${setting.F}% of its voters rank the nominee first among the candidates.`} />
+      <StepSlider label="Coalition bar" value={setting.V} options={FUSION_V} onChange={setV}
+        ends={[`${FUSION_V[0]}%`, `${FUSION_V[FUSION_V.length - 1]}%`]}
+        aria="Share of first preferences each ballot line must hold"
+        text={`Coalitions merge until each line holds ${setting.V}% of first preferences.`} />
     </>
   );
 }
 
-const CLOSENESS_TEXT: Record<FusionExtra, string> = {
-  none: 'Endorsements follow ballot rankings only.',
-  overlap: "Also needs 20% of the endorser's voters inside the nominee's factor space.",
-  record: "Also needs the two parties' majorities to vote alike on 70% of the bills.",
-};
-
-/** Viability, senior partner and the closeness test, for the folding row. */
+/** The ballot check, for the folding row. */
 export function FusionAdvancedControls({ ctl }: { ctl: Ctl }) {
-  const { setting, setV, setS, setExtra } = ctl;
+  const { setting, setF } = ctl;
   return (
-    <>
-      <StepSlider label="Viability" value={setting.V} options={FUSION_V} onChange={setV}
-        ends={['0%', '20%']} aria="First preferences a party needs to run its own nominee"
-        text={setting.V === '0'
-          ? 'Every party can run its own nominee.'
-          : `Parties under ${setting.V}% of first preferences run no nominee; they endorse an ally or sit out.`} />
-      <StepSlider label="Senior partner" value={setting.S} options={FUSION_S} onChange={setS}
-        ends={['¼', 'all']} aria="A shared line's nominee, as a share of the largest party on the line"
-        text={setting.S === '1'
-          ? 'A shared line nominates its largest party.'
-          : `A shared line's nominee needs ${FUSION_S_LABELS[setting.S]} the first preferences of the largest party on it.`} />
-      <div className="flex flex-wrap items-center gap-2">
-        <ToggleGroup label="Closeness test" value={setting.extra} onChange={setExtra}
-          options={FUSION_EXTRA} labels={FUSION_EXTRA_LABELS} />
-        <span className="text-xs text-foreground max-w-[200px] leading-tight">{CLOSENESS_TEXT[setting.extra]}</span>
-      </div>
-    </>
+    <div className="flex flex-wrap items-center gap-2">
+      <ToggleGroup label="Ballot check" value={setting.F} onChange={setF}
+        options={FUSION_F} labels={FUSION_F_LABELS} />
+      <span className="text-xs text-foreground max-w-[260px] leading-tight">
+        {setting.F === '0'
+          ? 'Coalitions come from shared factor space alone.'
+          : "A party moves to the coalition whose nominee most of its voters would vote for, when that isn't its own."}
+      </span>
+    </div>
   );
 }

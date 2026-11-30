@@ -113,15 +113,15 @@ than special-case views; only bootstrap ranges are missing. Dev serves the store
 renormalized, slates resize to the new shares, turnout stays per person. A new typology means
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
 
-**Plurality + fusion** (Senate method, Presidency count): a party joins an ally's ballot line when three
-gates hold (`analysis/fusion/coalitions.py`). Viability: a party under V% of first preferences fields no
-nominee, so it endorses an ally or stays off the ballot (the two largest always can). Senior partner: a shared
-line's nominee has at least S × the line's largest member. Followability: at least F% of the joining party's
-own voters would vote for the nominee against every party off the line that fields one. Formation iterates
-until no party switches; factor-space overlap (`alsoIn`) and bloc vote agreement are optional extra filters.
-Every setting at every turnout stop is precomputed by `analysis/fusion/fusion_plurality.py` into
-`viz/public/data/fusion/fusionL<stop>.json`; `viz/src/lib/fusion.ts` looks settings up. Party-line, full
-field only. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up `docs/analysis/fusion_plurality.md`.
+**Plurality + fusion** (Senate method, Presidency count): coalitions come from `analysis/fusion/coalitions.py`.
+Natural partners (each other's closest by factor-space overlap, `alsoIn`) start on one line; lines then merge by
+overlap until each holds V% of first preferences (the coalition bar). With the ballot check on, an endorsing party
+fewer than half of whose voters would vote for its line's nominee moves to the line more of them would (this is what
+moves Libertarian off the Nationalist line to Solidarity's). A most-electable nominee needs half the first
+preferences of its line's largest party. Every setting at every turnout stop is precomputed by
+`analysis/fusion/fusion_plurality.py` into `viz/public/data/fusion/fusionL<stop>.json`; `viz/src/lib/fusion.ts`
+looks settings up. Party-line, full field only. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up
+`docs/analysis/fusion_plurality.md`.
 
 **Trace a number to its JSON, then to the script that writes that JSON, before explaining it.**
 Reading a script in `pipeline/` is not evidence the app uses it. Use

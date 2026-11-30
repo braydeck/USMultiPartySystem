@@ -5,8 +5,10 @@ import { PARTY_NAMES, partyOrder } from '../constants/parties';
 
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Which parties share a
- * ballot line comes from three gates (analysis/fusion/coalitions.py): viability, senior partner and
- * followability. Every setting is precomputed by analysis/fusion/fusion_plurality.py into
+ * ballot line comes from analysis/fusion/coalitions.py: natural partners (each other's closest in
+ * factor space) start together, lines merge by factor-space closeness until each holds the bar's
+ * share of first preferences, and an optional ballot check moves a party to the line its voters
+ * would actually vote for. Every setting is precomputed by analysis/fusion/fusion_plurality.py into
  * viz/public/data/fusion/fusionL<stop>.json; the page only looks a setting up.
  * Write-up: docs/analysis/fusion_plurality.md.
  */
@@ -17,24 +19,14 @@ export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
   electability: 'Most electable', size: 'Largest party',
 };
 
-/** Viability: a party needs at least this % of first preferences in the race to field a nominee; below
- *  it the party endorses an ally or stays off the ballot. The two largest parties always can. */
-export const FUSION_V = ['0', '5', '10', '15', '20'] as const;
+/** Coalition bar: lines keep merging until each holds at least this % of first preferences. */
+export const FUSION_V = ['5', '10', '15', '20', '25', '30', '40'] as const;
 export type FusionV = typeof FUSION_V[number];
-/** Senior partner: the nominee needs at least this share of the line's largest member's first preferences. */
-export const FUSION_S = ['0.25', '0.5', '0.75', '1'] as const;
-export type FusionS = typeof FUSION_S[number];
-export const FUSION_S_LABELS: Record<FusionS, string> = { '0.25': '¼', '0.5': '½', '0.75': '¾', '1': 'all' };
-/** Followability: at least this % of an endorsing party's voters vote for the nominee. */
-export const FUSION_F = ['50', '60', '70', '80'] as const;
-export type FusionF = typeof FUSION_F[number];
 
-/** Optional extra closeness filter on every endorsement. */
-export const FUSION_EXTRA = ['none', 'overlap', 'record'] as const;
-export type FusionExtra = typeof FUSION_EXTRA[number];
-export const FUSION_EXTRA_LABELS: Record<FusionExtra, string> = {
-  none: 'Off', overlap: 'Factor overlap', record: 'Bill votes',
-};
+/** Ballot check: '50' moves a party whose voters mostly would not vote for its line's nominee; '0' is off. */
+export const FUSION_F = ['50', '0'] as const;
+export type FusionF = typeof FUSION_F[number];
+export const FUSION_F_LABELS: Record<FusionF, string> = { '50': 'On', '0': 'Off' };
 
 /** One setting, resolved: Senate seats per state and the national presidential race. */
 export interface FusionCell {
@@ -66,7 +58,6 @@ export interface FusionData {
   states: string[];
   abbr: string[];
   axes: [string, (string | number)[]][];
-  extraTau: Record<'overlap' | 'record', number>;
   senateMajority: number;
   bootstrapDraws: number;
   nat: NatRow[];
@@ -77,9 +68,7 @@ export interface FusionData {
 export interface FusionSetting {
   rule: FusionRule;
   V: FusionV;
-  S: FusionS;
   F: FusionF;
-  extra: FusionExtra;
 }
 
 function cellIndex(data: FusionData, s: FusionSetting): number {
@@ -126,22 +115,18 @@ export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
 
 /** The outcome at one setting, stable across renders while the setting and payload stay the same. */
 export function useFusionCell(data: FusionData | null, s: FusionSetting): FusionCell | undefined {
-  const { rule, V, S, F, extra } = s;
-  return useMemo(() => (data ? fusionCell(data, { rule, V, S, F, extra }) : undefined),
-    [data, rule, V, S, F, extra]);
+  const { rule, V, F } = s;
+  return useMemo(() => (data ? fusionCell(data, { rule, V, F }) : undefined), [data, rule, V, F]);
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: most electable nominee, viability 10%, senior partner half, followability 60%, no
- *  closeness test. */
+ *  Defaults: most electable nominee, 20% coalition bar, ballot check on. */
 export function useFusionSetting() {
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'electability', { allowed: [...FUSION_RULES] });
-  const [V, setV] = useUrlState<FusionV>('fv', '10', { allowed: [...FUSION_V] });
-  const [S, setS] = useUrlState<FusionS>('fsp', '0.5', { allowed: [...FUSION_S] });
-  const [F, setF] = useUrlState<FusionF>('ff', '60', { allowed: [...FUSION_F] });
-  const [extra, setExtra] = useUrlState<FusionExtra>('fx', 'none', { allowed: [...FUSION_EXTRA] });
-  const setting: FusionSetting = { rule, V, S, F, extra };
-  return { setting, setRule, setV, setS, setF, setExtra };
+  const [V, setV] = useUrlState<FusionV>('fv', '20', { allowed: [...FUSION_V] });
+  const [F, setF] = useUrlState<FusionF>('ff', '50', { allowed: [...FUSION_F] });
+  const setting: FusionSetting = { rule, V, F };
+  return { setting, setRule, setV, setF };
 }
 
 export function useFusionData(stop: string): FusionData | null {
@@ -169,15 +154,16 @@ export function parseTickets(s: string): Ticket[] {
   }).sort((a, b) => b.total - a.total);
 }
 
-/** The three gates in one sentence, for the views' intro cards. */
+/** How the lines formed, in two or three sentences, for the views' intro cards. */
 export function gatesText(s: FusionSetting): string {
-  const small = s.V === '0' ? '' : `A party with less than ${s.V}% of first preferences runs no nominee of its own `
-    + `(the two largest parties always can); it endorses an ally or stays off the ballot. `;
-  const senior = s.S === '1'
-    ? 'the nominee comes from the largest party on the line'
-    : `the nominee's party has at least ${FUSION_S_LABELS[s.S]} the first preferences of the largest party on the line`;
-  return `${small}A party can put an ally's nominee on its ballot line when at least ${s.F}% of its voters would `
-    + `vote for that nominee, going by their ballot rankings, and ${senior}.`;
+  const nominee = s.rule === 'electability'
+    ? 'its member who does best head-to-head among all voters (from a party at least half the size of the line\'s largest)'
+    : 'its largest member';
+  return `Parties whose voters share the most factor space ally first, and coalitions keep merging until each `
+    + `ballot line holds at least ${s.V}% of first preferences. `
+    + (s.F === '0' ? '' : 'A party moves to another coalition when fewer than half its voters would vote for its '
+      + 'own coalition\'s nominee and more would vote for the other\'s. ')
+    + `Each line nominates ${nominee}.`;
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

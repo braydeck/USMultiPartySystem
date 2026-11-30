@@ -1,10 +1,9 @@
 {
-  "commit": "cdd14723",
+  "commit": "f21ea991",
   "inputs": {
-    "analysis/coalitions/vote_agreement.py": "e4c17490e69e78a8",
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
-    "analysis/fusion/coalitions.py": "d098f7fd02ed7664",
-    "analysis/fusion/fusion_plurality.py": "74538ff521385a89",
+    "analysis/fusion/coalitions.py": "9bff545020b64f82",
+    "analysis/fusion/fusion_plurality.py": "3a2c5609d2c69d5b",
     "data/outputs/canonical/ballots_checkpoint.parquet": "7172e7307079657d",
     "data/outputs/canonical/district_apportionment.csv": "2b68b63fa58c47d9",
     "data/outputs/canonical_reserve/ballots_checkpoint.parquet": "86a63101b3902c8b",
@@ -66,12 +65,10 @@
     "viz/public/data/houseReserve.json": "cc00f502e63fcb59",
     "viz/scripts/prepare_data.py": "1dc54c0731197bf0",
     "viz/src/constants/parties.ts": "bc09d16477273b8c",
-    "viz/src/data/clusterProfiles.json": "05e3590438ff2215",
     "viz/src/data/districtStvResults.json": "3dc5f9c321e2db8b",
     "viz/src/data/districtStvResultsTriple.json": "ee72be566c7cdc63",
     "viz/src/data/houseDepthNational.json": "d95b3713137b1af3",
     "viz/src/data/houseStateMap.json": "ffa0fda48fa3a411",
-    "viz/src/data/houseVoteModelTurnoutL5.json": "57ce6c55192014f8",
     "viz/src/data/partyFactorEllipses.json": "a6766dfd67dc7fcf",
     "viz/src/data/pureMultiSenateCondorcetTurnoutL5.json": "96caf4b5f1524101",
     "viz/src/data/pureMultiSenateIRVTurnoutL5.json": "c577bb4c3ea5f449",
@@ -79,5 +76,5 @@
     "viz/src/lib/senateDelegations.ts": "13adb113c7778705"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-11-30T22:03:48Z"
+  "verified_at": "2026-11-30T22:33:23Z"
 }

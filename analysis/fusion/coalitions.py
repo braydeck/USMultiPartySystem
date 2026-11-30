@@ -1,43 +1,35 @@
 """
 Fusion coalition formation for one plurality race: which parties share a ballot line, and whose
-nominee heads it. Pure functions over a `Race`, so the gates can be tested on small synthetic races
+nominee heads it. Pure functions over a `Race`, so the rule can be tested on small synthetic races
 (analysis/fusion/test_coalitions.py) as well as run on the survey ballots (fusion_plurality.py).
 
-Three gates. Shares are % of the race's votes.
-  Viability       a party with less than V% of first preferences runs no nominee of its own. It
-                  endorses an ally whose line passes the other gates, or it stays off the ballot and
-                  its voters choose among the candidates who are on it. The two largest parties in a
-                  race can always field a nominee, so every race has a contest.
-  Senior partner  a line with endorsers takes its nominee from a party with at least S x the first
-                  preferences of the largest party on the line.
-  Followability   each endorsing party has at least F% of its own voters (first choice = that party)
-                  voting for the nominee on a ballot of that nominee against every party off the
-                  line that can field a nominee: the share of the endorser's vote that carries over.
-A line with endorsers must leave at least one rival off it: with no rival, every endorser's
-carry-over is trivially 100%.
+Two steps, then a nominee per line.
 
-Two choices in the followability ballot, each tried the other way first:
-  - The nominee is judged against the parties off the line, not the other lines as they stand.
-    Against the standing lines, a race down to two lines makes every further merge look followed
-    (no rival left), and four states snowballed into one line holding every party.
-  - Carry-over is the share voting for the nominee, not the share ranking it above the strongest
-    rival only. Against one rival, Progressive endorsed Conservative whenever Nationalist was the
-    strongest rival, and most races cycled without settling.
+  1. Coalitions by closeness. Parties that are each other's closest in factor space start on one
+     line (natural partners); every other party starts on its own. Without this, two partners that
+     each clear the bar alone never merge, and in states where both are large they split one side's
+     vote while the other side consolidates. Then, while some line holds less than
+     V% of the race's first preferences, the two closest lines merge, among pairs where at least one
+     is under the bar; it stops at two lines. Closeness between two parties is factor-space overlap
+     averaged in both directions (the share of A's voters inside B's factor space, and of B's inside
+     A's); between two lines it is the mean over their party pairs. A small party is never shut out:
+     it merges into the line closest to it, so raising V means fewer, larger coalitions.
 
-Optional extra filter, off by default: each endorser must also clear a closeness bar to the nominee
-(`extra`, factor-space overlap or bloc agreement on the Legislation bills, at `tau`).
+  2. Followability check, from the ballots. When fewer than F% of an endorsing party's voters
+     would vote for its own line's nominee, the party moves to the line whose nominee most of them
+     would vote for, if that is a different line. A party left alone under the bar after its
+     partners move joins the line its voters prefer. Shares come from each voter's ranking over the
+     nominees actually on the ballot. One move per round, weakest follower first; rounds stop when
+     nothing moves, capped at MAX_ROUNDS (the caller reports races that do not settle). F = 0 turns
+     the check off, leaving closeness alone to decide.
 
-Formation iterates to a stable state. Each round, in the rule's strength order, every party that is
-not heading a line with endorsers picks, among the lines it could join (or the line it is already
-in) whose gates would pass, the one whose nominee most of its voters would vote for; heading the
-line itself counts as best; ties go to the larger line, then to staying put. With no such line it
-runs alone, or stays off the ballot if it is below viability. Each changed line then re-picks its
-nominee among its eligible members (most first preferences under the size rule, highest in the
-race's ranked-pairs order under the electability rule), and a line with no eligible nominee breaks
-up. Rounds stop when a whole round changes nothing, capped at MAX_ROUNDS; unsettled races are
-reported by the caller. `form` returns only the lines on the ballot; a party on none of them is off
-the ballot. Every returned line satisfies all three gates by construction (`violations` checks it
-independently).
+  Nominee: the line's member with the most first preferences (size rule), or the member highest in
+  the race's ranked-pairs order over all voters among members with at least half the first
+  preferences of the line's largest party (electability rule). Without that condition a 2% party
+  ranked high head-to-head led lines carrying parties ten times its size, and races cycled.
+
+Every party with voters in the race ends on exactly one line. `violations` checks the result
+independently of `form`'s bookkeeping.
 """
 from __future__ import annotations
 
@@ -46,34 +38,34 @@ from dataclasses import dataclass, field
 import numpy as np
 
 MAX_ROUNDS = 50
+SENIOR = 0.5  # a most-electable nominee's party has at least this share of the line's largest party's votes
 
 
 @dataclass(frozen=True)
-class Gates:
-    rule: str                        # "size" | "electability"
-    V: float                         # viability, % of first preferences
-    S: float                         # senior partner ratio
-    F: float                         # followability, % of the endorser's voters
-    extra: np.ndarray | None = None  # P x P closeness (%), endorser row, nominee column
-    tau: float = 0.0                 # bar for `extra`
+class Rules:
+    rule: str   # "size" | "electability"
+    V: float    # % of first preferences a line needs before it stops merging
+    F: float    # an endorser moves when fewer than F% of its voters follow its nominee; 0 = no check
 
 
 @dataclass
 class Race:
-    """One race's voters, reduced to what the gates read.
-    fp[p]     % of votes with p as first choice
-    order     parties strongest first under the rule (ranked-pairs order or first preferences)
-    split_fn  nominee bitmask -> P x P matrix, [first choice, vote] as % of each first-choice
-              party's voters (memoised here)"""
+    """One race, reduced to what formation reads.
+    fp[p]      % of votes with p as first choice
+    order      parties strongest first under the rule (ranked-pairs order or first preferences)
+    closeness  P x P symmetric factor-space overlap, %
+    split_fn   nominee bitmask -> P x P matrix, [first choice, vote] as % of each first-choice
+               party's voters (memoised here)"""
     fp: np.ndarray
     order: list[int]
+    closeness: np.ndarray
     split_fn: object
     _memo: dict = field(default_factory=dict)
 
     def __post_init__(self):
         self.P = len(self.fp)
         self.pos = {p: i for i, p in enumerate(self.order)}
-        self.top2 = frozenset(int(p) for p in np.argsort(-self.fp, kind="stable")[:2])
+        self.present = [p for p in range(self.P) if self.fp[p] > 0]
 
     def split(self, mask: int) -> np.ndarray:
         if mask not in self._memo:
@@ -88,145 +80,105 @@ def mask_of(parties) -> int:
     return m
 
 
-def can_nominate(race: Race, g: Gates, p: int) -> bool:
-    """Viability: p may field a nominee (its own line, or heading a shared one)."""
-    return race.fp[p] >= g.V - 1e-9 or p in race.top2
+def share(race: Race, L) -> float:
+    return float(sum(race.fp[p] for p in L))
 
 
-def rivals(race: Race, g: Gates, members) -> list[int]:
-    """Parties off the line that can field a nominee."""
-    return [q for q in range(race.P) if q not in members and can_nominate(race, g, q)]
+def line_closeness(race: Race, a, b) -> float:
+    return float(race.closeness[np.ix_(sorted(a), sorted(b))].mean())
 
 
-def ballot(race: Race, g: Gates, X: int, members) -> list[int]:
-    """X against every party off the line that can field a nominee, each running its own."""
-    return [X] + rivals(race, g, members)
-
-
-def follow_share(race: Race, g: Gates, m: int, X: int, members) -> float:
-    """% of m's voters who vote for X when X heads a line of `members`."""
-    return float(race.split(mask_of(ballot(race, g, X, members)))[m, X])
-
-
-def endorses(race: Race, g: Gates, m: int, X: int, members) -> bool:
-    if follow_share(race, g, m, X, members) < g.F - 1e-9:
-        return False
-    if g.extra is not None and g.extra[m, X] < g.tau - 1e-9:
-        return False
-    return True
-
-
-def eligible(race: Race, g: Gates, X: int, members: frozenset) -> bool:
-    """Can X head a line of `members`?"""
-    if not can_nominate(race, g, X):
-        return False
-    if len(members) == 1:
-        return True
-    if not rivals(race, g, members):
-        return False
-    if race.fp[X] < g.S * max(race.fp[m] for m in members) - 1e-9:
-        return False
-    return all(endorses(race, g, m, X, members) for m in members if m != X)
-
-
-def pick(race: Race, g: Gates, members: frozenset) -> int | None:
-    """The line's nominee under the rule, among members who pass every gate; None if nobody does."""
-    cands = [X for X in members if eligible(race, g, X, members)]
-    if not cands:
-        return None
-    if g.rule == "size":
-        return max(cands, key=lambda X: (race.fp[X], -race.pos[X]))
-    return min(cands, key=lambda X: race.pos[X])
-
-
-def _settle(race: Race, g: Gates, lines: list[frozenset]) -> tuple[list[frozenset], list[int | None]]:
-    """Nominee for every line; a line with no eligible nominee breaks into parties running alone.
-    A party alone below viability gets None: it is off the ballot."""
-    out_lines, out_noms = [], []
-    for L in lines:
-        X = pick(race, g, L)
-        if X is None:
-            for p in sorted(L, key=lambda q: race.pos[q]):
-                out_lines.append(frozenset([p]))
-                out_noms.append(p if can_nominate(race, g, p) else None)
-        else:
-            out_lines.append(L)
-            out_noms.append(X)
-    return out_lines, out_noms
-
-
-def form(race: Race, g: Gates, max_rounds: int = MAX_ROUNDS):
-    """Returns ({nominee: [nominee, endorsers...]}, settled, rounds). Parties on no line are off the ballot."""
-    lines, noms = _settle(race, g, [frozenset([p]) for p in race.order])
-    settled, rnd = False, 0
-    for rnd in range(1, max_rounds + 1):
-        before = set(zip(lines, noms))
-        for p in race.order:
-            cur = next(i for i, L in enumerate(lines) if p in L)
-            solo = len(lines[cur]) == 1
-            if noms[cur] == p and not solo:
-                continue  # a line's head keeps its line; only joining parties choose
-            best_key, best = None, None
-            for i, L in enumerate(lines):
-                if i == cur and solo:
-                    continue  # running alone (or staying off) is the fallback, not an option
-                members = L if i == cur else L | {p}
-                X = pick(race, g, members)
-                if X is None:
+def build(race: Race, V: float) -> list[frozenset]:
+    """Step 1: natural partners together, then merge the closest lines until every line holds V% or
+    two lines remain."""
+    pres = race.present
+    best = {a: max((b for b in pres if b != a), key=lambda b: (race.closeness[a, b], -race.pos[b])) for a in pres}
+    lines, done = [], set()
+    for a in pres:
+        if a in done:
+            continue
+        L = frozenset([a, best[a]]) if best.get(best[a]) == a else frozenset([a])
+        lines.append(L)
+        done |= L
+    while len(lines) > 2 and min(share(race, L) for L in lines) < V - 1e-9:
+        best = None
+        for i in range(len(lines)):
+            for j in range(i + 1, len(lines)):
+                if share(race, lines[i]) >= V - 1e-9 and share(race, lines[j]) >= V - 1e-9:
                     continue
-                pref = 101.0 if X == p else follow_share(race, g, p, X, members)
-                key = (pref, float(sum(race.fp[m] for m in members)), i == cur, -race.pos[X])
-                if best_key is None or key > best_key:
-                    best_key, best = key, i
-            if best == cur or (best is None and solo):
-                continue
-            moved = []
-            for j, L in enumerate(lines):
-                if j == cur:
-                    if not solo:
-                        moved.append(L - {p})
-                elif j == best:
-                    moved.append(L | {p})
-                else:
-                    moved.append(L)
-            if best is None:
-                moved.append(frozenset([p]))
-            lines, noms = _settle(race, g, moved)
-        if set(zip(lines, noms)) == before:
-            settled = True
-            break
-    out = {n: [n] + sorted((m for m in L if m != n), key=lambda q: race.pos[q])
-           for L, n in zip(lines, noms) if n is not None}
+                key = (line_closeness(race, lines[i], lines[j]), -share(race, lines[i] | lines[j]),
+                       -min(race.pos[p] for p in lines[i] | lines[j]))
+                if best is None or key > best[0]:
+                    best = (key, i, j)
+        _, i, j = best
+        lines = [L for k, L in enumerate(lines) if k not in (i, j)] + [lines[i] | lines[j]]
+    return lines
+
+
+def nominee(race: Race, r: Rules, L) -> int:
+    largest = max(L, key=lambda p: (race.fp[p], -race.pos[p]))
+    if r.rule == "size":
+        return largest
+    senior = [p for p in L if race.fp[p] >= SENIOR * race.fp[largest] - 1e-9]
+    return min(senior, key=lambda p: race.pos[p])
+
+
+def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS):
+    """Returns ({nominee: [nominee, endorsers...]}, settled, rounds)."""
+    lines = build(race, r.V)
+    settled, rnd = True, 0
+    if r.F > 0:
+        settled = False
+        for rnd in range(1, max_rounds + 1):
+            noms = [nominee(race, r, L) for L in lines]
+            M = race.split(mask_of(noms))
+            move = None  # (follow share, strength position, party, from line, to line)
+            for i, (L, n) in enumerate(zip(lines, noms)):
+                for p in L - {n}:
+                    if M[p, n] >= r.F - 1e-9:
+                        continue
+                    s, j = max((M[p, m], j) for j, m in enumerate(noms))
+                    if s > M[p, n] + 1e-9 and (move is None or (M[p, n], race.pos[p]) < move[:2]):
+                        move = (M[p, n], race.pos[p], p, i, j)
+            if move is None and len(lines) > 2:  # a party stranded alone under the bar
+                for i, L in enumerate(lines):
+                    p = next(iter(L))
+                    if len(L) == 1 and race.fp[p] < r.V - 1e-9:
+                        Mo = race.split(mask_of(noms) & ~(1 << p))  # p's voters with p standing down
+                        _, j = max((Mo[p, m], j) for j, m in enumerate(noms) if j != i)
+                        move = (0.0, race.pos[p], p, i, j)
+                        break
+            if move is None:
+                settled = True
+                break
+            _, _, p, i, j = move
+            new = [L - {p} if k == i else L for k, L in enumerate(lines)]
+            new[j] = new[j] | {p}
+            lines = [L for L in new if L]
+    noms = [nominee(race, r, L) for L in lines]
+    out = {n: [n] + sorted((m for m in L if m != n), key=lambda q: race.pos[q]) for L, n in zip(lines, noms)}
     return out, settled, rnd
 
 
-def violations(race: Race, g: Gates, lines: dict[int, list[int]]) -> list[str]:
-    """Every gate a set of lines breaks; empty when all hold. Independent of `form`'s bookkeeping."""
+def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:
+    """What a set of lines gets wrong; empty when it holds. Independent of `form`'s bookkeeping."""
     bad = []
-    seen: list[int] = []
-    for X, members in lines.items():
-        seen += members
-        if members[0] != X:
+    seen = [p for ms in lines.values() for p in ms]
+    if sorted(seen) != sorted(race.present):
+        bad.append("lines do not partition the parties with voters in the race")
+    for X, ms in lines.items():
+        if ms[0] != X:
             bad.append(f"line {X}: nominee not listed first")
-        if not can_nominate(race, g, X):
-            bad.append(f"viability: {X} has {race.fp[X]:.2f} < {g.V} but fields a nominee")
-        if len(members) == 1:
-            continue
-        ms = frozenset(members)
-        if not rivals(race, g, ms):
-            bad.append(f"line {X} leaves no rival off it")
-        top = max(race.fp[m] for m in members)
-        if race.fp[X] < g.S * top - 1e-9:
-            bad.append(f"senior partner: {X} has {race.fp[X]:.2f} < {g.S} x {top:.2f}")
-        for m in members[1:]:
-            f = follow_share(race, g, m, X, ms)
-            if f < g.F - 1e-9:
-                bad.append(f"followability: {f:.1f}% of {m}'s voters vote {X} < {g.F:.1f}")
-            if g.extra is not None and g.extra[m, X] < g.tau - 1e-9:
-                bad.append(f"extra filter: {m}->{X} {g.extra[m, X]:.1f} < {g.tau:.1f}")
-    if len(seen) != len(set(seen)):
-        bad.append("a party is on two lines")
-    for q in sorted(set(range(race.P)) - set(seen)):
-        if can_nominate(race, g, q):
-            bad.append(f"{q} can field a nominee but is on no line")
+        if nominee(race, r, ms) != X:
+            bad.append(f"line {X}: nominee is not the line's {r.rule} pick")
+    if r.F > 0:
+        M = race.split(mask_of(lines))
+        for X, ms in lines.items():
+            if ms == [X] and len(lines) > 2 and race.fp[X] < r.V - 1e-9:
+                bad.append(f"{X} runs alone under the bar")
+            for m in ms[1:]:
+                best = max(M[m, n] for n in lines)
+                if M[m, X] < r.F - 1e-9 and best > M[m, X] + 1e-9:
+                    bad.append(f"followability: {M[m, X]:.1f}% of {m}'s voters vote {X} < {r.F}, "
+                               f"and {best:.1f}% follow another line")
     return bad

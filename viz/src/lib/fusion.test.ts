@@ -6,8 +6,7 @@ import l5 from '../../public/data/fusion/fusionL5.json';
 const app = l5 as unknown as FusionData;
 
 const str = (s: Record<string, unknown>): FusionSetting => ({
-  rule: s.rule as FusionSetting['rule'], V: String(s.V) as FusionSetting['V'], S: String(s.S) as FusionSetting['S'],
-  F: String(s.F) as FusionSetting['F'], extra: s.extra as FusionSetting['extra'],
+  rule: s.rule as FusionSetting['rule'], V: String(s.V) as FusionSetting['V'], F: String(s.F) as FusionSetting['F'],
 });
 
 describe('fusion payload lookup', () => {
@@ -15,7 +14,7 @@ describe('fusion payload lookup', () => {
     const scen = analysis.scenarios as unknown as Array<Record<string, unknown> & {
       senate: { seats: Record<string, number>; majorities: string[] }; president: { ecWinner: string | null };
     }>;
-    expect(scen.length).toBeGreaterThan(100);
+    expect(scen.length).toBe(28);
     for (const s of scen) {
       const c = fusionCell(app, str(s));
       const seats = Object.fromEntries(Object.entries(s.senate.seats).filter(([, n]) => n > 0));

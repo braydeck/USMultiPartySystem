@@ -587,18 +587,18 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). A party under V% of first preferences fields no nominee and endorses an ally or stays off the ballot (viability; the two largest parties always can). A shared line's nominee has at least S × the first preferences of the line's largest party (senior partner), and a party endorses only when at least F% of its own voters would vote for the nominee (followability). Defaults: electability, V 10%, S 0.5, F 60%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Natural partners (each other's closest in factor space) start on one line, and lines merge by factor-space overlap until each holds V% of first preferences; with the ballot check on, a party fewer than half of whose voters would vote for its line's nominee moves to the line more of them would. Defaults: electability, V 20%, ballot check on. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
-| National lines at the defaults (nominee ← endorsers) | STY; CUP; CON ← NAT; LBR ← PRG, DSA |
-| Electoral College at the defaults | CON 764, LBR 211 |
-| Senate seats at the defaults | CON 72, LBR 18, CUP 7, STY 4, NAT 1 |
+| National lines at the defaults (nominee ← endorsers) | LBR ← PRG, DSA; STY ← CUP, LP, OAO; CON ← NAT |
+| Electoral College at the defaults | CON 759, LBR 211, STY 5 |
+| Senate seats at the defaults | CON 74, LBR 14, STY 12, CUP 2 |
 | Lines clearing 52 at the defaults | CON |
-| Gate combinations (V × S × F, most electable, 80) by party holding a Senate majority alone | CON 80%, NAT 1.2%, none 18.8% |
-| Same, by Electoral College winner | CON 82.5%, LBR 7.5%, NAT 3.8%, STY 2.5%, none 3.8% |
-| Full grid (480 settings) by Electoral College winner | CON 83.8%, LBR 7.9%, NAT 3.8%, STY 0.8%, none 3.8% |
-| Races that did not settle | 0 of 24,960 |
+| Settings (bar × ballot check, most electable, 14) by party holding a Senate majority alone | CON 71.4%, none 28.6% |
+| Same, by Electoral College winner | CON 71.4%, STY 28.6% |
+| Full grid (28 settings) by Electoral College winner | CON 35.7%, STY 35.7%, NAT 14.3%, LBR 14.3% |
+| Races that did not settle | 0 of 1,456 |
 | Senate seats, IRV on the same resamples | CON 41, STY 37, CUP 12, LBR 8, PRG 2, NAT 2 |
 | Senate seats, ranked pairs on the same resamples | CON 42, STY 34, CUP 22, LBR 4 |
 | Presidency, IRV / ranked pairs | STY / STY |
