@@ -134,6 +134,37 @@ def main() -> None:
     w(S.table(["Party"] + [f"{s}%" for s in d["stops"]], rows))
     w("")
 
+    # ── Effective number of parties ──────────────────────────────────────────
+    r2 = lambda x: f"{x:.2f}"  # noqa: E731
+    en = S.enpp_report(depth, mag, stop)
+    enn, spm = en["national"], en["spm"]
+    w("### Effective number of parties")
+    w("")
+    w(f"Laakso–Taagepera on seats, STV {mag} {depth} at {stop}%, from the per-district winners in "
+      f"`viz/public/data/housePartyList.json` (the map the House tab shows at a depth; "
+      f"`districtStvResults*.json` holds the full-ranking tree). Seat Product Model: Taagepera 2007, "
+      f"M̄ = {enn['seats']} seats / {enn['districts']} districts. Write-up: `docs/analysis/house_enpp.md`.")
+    w("")
+    w(S.table(["Measure", "Value"], [
+        ["National ENPP", r2(en["nationalEnpp"])],
+        ["National effective parties on first-choice votes", r2(en["nationalEnep"])],
+        ["Mean / median district ENPP", f"{r2(enn['meanDistrictEnpp'])} / {r2(enn['medianDistrictEnpp'])}"],
+        ["Mean / median distinct parties per district",
+         f"{r2(enn['meanDistinctParties'])} / {enn['medianDistinctParties']:g}"],
+        ["Mean magnitude M̄", r2(enn["meanMagnitude"])],
+        ["SPM ENPP (M̄·S)^(1/6)", r2(spm["enpp"])],
+        ["SPM largest seat share (M̄·S)^(−1/8) / observed", f"{f1(spm['largestSeatShare'] * 100)}% / "
+         f"{f1(en['largestSeatShare'] * 100)}%"],
+        ["National ÷ mean-district ENPP", r2(en["geographicInflation"])],
+    ], "lr"))
+    w("")
+    w(S.table(["Tier", "Districts", "Seats", "Mean M", "Mean district ENPP", "Median district ENPP",
+               "Mean distinct parties", "Pooled tier ENPP"],
+              [[k.capitalize(), x["districts"], x["seats"], r2(x["meanMagnitude"]), r2(x["meanDistrictEnpp"]),
+                r2(x["medianDistrictEnpp"]), r2(x["meanDistinctParties"]), r2(x["pooledEnpp"])]
+               for k, x in ((k, en["tiers"][k]) for k in ["URBAN", "SUBURBAN", "RURAL"])]))
+    w("")
+
     # ── Presidency ───────────────────────────────────────────────────────────
     w("## Presidency")
     w("")

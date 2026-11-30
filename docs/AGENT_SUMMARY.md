@@ -1,6 +1,6 @@
 # Agent summary: the nine-party simulation
 
-Generated 2026-11-24 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
+Generated 2026-11-29 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
 
 | Setting | Value | Source |
 | --- | --- | --- |
@@ -120,6 +120,27 @@ STV seats by turnout stop (double, top7):
 | CON | 186 | 185 | 181 | 179 | 180 | 174 | 173 |
 | LP | 1 | 1 | 1 | 1 | 1 | 2 | 2 |
 | NAT | 186 | 183 | 183 | 181 | 174 | 170 | 167 |
+
+### Effective number of parties
+
+Laakso–Taagepera on seats, STV double top7 at 5%, from the per-district winners in `viz/public/data/housePartyList.json` (the map the House tab shows at a depth; `districtStvResults*.json` holds the full-ranking tree). Seat Product Model: Taagepera 2007, M̄ = 873 seats / 154 districts. Write-up: `docs/analysis/house_enpp.md`.
+
+| Measure | Value |
+| --- | ---: |
+| National ENPP | 5.91 |
+| National effective parties on first-choice votes | 6.67 |
+| Mean / median district ENPP | 4.52 / 4.50 |
+| Mean / median distinct parties per district | 4.82 / 5 |
+| Mean magnitude M̄ | 5.67 |
+| SPM ENPP (M̄·S)^(1/6) | 4.13 |
+| SPM largest seat share (M̄·S)^(−1/8) / observed | 34.5% / 21.2% |
+| National ÷ mean-district ENPP | 1.31 |
+
+| Tier | Districts | Seats | Mean M | Mean district ENPP | Median district ENPP | Mean distinct parties | Pooled tier ENPP |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Urban | 91 | 538 | 5.91 | 4.77 | 4.57 | 5.08 | 6.23 |
+| Suburban | 45 | 261 | 5.80 | 4.47 | 4.45 | 4.82 | 5.43 |
+| Rural | 18 | 74 | 4.11 | 3.37 | 3.57 | 3.56 | 4.57 |
 
 ## Presidency
 

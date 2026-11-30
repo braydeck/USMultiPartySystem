@@ -137,6 +137,61 @@ def house(depth: str, mag: str, stop: str) -> dict:
     return load(src("houseDepthNational.json"))[depth][mag][stop]["national"]
 
 
+def house_districts(depth: str, mag: str, stop: str) -> list[dict]:
+    """Per-district STV winners at a ranked depth, as the House tab's map shows them
+    (viz/public/data/housePartyList.json). districtStvResults*.json holds the full-ranking tree."""
+    by_state = load(pub("housePartyList.json"))[depth][mag][stop]["districts"]
+    return [d for ds in by_state.values() for d in ds]
+
+
+def effective_n(counts) -> float:
+    """Laakso-Taagepera effective number: 1 / sum of squared shares."""
+    vals = [v for v in (counts.values() if isinstance(counts, dict) else counts) if v > 0]
+    tot = sum(vals)
+    return 1 / sum((v / tot) ** 2 for v in vals) if tot else float("nan")
+
+
+def enpp_report(depth: str, mag: str, stop: str) -> dict:
+    """National vs district effective number of parties on seats for one House configuration, with
+    the Seat Product Model benchmarks (Taagepera 2007): N = (M̄·S)^(1/6), largest share (M̄·S)^(-1/8)."""
+    from collections import Counter
+    from statistics import mean, median
+
+    dists = house_districts(depth, mag, stop)
+    tally = lambda ds: Counter(p for d in ds for p in d["stvElected"])  # noqa: E731
+
+    def block(ds: list[dict]) -> dict:
+        per = [effective_n(Counter(d["stvElected"])) for d in ds]
+        distinct = [len(set(d["stvElected"])) for d in ds]
+        seats = sum(d["seatCount"] for d in ds)
+        return {
+            "districts": len(ds), "seats": seats, "meanMagnitude": seats / len(ds),
+            "meanDistrictEnpp": mean(per), "medianDistrictEnpp": median(per),
+            "meanDistinctParties": mean(distinct), "medianDistinctParties": median(distinct),
+            "pooledEnpp": effective_n(tally(ds)),
+        }
+
+    nat = block(dists)
+    seat_total = tally(dists)
+    if seat_total != Counter({k: v for k, v in house(depth, mag, stop)["stvSeats"].items() if v}):
+        raise ValueError(f"district winners at {depth}/{mag}/{stop} do not sum to houseDepthNational")
+    ms = nat["meanMagnitude"] * nat["seats"]
+    tiers = {t: block([d for d in dists if d["densityTier"] == t])
+             for t in sorted({d["densityTier"] for d in dists})}
+    votes = house(depth, mag, stop)["voteShare"]
+    return {
+        "config": {"depth": depth, "magnitude": mag, "turnoutStop": stop},
+        "nationalEnpp": nat["pooledEnpp"],
+        "nationalEnep": effective_n(votes),
+        "largestSeatShare": max(seat_total.values()) / nat["seats"],
+        "national": nat,
+        "tiers": tiers,
+        "spm": {"seatProduct": ms, "enpp": ms ** (1 / 6), "largestSeatShare": ms ** (-1 / 8)},
+        "geographicInflation": nat["pooledEnpp"] / nat["meanDistrictEnpp"],
+        "seats": dict(seat_total),
+    }
+
+
 def mmp(mag: str, stop: str) -> dict:
     return load(src("houseMmpNational.json"))[mag][stop]
 
