@@ -23,10 +23,10 @@ export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
 export const FUSION_V = ['5', '10', '15', '20', '25', '30', '40'] as const;
 export type FusionV = typeof FUSION_V[number];
 
-/** Ballot check: '50' moves a party whose voters mostly would not vote for its line's nominee; '0' is off. */
+/** Ballot check: '50' moves a party whose voters mostly would not vote for its line's nominee; '0' is
+ *  off. The page always uses '50'; the payload keeps both for the write-up's comparison. */
 export const FUSION_F = ['50', '0'] as const;
 export type FusionF = typeof FUSION_F[number];
-export const FUSION_F_LABELS: Record<FusionF, string> = { '50': 'On', '0': 'Off' };
 
 /** One setting, resolved: Senate seats per state and the national presidential race. */
 export interface FusionCell {
@@ -123,13 +123,12 @@ export function useFusionCell(data: FusionData | null, s: FusionSetting): Fusion
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: most electable nominee, 20% coalition bar, ballot check on. */
+ *  Defaults: most electable nominee, 20% coalition size. The ballot check is always on. */
 export function useFusionSetting() {
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'electability', { allowed: [...FUSION_RULES] });
   const [V, setV] = useUrlState<FusionV>('fv', '20', { allowed: [...FUSION_V] });
-  const [F, setF] = useUrlState<FusionF>('ff', '50', { allowed: [...FUSION_F] });
-  const setting: FusionSetting = { rule, V, F };
-  return { setting, setRule, setV, setF };
+  const setting: FusionSetting = { rule, V, F: '50' };
+  return { setting, setRule, setV };
 }
 
 export function useFusionData(stop: string): FusionData | null {

@@ -14,7 +14,7 @@ import { PIPELINE_LABELS, METHOD_LABELS } from '../constants/labels';
 import { SHOW_CROSSOVER, PIPELINE_OPTIONS } from '../constants/features';
 import { ToggleGroup } from '../components/shared/ToggleGroup';
 import { FusionSenateView } from '../components/fusion/FusionSenateView';
-import { FusionMainControls, FusionAdvancedControls } from '../components/fusion/FusionControls';
+import { FusionMainControls } from '../components/fusion/FusionControls';
 import { useFusionSetting } from '../lib/fusion';
 import { ParticipationSlider, GAP_STOPS } from '../components/shared/ParticipationSlider';
 import { DEFAULT_GAP_STOP } from '../lib/participationStops';
@@ -311,7 +311,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
 
       <MechanismStrip items={SENATE_RULES} />
 
-      <StickyControlBar label="Senate settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} /> : undefined}>
+      <StickyControlBar label="Senate settings">
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={pipeline} onChange={setPipeline}
             options={PIPELINE_OPTIONS} labels={PIPELINE_LABELS} />

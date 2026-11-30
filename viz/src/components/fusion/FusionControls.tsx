@@ -1,8 +1,6 @@
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { FIELD_LABEL } from '../../constants/typography';
-import {
-  FUSION_F, FUSION_F_LABELS, FUSION_RULES, FUSION_RULE_LABELS, FUSION_V, type useFusionSetting,
-} from '../../lib/fusion';
+import { FUSION_RULES, FUSION_RULE_LABELS, FUSION_V, type useFusionSetting } from '../../lib/fusion';
 
 type Ctl = ReturnType<typeof useFusionSetting>;
 
@@ -50,21 +48,5 @@ export function FusionMainControls({ ctl }: { ctl: Ctl }) {
         aria="Share of voters each coalition must have"
         text={`Each coalition must have the support of ${setting.V}% of voters.`} />
     </>
-  );
-}
-
-/** The ballot check, for the folding row. */
-export function FusionAdvancedControls({ ctl }: { ctl: Ctl }) {
-  const { setting, setF } = ctl;
-  return (
-    <div className="flex flex-wrap items-center gap-2">
-      <ToggleGroup label="Ballot check" value={setting.F} onChange={setF}
-        options={FUSION_F} labels={FUSION_F_LABELS} />
-      <span className="text-xs text-foreground max-w-[260px] leading-tight">
-        {setting.F === '0'
-          ? 'Coalitions come from shared factor space alone.'
-          : "A party moves to the coalition whose nominee most of its voters would vote for, when that isn't its own."}
-      </span>
-    </div>
   );
 }

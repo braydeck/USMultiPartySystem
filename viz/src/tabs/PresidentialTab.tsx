@@ -35,7 +35,7 @@ import { CollapsibleSection } from '../components/shared/CollapsibleSection';
 import { ECScenarioCards, ContingentVoteCard } from '../components/presidential/ECScenarioCards';
 import { ECCartogram } from '../components/presidential/ECCartogram';
 import { FusionPresidencyView } from '../components/fusion/FusionPresidencyView';
-import { FusionMainControls, FusionAdvancedControls } from '../components/fusion/FusionControls';
+import { FusionMainControls } from '../components/fusion/FusionControls';
 import { useFusionSetting } from '../lib/fusion';
 import { TopTwoScenarioCards } from '../components/presidential/TopTwoScenarioCards';
 import { TopTwoCartogram, type TopTwoAlloc, type TopTwoMethod } from '../components/presidential/TopTwoCartogram';
@@ -302,7 +302,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
 
       <MechanismStrip items={PRESIDENCY_RULES} />
 
-      <StickyControlBar label="Presidency settings" advanced={fusionOn ? <FusionAdvancedControls ctl={fusionCtl} /> : undefined}>
+      <StickyControlBar label="Presidency settings">
         {controlBarExtra}
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario" value={scenario} onChange={setScenario}
