@@ -154,16 +154,10 @@ export function parseTickets(s: string): Ticket[] {
   }).sort((a, b) => b.total - a.total);
 }
 
-/** How the lines formed, in two or three sentences, for the views' intro cards. */
+/** How the lines formed, in one sentence, for the views' intro cards. */
 export function gatesText(s: FusionSetting): string {
-  const nominee = s.rule === 'electability'
-    ? 'its member who does best head-to-head among all voters (from a party at least half the size of the line\'s largest)'
-    : 'its largest member';
-  return `Parties whose voters share the most factor space ally first, and coalitions keep merging until each `
-    + `ballot line holds at least ${s.V}% of first preferences. `
-    + (s.F === '0' ? '' : 'A party moves to another coalition when fewer than half its voters would vote for its '
-      + 'own coalition\'s nominee and more would vote for the other\'s. ')
-    + `Each line nominates ${nominee}.`;
+  return `Parties join the parties closest to them in factor space until every candidate has ${s.V}% of first `
+    + `choices behind it.`;
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */
