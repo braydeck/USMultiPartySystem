@@ -1,6 +1,9 @@
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { FIELD_LABEL } from '../../constants/typography';
-import { FUSION_RULES, FUSION_RULE_LABELS, FUSION_V, type useFusionSetting } from '../../lib/fusion';
+import {
+  FUSION_MODELS, FUSION_MODEL_LABELS, FUSION_PULL, FUSION_RULES, FUSION_RULE_LABELS, FUSION_SCOPES,
+  FUSION_SCOPE_LABELS, type useFusionSetting,
+} from '../../lib/fusion';
 
 type Ctl = ReturnType<typeof useFusionSetting>;
 
@@ -32,21 +35,37 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
   );
 }
 
-/** The nominee rule and coalition size, for the sticky bar's main row. */
-export function FusionMainControls({ ctl }: { ctl: Ctl }) {
-  const { setting, setRule, setV } = ctl;
+/** Coalition scope (Senate only), the nominee rule, how voters without a candidate vote, and
+ *  endorsement pull, for the sticky bar. */
+export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: boolean }) {
+  const { setting, setScope, setRule, setModel, setPull } = ctl;
   return (
     <>
+      {scope && (
+        <span title={setting.scope === 'national'
+          ? 'Parties strike one national deal, and the same coalitions run in every state.'
+          : 'Each state\'s parties form their own coalitions.'}>
+          <ToggleGroup label="Coalitions" value={setting.scope} onChange={setScope}
+            options={FUSION_SCOPES} labels={FUSION_SCOPE_LABELS} />
+        </span>
+      )}
       <span title={setting.rule === 'electability'
-        ? 'A line nominates its member who does best head-to-head among all voters in the race.'
+        ? 'A line nominates its member who does best head-to-head among all voters, from a party at least half the size of the line\'s largest.'
         : 'A line nominates its member with the most first preferences.'}>
         <ToggleGroup label="Nominee" value={setting.rule} onChange={setRule}
           options={FUSION_RULES} labels={FUSION_RULE_LABELS} />
       </span>
-      <StepSlider label="Coalition size" value={setting.V} options={FUSION_V} onChange={setV}
-        ends={[`${FUSION_V[0]}%`, `${FUSION_V[FUSION_V.length - 1]}%`]}
-        aria="Share of voters each coalition must have"
-        text={`Each coalition must have the support of ${setting.V}% of voters.`} />
+      <span title={setting.model === 'rank'
+        ? 'A voter whose own party has no candidate votes for the candidate they rank highest.'
+        : "A voter whose own party has no candidate splits their vote across the candidates by how well they fit each party."}>
+        <ToggleGroup label="No candidate of their own" value={setting.model} onChange={setModel}
+          options={FUSION_MODELS} labels={FUSION_MODEL_LABELS} />
+      </span>
+      <StepSlider label="Endorsement pull" value={setting.pull} options={FUSION_PULL} onChange={setPull}
+        ends={['0%', '50%']} aria="Share of a party's voters who follow its endorsement against their own ranking"
+        text={setting.pull === '0'
+          ? 'Voters follow their own rankings, not their party.'
+          : `${setting.pull}% of a party's voters who would not vote for its endorsed candidate do anyway.`} />
     </>
   );
 }

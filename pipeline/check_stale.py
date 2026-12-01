@@ -133,6 +133,7 @@ GROUPS = [
         "viz/public/data/housePartyList.json", "viz/src/data/houseDepthNational.json"]),
     ("fusion plurality", SURVEY + TURNOUT + [
         "analysis/fusion/fusion_plurality.py", "analysis/fusion/coalitions.py", "scripts/sim_data.py",
+        "data/processed/typology_cluster_assignments.csv",
         "data/outputs/pure_multi/presidential_ballots.csv",
         "data/outputs/pure_multi_turnout_l5_top7/senate/senate_stv_buckets.csv",
         "viz/src/data/partyFactorEllipses.json", "viz/public/data/generalDepth.json", "viz/src/data/uncertaintyTurnoutL5.json",

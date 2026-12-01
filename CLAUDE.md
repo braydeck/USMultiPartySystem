@@ -114,13 +114,15 @@ renormalized, slates resize to the new shares, turnout stays per person. A new t
 `--run --force`; `check_stale.py` reads the store's own `manifest.json`.
 
 **Plurality + fusion** (Senate method, Presidency count): coalitions come from `analysis/fusion/coalitions.py`.
-Natural partners (each other's closest by factor-space overlap, `alsoIn`) start on one line; lines then merge by
-overlap until each holds V% of first preferences (the coalition bar). With the ballot check on, an endorsing party
-fewer than half of whose voters would vote for its line's nominee moves to the line more of them would (this is what
-moves Libertarian off the Nationalist line to Solidarity's). A most-electable nominee needs half the first
-preferences of its line's largest party. Every setting at every turnout stop is precomputed by
-`analysis/fusion/fusion_plurality.py` into `viz/public/data/fusion/fusionL<stop>.json`; `viz/src/lib/fusion.ts`
-looks settings up. Party-line, full field only. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up
+Natural partners (each other's closest by factor-space overlap, per state, shrunk toward national) start on one
+line; the smallest line joins the closest line its voters would follow until a coalition has a majority of the
+vote; an endorsing party fewer than half of whose voters would vote for its nominee moves to the line more would.
+Coalitions form once, nationally, and run in every race by default (each state picks its Senate nominee within
+each national line); a toggle lets each state's Senate race form its own. Both form again in every resample.
+Settings: coalition scope, nominee rule, how a voter whose party has no nominee votes (next choice or split by
+membership probability), endorsement pull (an assumption). Every setting at every turnout stop is precomputed by
+`analysis/fusion/fusion_plurality.py` (~6 min) into `viz/public/data/fusion/fusionL<stop>.json`;
+`viz/src/lib/fusion.ts` looks settings up. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up
 `docs/analysis/fusion_plurality.md`.
 
 **Trace a number to its JSON, then to the script that writes that JSON, before explaining it.**

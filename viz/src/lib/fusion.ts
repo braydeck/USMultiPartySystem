@@ -4,14 +4,19 @@ import { useUrlState } from '../hooks/useUrlState';
 import { partyOrder } from '../constants/parties';
 
 /**
- * Plurality with fusion endorsements, for the Senate and Presidency views. Which parties share a
- * ballot line comes from analysis/fusion/coalitions.py: natural partners (each other's closest in
- * factor space) start together, lines merge by factor-space closeness until each holds the bar's
- * share of first preferences, and an optional ballot check moves a party to the line its voters
- * would actually vote for. Every setting is precomputed by analysis/fusion/fusion_plurality.py into
- * viz/public/data/fusion/fusionL<stop>.json; the page only looks a setting up.
+ * Plurality with fusion endorsements, for the Senate and Presidency views. Coalitions come from
+ * analysis/fusion/coalitions.py: natural partners (each other's closest in factor space) start
+ * together, the smallest line joins the line closest to it until a coalition has a majority, and a
+ * party whose voters would not vote for its line's nominee moves to the line they would. The Senate
+ * forms coalitions per state; the presidency forms them nationally. Every setting is precomputed by
+ * analysis/fusion/fusion_plurality.py into viz/public/data/fusion/fusionL<stop>.json.
  * Write-up: docs/analysis/fusion_plurality.md.
  */
+
+/** Senate coalitions: the national deal applied in every state, or each state's own. The presidency is always national. */
+export const FUSION_SCOPES = ['national', 'state'] as const;
+export type FusionScope = typeof FUSION_SCOPES[number];
+export const FUSION_SCOPE_LABELS: Record<FusionScope, string> = { national: 'National', state: 'State by state' };
 
 export const FUSION_RULES = ['electability', 'size'] as const;
 export type FusionRule = typeof FUSION_RULES[number];
@@ -19,14 +24,15 @@ export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
   electability: 'Most electable', size: 'Largest party',
 };
 
-/** Coalition size: coalitions keep merging until each is the favorite of at least this % of voters. */
-export const FUSION_V = ['5', '10', '15', '20', '25', '30', '40'] as const;
-export type FusionV = typeof FUSION_V[number];
+/** How a voter whose own party has no nominee votes: for the nominee they rank highest, or split
+ *  across the nominees by how well they fit each party. */
+export const FUSION_MODELS = ['rank', 'split'] as const;
+export type FusionModel = typeof FUSION_MODELS[number];
+export const FUSION_MODEL_LABELS: Record<FusionModel, string> = { rank: 'Next choice', split: 'Split by fit' };
 
-/** Ballot check: '50' moves a party whose voters mostly would not vote for its line's nominee; '0' is
- *  off. The page always uses '50'; the payload keeps both for the write-up's comparison. */
-export const FUSION_F = ['50', '0'] as const;
-export type FusionF = typeof FUSION_F[number];
+/** Endorsement pull: % of an endorsing party's voters who would not vote for its nominee but do anyway. */
+export const FUSION_PULL = ['0', '25', '50'] as const;
+export type FusionPull = typeof FUSION_PULL[number];
 
 /** One setting, resolved: Senate seats per state and the national presidential race. */
 export interface FusionCell {
@@ -36,9 +42,9 @@ export interface FusionCell {
   maj: string[];
   /** Per state, in `states` order: resample win shares, full-sample winner, ballot lines, votes by line. */
   st: [Record<string, number>, string, string, string][];
-  /** National ballot lines. */
+  /** National ballot lines, 'CON:NAT|STY:DSA,PRG'. */
   pl: string;
-  /** National votes by line, 'CON=18.9/NAT=22.0;LBR=…' (% of all votes). */
+  /** National votes by line, 'CON=18.9/NAT=22.0;STY=…' (% of all votes). */
   plv: string;
   /** National popular vote, % by nominee party. */
   pv: Record<string, number>;
@@ -46,9 +52,14 @@ export interface FusionCell {
   pw: string[];
   ec: Record<string, number>;
   ew: string | null;
+  /** Share of resamples (coalitions formed again in each) each nominee wins the Electoral College; 'none' = nobody. */
+  ewDist: Record<string, number>;
+  /** % of voters whose favorite party is on each nominee's national line. */
+  support: Record<string, number>;
 }
 
-type NatRow = [string, string, Record<string, number>, string[], Record<string, number>, string | null];
+type NatRow = [string, string, Record<string, number>, string[], Record<string, number>, string | null,
+  Record<string, number>, Record<string, number>];
 type StRow = [Record<string, number>, string, string, string, [string, string]];
 
 /** The lazy payload. Distinct outcomes are stored once; `cells` follows `axes` row-major and holds,
@@ -69,9 +80,10 @@ export interface FusionData {
 }
 
 export interface FusionSetting {
+  scope: FusionScope;
   rule: FusionRule;
-  V: FusionV;
-  F: FusionF;
+  model: FusionModel;
+  pull: FusionPull;
 }
 
 function cellIndex(data: FusionData, s: FusionSetting): number {
@@ -106,29 +118,31 @@ export function majorities(seats: Record<string, number>, majority: number): str
 /** The outcome at one setting. */
 export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
   const row = data.cells[cellIndex(data, s)];
-  const [pl, plv, pv, pw, ec, ew] = data.nat[row[0]];
+  const [pl, plv, pv, pw, ec, ew, ewDist, support] = data.nat[row[0]];
   const seats: Record<string, number> = {};
   const st = data.states.map((_, j) => {
     const [dist, point, lines, votes, pair] = data.st[j][row[j + 1]];
     for (const p of pair) seats[p] = (seats[p] ?? 0) + 1;
     return [dist, point, lines, votes] as [Record<string, number>, string, string, string];
   });
-  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew };
+  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support };
 }
 
 /** The outcome at one setting, stable across renders while the setting and payload stay the same. */
 export function useFusionCell(data: FusionData | null, s: FusionSetting): FusionCell | undefined {
-  const { rule, V, F } = s;
-  return useMemo(() => (data ? fusionCell(data, { rule, V, F }) : undefined), [data, rule, V, F]);
+  const { scope, rule, model, pull } = s;
+  return useMemo(() => (data ? fusionCell(data, { scope, rule, model, pull }) : undefined), [data, scope, rule, model, pull]);
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: most electable nominee, 20% coalition size. The ballot check is always on. */
+ *  Defaults: national coalitions, most electable nominee, next-choice vote, no endorsement pull. */
 export function useFusionSetting() {
+  const [scope, setScope] = useUrlState<FusionScope>('fscope', 'national', { allowed: [...FUSION_SCOPES] });
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'electability', { allowed: [...FUSION_RULES] });
-  const [V, setV] = useUrlState<FusionV>('fv', '20', { allowed: [...FUSION_V] });
-  const setting: FusionSetting = { rule, V, F: '50' };
-  return { setting, setRule, setV };
+  const [model, setModel] = useUrlState<FusionModel>('fmodel', 'rank', { allowed: [...FUSION_MODELS] });
+  const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
+  const setting: FusionSetting = { scope, rule, model, pull };
+  return { setting, setScope, setRule, setModel, setPull };
 }
 
 export function useFusionData(stop: string): FusionData | null {
@@ -156,10 +170,12 @@ export function parseTickets(s: string): Ticket[] {
   }).sort((a, b) => b.total - a.total);
 }
 
-/** How the lines formed, in one sentence, for the views' intro cards. */
-export function gatesText(s: FusionSetting): string {
-  return `Parties team up with the parties closest to them in factor space until each coalition has the support `
-    + `of at least ${s.V}% of voters.`;
+/** How the lines formed, for the views' intro cards. */
+export function gatesText(scope: FusionScope = 'national'): string {
+  return 'Parties ally with the parties closest to them in factor space, smallest first, until one coalition '
+    + (scope === 'national'
+      ? 'has a majority of the national vote. The same coalitions run in every state.'
+      : 'has a majority of the vote, separately in each state.');
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

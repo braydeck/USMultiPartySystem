@@ -28,7 +28,13 @@ export function TicketChip({ nominee, endorsers }: { nominee: string; endorsers:
  *  endorsed the nominee is counted on that party's line. `support` (% of voters whose favorite party
  *  is each party) adds each coalition's combined support beside its chips. Parties on no line are
  *  listed underneath. */
-export function TicketBars({ tickets, support }: { tickets: Ticket[]; support?: Record<string, number> }) {
+export function TicketBars({ tickets, support, supportOf }: {
+  tickets: Ticket[];
+  support?: Record<string, number>;
+  /** Support per ticket, when it cannot be summed from `support` (a party on different lines by state). */
+  supportOf?: (t: Ticket) => number;
+}) {
+  const sup = supportOf ?? (support ? (t: Ticket) => t.lines.reduce((a, l) => a + (support[l.party] ?? 0), 0) : undefined);
   const max = Math.max(...tickets.map(t => t.total), 1);
   const onBallot = new Set(tickets.flatMap(t => t.lines.map(l => l.party)));
   const off = partyOrder().filter(p => !onBallot.has(p));
@@ -40,15 +46,15 @@ export function TicketBars({ tickets, support }: { tickets: Ticket[]; support?: 
           <div className="flex items-center justify-between gap-2">
             <span className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
               <TicketChip nominee={t.nominee} endorsers={t.lines.slice(1).map(l => l.party)} />
-              {support && (
+              {sup && (
                 <span className="text-3xs text-muted-foreground tabular-nums whitespace-nowrap"
                   title="Share of voters whose favorite party is in this coalition">
-                  support {t.lines.reduce((a, l) => a + (support[l.party] ?? 0), 0).toFixed(1)}%
+                  support {sup(t).toFixed(1)}%
                 </span>
               )}
             </span>
             <span className="text-sm font-semibold tabular-nums text-foreground whitespace-nowrap">
-              {t.total.toFixed(1)}%{support && <span className="text-3xs font-normal text-muted-foreground"> of votes</span>}
+              {t.total.toFixed(1)}%{sup && <span className="text-3xs font-normal text-muted-foreground"> of votes</span>}
             </span>
           </div>
           <div className="flex h-5 rounded-sm overflow-hidden bg-muted" style={{ width: `${(t.total / max) * 100}%`, minWidth: '2rem' }}>

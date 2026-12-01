@@ -90,7 +90,7 @@ export function FusionSenateView({ stop, cond, irv }: {
     <>
       <Card className="p-4">
         <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
-          Each voter marks one candidate. {gatesText(ctl.setting)} Each state elects by plurality.
+          Each voter marks one candidate. {gatesText(ctl.setting.scope)} Each state elects by plurality.
         </p>
       </Card>
 

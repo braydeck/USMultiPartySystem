@@ -11,6 +11,13 @@ import { gatesText, useFusionCell, parseTickets, useFusionData, useFusionSetting
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
+/** Electoral College winners across resamples, coalitions formed again in each. */
+function ewText(dist: Record<string, number>, draws: number): string {
+  const parts = Object.entries(dist).sort((a, b) => b[1] - a[1])
+    .map(([p, v]) => `${p === 'none' ? 'no one' : name(p)} ${Math.round(v * 100)}%`);
+  return `Electoral College winner across ${draws} resamples, coalitions formed again in each: ${parts.join(', ')}.`;
+}
+
 /** The presidency under plurality with fusion: one national set of ballot lines, a plurality in
  *  every state, and the Electoral College under current law (statewide winner-take-all). */
 export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
@@ -68,7 +75,7 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
     <>
       <Card className="p-4">
         <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
-          Each voter marks one candidate. {gatesText(ctl.setting)} Each state gives all its electors to
+          Each voter marks one candidate. {gatesText()} Each state gives all its electors to
           its plurality winner.
         </p>
       </Card>
@@ -83,9 +90,11 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
                 ? `${name(ecWinner)} wins with ${tally.byParty.find(p => p.code === ecWinner)?.ev} of ${tally.total} electors`
                 : `No nominee reaches ${tally.majority} of ${tally.total} electors, so the House decides`}; ${name(popWinner[0])} leads the popular vote with ${popWinner[1].toFixed(1)}%.`}
           </p>
-          <p className={`${CARD_HINT} mt-1`}>{rankedText}</p>
+          <p className={`${CARD_HINT} mt-1`}>
+            {ewText(cell.ewDist, data.bootstrapDraws)} {rankedText}
+          </p>
         </div>
-        <TicketBars tickets={parseTickets(cell.plv)} support={data.support} />
+        <TicketBars tickets={parseTickets(cell.plv)} supportOf={t => cell.support[t.nominee] ?? 0} />
       </Card>
 
       <Card className="p-4">
