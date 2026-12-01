@@ -103,9 +103,10 @@ export function FusionSenateView({ stop, cond, irv }: {
       </Card>
 
       <Card className="p-4">
-        <h4 className={`${CARD_HEADING} mb-1`}>Who Carried the Winners</h4>
-        <p className={`${CARD_HINT} mb-3`}>
-          Seats each party won (outlined), and how many of them each allied party's ballot line helped carry.
+        <h4 className={`${CARD_HEADING} mb-1`}>Who Endorsed the Winners</h4>
+        <p className={`${CARD_HINT} mb-3 max-w-3xl`}>
+          The outlined cell in each row counts the seats that party won. Each other cell counts the seats
+          in which the column's party endorsed the row's winner.
         </p>
         <CarriedMatrix rows={carried} />
       </Card>
