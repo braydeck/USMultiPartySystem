@@ -24,6 +24,8 @@ Inputs
   data/processed/efa_factor_scores.csv FS_F1/F2/F4/F5   each voter's four factor scores; a line's shape is
                                                      its voters' weighted mean and covariance, closeness
                                                      the Bhattacharyya overlap of two shapes
+  data/raw/2024 CES Base/CCES24_Common_OUTPUT_vv_topost_final.dta   pid3, pid7, CC24_410 (2024 vote), presvote20post
+                                                     (2020 vote), joined by caseid: the coalitions against today's parties
   viz/src/data/partyFactorEllipses.json              alsoIn, for the earlier rule's comparison only
   viz/public/data/generalDepth.json, viz/src/data/uncertaintyTurnoutL5.json   payload baselines
 Outputs
@@ -313,6 +315,29 @@ def load_extras() -> tuple[np.ndarray, np.ndarray]:
     return prob, (X - mu) / sd
 
 
+DTA = ROOT / "data/raw/2024 CES Base/CCES24_Common_OUTPUT_vv_topost_final.dta"
+PARTISAN = {
+    "pid": ["Democrat", "Independent", "Republican", "Other"],
+    "vote24": ["Harris", "Trump", "Other"],
+    "vote20": ["Biden", "Trump", "Other"],
+}
+
+
+def load_partisan() -> dict[str, np.ndarray]:
+    """Self-identified party (pid3) and reported 2024 and 2020 presidential vote, row-aligned with
+    load_ballots by caseid. '' marks no answer (vote: no reported vote for president)."""
+    ids = pd.read_csv(ROOT / "data/processed/efa_factor_scores.csv", usecols=["caseid"])["caseid"]
+    d = pd.read_stata(DTA, columns=["caseid", "pid3", "CC24_410", "presvote20post"],
+                      convert_categoricals=True).set_index("caseid").loc[ids]
+    pid = d["pid3"].astype(str).map({"Democrat": "Democrat", "Republican": "Republican",
+                                     "Independent": "Independent"}).fillna("Other")
+    v24 = d["CC24_410"].astype(str).map({"Kamala Harris": "Harris", "Donald Trump": "Trump", "nan": "",
+                                         "Did not vote for President": ""}).fillna("Other")
+    v20 = d["presvote20post"].astype(str).map({"Joe Biden": "Biden", "Donald Trump": "Trump", "nan": "",
+                                               "Did not vote for President": ""}).fillna("Other")
+    return {"pid": pid.to_numpy(), "vote24": v24.to_numpy(), "vote20": v20.to_numpy()}
+
+
 def settings():
     """Every cell of GRID in payload order."""
     for combo in itertools.product(*GRID.values()):
@@ -363,7 +388,7 @@ def line_votes_from(race: C.Race, M: np.ndarray, lines: dict[int, list[int]]) ->
 
 # ── Main ─────────────────────────────────────────────────────────────────────
 
-def compute(stop: str, ballots, extras) -> dict:
+def compute(stop: str, ballots, extras, partisan: dict[str, np.ndarray]) -> dict:
     rank, post, turnout, state = ballots
     prob, Z = extras
     w = stop_weights(post, turnout, stop)
@@ -403,8 +428,8 @@ def compute(stop: str, ballots, extras) -> dict:
     Vn = C.Voters(rank, prob)
     nat_clos = lambda ww: C.party_shapes(Z, first_all, ww, P)  # noqa: E731
 
-    def state_shares(race: C.Race, r: C.Rules, lines) -> np.ndarray:
-        """Vote share per state (rows, `states` order) for each party's nominee (columns), as %."""
+    def voter_votes(race: C.Race, r: C.Rules, lines) -> np.ndarray:
+        """Each voter's weighted vote across the nominees (N x P), endorsement pull applied."""
         Sv = race.voters.shares(C.mask_of(lines), r.model) * race.w[:, None]
         if r.pull > 0:
             for X, ms in lines.items():
@@ -413,6 +438,22 @@ def compute(stop: str, ballots, extras) -> dict:
                     moved = Sv[rows].sum(axis=1) * r.pull
                     Sv[rows] *= 1 - r.pull
                     Sv[rows, X] += moved
+        return Sv
+
+    groups24 = {"Harris": partisan["vote24"] == "Harris", "Trump": partisan["vote24"] == "Trump"}
+
+    def group_votes(race: C.Race, r: C.Rules, lines) -> dict[str, dict[str, float]]:
+        """How 2024 Harris and Trump voters vote in this race: % of each group's votes per nominee."""
+        Sv = voter_votes(race, r, lines)
+        out = {}
+        for g, m in groups24.items():
+            t = Sv[m].sum(axis=0)
+            out[g] = {ORDER[n]: round(float(t[n] / t.sum() * 100), 1) for n in sorted(lines) if t[n] / t.sum() >= 0.0005}
+        return out
+
+    def state_shares(race: C.Race, r: C.Rules, lines) -> np.ndarray:
+        """Vote share per state (rows, `states` order) for each party's nominee (columns), as %."""
+        Sv = voter_votes(race, r, lines)
         T = np.zeros((len(states), P))
         np.add.at(T, s_code, Sv)
         return T / T.sum(axis=1, keepdims=True) * 100
@@ -428,7 +469,7 @@ def compute(stop: str, ballots, extras) -> dict:
             raise SystemExit(f"stop {stop} national {st}: formation broken\n  " + "\n  ".join(bad_n[:10]))
         M = C.matrix(nat_race, r, lines)
         pres_full.append((lines, ok, C.totals(nat_race, r, lines), line_votes_from(nat_race, M, lines),
-                          state_shares(nat_race, r, lines), steps_out(ev_steps)))
+                          state_shares(nat_race, r, lines), steps_out(ev_steps), group_votes(nat_race, r, lines)))
     nat_boot = rng.multinomial(len(w), np.full(len(w), 1 / len(w)), size=N_BOOT)
     pres_draws = [Counter() for _ in base_st]
     pres_lines = [[None] * N_BOOT for _ in base_st]
@@ -515,7 +556,7 @@ def compute(stop: str, ballots, extras) -> dict:
         row_idx = []
         kb = base_at(st)
         F_, D_ = (fullN, drawsN) if st["scope"] == "national" else (full, draws)
-        plines, pok, ptot, plv_d, psh, psteps = pres_full[kb]
+        plines, pok, ptot, plv_d, psh, psteps, ptv = pres_full[kb]
         noms = sorted(plines)
         pw = [ORDER[max(noms, key=lambda n: psh[i, n])] for i in range(len(states))]
         sw = {s: {"shares": {ORDER[n]: psh[i, n] for n in noms}, "winner": None, "condorcetWinner": None}
@@ -550,7 +591,7 @@ def compute(stop: str, ballots, extras) -> dict:
         ew_dist = {p: round(n / N_BOOT, 3) for p, n in sorted(pres_draws[kb].items(), key=lambda kv: -kv[1])}
         pv_r = {ORDER[n]: round(v, 2) for n, v in sorted(ptot.items(), key=lambda kv: -kv[1])}
         support = {ORDER[n]: round(float(sum(nat_race.fp[m] for m in ms)), 1) for n, ms in plines.items()}
-        nat = [lines_str(plines), line_votes_str(plv_d), pv_r, pw, ec["byParty"], ec["winner"], ew_dist, support, psteps]
+        nat = [lines_str(plines), line_votes_str(plv_d), pv_r, pw, ec["byParty"], ec["winner"], ew_dist, support, psteps, ptv]
         if not pok:
             unsettled.append("national")
         key = json.dumps(nat)
@@ -655,8 +696,36 @@ def compute(stop: str, ballots, extras) -> dict:
                  "shapes": {ORDER[p]: {"mean": [round(float(x), 4) for x in nat_shp[0][p]],
                                        "cov": [[round(float(x), 4) for x in row] for row in nat_shp[1][p]]}
                             for p in range(P) if nat_fp_w[p] > 0},
-                 "factors": ["F1", "F2", "F4", "F5"]},
+                 "factors": ["F1", "F2", "F4", "F5"],
+                 "twoParty": two_party(Z, first_all, w, partisan)},
     }
+
+
+def two_party(Z: np.ndarray, first: np.ndarray, w: np.ndarray, partisan: dict[str, np.ndarray]) -> dict:
+    """Today's parties beside the coalitions: each party's voters by self-identified party and by reported
+    2024 and 2020 presidential vote, as weighted % of all voters (so a coalition's makeup is the sum over
+    its parties; vote counts only those who reported one), and the factor-space
+    shapes of Democratic and Republican identifiers and of Harris and Trump voters, on the same scale
+    as the party shapes."""
+    makeup = {}
+    for p in range(P):
+        m = first == p
+        if not m.any():
+            continue
+        row = {}
+        for key, cats in PARTISAN.items():
+            lab = partisan[key]
+            row[key] = {c: round(float(w[m & (lab == c)].sum() / w.sum() * 100), 3) for c in cats}
+        makeup[ORDER[p]] = row
+    groups = {"Democrats": partisan["pid"] == "Democrat", "Republicans": partisan["pid"] == "Republican",
+              "Harris voters": partisan["vote24"] == "Harris", "Trump voters": partisan["vote24"] == "Trump"}
+    shapes = {}
+    for g, m in groups.items():
+        mu = np.average(Z[m], axis=0, weights=w[m])
+        d = Z[m] - mu
+        cov = (d * w[m][:, None]).T @ d / w[m].sum()
+        shapes[g] = {"mean": [round(float(x), 4) for x in mu], "cov": [[round(float(x), 4) for x in r] for r in cov]}
+    return {"makeup": makeup, "shapes": shapes}
 
 
 def legacy_defaults(rank, w, states, sidx, nat_fp, first_pref, senate_dist, thr, ev) -> dict:
@@ -704,7 +773,7 @@ def write_app(stop: str, payload: dict) -> Path:
         "axes": [[k, v] for k, v in GRID.items()],
         "senateMajority": SENATE_MAJORITY, "bootstrapDraws": N_BOOT,
         "support": a["support"], "supportSt": a["supportSt"],
-        "factors": a["factors"], "shapes": a["shapes"],
+        "factors": a["factors"], "shapes": a["shapes"], "twoParty": a["twoParty"],
         "nat": a["nat"],
         "st": [a["st"][s] for s in a["states"]],
         "cells": a["cells"],
@@ -718,8 +787,9 @@ def write_app(stop: str, payload: dict) -> Path:
 def main() -> None:
     ballots = load_ballots()
     extras = load_extras()
+    partisan = load_partisan()
     for stop in APP_STOPS:
-        payload = compute(stop, ballots, extras)
+        payload = compute(stop, ballots, extras, partisan)
         out = write_app(stop, payload)
         print(f"stop {stop}: wrote {S.rel(out)} ({out.stat().st_size / 1e6:.2f} MB)")
         if stop != STOP:

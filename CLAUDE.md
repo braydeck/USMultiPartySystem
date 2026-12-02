@@ -127,7 +127,9 @@ overlap floor (21/24.5/28, default 21: midpoints of the overlap ranges that give
 membership probability), endorsement pull (an assumption). Every setting at every turnout stop is precomputed by
 `analysis/fusion/fusion_plurality.py` (~11 min) into `viz/public/data/fusion/fusionL<stop>.json`;
 `viz/src/lib/fusion.ts` looks settings up, `viz/src/lib/coalitionShapes.ts` redoes the shape math for the
-formation chart. Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up `docs/analysis/fusion_plurality.md`.
+formation chart. The payload also carries each party's makeup by pid3 and 2024/2020 vote, Democratic and
+Republican shapes, and how Harris and Trump voters vote at each setting, for `TwoPartyCard.tsx` and the formation
+chart's today's-parties toggle (Brayden's thesis: fusion rebuilds the two parties). Tests: `python3 analysis/fusion/test_coalitions.py`. Write-up `docs/analysis/fusion_plurality.md`.
 
 **Trace a number to its JSON, then to the script that writes that JSON, before explaining it.**
 Reading a script in `pipeline/` is not evidence the app uses it. Use

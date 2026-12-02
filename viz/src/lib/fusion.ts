@@ -66,6 +66,8 @@ export interface FusionCell {
   support: Record<string, number>;
   /** How the national coalitions formed, in order. */
   steps: FusionStep[];
+  /** How 2024 Harris and Trump voters vote in this race: % of each group's votes per nominee. */
+  tv: Record<'Harris' | 'Trump', Record<string, number>>;
 }
 
 /** A merger of two coalitions (comma-joined parties) and their shapes' overlap, or a ballot-check
@@ -73,7 +75,7 @@ export interface FusionCell {
 export type FusionStep = ['m', string, string, number] | ['v', string, string, string];
 
 type NatRow = [string, string, Record<string, number>, string[], Record<string, number>, string | null,
-  Record<string, number>, Record<string, number>, FusionStep[]];
+  Record<string, number>, Record<string, number>, FusionStep[], FusionCell['tv']];
 type StRow = [Record<string, number>, string, string, string, [string, string]];
 
 /** The lazy payload. Distinct outcomes are stored once; `cells` follows `axes` row-major and holds,
@@ -92,6 +94,14 @@ export interface FusionData {
   factors: string[];
   /** Each party's national shape at this turnout stop: weighted mean and covariance of its voters. */
   shapes: Record<string, { mean: number[]; cov: number[][] }>;
+  /** Today's parties beside the coalitions. `makeup`: each party's voters by self-identified party (pid)
+   *  and by reported 2024 and 2020 presidential vote, as weighted % of all voters (sum over a coalition's
+   *  parties, then normalize). `shapes`: Democratic and Republican
+   *  identifiers and Harris and Trump voters, on the same scale as `shapes`. */
+  twoParty: {
+    makeup: Record<string, { pid: Record<string, number>; vote24: Record<string, number>; vote20: Record<string, number> }>;
+    shapes: Record<'Democrats' | 'Republicans' | 'Harris voters' | 'Trump voters', { mean: number[]; cov: number[][] }>;
+  };
   nat: NatRow[];
   st: StRow[][];
   cells: number[][];
@@ -137,14 +147,14 @@ export function majorities(seats: Record<string, number>, majority: number): str
 /** The outcome at one setting. */
 export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
   const row = data.cells[cellIndex(data, s)];
-  const [pl, plv, pv, pw, ec, ew, ewDist, support, steps] = data.nat[row[0]];
+  const [pl, plv, pv, pw, ec, ew, ewDist, support, steps, tv] = data.nat[row[0]];
   const seats: Record<string, number> = {};
   const st = data.states.map((_, j) => {
     const [dist, point, lines, votes, pair] = data.st[j][row[j + 1]];
     for (const p of pair) seats[p] = (seats[p] ?? 0) + 1;
     return [dist, point, lines, votes] as [Record<string, number>, string, string, string];
   });
-  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support, steps };
+  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support, steps, tv };
 }
 
 /** The outcome at one setting, stable across renders while the setting and payload stay the same. */

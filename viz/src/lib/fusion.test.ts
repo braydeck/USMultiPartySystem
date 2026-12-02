@@ -59,3 +59,19 @@ describe('coalition shapes', () => {
     }
   });
 });
+
+describe('two-party comparison', () => {
+  it('splits each 2024 voter group fully across the nominees at every setting', () => {
+    for (const row of app.nat) {
+      for (const g of ['Harris', 'Trump'] as const) {
+        const sum = Object.values(row[9][g]).reduce((a, b) => a + b, 0);
+        expect(Math.abs(sum - 100)).toBeLessThan(0.5);
+      }
+    }
+  });
+  it('stores party makeup as shares of all voters, so party ID sums to 100 over every party', () => {
+    const tot = Object.values(app.twoParty.makeup).reduce((a, r) => a + Object.values(r.pid).reduce((x, y) => x + y, 0), 0);
+    expect(Math.abs(tot - 100)).toBeLessThan(0.1);
+  });
+});
+
