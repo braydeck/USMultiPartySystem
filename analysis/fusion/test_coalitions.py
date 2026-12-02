@@ -1,15 +1,14 @@
 #!/usr/bin/env python3
 """
-Tests for fusion coalition formation (analysis/fusion/coalitions.py): natural partners start together,
-the smallest line joins its closest until a coalition has a majority, an endorser its voters won't
-follow moves, both nominee rules, the split vote and endorsement pull, `violations`, and settling on
+Tests for fusion coalition formation (analysis/fusion/coalitions.py): coalition shapes pool their
+parties' voters, the lines whose shapes overlap most merge until a coalition's parties hold a
+majority, the floor blocks mergers, an endorser its voters won't follow moves, both nominee rules (average ballot position, shape fit), the split vote and endorsement pull, `violations`, and settling on
 the survey ballots.
 
     python3 analysis/fusion/test_coalitions.py     (pytest also collects it, if installed)
 """
 from __future__ import annotations
 
-import itertools
 import sys
 from pathlib import Path
 
@@ -20,9 +19,10 @@ sys.path.insert(0, str(HERE))
 import coalitions as C  # noqa: E402
 
 
-def race_from(ballots, P, closeness, order=None, prob=None) -> C.Race:
-    """A synthetic race: (weight, full ranking) per voter type. Membership probabilities default to
-    0.7 / 0.2 / 0.1 over each type's top three."""
+def race_from(ballots, P, centers=None, spreads=None, prob=None) -> C.Race:
+    """A synthetic race: (weight, full ranking) per voter type, one type per party. Each party's shape
+    is a 2-D Gaussian at `centers[p]` with standard deviation `spreads[p]` (default 1). Membership
+    probabilities default to 0.7 / 0.2 / 0.1 over each type's top three."""
     w = np.array([b[0] for b in ballots], dtype=float)
     rank = np.zeros((len(ballots), P), dtype=int)
     for i, (_, r) in enumerate(ballots):
@@ -31,63 +31,87 @@ def race_from(ballots, P, closeness, order=None, prob=None) -> C.Race:
         prob = np.zeros((len(ballots), P))
         for i, (_, r) in enumerate(ballots):
             prob[i, r[:3]] = [0.7, 0.2, 0.1][:len(r[:3])]
-    return C.Race(C.Voters(rank, np.asarray(prob, float)), w, np.asarray(closeness, float), order)
+    centers = np.zeros((P, 2)) if centers is None else np.asarray(centers, float)
+    sd = np.ones(P) if spreads is None else np.asarray(spreads, float)
+    shapes = (centers, np.array([np.eye(2) * s ** 2 for s in sd]))
+    return C.Race(C.Voters(rank, np.asarray(prob, float)), w, shapes)
 
 
-def sym(P, pairs):
-    M = np.zeros((P, P))
-    for a, b, c in pairs:
-        M[a, b] = M[b, a] = c
-    return M
+RANK0 = C.Rules("acceptable", "rank", 0)
 
 
-RANK0 = C.Rules("size", "rank", 0)
+def test_coalition_shape_pools_its_voters():
+    rng = np.random.default_rng(42)
+    Z = rng.normal(size=(600, 2)) + np.repeat([[0, 0], [2, 1], [-1, 3]], 200, axis=0)
+    first = np.repeat([0, 1, 2], 200)
+    w = rng.uniform(0.5, 2, size=600)
+    mean, cov = C.party_shapes(Z, first, w, 3)
+    rank = np.tile(np.arange(3), (600, 1))
+    rank[first == 1] = [1, 0, 2]
+    rank[first == 2] = [1, 2, 0]
+    race = C.Race(C.Voters(rank, np.zeros((600, 3))), w, (mean, cov))
+    m = first != 2
+    direct_mean = w[m] @ Z[m] / w[m].sum()
+    d = Z[m] - direct_mean
+    direct_cov = (d * w[m][:, None]).T @ d / w[m].sum()
+    got_mean, got_cov = C.line_shape(race, frozenset([0, 1]))
+    assert np.allclose(got_mean, direct_mean) and np.allclose(got_cov, direct_cov)
 
 
-def test_natural_partners_start_together():
-    close = sym(4, [(0, 1, 30), (2, 3, 25), (1, 2, 10)])
-    race = race_from([(30, [0, 1, 2, 3]), (25, [1, 0, 2, 3]), (25, [2, 3, 1, 0]), (20, [3, 2, 1, 0])], 4, close)
-    assert sorted(map(sorted, C.natural_partners(race))) == [[0, 1], [2, 3]]
+def test_overlap_counts_spread():
+    I = np.eye(2)
+    assert abs(C.bhattacharyya(np.zeros(2), I, np.zeros(2), I) - 100) < 1e-9
+    near = C.bhattacharyya(np.zeros(2), I, np.array([1.0, 0]), I)
+    # Same centers, but one shape far tighter: the overlap drops, though the centers have not moved.
+    tight = C.bhattacharyya(np.zeros(2), I, np.array([1.0, 0]), I * 0.05)
+    assert tight < near < 100
 
 
-def test_smallest_joins_closest_until_majority():
-    # Six parties; natural partners 0-1 (30%) and 4-5 (45%). 2 (15%) and 3 (10%) are closer to 0-1.
-    close = sym(6, [(0, 1, 30), (4, 5, 30), (1, 2, 12), (2, 3, 8), (3, 4, 4)])
-    ballots = [(15, [0, 1, 2, 3, 4, 5]), (15, [1, 0, 2, 3, 4, 5]), (15, [2, 1, 3, 0, 4, 5]),
-               (10, [3, 2, 1, 0, 4, 5]), (25, [4, 5, 3, 2, 1, 0]), (20, [5, 4, 3, 2, 1, 0])]
-    race = race_from(ballots, 6, close)
-    lines, ok, _ = C.form(race, RANK0)
+def test_closest_shapes_merge_until_majority():
+    # Parties 0-1 and 3-4 sit close; 2 sits near 1; far party 5 overlaps nobody.
+    centers = [[0, 0], [0.5, 0], [1.4, 0], [4, 0], [4.5, 0], [-4, 0]]
+    ballots = [(20, [0, 1, 2, 5, 3, 4]), (15, [1, 0, 2, 5, 3, 4]), (18, [2, 1, 0, 3, 4, 5]),
+               (20, [3, 4, 2, 1, 0, 5]), (22, [4, 3, 2, 1, 0, 5]), (5, [5, 0, 1, 2, 3, 4])]
+    race = race_from(ballots, 6, centers)
+    steps = []
+    lines, ok, _ = C.form(race, RANK0, steps=steps)
     assert ok and not C.violations(race, RANK0, lines), lines
-    assert sorted(map(sorted, lines.values())) == [[0, 1, 2, 3], [4, 5]], lines
-    # Once a line holds a majority, nobody else merges.
-    big = [(60, [0, 1, 2, 3]), (10, [1, 0, 2, 3]), (20, [2, 3, 1, 0]), (10, [3, 2, 1, 0])]
-    race = race_from(big, 4, sym(4, [(0, 1, 30), (1, 2, 1)]))
-    lines, ok, _ = C.form(race, RANK0)
-    assert ok and lines == {0: [0, 1], 2: [2], 3: [3]}, lines
+    assert sorted(map(sorted, lines.values())) == [[0, 1, 2], [3, 4], [5]], lines
+    assert [e[0] for e in steps] == ["merge"] * 3 and steps[0][3] > steps[-1][3], steps
+    # The floor blocks the third merger: 2 stays out, and no line reaches a majority.
+    r = C.Rules("size", "rank", 0, floor=(steps[1][3] + steps[2][3]) / 2)
+    lines, ok, _ = C.form(race, r)
+    assert ok and not C.violations(race, r, lines)
+    assert sorted(map(sorted, lines.values())) == [[0, 1], [2], [3, 4], [5]], lines
 
 
 def test_unfollowed_endorser_moves():
-    # 0 and 1 are natural partners in factor space, but 1's voters rank 2 above 0.
-    close = sym(3, [(0, 1, 50), (1, 2, 10)])
-    race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (45, [2, 1, 0])], 3, close)
-    assert C.natural_partners(race)[0] == frozenset([0, 1])
-    lines, ok, _ = C.form(race, RANK0)
+    # 0 and 1 overlap most, but 1's voters rank 2 above 0, and 2 is the larger party.
+    race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (48, [2, 1, 0])], 3, [[0, 0], [0.3, 0], [3, 0]])
+    r = C.Rules("acceptable", "rank", 0)
+    lines, ok, _ = C.form(race, r)
     assert ok and lines == {0: [0], 2: [2, 1]}, lines
 
 
 def test_nominee_rules():
-    race = race_from([(40, [0, 1, 2]), (25, [1, 0, 2]), (35, [2, 1, 0])], 3, sym(3, [(0, 1, 30)]), order=[1, 0, 2])
-    line = frozenset([0, 1])
-    assert C.nominee(race, C.Rules("size", "rank", 0), line) == 0
-    assert C.nominee(race, C.Rules("electability", "rank", 0), line) == 1  # first head-to-head, 25 >= 20
-    small = race_from([(48, [0, 1, 2]), (8, [1, 0, 2]), (44, [2, 1, 0])], 3, sym(3, [(0, 1, 30)]), order=[1, 0, 2])
-    assert C.nominee(small, C.Rules("electability", "rank", 0), line) == 0  # 8% < half of 48%
+    # Line 0+1+2: the two wings rank 1 second, so the smallest party is the most acceptable.
+    ballots = [(40, [0, 1, 2]), (25, [1, 0, 2]), (35, [2, 1, 0])]
+    race = race_from(ballots, 3, [[0, 0], [1, 0], [2, 0]])
+    line = frozenset([0, 1, 2])
+    acc = C.acceptability(race, line)
+    assert abs(acc[1] - 0.625) < 1e-9 and abs(acc[0] - 0.525) < 1e-9, acc
+    assert C.nominee(race, C.Rules("acceptable", "rank", 0), line) == 1
+    # Shape fit: equal weights would put the line's center on 1; here 0 is larger, pulling the center
+    # toward it, but 1 still sits nearest.
+    assert C.nominee(race, C.Rules("fit", "rank", 0), line) == 1
+    # Two parties, each ranking itself first: the larger one is more acceptable.
+    assert C.nominee(race, C.Rules("acceptable", "rank", 0), frozenset([0, 2])) == 0
 
 
 def test_split_vote_and_pull():
     # Party 2 has no nominee; its voters rank 0 then 1, with probabilities 0.6 / 0.3 / 0.1.
     prob = [[0.9, 0.1, 0], [0.1, 0.9, 0], [0.3, 0.1, 0.6]]
-    race = race_from([(40, [0, 1, 2]), (40, [1, 0, 2]), (20, [2, 0, 1])], 3, np.zeros((3, 3)), prob=prob)
+    race = race_from([(40, [0, 1, 2]), (40, [1, 0, 2]), (20, [2, 0, 1])], 3, prob=prob)
     lines = {0: [0], 1: [1, 2]}
     assert abs(C.totals(race, C.Rules("size", "rank", 0), lines)[0] - 60) < 1e-6
     assert abs(C.totals(race, C.Rules("size", "split", 0), lines)[0] - 55) < 1e-4   # 20 x 0.3/0.4
@@ -96,33 +120,32 @@ def test_split_vote_and_pull():
 
 
 def test_violations_catch_each_failure():
-    close = sym(3, [(0, 1, 50), (1, 2, 10)])
-    race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (45, [2, 1, 0])], 3, close)
+    race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (48, [2, 1, 0])], 3, [[0, 0], [0.3, 0], [3, 0]])
     assert any(m.startswith("ballot check") for m in C.violations(race, RANK0, {0: [0, 1], 2: [2]}))
     assert any("partition" in m for m in C.violations(race, RANK0, {0: [0], 2: [2]}))
     assert any("pick" in m for m in C.violations(race, RANK0, {1: [1, 0], 2: [2]}))
     race4 = race_from([(30, [0, 1, 2, 3]), (25, [1, 0, 2, 3]), (25, [2, 3, 1, 0]), (20, [3, 2, 1, 0])], 4,
-                      sym(4, [(0, 1, 30), (2, 3, 25)]))
-    assert any("majority" in m for m in C.violations(race4, RANK0, {0: [0], 1: [1], 2: [2], 3: [3]}))
+                      [[0, 0], [0.3, 0], [3, 0], [3.3, 0]])
+    assert any("merged" in m for m in C.violations(race4, RANK0, {0: [0], 1: [1], 2: [2], 3: [3]}))
 
 
 def test_survey_ballots_settle_and_hold():
     """National race and five states, every setting: every race settles and passes `violations`.
-    Nationally under the most-electable rule, Conservative and Nationalist share a line and
-    Libertarian is not on it."""
+    Nationally at the defaults, Conservative and Nationalist share a line that Libertarian is not on,
+    and DSA runs its own candidate."""
     sys.path.insert(0, str(HERE.parents[1] / "scripts"))
     import fusion_plurality as FP
     rank, post, t, state = FP.load_ballots()
-    prob, inside = FP.load_extras()
+    prob, Z = FP.load_extras()
     w = FP.stop_weights(post, t, FP.STOP)
     first = np.argmin(rank, axis=1)
-    natA = FP.overlap(first, w, inside)
+    nat = C.party_shapes(Z, first, w, FP.P)
     picks = [np.arange(len(w))] + [np.flatnonzero(state == s) for s in sorted(set(state))[::10]]
     for ix in picks:
         V = C.Voters(rank[ix], prob[ix])
-        A = FP.overlap(V.first, w[ix], inside[ix], natA, np.bincount(V.first, minlength=FP.P)) if len(ix) < len(w) else natA
-        fp = np.bincount(V.first, weights=w[ix], minlength=FP.P)
-        race = C.Race(V, w[ix], (A + A.T) / 2, FP.strength_order(fp, "electability", rank[ix], w[ix])[0])
+        shp = nat if len(ix) == len(w) else C.party_shapes(Z[ix], V.first, w[ix], FP.P, nat,
+                                                           np.bincount(V.first, minlength=FP.P), FP.SHRINK_K)
+        race = C.Race(V, w[ix], shp)
         for st in (x for x in FP.settings() if x["scope"] == "state"):
             r = FP.rules_for(st)
             lines, ok, _ = C.form(race, r)
@@ -132,6 +155,7 @@ def test_survey_ballots_settle_and_hold():
             lines, _, _ = C.form(race, FP.rules_for(FP.DEFAULT))
             line_of = {m: n for n, ms in lines.items() for m in ms}
             assert line_of[FP.IDX["CON"]] == line_of[FP.IDX["NAT"]] != line_of[FP.IDX["LP"]], FP.lines_str(lines)
+            assert lines.get(FP.IDX["DSA"]) == [FP.IDX["DSA"]], FP.lines_str(lines)
 
 
 if __name__ == "__main__":

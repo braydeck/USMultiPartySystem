@@ -470,16 +470,21 @@ def main() -> None:
     lines = lambda L: "; ".join(n + (f" ← {', '.join(ms[1:])}" if len(ms) > 1 else "") for n, ms in L.items())  # noqa: E731
     w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → "
       "`viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout "
-      "weights as the general). Natural partners (each other's closest in factor space) start on one line; the "
-      "smallest line joins the line closest to it until a coalition has a majority; a party fewer than half of whose "
-      "voters would vote for its line's nominee moves to the line more of them would. By default coalitions form "
-      "nationally and run in every Senate race (a toggle lets each state form its own); they form again in every "
-      f"resample. Defaults: {dft['scope']} coalitions, {dft['rule']} nominee, {dft['model']} vote for voters without a candidate, endorsement pull "
-      f"{dft['pull']}%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.")
+      "weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and "
+      "covariance of their voters, recomputed as parties join) overlap most merge, until one line's parties are the "
+      "favorites of a majority of voters, or no two lines overlap by the floor setting. A party fewer than half of "
+      "whose voters would vote for its line's nominee moves to the line more of them would. Each line nominates the "
+      "member most acceptable to its own voters (best average ballot position, or best shape fit). By default "
+      "coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form "
+      f"again in every resample. Defaults: {dft['scope']} coalitions, overlap floor {dft['floor']}, {dft['rule']} "
+      f"nominee, {dft['model']} vote for voters without a candidate, endorsement pull {dft['pull']}%. Coalitions are "
+      "the seat-holding lines that clear 52 of 102, not fixed blocs.")
     w("")
     ew = d0["president"]["ecWinShare"]
     w(S.table(["Measure", "Value"], [
         ["National lines at the defaults (nominee ← endorsers)", lines(d0["president"]["lines"])],
+        ["National formation at the defaults", "; ".join(
+            f"{e[1]} + {e[2]} ({e[3]:g})" if e[0] == "m" else f"{e[1]} moves to {e[3]}" for e in d0["president"]["steps"])],
         ["Electoral College at the defaults", seats(d0["president"]["ec"])],
         ["EC winner across resamples at the defaults", ", ".join(f"{k} {v * 100:.0f}%" for k, v in ew.items())],
         ["Senate seats at the defaults", seats(d0["senate"]["seats"])],

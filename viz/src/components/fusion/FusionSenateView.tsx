@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
+import { CoalitionFormation } from './CoalitionFormation';
 import { TicketBars } from './BallotLines';
 import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
 import { ChamberBar, PartySeatList } from './ChamberBar';
@@ -114,6 +115,8 @@ export function FusionSenateView({ stop, cond, irv }: {
       <Card className="p-4">
         <SenateMap seats={seats} states={states} />
       </Card>
+
+      {ctl.setting.scope === 'national' && <CoalitionFormation data={data} cell={cell} />}
 
       <Card className="p-4">
         <div className="flex flex-wrap items-center justify-between gap-2 mb-3">

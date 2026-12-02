@@ -2,11 +2,13 @@ import { describe, it, expect } from 'vitest';
 import { fusionCell, majorities, type FusionData, type FusionSetting } from './fusion';
 import analysis from '../data/fusionPlurality.json';
 import l5 from '../../public/data/fusion/fusionL5.json';
+import { overlap, partitions, pooled } from './coalitionShapes';
 
 const app = l5 as unknown as FusionData;
 
 const str = (s: Record<string, unknown>): FusionSetting => ({
-  scope: s.scope as FusionSetting['scope'], rule: s.rule as FusionSetting['rule'], model: s.model as FusionSetting['model'],
+  scope: s.scope as FusionSetting['scope'], floor: String(s.floor) as FusionSetting['floor'],
+  rule: s.rule as FusionSetting['rule'], model: s.model as FusionSetting['model'],
   pull: String(s.pull) as FusionSetting['pull'],
 });
 
@@ -15,7 +17,7 @@ describe('fusion payload lookup', () => {
     const scen = analysis.scenarios as unknown as Array<Record<string, unknown> & {
       senate: { seats: Record<string, number>; majorities: string[] }; president: { ecWinner: string | null };
     }>;
-    expect(scen.length).toBe(24);
+    expect(scen.length).toBe(72);
     for (const s of scen) {
       const c = fusionCell(app, str(s));
       const seats = Object.fromEntries(Object.entries(s.senate.seats).filter(([, n]) => n > 0));
@@ -39,5 +41,21 @@ describe('majorities', () => {
   });
   it('lists only minimal coalitions', () => {
     expect(majorities({ LBR: 30, STY: 30, CON: 42 }, 52)).toEqual(['LBR+CON', 'STY+CON', 'LBR+STY']);
+  });
+});
+
+describe('coalition shapes', () => {
+  it('reproduce every national merger overlap the analysis recorded', () => {
+    for (const row of app.nat) {
+      const steps = row[8];
+      const parties = Object.keys(app.shapes);
+      const parts = partitions(parties, steps);
+      steps.forEach((s, i) => {
+        if (s[0] !== 'm') return;
+        const a = pooled(s[1].split(','), app), b = pooled(s[2].split(','), app);
+        expect(Math.abs(overlap(a, b) - s[3])).toBeLessThan(0.15);
+        expect(parts[i + 1].some(L => L.length === s[1].split(',').length + s[2].split(',').length)).toBe(true);
+      });
+    }
   });
 });

@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { Card } from '@/components/ui/card';
 import { CartogramPanel, type CartogramView } from '../presidential/CartogramPanel';
 import { FusionGridCard } from './FusionGridCard';
+import { CoalitionFormation } from './CoalitionFormation';
 import { TicketBars } from './BallotLines';
 import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
@@ -100,6 +101,8 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
       <Card className="p-4">
         <CartogramPanel view={view} />
       </Card>
+
+      <CoalitionFormation data={data} cell={cell} />
 
       <FusionGridCard data={data} ctl={ctl} office="president" />
     </>

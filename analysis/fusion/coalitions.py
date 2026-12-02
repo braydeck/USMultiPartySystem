@@ -4,34 +4,42 @@ heads it, and how its voters vote. Pure functions over a `Race`, so the rule can
 synthetic races (analysis/fusion/test_coalitions.py) as well as run on the survey ballots
 (fusion_plurality.py).
 
-Lines form in three steps:
+Every party starts on its own line. Each line has a shape in factor space: the mean and covariance
+of its voters' four factor scores, recomputed from all of its voters whenever a party joins, so a
+coalition is a new shape. Closeness between two lines is how much their shapes overlap: the
+Bhattacharyya coefficient of the two Gaussian shapes, 0 to 100 (100 = identical). It counts the
+centers, the spreads and the tilts, so a tightly grouped party overlaps a broad one less than their
+centers alone suggest. Then, repeated until nothing changes (capped at MAX_ROUNDS; the caller
+reports races that do not settle):
 
-  1. Natural partners. Parties that are each other's closest in factor space start on one line.
-     Closeness is factor-space overlap in the race: the share of A's voters inside B's 90% shape and
-     of B's inside A's, averaged, with state rows shrunk toward the national figure. Between lines it
-     is the mean over their party pairs.
-
-  Then, repeated until nothing changes (capped at MAX_ROUNDS; the caller reports races that do not
-  settle):
-
-  2. Ballot check. An endorsing party fewer than half of whose voters vote for its line's nominee
+  1. Ballot check. An endorsing party fewer than half of whose voters vote for its line's nominee
      moves to the line whose nominee more of them vote for. One move per round, weakest follower
      first.
 
-  3. The smallest line joins the line closest to it, while no line has a majority of the vote and
-     more than two lines remain. Among lines, it takes the closest one whose merged nominee at least
-     half of each of its parties' voters would vote for; if none qualifies, the line whose nominee
-     most of its voters vote for, so the ballot check does not undo the merger. Once a line has a majority, no merger can change the winner, so
-     merging stops there: coalitions form until someone wins, smallest parties first.
+  2. While no line's parties are the favorites of a majority of voters and more than two lines remain, the two lines whose
+     shapes overlap most merge, provided they overlap by at least the floor (`Rules.floor`) and the
+     ballot check would not undo the merger at once. A party
+     that no line clears the floor with runs its own candidate. Once a line has a majority, no
+     merger can change the winner, so merging stops there.
 
-  Rules tried and dropped: merging the closest pair of lines anywhere put the center with the right
-  nationally on a near-tie in overlap; letting only the lines behind the leader merge, or merging
-  the smallest set of them that beats the leader, put Progressive on the Nationalist line in New York;
-  the closest-member distance between lines chained into one line holding nearly every party.
+  Rules tried and dropped: natural partners plus the smallest line joining its closest, with
+  closeness the share of voters inside each other's 90% shapes (replaced 2026-12-02: a broad shape
+  contains many voters of a tight party that sits far from its center); centers alone, ranked by the
+  average move weighted by voters (Libertarian joined Nationalist first) or by the largest single
+  move (the center joined the right, blocked from the left by DSA's distance); each party tested
+  against the rest of its merged coalition (a broad coalition overlapped Progressive more than Labor
+  did, so Progressive left Labor).
 
-Nominee: the line's largest party (size rule), or the member highest in the race's head-to-head
-(ranked-pairs) order over all voters, among members with at least half the first preferences of the
-line's largest party (electability rule).
+Nominee: the member most acceptable to the line's own voters (voters whose favorite party is on the
+line), by one of two measures. `acceptable`: average ballot position, each voter's ranking of the
+line's parties scored 1 for first down to 0 for last. `fit`: the member whose shape overlaps the
+line's shape most. Ties go to the larger party. A party that joins a line can become its nominee if
+it is the line's most acceptable member.
+
+Rules tried and dropped for the nominee: the line's largest party (a party the ballot check moved
+onto another line became that line's nominee by size); the head-to-head winner over all voters, from
+a party at least half the largest's size (replaced by acceptability to the coalition's own voters);
+barring a moved party from taking the nomination (a patch, made unnecessary by acceptability).
 
 Voting is plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes,
 under the `rank` model, for the nominee they rank highest; under the `split` model, their vote is
@@ -50,14 +58,34 @@ import numpy as np
 
 MAX_ROUNDS = 50
 FOLLOW = 50.0  # ballot check: % of an endorser's voters who must vote for its nominee
-SENIOR = 0.5   # a most-electable nominee's party has at least this share of the line's largest party's votes
 
 
 @dataclass(frozen=True)
 class Rules:
-    rule: str     # "size" | "electability"
+    rule: str     # "acceptable" | "fit"
     model: str    # "rank" | "split"
     pull: float   # 0..1, share of non-following endorser voters who follow the endorsement anyway
+    floor: float = 0.0  # 0..100, least shape overlap two lines need to merge
+
+
+def party_shapes(Z: np.ndarray, first: np.ndarray, w: np.ndarray, P: int,
+                 prior: tuple | None = None, counts: np.ndarray | None = None, k: float = 0.0):
+    """Each party's weighted mean (P x D) and covariance (P x D x D) of its voters' factor scores.
+    With `prior` (national means, covariances), each party is shrunk toward it by `k` respondents."""
+    D = Z.shape[1]
+    mean, cov = np.zeros((P, D)), np.tile(np.eye(D), (P, 1, 1))
+    for a in range(P):
+        m = first == a
+        W = w[m].sum()
+        if W > 0:
+            mean[a] = w[m] @ Z[m] / W
+            d = Z[m] - mean[a]
+            cov[a] = (d * w[m][:, None]).T @ d / W
+        if prior is not None:
+            n = counts[a]
+            mean[a] = (n * mean[a] + k * prior[0][a]) / (n + k)
+            cov[a] = (n * cov[a] + k * prior[1][a]) / (n + k)
+    return mean, cov
 
 
 class Voters:
@@ -95,8 +123,7 @@ class Voters:
 class Race:
     voters: Voters
     w: np.ndarray
-    closeness: np.ndarray  # P x P symmetric factor overlap in this race, %
-    order: list | None = None  # parties strongest first head-to-head over all voters (electability rule)
+    shapes: tuple  # (P x D means, P x D x D covariances) of each party's voters in this race
     _memo: dict = field(default_factory=dict)
 
     def __post_init__(self):
@@ -106,7 +133,6 @@ class Race:
         self.fp = fp / self.total * 100
         self.present = [p for p in range(P) if fp[p] > 0]
         self.pos = {p: i for i, p in enumerate(sorted(self.present, key=lambda p: (-self.fp[p], p)))}
-        self.hpos = {p: i for i, p in enumerate(self.order)} if self.order is not None else self.pos
         self._denom = np.where(fp > 0, fp, 1.0)
 
     def split(self, mask: int, model: str) -> np.ndarray:
@@ -153,18 +179,68 @@ def largest(race: Race, L) -> int:
     return min(L, key=lambda p: race.pos[p])
 
 
-def line_closeness(race: Race, a, b) -> float:
-    """Mean closeness over the two lines' party pairs."""
-    return float(race.closeness[np.ix_(sorted(a), sorted(b))].mean())
+def line_shape(race: Race, L) -> tuple[np.ndarray, np.ndarray]:
+    """Mean and covariance of all of a line's voters, pooled from its parties' shapes."""
+    key = ("shape", frozenset(L))
+    if key not in race._memo:
+        ps = sorted(L)
+        W = race.fp[ps] / race.fp[ps].sum()
+        mu, S = race.shapes[0][ps], race.shapes[1][ps]
+        m = W @ mu
+        second = np.einsum("p,pij->ij", W, S + np.einsum("pi,pj->pij", mu, mu))
+        race._memo[key] = (m, second - np.outer(m, m))
+    return race._memo[key]
+
+
+def bhattacharyya(ma, Sa, mb, Sb) -> float:
+    """Overlap of two Gaussian shapes, 0 to 100."""
+    V = (Sa + Sb) / 2
+    d = ma - mb
+    _, ldV = np.linalg.slogdet(V)
+    _, lda = np.linalg.slogdet(Sa)
+    _, ldb = np.linalg.slogdet(Sb)
+    D = d @ np.linalg.solve(V, d) / 8 + 0.5 * (ldV - 0.5 * (lda + ldb))
+    return float(np.exp(-D) * 100)
+
+
+def line_overlap(race: Race, a, b) -> float:
+    key = ("overlap", frozenset([frozenset(a), frozenset(b)]))
+    if key not in race._memo:
+        race._memo[key] = bhattacharyya(*line_shape(race, a), *line_shape(race, b))
+    return race._memo[key]
+
+
+def acceptability(race: Race, L) -> dict[int, float]:
+    """Average ballot position of each member among the line's own voters: each voter's ranking of
+    the line's parties, scored 1 for first down to 0 for last, weighted."""
+    key = ("accept", frozenset(L))
+    if key not in race._memo:
+        ps = sorted(L)
+        if len(ps) == 1:
+            race._memo[key] = {ps[0]: 1.0}
+        else:
+            m = np.isin(race.voters.first, ps)
+            sub = race.voters.rank[m][:, ps]
+            above = (sub[:, :, None] > sub[:, None, :]).sum(axis=2)  # line parties ranked above each
+            score = 1 - above / (len(ps) - 1)
+            ww = race.w[m] / race.w[m].sum()
+            race._memo[key] = {p: float(ww @ score[:, k]) for k, p in enumerate(ps)}
+    return race._memo[key]
+
+
+def fit(race: Race, L) -> dict[int, float]:
+    """Overlap of each member's shape with the line's shape, 0 to 100."""
+    cm, cS = line_shape(race, L)
+    return {p: bhattacharyya(race.shapes[0][p], race.shapes[1][p], cm, cS) for p in L}
 
 
 def nominee(race: Race, r: Rules, L) -> int:
-    """Largest party (size), or the member highest in the race's head-to-head order among members
-    with at least half the first preferences of the line's largest party (electability)."""
-    big = largest(race, L)
-    if r.rule == "size":
-        return big
-    return min((p for p in L if race.fp[p] >= SENIOR * race.fp[big] - 1e-9), key=lambda p: race.hpos[p])
+    """The line's most acceptable member to its own voters, by average ballot position (`acceptable`)
+    or by shape overlap with the line (`fit`); ties to the larger party."""
+    if len(L) == 1:
+        return next(iter(L))
+    score = acceptability(race, L) if r.rule == "acceptable" else fit(race, L)
+    return max(L, key=lambda p: (round(score[p], 9), -race.pos[p]))
 
 
 def nominees(race: Race, r: Rules, lines: list, noms: list | None = None) -> list[int]:
@@ -179,81 +255,73 @@ def ballot_move(race: Race, r: Rules, lines: list, noms: list):
         for p in L - {n}:
             if M[p, n] >= FOLLOW - 1e-9:
                 continue
-            s, j = max((M[p, m], j) for j, m in enumerate(noms))
+            opts = [(M[p, m], j) for j, m in enumerate(noms) if j != i]
+            if not opts:
+                continue
+            s, j = max(opts)
             if s > M[p, n] + 1e-9 and (move is None or (M[p, n], race.pos[p]) < move[0]):
                 move = ((M[p, n], race.pos[p]), p, i, j)
     return None if move is None else move[1:]
 
 
 def has_majority(race: Race, r: Rules, lines: list, noms: list) -> bool:
-    return len(lines) <= 2 or max(totals(race, r, as_dict(lines, noms)).values()) > 50 + 1e-9
-
-
-def natural_partners(race: Race) -> list[frozenset]:
-    pres = race.present
-    best = {a: max((b for b in pres if b != a), key=lambda b: (race.closeness[a, b], -race.pos[b]), default=None)
-            for a in pres}
-    lines, done = [], set()
-    for a in sorted(pres, key=lambda p: race.pos[p]):
-        if a in done:
-            continue
-        b = best[a]
-        L = frozenset([a, b]) if b is not None and b not in done and best.get(b) == a else frozenset([a])
-        lines.append(L)
-        done |= L
-    return lines
+    """Two lines left, or one line's parties are the favorites of a majority of the race's voters.
+    Support, not votes: a small party left outside every coalition takes votes from everyone, and
+    counting votes would merge the two largest coalitions to make up the difference."""
+    return len(lines) <= 2 or max(share(race, L) for L in lines) > 50 + 1e-9
 
 
 def share(race: Race, L) -> float:
     return float(sum(race.fp[p] for p in L))
 
 
-def smallest_join(race: Race, r: Rules, lines: list, noms: list) -> tuple[int, int, int]:
-    """The smallest line, the line it joins, and the merged line's nominee. It joins the closest line
-    whose merged nominee at least half of each of its parties' voters would vote for; if none
-    qualifies, the line whose nominee most of its voters vote for (so the ballot check does not
-    undo the merger)."""
-    i = min(range(len(lines)), key=lambda k: (share(race, lines[k]), -min(race.pos[p] for p in lines[k])))
-    others = [k for k in range(len(lines)) if k != i]
-    M = matrix(race, r, as_dict(lines, noms))
-    followed, best = [], None
-    for k in others:
-        merged = lines[i] | lines[k]
+def best_merge(race: Race, r: Rules, lines: list, noms: list):
+    """The pair of lines whose shapes overlap most, at least `r.floor`, that the ballot check would
+    not undo at once (no member party has under half its voters on the merged nominee and more on
+    another): (i, j, overlap), or None."""
+    pairs = sorted(((line_overlap(race, lines[i], lines[j]), i, j) for i, j in combinations(range(len(lines)), 2)),
+                   key=lambda t: (-t[0], t[1], t[2]))
+    for ov, i, j in pairs:
+        if ov < r.floor - 1e-9:
+            return None
+        merged = lines[i] | lines[j]
         X = nominee(race, r, merged)
-        trial = [L for j, L in enumerate(lines) if j not in (i, k)] + [merged]
-        tn = [n for j, n in enumerate(noms) if j not in (i, k)] + [X]
+        trial = [L for k, L in enumerate(lines) if k not in (i, j)] + [merged]
+        tn = [n for k, n in enumerate(noms) if k not in (i, j)] + [X]
         Mt = matrix(race, r, as_dict(trial, tn))
-        if all(Mt[p, X] >= FOLLOW - 1e-9 for p in merged if p != X):
-            followed.append(k)
-    if followed:
-        k = max(followed, key=lambda k: (line_closeness(race, lines[i], lines[k]), -share(race, lines[k])))
-    else:
-        vote = {k: sum(race.fp[p] * M[p, noms[k]] for p in lines[i]) for k in others}
-        k = max(others, key=lambda k: (vote[k], line_closeness(race, lines[i], lines[k])))
-    return i, k, nominee(race, r, lines[i] | lines[k])
+        if not any(Mt[p, X] < FOLLOW - 1e-9 and any(Mt[p, n] > Mt[p, X] + 1e-9 for n in tn[:-1])
+                   for p in merged if p != X):
+            return i, j, ov
+    return None
 
 
-def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS):
-    """Returns ({nominee: [nominee, endorsers...]}, settled, rounds)."""
-    lines = natural_partners(race)
+def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS, steps: list | None = None):
+    """Returns ({nominee: [nominee, endorsers...]}, settled, rounds). With `steps`, appends each
+    event: ("merge", line a, line b, overlap) or ("move", party, from line, to line)."""
+    lines = [frozenset([p]) for p in sorted(race.present, key=lambda p: race.pos[p])]
     noms = nominees(race, r, lines)
     settled, rnd = False, 0
     for rnd in range(1, max_rounds + 1):
         mv = ballot_move(race, r, lines, noms)
         if mv is not None:
             p, i, j = mv
+            if steps is not None:
+                steps.append(("move", p, lines[i], lines[j]))
             new = [L - {p} if k == i else (L | {p} if k == j else L) for k, L in enumerate(lines)]
             keep = [k for k, L in enumerate(new) if L]
             lines = [new[k] for k in keep]
-            noms = nominees(race, r, lines, [noms[k] if noms[k] in new[k] else largest(race, new[k]) for k in keep])
+            noms = nominees(race, r, lines)
             continue
         if not has_majority(race, r, lines, noms):
-            i, j, _ = smallest_join(race, r, lines, noms)
-            merged = lines[i] | lines[j]
-            rest = [k for k in range(len(lines)) if k not in (i, j)]
-            lines = [lines[k] for k in rest] + [merged]
-            noms = nominees(race, r, lines, [noms[k] for k in rest] + [largest(race, merged)])
-            continue
+            mg = best_merge(race, r, lines, noms)
+            if mg is not None:
+                i, j, ov = mg
+                if steps is not None:
+                    steps.append(("merge", lines[i], lines[j], ov))
+                merged = lines[i] | lines[j]
+                lines = [L for k, L in enumerate(lines) if k not in (i, j)] + [merged]
+                noms = nominees(race, r, lines)
+                continue
         settled = True
         break
     return as_dict(lines, noms), settled, rnd
@@ -276,6 +344,8 @@ def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:
         for m in ms[1:]:
             if M[m, X] < FOLLOW - 1e-9 and max(M[m, n] for n in lines) > M[m, X] + 1e-9:
                 bad.append(f"ballot check: {M[m, X]:.1f}% of {m}'s voters vote {X}, and more vote for another line")
-    if len(lines) > 2 and max(totals(race, r, lines).values()) <= 50 + 1e-9:
-        bad.append("more than two lines and no majority: the smallest line should have joined another")
+    ls = [frozenset(ms) for ms in lines.values()]
+    if len(lines) > 2 and max(share(race, ms) for ms in lines.values()) <= 50 + 1e-9 \
+            and best_merge(race, r, ls, [ms[0] for ms in lines.values()]) is not None:
+        bad.append("more than two lines and no majority, and two lines clear the floor: they should have merged")
     return bad

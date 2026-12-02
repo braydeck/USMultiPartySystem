@@ -5,10 +5,10 @@ import { partyOrder } from '../constants/parties';
 
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Coalitions come from
- * analysis/fusion/coalitions.py: natural partners (each other's closest in factor space) start
- * together, the smallest line joins the line closest to it until a coalition has a majority, and a
- * party whose voters would not vote for its line's nominee moves to the line they would. The Senate
- * forms coalitions per state; the presidency forms them nationally. Every setting is precomputed by
+ * analysis/fusion/coalitions.py: every party starts alone, and the two coalitions whose factor-space
+ * shapes overlap most merge (each coalition's shape recomputed from all its voters) until one
+ * coalition's parties hold a majority, or no two overlap by the floor. A party whose voters would not
+ * vote for its line's nominee moves to the line they would. Every setting is precomputed by
  * analysis/fusion/fusion_plurality.py into viz/public/data/fusion/fusionL<stop>.json.
  * Write-up: docs/analysis/fusion_plurality.md.
  */
@@ -18,10 +18,16 @@ export const FUSION_SCOPES = ['national', 'state'] as const;
 export type FusionScope = typeof FUSION_SCOPES[number];
 export const FUSION_SCOPE_LABELS: Record<FusionScope, string> = { national: 'National', state: 'State by state' };
 
-export const FUSION_RULES = ['electability', 'size'] as const;
+/** Least overlap (0-100) two coalitions' shapes need to merge. */
+export const FUSION_FLOORS = ['0', '25', '30'] as const;
+export type FusionFloor = typeof FUSION_FLOORS[number];
+
+/** Nominee: the member most acceptable to the line's own voters, by average ballot position or by
+ *  how well its shape fits the coalition's. */
+export const FUSION_RULES = ['acceptable', 'fit'] as const;
 export type FusionRule = typeof FUSION_RULES[number];
 export const FUSION_RULE_LABELS: Record<FusionRule, string> = {
-  electability: 'Most electable', size: 'Largest party',
+  acceptable: 'Most acceptable', fit: 'Best fit',
 };
 
 /** How a voter whose own party has no nominee votes: for the nominee they rank highest, or split
@@ -56,10 +62,16 @@ export interface FusionCell {
   ewDist: Record<string, number>;
   /** % of voters whose favorite party is on each nominee's national line. */
   support: Record<string, number>;
+  /** How the national coalitions formed, in order. */
+  steps: FusionStep[];
 }
 
+/** A merger of two coalitions (comma-joined parties) and their shapes' overlap, or a ballot-check
+ *  move of one party from one coalition to another. */
+export type FusionStep = ['m', string, string, number] | ['v', string, string, string];
+
 type NatRow = [string, string, Record<string, number>, string[], Record<string, number>, string | null,
-  Record<string, number>, Record<string, number>];
+  Record<string, number>, Record<string, number>, FusionStep[]];
 type StRow = [Record<string, number>, string, string, string, [string, string]];
 
 /** The lazy payload. Distinct outcomes are stored once; `cells` follows `axes` row-major and holds,
@@ -74,6 +86,10 @@ export interface FusionData {
   /** % of voters whose favorite (first-choice) party is each party: national, then per state in `states` order. */
   support: Record<string, number>;
   supportSt: Record<string, number>[];
+  /** Factor order of `shapes` (standardized scores). */
+  factors: string[];
+  /** Each party's national shape at this turnout stop: weighted mean and covariance of its voters. */
+  shapes: Record<string, { mean: number[]; cov: number[][] }>;
   nat: NatRow[];
   st: StRow[][];
   cells: number[][];
@@ -81,6 +97,7 @@ export interface FusionData {
 
 export interface FusionSetting {
   scope: FusionScope;
+  floor: FusionFloor;
   rule: FusionRule;
   model: FusionModel;
   pull: FusionPull;
@@ -118,31 +135,34 @@ export function majorities(seats: Record<string, number>, majority: number): str
 /** The outcome at one setting. */
 export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
   const row = data.cells[cellIndex(data, s)];
-  const [pl, plv, pv, pw, ec, ew, ewDist, support] = data.nat[row[0]];
+  const [pl, plv, pv, pw, ec, ew, ewDist, support, steps] = data.nat[row[0]];
   const seats: Record<string, number> = {};
   const st = data.states.map((_, j) => {
     const [dist, point, lines, votes, pair] = data.st[j][row[j + 1]];
     for (const p of pair) seats[p] = (seats[p] ?? 0) + 1;
     return [dist, point, lines, votes] as [Record<string, number>, string, string, string];
   });
-  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support };
+  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support, steps };
 }
 
 /** The outcome at one setting, stable across renders while the setting and payload stay the same. */
 export function useFusionCell(data: FusionData | null, s: FusionSetting): FusionCell | undefined {
-  const { scope, rule, model, pull } = s;
-  return useMemo(() => (data ? fusionCell(data, { scope, rule, model, pull }) : undefined), [data, scope, rule, model, pull]);
+  const { scope, floor, rule, model, pull } = s;
+  return useMemo(() => (data ? fusionCell(data, { scope, floor, rule, model, pull }) : undefined),
+    [data, scope, floor, rule, model, pull]);
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: national coalitions, most electable nominee, next-choice vote, no endorsement pull. */
+ *  Defaults: national coalitions, no overlap floor, most acceptable nominee, next-choice vote, no
+ *  endorsement pull. */
 export function useFusionSetting() {
   const [scope, setScope] = useUrlState<FusionScope>('fscope', 'national', { allowed: [...FUSION_SCOPES] });
-  const [rule, setRule] = useUrlState<FusionRule>('frule', 'electability', { allowed: [...FUSION_RULES] });
+  const [floor, setFloor] = useUrlState<FusionFloor>('ffloor', '0', { allowed: [...FUSION_FLOORS] });
+  const [rule, setRule] = useUrlState<FusionRule>('frule', 'acceptable', { allowed: [...FUSION_RULES] });
   const [model, setModel] = useUrlState<FusionModel>('fmodel', 'rank', { allowed: [...FUSION_MODELS] });
   const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
-  const setting: FusionSetting = { scope, rule, model, pull };
-  return { setting, setScope, setRule, setModel, setPull };
+  const setting: FusionSetting = { scope, floor, rule, model, pull };
+  return { setting, setScope, setFloor, setRule, setModel, setPull };
 }
 
 export function useFusionData(stop: string): FusionData | null {
@@ -172,10 +192,10 @@ export function parseTickets(s: string): Ticket[] {
 
 /** How the lines formed, for the views' intro cards. */
 export function gatesText(scope: FusionScope = 'national'): string {
-  return 'Parties ally with the parties closest to them in factor space, smallest first, until one coalition '
+  return 'Coalitions whose voters share the most factor space merge first, until one coalition\'s parties are '
     + (scope === 'national'
-      ? 'has a majority of the national vote. The same coalitions run in every state.'
-      : 'has a majority of the vote, separately in each state.');
+      ? 'the favorites of a majority of voters nationally. The same coalitions run in every state.'
+      : 'the favorites of a majority of voters, separately in each state.');
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

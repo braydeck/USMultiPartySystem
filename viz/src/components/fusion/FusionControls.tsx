@@ -1,7 +1,7 @@
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { FIELD_LABEL } from '../../constants/typography';
 import {
-  FUSION_MODELS, FUSION_MODEL_LABELS, FUSION_PULL, FUSION_RULES, FUSION_RULE_LABELS, FUSION_SCOPES,
+  FUSION_FLOORS, FUSION_MODELS, FUSION_MODEL_LABELS, FUSION_PULL, FUSION_RULES, FUSION_RULE_LABELS, FUSION_SCOPES,
   FUSION_SCOPE_LABELS, type useFusionSetting,
 } from '../../lib/fusion';
 
@@ -35,10 +35,10 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
   );
 }
 
-/** Coalition scope (Senate only), the nominee rule, how voters without a candidate vote, and
- *  endorsement pull, for the sticky bar. */
+/** Coalition scope (Senate only), the overlap floor, the nominee rule, how voters without a
+ *  candidate vote, and endorsement pull, for the sticky bar. */
 export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: boolean }) {
-  const { setting, setScope, setRule, setModel, setPull } = ctl;
+  const { setting, setScope, setFloor, setRule, setModel, setPull } = ctl;
   return (
     <>
       {scope && (
@@ -49,9 +49,14 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
             options={FUSION_SCOPES} labels={FUSION_SCOPE_LABELS} />
         </span>
       )}
-      <span title={setting.rule === 'electability'
-        ? 'A line nominates its member who does best head-to-head among all voters, from a party at least half the size of the line\'s largest.'
-        : 'A line nominates its member with the most first preferences.'}>
+      <StepSlider label="Overlap to merge" value={setting.floor} options={FUSION_FLOORS} onChange={setFloor}
+        ends={['Any', '30']} aria="Least overlap two coalitions' factor-space shapes need to merge"
+        text={setting.floor === '0'
+          ? 'Any two coalitions can merge.'
+          : `Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
+      <span title={setting.rule === 'acceptable'
+        ? "A line nominates the member its own voters rank highest on average."
+        : "A line nominates the member whose voters' factor-space shape best fits the coalition's."}>
         <ToggleGroup label="Nominee" value={setting.rule} onChange={setRule}
           options={FUSION_RULES} labels={FUSION_RULE_LABELS} />
       </span>
