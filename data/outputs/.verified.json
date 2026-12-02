@@ -1,9 +1,9 @@
 {
-  "commit": "0097924e",
+  "commit": "f2bba8c1",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
-    "analysis/fusion/coalitions.py": "46bcca68acc18ea0",
-    "analysis/fusion/fusion_plurality.py": "a52060cc4940c414",
+    "analysis/fusion/coalitions.py": "c3187e75f8564fc2",
+    "analysis/fusion/fusion_plurality.py": "81a4d28efe2c5ab1",
     "data/outputs/canonical/ballots_checkpoint.parquet": "7172e7307079657d",
     "data/outputs/canonical/district_apportionment.csv": "2b68b63fa58c47d9",
     "data/outputs/canonical_reserve/ballots_checkpoint.parquet": "86a63101b3902c8b",
@@ -76,5 +76,5 @@
     "viz/src/lib/senateDelegations.ts": "13adb113c7778705"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-12-02T19:05:11Z"
+  "verified_at": "2026-12-02T22:05:21Z"
 }

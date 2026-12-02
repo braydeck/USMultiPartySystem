@@ -3,12 +3,12 @@
 Fusion + plurality for the Senate and the presidency, on the same voters and ballots as the
 existing IRV / ranked-pairs simulations.
 
-Which parties share a ballot line comes from analysis/fusion/coalitions.py: natural partners (each
-other's closest in factor space) start together; the smallest line joins the line closest to it until
-a coalition has a majority of the vote; an endorsing party fewer than half of whose voters would vote
-for its line's nominee moves to the line more of them would. The Senate forms coalitions state by
+Which parties share a ballot line comes from analysis/fusion/coalitions.py: every party starts alone;
+the two lines whose factor-space shapes overlap most merge, until no pair overlaps by the floor setting;
+an endorsing party fewer than half of whose voters would vote for its line's nominee moves to the line
+more of them would. The Senate forms coalitions state by
 state; the presidency forms them nationally (a nominee is one national candidate) and each state's
-plurality decides its electors. Coalitions are formed again in every resample. Settings: nominee
+plurality decides its electors. Coalitions are formed again in every resample. Settings: overlap floor, nominee
 rule, how a voter whose party has no nominee votes (top-ranked nominee, or split by membership
 probability), and endorsement pull (an assumption: the share of an endorsing party's non-following
 voters who follow anyway).
@@ -63,12 +63,12 @@ SENATE_MAJORITY = 52
 # Every setting the app offers, in the order the payload's cells are laid out (row-major).
 GRID = {
     "scope": ["national", "state"],    # Senate coalitions: the national deal in every state, or each state's own
-    "floor": [0, 25, 30],              # least overlap (0-100) of two lines' factor-space shapes for them to merge
+    "floor": [21, 24.5, 28],           # least overlap (0-100) of two lines' factor-space shapes for them to merge
     "rule": ["acceptable", "fit"],     # nominee: best average ballot position among the line's voters, or best shape fit
     "model": ["rank", "split"],        # vote of a voter whose favorite has no nominee: top-ranked, or split
     "pull": [0, 25, 50],               # % of non-following endorser voters who follow the endorsement anyway
 }
-DEFAULT = {"scope": "national", "floor": 0, "rule": "acceptable", "model": "rank", "pull": 0}
+DEFAULT = {"scope": "national", "floor": 21, "rule": "acceptable", "model": "rank", "pull": 0}
 SHRINK_K = 30                       # respondents: state party shapes shrink toward national by this many
 FACTOR_COLS = ["FS_F1", "FS_F2", "FS_F4", "FS_F5"]
 # The earlier rule (one pass, strongest first, factor-space overlap cutoff), kept for the comparison.
@@ -789,7 +789,7 @@ def _ec(e: dict) -> str:
 
 def _setting(c: dict) -> str:
     return (f"{'national' if c['scope'] == 'national' else 'state-by-state'} coalitions, "
-            f"{'no overlap floor' if not c['floor'] else 'overlap floor ' + str(c['floor'])}, "
+            f"overlap floor {c['floor']}, "
             f"{'most acceptable' if c['rule'] == 'acceptable' else 'best fit'} nominee, "
             f"{'top-ranked' if c['model'] == 'rank' else 'split'} vote, pull {c['pull']}%")
 
@@ -820,9 +820,11 @@ def write_md(d: dict) -> None:
     ds, dp = dflt["senate"], dflt["president"]
     w("Every party starts on its own ballot line. Each line has a shape in factor space, the mean and covariance of "
       "its voters' four factor scores, recomputed from all its voters whenever a party joins. The two lines whose "
-      "shapes overlap most merge, until one line's parties are the favorites of a majority of voters; after that no "
-      "merger changes the winner. Two lines merge only if their shapes overlap by at least the floor setting "
-      "(0 to 100); a party no line clears the floor with runs its own candidate. An endorsing party moves to another line when fewer than half its voters would vote for its own line's nominee "
+      "shapes overlap most merge, as long as they overlap by at least the floor setting (0 to 100); merging stops "
+      "when no pair clears the floor, and the line with the most votes wins. A party no line clears the floor with "
+      "runs its own candidate. The floor's three settings (21, 24.5, 28) are the midpoints of the overlap ranges "
+      "that give one structure nationally: two blocs (18.3 to 23.7), three blocs (23.8 to 25.2), and the closest pairs "
+      "only (25.3 to 31.1). An endorsing party moves to another line when fewer than half its voters would vote for its own line's nominee "
       "and more would vote for that line's. By default the coalitions form once, nationally, and apply to every race: "
       "each state's Senate race carries the national lines, with each line's nominee picked from that state's "
       "parties, and each state's plurality decides its presidential electors. With state-by-state coalitions, each "
@@ -914,8 +916,8 @@ def write_md(d: dict) -> None:
     w(f"Party-level IRV and ranked pairs over each state's five Senate finalists reproduce the payload's state "
       f"winners in {hm['irv']} of 51 states (IRV) and {hm['rankedPairs']} of 51 (ranked pairs). Every full-sample race "
       "is checked independently (`coalitions.violations`): each party on one line, each nominee the rule's pick, no "
-      "endorser under half followed while another line's nominee draws more of its voters, and no race with more than "
-      "two lines, no majority, and two lines that clear the floor; the run stops on any breach.")
+      "endorser under half followed while another line's nominee draws more of its voters, and no two lines left "
+      "apart that clear the floor and would hold together; the run stops on any breach.")
     w("")
     w("## Against IRV and ranked pairs")
     w("")
@@ -952,16 +954,20 @@ def write_md(d: dict) -> None:
       f"{m['shrinkK']} respondents; national for the presidency and for national coalitions.")
     w("- Coalitions: every party starts alone. Then, until nothing changes: an endorsing party fewer than half of "
       "whose voters vote for its line's nominee moves, as an endorser, to the line whose nominee more of them vote for; "
-      "and while no line's parties hold a majority of voters and more than two lines remain, the two lines whose "
-      "shapes overlap most merge, if they overlap by at least the floor and the ballot check would not undo the "
-      f"merger. Capped at {m['maxRounds']} rounds.")
+      "and the two lines whose shapes overlap most merge, if they overlap by at least the floor and the ballot check "
+      f"would not undo the merger. No majority target. Capped at {m['maxRounds']} rounds.")
     w("- Rules tried and dropped: natural partners plus the smallest line joining its closest, with closeness the "
       "share of voters inside each other's 90% shapes (a broad shape holds many voters of a tight party far from its "
       "center); centers alone, ranked by the voter-weighted average move (Libertarian joined Nationalist first) or by "
       "the largest single move (the center joined the right, blocked from the left by DSA's distance); testing each "
       "party against the rest of its merged coalition (a broad coalition overlapped Progressive more than Labor did); "
-      "merging until a majority of votes rather than of voters' favorites (DSA's own candidate kept the center-left "
-      "under 50% of votes, so the right merged in); per-state presidential coalitions (each side's electors split "
+      "merging until one line's parties were the favorites of a majority of voters (a line could stop at 51% of "
+      "voters' favorites while its nominee won 37% of the vote, since an endorsement does not move its party's "
+      "voters); merging until a nominee won a majority of votes (DSA's own candidate kept the center-left under 50%, "
+      "so the right merged in, eight parties on one line); an overlap floor of 15 (the right and center merge at 18); "
+      "a floor of 20 (under the split vote, Conservative moves to the center line, which then overlaps Nationalist by "
+      "20.2, so all but DSA share one line); "
+      "per-state presidential coalitions (each side's electors split "
       "across nominees, so no one won the Electoral College).")
     w("- Nominee: the member most acceptable to the line's own voters (favorite party on the line): the best "
       "average ballot position, each voter's ranking of the line's parties scored 1 for first down to 0 for last "

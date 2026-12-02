@@ -16,11 +16,11 @@ reports races that do not settle):
      moves to the line whose nominee more of them vote for. One move per round, weakest follower
      first.
 
-  2. While no line's parties are the favorites of a majority of voters and more than two lines remain, the two lines whose
-     shapes overlap most merge, provided they overlap by at least the floor (`Rules.floor`) and the
-     ballot check would not undo the merger at once. A party
-     that no line clears the floor with runs its own candidate. Once a line has a majority, no
-     merger can change the winner, so merging stops there.
+  2. The two lines whose shapes overlap most merge, provided they overlap by at least the floor
+     (`Rules.floor`) and the ballot check would not undo the merger at once. Merging stops when no
+     pair of lines clears the floor; whatever lines are left run, and a party no line clears the
+     floor with runs its own candidate. There is no majority target: under plurality the line with
+     the most votes wins.
 
   Rules tried and dropped: natural partners plus the smallest line joining its closest, with
   closeness the share of voters inside each other's 90% shapes (replaced 2026-12-02: a broad shape
@@ -28,7 +28,11 @@ reports races that do not settle):
   average move weighted by voters (Libertarian joined Nationalist first) or by the largest single
   move (the center joined the right, blocked from the left by DSA's distance); each party tested
   against the rest of its merged coalition (a broad coalition overlapped Progressive more than Labor
-  did, so Progressive left Labor).
+  did, so Progressive left Labor); merging until one line's parties were the favorites of a majority
+  of voters (replaced 2026-12-02: a line could stop at 51% of voters' favorites while its nominee won
+  37% of the vote, because an endorsement does not move its party's voters); merging until a
+  nominee won a majority of the vote (DSA's own candidate kept the center-left under 50%, so the right
+  merged into it: eight parties on one line).
 
 Nominee: the member most acceptable to the line's own voters (voters whose favorite party is on the
 line), by one of two measures. `acceptable`: average ballot position, each voter's ranking of the
@@ -264,17 +268,6 @@ def ballot_move(race: Race, r: Rules, lines: list, noms: list):
     return None if move is None else move[1:]
 
 
-def has_majority(race: Race, r: Rules, lines: list, noms: list) -> bool:
-    """Two lines left, or one line's parties are the favorites of a majority of the race's voters.
-    Support, not votes: a small party left outside every coalition takes votes from everyone, and
-    counting votes would merge the two largest coalitions to make up the difference."""
-    return len(lines) <= 2 or max(share(race, L) for L in lines) > 50 + 1e-9
-
-
-def share(race: Race, L) -> float:
-    return float(sum(race.fp[p] for p in L))
-
-
 def best_merge(race: Race, r: Rules, lines: list, noms: list):
     """The pair of lines whose shapes overlap most, at least `r.floor`, that the ballot check would
     not undo at once (no member party has under half its voters on the merged nominee and more on
@@ -312,16 +305,15 @@ def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS, steps: list | None 
             lines = [new[k] for k in keep]
             noms = nominees(race, r, lines)
             continue
-        if not has_majority(race, r, lines, noms):
-            mg = best_merge(race, r, lines, noms)
-            if mg is not None:
-                i, j, ov = mg
-                if steps is not None:
-                    steps.append(("merge", lines[i], lines[j], ov))
-                merged = lines[i] | lines[j]
-                lines = [L for k, L in enumerate(lines) if k not in (i, j)] + [merged]
-                noms = nominees(race, r, lines)
-                continue
+        mg = best_merge(race, r, lines, noms)
+        if mg is not None:
+            i, j, ov = mg
+            if steps is not None:
+                steps.append(("merge", lines[i], lines[j], ov))
+            merged = lines[i] | lines[j]
+            lines = [L for k, L in enumerate(lines) if k not in (i, j)] + [merged]
+            noms = nominees(race, r, lines)
+            continue
         settled = True
         break
     return as_dict(lines, noms), settled, rnd
@@ -345,7 +337,6 @@ def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:
             if M[m, X] < FOLLOW - 1e-9 and max(M[m, n] for n in lines) > M[m, X] + 1e-9:
                 bad.append(f"ballot check: {M[m, X]:.1f}% of {m}'s voters vote {X}, and more vote for another line")
     ls = [frozenset(ms) for ms in lines.values()]
-    if len(lines) > 2 and max(share(race, ms) for ms in lines.values()) <= 50 + 1e-9 \
-            and best_merge(race, r, ls, [ms[0] for ms in lines.values()]) is not None:
-        bad.append("more than two lines and no majority, and two lines clear the floor: they should have merged")
+    if best_merge(race, r, ls, [ms[0] for ms in lines.values()]) is not None:
+        bad.append("two lines clear the floor and the ballot check would keep them together: they should have merged")
     return bad

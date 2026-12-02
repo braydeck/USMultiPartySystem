@@ -221,7 +221,9 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
             return (
               <div key={L.join()} className="space-y-1">
                 <div className="text-xs font-semibold" style={{ color: color(lead) }}>
-                  {[...L].sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(' + ')} <span className="text-muted-foreground font-normal tabular-nums">{share.toFixed(1)}% of voters</span>
+                  {[...L].sort((a, b) => order.indexOf(a) - order.indexOf(b)).join(' + ')} <span className="text-muted-foreground font-normal tabular-nums"
+                    title="Share of voters whose own party is in this coalition. How they vote depends on the nominee.">
+                    members: {share.toFixed(1)}% of voters</span>
                 </div>
                 <div className={TABLE_HEADER}>Each member's fit with the coalition's shape</div>
                 {fits.map(({ p, v }) => (

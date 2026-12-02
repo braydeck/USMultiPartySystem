@@ -131,7 +131,7 @@ export function FusionSenateView({ stop, cond, irv }: {
             </select>
           </label>
         </div>
-        <TicketBars tickets={parseTickets(stVotes)} support={data.supportSt[si]} />
+        <TicketBars tickets={parseTickets(stVotes)} />
         <p className={`${CARD_HINT} mt-3`}>
           {name(stPoint)} wins the full sample. Share of {data.bootstrapDraws} resamples won:{' '}
           {Object.entries(stDist).sort((a, b) => b[1] - a[1])

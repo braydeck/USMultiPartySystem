@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """
 Tests for fusion coalition formation (analysis/fusion/coalitions.py): coalition shapes pool their
-parties' voters, the lines whose shapes overlap most merge until a coalition's parties hold a
-majority, the floor blocks mergers, an endorser its voters won't follow moves, both nominee rules (average ballot position, shape fit), the split vote and endorsement pull, `violations`, and settling on
+parties' voters, the lines whose shapes overlap most merge until no pair clears the overlap floor, an endorser its voters won't follow moves, both nominee rules (average ballot position, shape fit), the split vote and endorsement pull, `violations`, and settling on
 the survey ballots.
 
     python3 analysis/fusion/test_coalitions.py     (pytest also collects it, if installed)
@@ -67,7 +66,7 @@ def test_overlap_counts_spread():
     assert tight < near < 100
 
 
-def test_closest_shapes_merge_until_majority():
+def test_closest_shapes_merge_until_the_floor():
     # Parties 0-1 and 3-4 sit close; 2 sits near 1; far party 5 overlaps nobody.
     centers = [[0, 0], [0.5, 0], [1.4, 0], [4, 0], [4.5, 0], [-4, 0]]
     ballots = [(20, [0, 1, 2, 5, 3, 4]), (15, [1, 0, 2, 5, 3, 4]), (18, [2, 1, 0, 3, 4, 5]),
@@ -75,22 +74,30 @@ def test_closest_shapes_merge_until_majority():
     race = race_from(ballots, 6, centers)
     steps = []
     lines, ok, _ = C.form(race, RANK0, steps=steps)
+    merges = [e[3] for e in steps if e[0] == "merge"]
     assert ok and not C.violations(race, RANK0, lines), lines
+    assert len(merges) >= 4, steps
+    # A floor between the third and fourth mergers: 2 joins 0-1, the two blocs stay apart, 5 runs alone.
+    r = C.Rules("acceptable", "rank", 0, floor=(merges[2] + merges[3]) / 2)
+    lines, ok, _ = C.form(race, r)
+    assert ok and not C.violations(race, r, lines)
     assert sorted(map(sorted, lines.values())) == [[0, 1, 2], [3, 4], [5]], lines
-    assert [e[0] for e in steps] == ["merge"] * 3 and steps[0][3] > steps[-1][3], steps
-    # The floor blocks the third merger: 2 stays out, and no line reaches a majority.
-    r = C.Rules("size", "rank", 0, floor=(steps[1][3] + steps[2][3]) / 2)
+    # A floor between the second and third: 2 stays out too, though no line has a majority.
+    r = C.Rules("acceptable", "rank", 0, floor=(merges[1] + merges[2]) / 2)
     lines, ok, _ = C.form(race, r)
     assert ok and not C.violations(race, r, lines)
     assert sorted(map(sorted, lines.values())) == [[0, 1], [2], [3, 4], [5]], lines
 
 
 def test_unfollowed_endorser_moves():
-    # 0 and 1 overlap most, but 1's voters rank 2 above 0, and 2 is the larger party.
+    # On a line with 0, party 1's voters rank 2 above 0 and 0 is the nominee, so 1 moves to 2's line.
     race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (48, [2, 1, 0])], 3, [[0, 0], [0.3, 0], [3, 0]])
     r = C.Rules("acceptable", "rank", 0)
-    lines, ok, _ = C.form(race, r)
-    assert ok and lines == {0: [0], 2: [2, 1]}, lines
+    lines = [frozenset([0, 1]), frozenset([2])]
+    assert C.ballot_move(race, r, lines, C.nominees(race, r, lines)) == (1, 0, 1)
+    # Nor will formation put 1 with 0: their 99 overlap is the highest, but the merger would not hold.
+    lines, ok, _ = C.form(race, C.Rules("acceptable", "rank", 0, floor=60))
+    assert ok and sorted(map(sorted, lines.values())) == [[0], [1], [2]], lines
 
 
 def test_nominee_rules():

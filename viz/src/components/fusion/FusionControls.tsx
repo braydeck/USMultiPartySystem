@@ -50,10 +50,8 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
         </span>
       )}
       <StepSlider label="Overlap to merge" value={setting.floor} options={FUSION_FLOORS} onChange={setFloor}
-        ends={['Any', '30']} aria="Least overlap two coalitions' factor-space shapes need to merge"
-        text={setting.floor === '0'
-          ? 'Any two coalitions can merge.'
-          : `Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
+        ends={['21', '28']} aria="Least overlap two coalitions' factor-space shapes need to merge"
+        text={`Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
       <span title={setting.rule === 'acceptable'
         ? "A line nominates the member its own voters rank highest on average."
         : "A line nominates the member whose voters' factor-space shape best fits the coalition's."}>

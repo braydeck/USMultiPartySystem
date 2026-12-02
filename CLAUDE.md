@@ -116,13 +116,14 @@ renormalized, slates resize to the new shares, turnout stays per person. A new t
 **Plurality + fusion** (Senate method, Presidency count): coalitions come from `analysis/fusion/coalitions.py`.
 Every party starts alone; the two lines whose factor-space shapes overlap most merge (a line's shape is the
 weighted mean and covariance of all its voters, recomputed as parties join; overlap is the Bhattacharyya
-coefficient, 0-100), until one line's parties are the favorites of a majority of voters or no two lines overlap by
-the floor setting. A party fewer than half of whose voters would vote for its line's nominee moves to the line more
+coefficient, 0-100), until no two lines overlap by the floor setting; there is no majority target (ruled 2026-12-02:
+a support target let a line stop at 51% of voters' favorites with 37% of the vote, a vote target built grand
+coalitions). A party fewer than half of whose voters would vote for its line's nominee moves to the line more
 would. Each line nominates its member most acceptable to its own voters: best average ballot position, or best
 shape fit. A party no coalition takes in (DSA, at every setting) runs its own candidate. Coalitions form once,
 nationally, and run in every race by default (each state picks its Senate nominee within each national line); a
 toggle lets each state's Senate race form its own. Both form again in every resample. Settings: coalition scope,
-overlap floor (0/25/30), nominee rule, how a voter whose party has no nominee votes (next choice or split by
+overlap floor (21/24.5/28, default 21: midpoints of the overlap ranges that give two blocs, three blocs, and the closest pairs only), nominee rule, how a voter whose party has no nominee votes (next choice or split by
 membership probability), endorsement pull (an assumption). Every setting at every turnout stop is precomputed by
 `analysis/fusion/fusion_plurality.py` (~11 min) into `viz/public/data/fusion/fusionL<stop>.json`;
 `viz/src/lib/fusion.ts` looks settings up, `viz/src/lib/coalitionShapes.ts` redoes the shape math for the

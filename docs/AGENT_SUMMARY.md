@@ -587,18 +587,18 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until one line's parties are the favorites of a majority of voters, or no two lines overlap by the floor setting. A party fewer than half of whose voters would vote for its line's nominee moves to the line more of them would. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 0, acceptable nominee, rank vote for voters without a candidate, endorsement pull 0%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). A party fewer than half of whose voters would vote for its line's nominee moves to the line more of them would. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, acceptable nominee, rank vote for voters without a candidate, endorsement pull 0%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
 | National lines at the defaults (nominee ← endorsers) | DSA; NAT ← CON; STY ← PRG, LBR, CUP, OAO, LP |
 | National formation at the defaults | NAT + CON (33.5); LBR + PRG (31.2); STY + CUP (25.2); OAO + CUP,STY (31.3); LP + CUP,STY,OAO (25.7); PRG,LBR + CUP,STY,OAO,LP (23.8) |
 | Electoral College at the defaults | STY 948, NAT 27 |
-| EC winner across resamples at the defaults | STY 100% |
-| Senate seats at the defaults | STY 45, CUP 19, LBR 16, NAT 15, CON 7 |
-| Lines clearing 52 at the defaults | CUP + STY; LBR + STY; STY + NAT; STY + CON |
+| EC winner across resamples at the defaults | STY 100%, CON 0% |
+| Senate seats at the defaults | STY 42, CUP 23, LBR 16, NAT 13, CON 8 |
+| Lines clearing 52 at the defaults | CUP + STY; LBR + STY; STY + NAT; LBR + CUP + NAT |
 | All 72 settings by Electoral College winner | STY 44.4%, CON 33.3%, NAT 16.7%, none 5.6% |
-| All 72 settings by party holding a Senate majority alone | NAT 38.9%, CON 13.9%, none 47.2% |
+| All 72 settings by party holding a Senate majority alone | NAT 27.8%, CON 12.5%, none 59.7% |
 | Races that did not settle | 0 of 3,744 |
 | Senate seats, IRV on the same resamples | CON 41, STY 37, CUP 12, LBR 8, PRG 2, NAT 2 |
 | Senate seats, ranked pairs on the same resamples | CON 42, STY 34, CUP 22, LBR 4 |

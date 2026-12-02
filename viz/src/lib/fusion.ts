@@ -6,8 +6,8 @@ import { partyOrder } from '../constants/parties';
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Coalitions come from
  * analysis/fusion/coalitions.py: every party starts alone, and the two coalitions whose factor-space
- * shapes overlap most merge (each coalition's shape recomputed from all its voters) until one
- * coalition's parties hold a majority, or no two overlap by the floor. A party whose voters would not
+ * shapes overlap most merge (each coalition's shape recomputed from all its voters) until no two
+ * overlap by the floor; there is no majority target. A party whose voters would not
  * vote for its line's nominee moves to the line they would. Every setting is precomputed by
  * analysis/fusion/fusion_plurality.py into viz/public/data/fusion/fusionL<stop>.json.
  * Write-up: docs/analysis/fusion_plurality.md.
@@ -18,8 +18,10 @@ export const FUSION_SCOPES = ['national', 'state'] as const;
 export type FusionScope = typeof FUSION_SCOPES[number];
 export const FUSION_SCOPE_LABELS: Record<FusionScope, string> = { national: 'National', state: 'State by state' };
 
-/** Least overlap (0-100) two coalitions' shapes need to merge. */
-export const FUSION_FLOORS = ['0', '25', '30'] as const;
+/** Least overlap (0-100) two coalitions' shapes need to merge. Each stop is the midpoint of an overlap range
+ *  that gives one structure nationally at the 5% stop: two blocs (18.3-23.7), three blocs (23.8-25.2), the
+ *  closest pairs only (25.3-31.1). */
+export const FUSION_FLOORS = ['21', '24.5', '28'] as const;
 export type FusionFloor = typeof FUSION_FLOORS[number];
 
 /** Nominee: the member most acceptable to the line's own voters, by average ballot position or by
@@ -153,11 +155,11 @@ export function useFusionCell(data: FusionData | null, s: FusionSetting): Fusion
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: national coalitions, no overlap floor, most acceptable nominee, next-choice vote, no
+ *  Defaults: national coalitions, overlap floor 21, most acceptable nominee, next-choice vote, no
  *  endorsement pull. */
 export function useFusionSetting() {
   const [scope, setScope] = useUrlState<FusionScope>('fscope', 'national', { allowed: [...FUSION_SCOPES] });
-  const [floor, setFloor] = useUrlState<FusionFloor>('ffloor', '0', { allowed: [...FUSION_FLOORS] });
+  const [floor, setFloor] = useUrlState<FusionFloor>('ffloor', '21', { allowed: [...FUSION_FLOORS] });
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'acceptable', { allowed: [...FUSION_RULES] });
   const [model, setModel] = useUrlState<FusionModel>('fmodel', 'rank', { allowed: [...FUSION_MODELS] });
   const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
@@ -192,10 +194,9 @@ export function parseTickets(s: string): Ticket[] {
 
 /** How the lines formed, for the views' intro cards. */
 export function gatesText(scope: FusionScope = 'national'): string {
-  return 'Coalitions whose voters share the most factor space merge first, until one coalition\'s parties are '
-    + (scope === 'national'
-      ? 'the favorites of a majority of voters nationally. The same coalitions run in every state.'
-      : 'the favorites of a majority of voters, separately in each state.');
+  return 'Coalitions whose voters share the most factor space merge first, until no two coalitions overlap '
+    + 'enough to merge. The candidate with the most votes wins. '
+    + (scope === 'national' ? 'The same coalitions run in every state.' : 'Each state forms its own coalitions.');
 }
 
 /** The party holding a Senate majority alone, or null when it takes a coalition. */

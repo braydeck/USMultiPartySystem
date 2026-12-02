@@ -1,0 +1,662 @@
+{
+ "valence": {
+  "Security & Order": {
+   "r_pid7": 0.515,
+   "r_trump2024": 0.575,
+   "auc_rep_vs_dem": 0.846
+  },
+  "Government Distrust": {
+   "r_pid7": 0.272,
+   "r_trump2024": 0.32,
+   "auc_rep_vs_dem": 0.675
+  },
+  "Cultural Conservatism": {
+   "r_pid7": 0.622,
+   "r_trump2024": 0.72,
+   "auc_rep_vs_dem": 0.885
+  },
+  "Economic Conservatism": {
+   "r_pid7": 0.545,
+   "r_trump2024": 0.629,
+   "auc_rep_vs_dem": 0.858
+  }
+ },
+ "variants": {
+  "floor21": {
+   "lines": {
+    "DSA": [
+     "DSA"
+    ],
+    "NAT": [
+     "NAT",
+     "CON"
+    ],
+    "STY": [
+     "STY",
+     "PRG",
+     "LBR",
+     "CUP",
+     "OAO",
+     "LP"
+    ]
+   },
+   "pid3": [
+    {
+     "DSA": {
+      "share_of_voters": 3.3,
+      "n": 1668,
+      "n_eff": 412,
+      "makeup": {
+       "Democrat": 61.3,
+       "Republican": 0.0,
+       "Independent": 24.6,
+       "Other / not sure": 14.1
+      }
+     },
+     "NAT + CON": {
+      "share_of_voters": 35.7,
+      "n": 17063,
+      "n_eff": 5608,
+      "makeup": {
+       "Democrat": 2.7,
+       "Republican": 62.6,
+       "Independent": 28.6,
+       "Other / not sure": 6.1
+      }
+     },
+     "STY + PRG + LBR + CUP + OAO + LP": {
+      "share_of_voters": 61.0,
+      "n": 30700,
+      "n_eff": 6871,
+      "makeup": {
+       "Democrat": 49.6,
+       "Republican": 14.3,
+       "Independent": 26.3,
+       "Other / not sure": 9.7
+      }
+     }
+    },
+    {
+     "Democrat": {
+      "DSA": 6.1,
+      "NAT + CON": 2.9,
+      "STY + PRG + LBR + CUP + OAO + LP": 91.0
+     },
+     "Republican": {
+      "DSA": 0.0,
+      "NAT + CON": 71.9,
+      "STY + PRG + LBR + CUP + OAO + LP": 28.1
+     },
+     "Independent": {
+      "DSA": 3.0,
+      "NAT + CON": 37.7,
+      "STY + PRG + LBR + CUP + OAO + LP": 59.3
+     },
+     "Other / not sure": {
+      "DSA": 5.5,
+      "NAT + CON": 25.4,
+      "STY + PRG + LBR + CUP + OAO + LP": 69.1
+     }
+    }
+   ],
+   "pid7": [
+    {
+     "DSA": {
+      "share_of_voters": 3.3,
+      "n": 1668,
+      "n_eff": 412,
+      "makeup": {
+       "Democrat incl. leaners": 91.0,
+       "Republican incl. leaners": 0.0,
+       "Pure independent": 7.7,
+       "Not sure / other": 1.2
+      }
+     },
+     "NAT + CON": {
+      "share_of_voters": 35.7,
+      "n": 17063,
+      "n_eff": 5608,
+      "makeup": {
+       "Democrat incl. leaners": 3.5,
+       "Republican incl. leaners": 85.3,
+       "Pure independent": 10.5,
+       "Not sure / other": 0.7
+      }
+     },
+     "STY + PRG + LBR + CUP + OAO + LP": {
+      "share_of_voters": 61.0,
+      "n": 30700,
+      "n_eff": 6871,
+      "makeup": {
+       "Democrat incl. leaners": 63.3,
+       "Republican incl. leaners": 18.4,
+       "Pure independent": 15.4,
+       "Not sure / other": 2.9
+      }
+     }
+    },
+    {
+     "Democrat incl. leaners": {
+      "DSA": 7.1,
+      "NAT + CON": 2.9,
+      "STY + PRG + LBR + CUP + OAO + LP": 90.0
+     },
+     "Republican incl. leaners": {
+      "DSA": 0.0,
+      "NAT + CON": 73.0,
+      "STY + PRG + LBR + CUP + OAO + LP": 27.0
+     },
+     "Pure independent": {
+      "DSA": 1.9,
+      "NAT + CON": 28.0,
+      "STY + PRG + LBR + CUP + OAO + LP": 70.1
+     },
+     "Not sure / other": {
+      "DSA": 2.0,
+      "NAT + CON": 12.3,
+      "STY + PRG + LBR + CUP + OAO + LP": 85.7
+     }
+    }
+   ],
+   "vote2024": [
+    {
+     "DSA": {
+      "n": 1570,
+      "makeup": {
+       "Harris": 94.3,
+       "Trump": 0.0,
+       "Other candidate": 5.7
+      }
+     },
+     "NAT + CON": {
+      "n": 15906,
+      "makeup": {
+       "Harris": 3.6,
+       "Trump": 94.8,
+       "Other candidate": 1.6
+      }
+     },
+     "STY + PRG + LBR + CUP + OAO + LP": {
+      "n": 26075,
+      "makeup": {
+       "Harris": 75.5,
+       "Trump": 22.4,
+       "Other candidate": 2.0
+      }
+     }
+    },
+    {
+     "Harris": {
+      "DSA": 7.2,
+      "NAT + CON": 2.9,
+      "STY + PRG + LBR + CUP + OAO + LP": 89.8
+     },
+     "Trump": {
+      "DSA": 0.0,
+      "NAT + CON": 74.4,
+      "STY + PRG + LBR + CUP + OAO + LP": 25.6
+     },
+     "Other candidate": {
+      "DSA": 10.5,
+      "NAT + CON": 31.8,
+      "STY + PRG + LBR + CUP + OAO + LP": 57.7
+     }
+    }
+   ],
+   "vote2020": [
+    {
+     "DSA": {
+      "n": 1446,
+      "makeup": {
+       "Biden": 95.8,
+       "Trump": 0.7,
+       "Other candidate": 3.4
+      }
+     },
+     "NAT + CON": {
+      "n": 15408,
+      "makeup": {
+       "Biden": 5.5,
+       "Trump": 92.6,
+       "Other candidate": 1.9
+      }
+     },
+     "STY + PRG + LBR + CUP + OAO + LP": {
+      "n": 24866,
+      "makeup": {
+       "Biden": 79.6,
+       "Trump": 18.3,
+       "Other candidate": 2.0
+      }
+     }
+    },
+    {
+     "Biden": {
+      "DSA": 7.0,
+      "NAT + CON": 4.4,
+      "STY + PRG + LBR + CUP + OAO + LP": 88.6
+     },
+     "Trump": {
+      "DSA": 0.1,
+      "NAT + CON": 78.5,
+      "STY + PRG + LBR + CUP + OAO + LP": 21.5
+     },
+     "Other candidate": {
+      "DSA": 6.2,
+      "NAT + CON": 38.2,
+      "STY + PRG + LBR + CUP + OAO + LP": 55.7
+     }
+    }
+   ],
+   "overlap": {
+    "DSA": {
+     "Democrats": 11.2,
+     "Republicans": 0.0,
+     "Harris voters": 12.3,
+     "Trump voters": 0.0
+    },
+    "NAT + CON": {
+     "Democrats": 15.5,
+     "Republicans": 85.6,
+     "Harris voters": 15.0,
+     "Trump voters": 87.5
+    },
+    "STY + PRG + LBR + CUP + OAO + LP": {
+     "Democrats": 95.9,
+     "Republicans": 51.4,
+     "Harris voters": 94.5,
+     "Trump voters": 47.8
+    }
+   },
+   "overlap_reference": {
+    "Democrats vs Republicans": 40.5,
+    "Harris vs Trump voters": 34.8
+   }
+  },
+  "floor24.5": {
+   "lines": {
+    "DSA": [
+     "DSA"
+    ],
+    "NAT": [
+     "NAT",
+     "CON"
+    ],
+    "LBR": [
+     "LBR",
+     "PRG"
+    ],
+    "STY": [
+     "STY",
+     "CUP",
+     "OAO",
+     "LP"
+    ]
+   },
+   "pid3": [
+    {
+     "DSA": {
+      "share_of_voters": 3.3,
+      "n": 1668,
+      "n_eff": 412,
+      "makeup": {
+       "Democrat": 61.3,
+       "Republican": 0.0,
+       "Independent": 24.6,
+       "Other / not sure": 14.1
+      }
+     },
+     "LBR + PRG": {
+      "share_of_voters": 17.8,
+      "n": 10767,
+      "n_eff": 2790,
+      "makeup": {
+       "Democrat": 70.4,
+       "Republican": 0.6,
+       "Independent": 23.6,
+       "Other / not sure": 5.4
+      }
+     },
+     "NAT + CON": {
+      "share_of_voters": 35.7,
+      "n": 17063,
+      "n_eff": 5608,
+      "makeup": {
+       "Democrat": 2.7,
+       "Republican": 62.6,
+       "Independent": 28.6,
+       "Other / not sure": 6.1
+      }
+     },
+     "STY + CUP + OAO + LP": {
+      "share_of_voters": 43.2,
+      "n": 19933,
+      "n_eff": 4363,
+      "makeup": {
+       "Democrat": 41.1,
+       "Republican": 20.0,
+       "Independent": 27.4,
+       "Other / not sure": 11.5
+      }
+     }
+    },
+    {
+     "Democrat": {
+      "DSA": 6.1,
+      "LBR + PRG": 37.6,
+      "NAT + CON": 2.9,
+      "STY + CUP + OAO + LP": 53.4
+     },
+     "Republican": {
+      "DSA": 0.0,
+      "LBR + PRG": 0.3,
+      "NAT + CON": 71.9,
+      "STY + CUP + OAO + LP": 27.8
+     },
+     "Independent": {
+      "DSA": 3.0,
+      "LBR + PRG": 15.5,
+      "NAT + CON": 37.7,
+      "STY + CUP + OAO + LP": 43.8
+     },
+     "Other / not sure": {
+      "DSA": 5.5,
+      "LBR + PRG": 11.2,
+      "NAT + CON": 25.4,
+      "STY + CUP + OAO + LP": 57.9
+     }
+    }
+   ],
+   "pid7": [
+    {
+     "DSA": {
+      "share_of_voters": 3.3,
+      "n": 1668,
+      "n_eff": 412,
+      "makeup": {
+       "Democrat incl. leaners": 91.0,
+       "Republican incl. leaners": 0.0,
+       "Pure independent": 7.7,
+       "Not sure / other": 1.2
+      }
+     },
+     "LBR + PRG": {
+      "share_of_voters": 17.8,
+      "n": 10767,
+      "n_eff": 2790,
+      "makeup": {
+       "Democrat incl. leaners": 92.2,
+       "Republican incl. leaners": 1.0,
+       "Pure independent": 6.5,
+       "Not sure / other": 0.3
+      }
+     },
+     "NAT + CON": {
+      "share_of_voters": 35.7,
+      "n": 17063,
+      "n_eff": 5608,
+      "makeup": {
+       "Democrat incl. leaners": 3.5,
+       "Republican incl. leaners": 85.3,
+       "Pure independent": 10.5,
+       "Not sure / other": 0.7
+      }
+     },
+     "STY + CUP + OAO + LP": {
+      "share_of_voters": 43.2,
+      "n": 19933,
+      "n_eff": 4363,
+      "makeup": {
+       "Democrat incl. leaners": 51.4,
+       "Republican incl. leaners": 25.6,
+       "Pure independent": 19.1,
+       "Not sure / other": 3.9
+      }
+     }
+    },
+    {
+     "Democrat incl. leaners": {
+      "DSA": 7.1,
+      "LBR + PRG": 38.2,
+      "NAT + CON": 2.9,
+      "STY + CUP + OAO + LP": 51.8
+     },
+     "Republican incl. leaners": {
+      "DSA": 0.0,
+      "LBR + PRG": 0.4,
+      "NAT + CON": 73.0,
+      "STY + CUP + OAO + LP": 26.5
+     },
+     "Pure independent": {
+      "DSA": 1.9,
+      "LBR + PRG": 8.7,
+      "NAT + CON": 28.0,
+      "STY + CUP + OAO + LP": 61.5
+     },
+     "Not sure / other": {
+      "DSA": 2.0,
+      "LBR + PRG": 2.8,
+      "NAT + CON": 12.3,
+      "STY + CUP + OAO + LP": 82.9
+     }
+    }
+   ],
+   "vote2024": [
+    {
+     "DSA": {
+      "n": 1570,
+      "makeup": {
+       "Harris": 94.3,
+       "Trump": 0.0,
+       "Other candidate": 5.7
+      }
+     },
+     "LBR + PRG": {
+      "n": 10191,
+      "makeup": {
+       "Harris": 97.9,
+       "Trump": 0.8,
+       "Other candidate": 1.3
+      }
+     },
+     "NAT + CON": {
+      "n": 15906,
+      "makeup": {
+       "Harris": 3.6,
+       "Trump": 94.8,
+       "Other candidate": 1.6
+      }
+     },
+     "STY + CUP + OAO + LP": {
+      "n": 15884,
+      "makeup": {
+       "Harris": 64.5,
+       "Trump": 33.1,
+       "Other candidate": 2.4
+      }
+     }
+    },
+    {
+     "Harris": {
+      "DSA": 7.2,
+      "LBR + PRG": 38.4,
+      "NAT + CON": 2.9,
+      "STY + CUP + OAO + LP": 51.4
+     },
+     "Trump": {
+      "DSA": 0.0,
+      "LBR + PRG": 0.3,
+      "NAT + CON": 74.4,
+      "STY + CUP + OAO + LP": 25.3
+     },
+     "Other candidate": {
+      "DSA": 10.5,
+      "LBR + PRG": 11.9,
+      "NAT + CON": 31.8,
+      "STY + CUP + OAO + LP": 45.8
+     }
+    }
+   ],
+   "vote2020": [
+    {
+     "DSA": {
+      "n": 1446,
+      "makeup": {
+       "Biden": 95.8,
+       "Trump": 0.7,
+       "Other candidate": 3.4
+      }
+     },
+     "LBR + PRG": {
+      "n": 9716,
+      "makeup": {
+       "Biden": 97.8,
+       "Trump": 0.6,
+       "Other candidate": 1.6
+      }
+     },
+     "NAT + CON": {
+      "n": 15408,
+      "makeup": {
+       "Biden": 5.5,
+       "Trump": 92.6,
+       "Other candidate": 1.9
+      }
+     },
+     "STY + CUP + OAO + LP": {
+      "n": 15150,
+      "makeup": {
+       "Biden": 70.2,
+       "Trump": 27.6,
+       "Other candidate": 2.3
+      }
+     }
+    },
+    {
+     "Biden": {
+      "DSA": 7.0,
+      "LBR + PRG": 37.2,
+      "NAT + CON": 4.4,
+      "STY + CUP + OAO + LP": 51.3
+     },
+     "Trump": {
+      "DSA": 0.1,
+      "LBR + PRG": 0.2,
+      "NAT + CON": 78.5,
+      "STY + CUP + OAO + LP": 21.2
+     },
+     "Other candidate": {
+      "DSA": 6.2,
+      "LBR + PRG": 15.3,
+      "NAT + CON": 38.2,
+      "STY + CUP + OAO + LP": 40.4
+     }
+    }
+   ],
+   "overlap": {
+    "DSA": {
+     "Democrats": 11.2,
+     "Republicans": 0.0,
+     "Harris voters": 12.3,
+     "Trump voters": 0.0
+    },
+    "LBR + PRG": {
+     "Democrats": 66.4,
+     "Republicans": 4.2,
+     "Harris voters": 68.6,
+     "Trump voters": 3.2
+    },
+    "NAT + CON": {
+     "Democrats": 15.5,
+     "Republicans": 85.6,
+     "Harris voters": 15.0,
+     "Trump voters": 87.5
+    },
+    "STY + CUP + OAO + LP": {
+     "Democrats": 79.8,
+     "Republicans": 56.3,
+     "Harris voters": 77.4,
+     "Trump voters": 52.5
+    }
+   },
+   "overlap_reference": {
+    "Democrats vs Republicans": 40.5,
+    "Harris vs Trump voters": 34.8
+   }
+  }
+ },
+ "parties": {
+  "DSA": {
+   "share": 3.3,
+   "dem": 61.3,
+   "rep": 0.0,
+   "ind": 24.6,
+   "trump2024_two_party": 0.0,
+   "n": 1668
+  },
+  "PRG": {
+   "share": 6.1,
+   "dem": 75.9,
+   "rep": 0.2,
+   "ind": 19.9,
+   "trump2024_two_party": 0.0,
+   "n": 4124
+  },
+  "LBR": {
+   "share": 11.7,
+   "dem": 67.6,
+   "rep": 0.8,
+   "ind": 25.5,
+   "trump2024_two_party": 1.2,
+   "n": 6643
+  },
+  "CUP": {
+   "share": 10.8,
+   "dem": 44.6,
+   "rep": 17.0,
+   "ind": 32.7,
+   "trump2024_two_party": 22.4,
+   "n": 6365
+  },
+  "STY": {
+   "share": 22.1,
+   "dem": 35.5,
+   "rep": 23.3,
+   "ind": 27.2,
+   "trump2024_two_party": 44.7,
+   "n": 8414
+  },
+  "OAO": {
+   "share": 7.5,
+   "dem": 61.7,
+   "rep": 12.8,
+   "ind": 19.0,
+   "trump2024_two_party": 17.8,
+   "n": 4104
+  },
+  "CON": {
+   "share": 17.6,
+   "dem": 4.7,
+   "rep": 62.9,
+   "ind": 27.0,
+   "trump2024_two_party": 92.5,
+   "n": 8703
+  },
+  "LP": {
+   "share": 2.9,
+   "dem": 17.5,
+   "rep": 24.4,
+   "ind": 31.1,
+   "trump2024_two_party": 60.4,
+   "n": 1050
+  },
+  "NAT": {
+   "share": 18.0,
+   "dem": 0.7,
+   "rep": 62.3,
+   "ind": 30.2,
+   "trump2024_two_party": 99.9,
+   "n": 8360
+  }
+ }
+}

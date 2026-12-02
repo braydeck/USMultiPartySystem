@@ -95,7 +95,7 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
             {ewText(cell.ewDist, data.bootstrapDraws)} {rankedText}
           </p>
         </div>
-        <TicketBars tickets={parseTickets(cell.plv)} supportOf={t => cell.support[t.nominee] ?? 0} />
+        <TicketBars tickets={parseTickets(cell.plv)} />
       </Card>
 
       <Card className="p-4">
