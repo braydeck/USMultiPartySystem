@@ -98,12 +98,6 @@ import { SYSTEM_COLORS } from '../constants/parties';
 // The chamber's rules, one card each. Consequence lines state what the charts below then show.
 const SENATE_RULES: Mechanism[] = [
   {
-    term: 'Two seats per state',
-    // Not the split rule: the composition card's footnote below states it with exact counts.
-    what: 'Every state returns two senators regardless of population.',
-    consequence: '102 seats in all, DC providing a set of senators.',
-  },
-  {
     term: 'Condorcet',
     color: SYSTEM_COLORS.Condorcet,
     what: 'Elects the candidate who beats every rival one-on-one.',
