@@ -3,8 +3,8 @@ import { Card } from '@/components/ui/card';
 import { CARD_HEADING, CARD_HINT, TABLE_HEADER } from '../../constants/typography';
 import { PARTY_COLORS, PARTY_NAMES, getContrastText, partyOrder } from '../../constants/parties';
 import {
-  FUSION_MODELS, FUSION_MODEL_LABELS, FUSION_PULL, FUSION_RULES, FUSION_RULE_LABELS, fusionCell, parseLines,
-  type FusionCell, type FusionData, type FusionSetting, type useFusionSetting,
+  FUSION_FLOORS, FUSION_PULL, fusionCell, parseLines, type FusionCell, type FusionData, type FusionSetting,
+  type useFusionSetting,
 } from '../../lib/fusion';
 
 type Office = 'senate' | 'president';
@@ -13,17 +13,17 @@ const NONE = '#cbd5e1';
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
 /** The winner at every setting: a bar of how often each party wins across them, then the grid itself
- *  (nominee rule × vote of voters without a candidate, by endorsement pull), coloured by the party
- *  that wins outright. Click a cell to select it. */
+ *  (overlap to merge by endorsement pull), coloured by the party that wins outright. Click a cell to
+ *  select it. */
 export function FusionGridCard({ data, ctl, office }: {
   data: FusionData;
   ctl: ReturnType<typeof useFusionSetting>;
   office: Office;
 }) {
-  const { setting, setRule, setModel, setPull } = ctl;
+  const { setting, setFloor, setPull } = ctl;
   if (office === 'senate') return <SenateGrid data={data} ctl={ctl} />;
   const winner = (s: FusionSetting) => fusionCell(data, s).ew ?? 'none';
-  const all = ROWS.flatMap(({ rule, model }) => FUSION_PULL.map(pull => winner({ ...setting, rule, model, pull })));
+  const all = FUSION_FLOORS.flatMap(floor => FUSION_PULL.map(pull => winner({ ...setting, floor, pull })));
   const counts: Record<string, number> = {};
   for (const b of all) counts[b] = (counts[b] ?? 0) + 1;
   const pct = (n: number) => `${Math.round((n / all.length) * 100)}%`;
@@ -36,8 +36,8 @@ export function FusionGridCard({ data, ctl, office }: {
     <Card className="p-4">
       <h4 className={`${CARD_HEADING} mb-1`}>Winner at Each Setting</h4>
       <p className={`${CARD_HINT} mb-3 max-w-3xl`}>
-        The party winning an Electoral College majority under each nominee rule, vote of voters without a candidate, and endorsement
-        pull. Click a cell to show it; the outlined cell is the one shown.
+        The party winning an Electoral College majority at each overlap to merge and endorsement pull. Click a cell to show
+        it; the outlined cell is the one shown.
       </p>
       <div className="max-w-xl mb-1 flex h-6 rounded-sm overflow-hidden" role="img"
         aria-label={legend.map(b => `${b === 'none' ? noneLabel : name(b)} ${pct(counts[b])}`).join(', ')}>
@@ -61,14 +61,14 @@ export function FusionGridCard({ data, ctl, office }: {
       <div className="grid gap-1 max-w-xl" style={{ gridTemplateColumns: `auto repeat(${FUSION_PULL.length}, minmax(0, 1fr))` }}>
         <span className="text-2xs text-muted-foreground pr-2 self-end">Endorsement pull →</span>
         {FUSION_PULL.map(pull => <span key={pull} className="text-3xs sm:text-xs font-medium text-center text-muted-foreground tabular-nums">{pull}%</span>)}
-        {ROWS.map(({ rule, model }) => (
-          <Row key={`${rule}-${model}`} label={`${FUSION_RULE_LABELS[rule]} · ${FUSION_MODEL_LABELS[model]}`}>
+        {FUSION_FLOORS.map(floor => (
+          <Row key={floor} label={`Overlap ${floor}`}>
             {FUSION_PULL.map(pull => {
-              const b = winner({ ...setting, rule, model, pull });
-              const current = rule === setting.rule && model === setting.model && pull === setting.pull;
-              const label = `${FUSION_RULE_LABELS[rule]}, ${FUSION_MODEL_LABELS[model].toLowerCase()}, ${pull}% pull: ${title(b)}`;
+              const b = winner({ ...setting, floor, pull });
+              const current = floor === setting.floor && pull === setting.pull;
+              const label = `Overlap ${floor}, ${pull}% pull: ${title(b)}`;
               return (
-                <button key={pull} type="button" onClick={() => { setRule(rule); setModel(model); setPull(pull); }}
+                <button key={pull} type="button" onClick={() => { setFloor(floor); setPull(pull); }}
                   className={`h-9 rounded ${current ? 'ring-2 ring-foreground ring-offset-2' : ''}`}
                   style={{ backgroundColor: swatch(b) }} title={label} aria-label={label} />
               );
@@ -80,18 +80,16 @@ export function FusionGridCard({ data, ctl, office }: {
   );
 }
 
-const ROWS = FUSION_RULES.flatMap(rule => FUSION_MODELS.map(model => ({ rule, model })));
-
 /** Senate seats at every setting: one bar per cell, seats grouped by national coalition when the
  *  coalitions are national, with a tick at the majority. */
 function SenateGrid({ data, ctl }: { data: FusionData; ctl: ReturnType<typeof useFusionSetting> }) {
-  const { setting, setRule, setModel, setPull } = ctl;
+  const { setting, setFloor, setPull } = ctl;
   const national = setting.scope === 'national';
   return (
     <Card className="p-4">
       <h4 className={`${CARD_HEADING} mb-1`}>Senate at Each Setting</h4>
       <p className={`${CARD_HINT} mb-4 max-w-3xl`}>
-        Seats by party under each nominee rule, vote of voters without a candidate, and endorsement pull
+        Seats by party at each overlap to merge and endorsement pull
         {national ? ', grouped by national coalition' : ''}. The tick marks the {data.senateMajority} seats a
         majority needs. Click a cell to show it; the outlined cell is the one shown.
       </p>
@@ -99,15 +97,15 @@ function SenateGrid({ data, ctl }: { data: FusionData; ctl: ReturnType<typeof us
       <div className="grid grid-cols-3 sm:grid-cols-[auto_repeat(3,minmax(0,1fr))] gap-x-2 gap-y-2 max-w-4xl">
         <span className="hidden sm:block text-2xs text-muted-foreground pr-2 self-end">Endorsement pull →</span>
         {FUSION_PULL.map(pull => <span key={pull} className="text-3xs sm:text-xs font-medium text-center text-muted-foreground tabular-nums">{pull}%</span>)}
-        {ROWS.map(({ rule, model }) => (
-          <Row key={`${rule}-${model}`} stack label={`${FUSION_RULE_LABELS[rule]} · ${FUSION_MODEL_LABELS[model]}`}>
+        {FUSION_FLOORS.map(floor => (
+          <Row key={floor} stack label={`Overlap ${floor}`}>
             {FUSION_PULL.map(pull => {
-              const s = { ...setting, rule, model, pull };
-              const current = rule === setting.rule && model === setting.model && pull === setting.pull;
+              const s = { ...setting, floor, pull };
+              const current = floor === setting.floor && pull === setting.pull;
               return (
                 <SeatCell key={pull} cell={fusionCell(data, s)} national={national} majority={data.senateMajority}
-                  current={current} what={`${FUSION_RULE_LABELS[rule]}, ${FUSION_MODEL_LABELS[model].toLowerCase()}, ${pull}% pull`}
-                  onClick={() => { setRule(rule); setModel(model); setPull(pull); }} />
+                  current={current} what={`Overlap ${floor}, ${pull}% pull`}
+                  onClick={() => { setFloor(floor); setPull(pull); }} />
               );
             })}
           </Row>

@@ -165,12 +165,13 @@ export function useFusionCell(data: FusionData | null, s: FusionSetting): Fusion
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: national coalitions, overlap floor 21, most acceptable nominee, next-choice vote, no
- *  endorsement pull. */
+ *  Defaults: national coalitions, overlap floor 21, best-fit nominee, next-choice vote, no endorsement
+ *  pull. The nominee rule and the vote model have no control on the page; `frule` and `fmodel` in the
+ *  URL still reach every precomputed setting. */
 export function useFusionSetting() {
   const [scope, setScope] = useUrlState<FusionScope>('fscope', 'national', { allowed: [...FUSION_SCOPES] });
   const [floor, setFloor] = useUrlState<FusionFloor>('ffloor', '21', { allowed: [...FUSION_FLOORS] });
-  const [rule, setRule] = useUrlState<FusionRule>('frule', 'acceptable', { allowed: [...FUSION_RULES] });
+  const [rule, setRule] = useUrlState<FusionRule>('frule', 'fit', { allowed: [...FUSION_RULES] });
   const [model, setModel] = useUrlState<FusionModel>('fmodel', 'rank', { allowed: [...FUSION_MODELS] });
   const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
   const setting: FusionSetting = { scope, floor, rule, model, pull };

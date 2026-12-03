@@ -70,7 +70,7 @@ GRID = {
     "model": ["rank", "split"],        # vote of a voter whose favorite has no nominee: top-ranked, or split
     "pull": [0, 25, 50],               # % of non-following endorser voters who follow the endorsement anyway
 }
-DEFAULT = {"scope": "national", "floor": 21, "rule": "acceptable", "model": "rank", "pull": 0}
+DEFAULT = {"scope": "national", "floor": 21, "rule": "fit", "model": "rank", "pull": 0}
 SHRINK_K = 30                       # respondents: state party shapes shrink toward national by this many
 FACTOR_COLS = ["FS_F1", "FS_F2", "FS_F4", "FS_F5"]
 # The earlier rule (one pass, strongest first, factor-space overlap cutoff), kept for the comparison.
@@ -1043,10 +1043,12 @@ def write_md(d: dict) -> None:
       "average ballot position, each voter's ranking of the line's parties scored 1 for first down to 0 for last "
       "(most acceptable), or the member whose shape overlaps the line's shape most (best fit). Dropped: the largest "
       "party (a party the ballot check moved onto another line became its nominee by size) and the head-to-head "
-      "winner over all voters.")
+      "winner over all voters. Best fit is the default: average ballot position mostly rewards a line's largest "
+      "member, whose own voters rank it first, and at floor 21 it nominates Nationalist, whom only half of "
+      "Conservative's voters would vote for; under best fit Conservative leads and Nationalist's voters all follow.")
     w("- Voting: plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes for the "
       "nominee they rank highest, or, with the split vote, splits their vote across the nominees in proportion to "
-      "their membership probabilities. Endorsement pull moves that share of an endorsing party's non-following "
+      "their membership probabilities (the default is the top-ranked nominee, a whole vote per voter). Endorsement pull moves that share of an endorsing party's non-following "
       "voters to its endorsed nominee. A vote counts on the voter's own party's line when that party endorsed the "
       "nominee.")
     w(f"- Uncertainty: {m['bootstrapDraws']} respondent resamples (seed {m['seed']}, parties held fixed). Each resample "

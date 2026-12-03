@@ -4,7 +4,7 @@ Same voters, ballots and weights as the app's Senate and presidential general (t
 
 Every party starts on its own ballot line. Each line has a shape in factor space, the mean and covariance of its voters' four factor scores, recomputed from all its voters whenever a party joins. The two lines whose shapes overlap most merge, as long as they overlap by at least the floor setting (0 to 100); merging stops when no pair clears the floor, and the line with the most votes wins. A party no line clears the floor with runs its own candidate. The floor's three settings (21, 24.5, 28) are the midpoints of the overlap ranges that give one structure nationally: two blocs (18.3 to 23.7), three blocs (23.8 to 25.2), and the closest pairs only (25.3 to 31.1). An endorsing party moves to another line when fewer than half its voters would vote for its own line's nominee and more would vote for that line's. By default the coalitions form once, nationally, and apply to every race: each state's Senate race carries the national lines, with each line's nominee picked from that state's parties, and each state's plurality decides its presidential electors. With state-by-state coalitions, each Senate race forms its own; the presidency stays national, since a nominee is one national candidate.
 
-At the defaults (national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 0%), the national ballot carries 3 lines: DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG (nominee ← endorsing parties). STY wins the Electoral College with 948 of 975 electors (share of 200 resamples, coalitions formed again in each: STY 100%, CON 0%); STY leads the popular vote with 59.6%. Senate seats: STY 42, CUP 23, LBR 16, NAT 13, CON 8; lines clearing 52 of 102: CUP + STY (65); LBR + STY (58); STY + NAT (55); LBR + CUP + NAT (52).
+At the defaults (national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0%), the national ballot carries 3 lines: DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG (nominee ← endorsing parties). STY wins the Electoral College with 651 of 975 electors (share of 200 resamples, coalitions formed again in each: STY 95%, CON 5%); STY leads the popular vote with 47.7%. Senate seats: STY 47, CON 33, LBR 11, CUP 7, NAT 4; lines clearing 52 of 102: STY + CON (80); LBR + STY (58); CUP + STY (54).
 
 Races that did not settle within 50 rounds, across all 3,744 races at this stop: 0.
 
@@ -104,27 +104,27 @@ Under national coalitions the lines are the same everywhere; the nominee heading
 
 | Lines (nominee: endorsers; lines separated by /) | States |
 | --- | ---: |
-| DSA / STY: CUP,LBR,OAO,LP,PRG / NAT: CON | 9 |
-| DSA / STY: CUP,LBR,LP,OAO,PRG / NAT: CON | 7 |
-| DSA / CUP: STY,LBR,OAO,LP,PRG / NAT: CON | 6 |
-| DSA / CUP: STY,LBR,LP,OAO,PRG / NAT: CON | 3 |
-| DSA / LBR: CUP,STY,LP,OAO,PRG / NAT: CON | 3 |
+| DSA / STY: LBR,CUP,OAO,PRG,LP / NAT: CON | 7 |
+| DSA / STY: CUP,LBR,OAO,LP,PRG / CON: NAT | 6 |
+| DSA / STY: CUP,LBR,OAO,PRG,LP / NAT: CON | 4 |
+| DSA / STY: LBR,CUP,OAO,PRG,LP / CON: NAT | 4 |
+| DSA / STY: LBR,CUP,OAO,LP,PRG / CON: NAT | 3 |
 
-With state-by-state coalitions, 41 different sets of lines across the 51 races (Senate seats NAT 43, CON 25, STY 18, LBR 10, PRG 4, CUP 2). Most common:
+With state-by-state coalitions, 40 different sets of lines across the 51 races (Senate seats CON 49, NAT 24, LBR 15, STY 14). Most common:
 
 | Lines (nominee: endorsers; lines separated by /) | States |
 | --- | ---: |
-| DSA / LBR: PRG / CUP / STY / OAO / LP / NAT: CON | 4 |
-| DSA / LBR: PRG / STY: CON,CUP,LP,OAO / NAT | 3 |
-| DSA / LBR: PRG / STY: CUP,CON,LP,OAO / NAT | 3 |
-| DSA / CUP: STY,LBR,OAO,LP,PRG / NAT: CON | 2 |
-| DSA / LBR: PRG / CUP / STY / OAO / CON: NAT / LP | 2 |
+| DSA / LBR: PRG / STY: CUP,OAO / CON: NAT / LP | 5 |
+| DSA / LBR: PRG / CUP / STY / OAO / LP / NAT: CON | 2 |
+| DSA / LBR: PRG / STY: CUP,OAO / LP / NAT: CON | 2 |
+| DSA / STY: CUP,LBR,OAO,LP,PRG / CON: NAT | 2 |
+| DSA / LBR: PRG / CUP / STY: LP,OAO / CON: NAT | 2 |
 
 ## Sensibility checks
 
-Mutually closest pairs by national shape overlap: PRG and LBR, CUP and STY, and CON and NAT. In state-by-state Senate races with three lines or fewer, how often each pair ends up on opposite lines: at the defaults CON-NAT 1, PRG-LBR 1 of 7; across every setting CON-NAT 12, PRG-LBR 26 of 768.
+Mutually closest pairs by national shape overlap: PRG and LBR, CUP and STY, and CON and NAT. In state-by-state Senate races with three lines or fewer, how often each pair ends up on opposite lines: at the defaults PRG-LBR 2 of 11; across every setting CON-NAT 12, PRG-LBR 26 of 768.
 
-State-by-state Senate lines that are an unbroken run of the bill-vote left-right order (DSA, PRG, LBR, CUP, STY, OAO, CON, LP, NAT): 14 of 51 races at the defaults. Formation never reads this order; it is an outside check.
+State-by-state Senate lines that are an unbroken run of the bill-vote left-right order (DSA, PRG, LBR, CUP, STY, OAO, CON, LP, NAT): 7 of 51 races at the defaults. Formation never reads this order; it is an outside check.
 
 ## The earlier rule
 
@@ -132,10 +132,10 @@ The first version took parties one at a time, strongest first, and had each endo
 
 |  | Earlier rule (overlap ≥ 20%) | Current defaults |
 | --- | --- | --- |
-| National lines | STY ← CUP, CON, OAO; LP ← NAT; LBR ← PRG, DSA | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG |
-| Electoral College | STY 781, LBR 146, LP 48 | STY 948, NAT 27 |
-| Senate seats | CON 40, STY 33, LBR 16, CUP 12, LP 1 | STY 42, CUP 23, LBR 16, NAT 13, CON 8 |
-| Lines clearing 52 | STY + CON (73); LBR + CON (56); CUP + CON (52); LBR + CUP + STY (61) | CUP + STY (65); LBR + STY (58); STY + NAT (55); LBR + CUP + NAT (52) |
+| National lines | STY ← CUP, CON, OAO; LP ← NAT; LBR ← PRG, DSA | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG |
+| Electoral College | STY 781, LBR 146, LP 48 | STY 651, CON 324 |
+| Senate seats | CON 40, STY 33, LBR 16, CUP 12, LP 1 | STY 47, CON 33, LBR 11, CUP 7, NAT 4 |
+| Lines clearing 52 | STY + CON (73); LBR + CON (56); CUP + CON (52); LBR + CUP + STY (61) | STY + CON (80); LBR + STY (58); CUP + STY (54) |
 
 ## Validation
 
@@ -164,13 +164,13 @@ Senate baselines use the same respondent resamples and the app's two-per-state r
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | DSA | 0 | 0 | 0 | 0 | 0 | 0 |
 | PRG | 2 | 0 | 1 | 0 | 0 | 0 |
-| LBR | 8 | 4 | 8 | 4 | 16 | 11 |
-| CUP | 12 | 22 | 12 | 24 | 23 | 7 |
-| STY | 37 | 34 | 39 | 31 | 42 | 47 |
+| LBR | 8 | 4 | 8 | 4 | 11 | 11 |
+| CUP | 12 | 22 | 12 | 24 | 7 | 7 |
+| STY | 37 | 34 | 39 | 31 | 47 | 47 |
 | OAO | 0 | 0 | 0 | 0 | 0 | 0 |
-| CON | 41 | 42 | 40 | 43 | 8 | 33 |
+| CON | 41 | 42 | 40 | 43 | 33 | 33 |
 | LP | 0 | 0 | 0 | 0 | 0 | 0 |
-| NAT | 2 | 0 | 2 | 0 | 13 | 4 |
+| NAT | 2 | 0 | 2 | 0 | 4 | 4 |
 
 Ranked pairs cycles, Senate: 0 of 51 states on the full sample; 1.3% of state resamples.
 
@@ -187,8 +187,8 @@ Ranked pairs cycles, presidency: 0 national, 0 of 51 states. Finalists: LBR, CUP
 - Closeness: the Bhattacharyya overlap (0 to 100) of two lines' Gaussian shapes in the four factors, each shape the weighted mean and covariance of the line's voters, so it counts the centers, the spreads and the tilts. Computed per state from that state's voters, each party's shape shrunk toward its national shape by 30 respondents; national for the presidency and for national coalitions.
 - Coalitions: every party starts alone. Then, until nothing changes: an endorsing party fewer than half of whose voters vote for its line's nominee moves, as an endorser, to the line whose nominee more of them vote for; and the two lines whose shapes overlap most merge, if they overlap by at least the floor and the ballot check would not undo the merger. No majority target. Capped at 50 rounds.
 - Rules tried and dropped: natural partners plus the smallest line joining its closest, with closeness the share of voters inside each other's 90% shapes (a broad shape holds many voters of a tight party far from its center); centers alone, ranked by the voter-weighted average move (Libertarian joined Nationalist first) or by the largest single move (the center joined the right, blocked from the left by DSA's distance); testing each party against the rest of its merged coalition (a broad coalition overlapped Progressive more than Labor did); merging until one line's parties were the favorites of a majority of voters (a line could stop at 51% of voters' favorites while its nominee won 37% of the vote, since an endorsement does not move its party's voters); merging until a nominee won a majority of votes (DSA's own candidate kept the center-left under 50%, so the right merged in, eight parties on one line); an overlap floor of 15 (the right and center merge at 18); a floor of 20 (under the split vote, Conservative moves to the center line, which then overlaps Nationalist by 20.2, so all but DSA share one line); per-state presidential coalitions (each side's electors split across nominees, so no one won the Electoral College).
-- Nominee: the member most acceptable to the line's own voters (favorite party on the line): the best average ballot position, each voter's ranking of the line's parties scored 1 for first down to 0 for last (most acceptable), or the member whose shape overlaps the line's shape most (best fit). Dropped: the largest party (a party the ballot check moved onto another line became its nominee by size) and the head-to-head winner over all voters.
-- Voting: plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes for the nominee they rank highest, or, with the split vote, splits their vote across the nominees in proportion to their membership probabilities. Endorsement pull moves that share of an endorsing party's non-following voters to its endorsed nominee. A vote counts on the voter's own party's line when that party endorsed the nominee.
+- Nominee: the member most acceptable to the line's own voters (favorite party on the line): the best average ballot position, each voter's ranking of the line's parties scored 1 for first down to 0 for last (most acceptable), or the member whose shape overlaps the line's shape most (best fit). Dropped: the largest party (a party the ballot check moved onto another line became its nominee by size) and the head-to-head winner over all voters. Best fit is the default: average ballot position mostly rewards a line's largest member, whose own voters rank it first, and at floor 21 it nominates Nationalist, whom only half of Conservative's voters would vote for; under best fit Conservative leads and Nationalist's voters all follow.
+- Voting: plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes for the nominee they rank highest, or, with the split vote, splits their vote across the nominees in proportion to their membership probabilities (the default is the top-ranked nominee, a whole vote per voter). Endorsement pull moves that share of an endorsing party's non-following voters to its endorsed nominee. A vote counts on the voter's own party's line when that party endorsed the nominee.
 - Uncertainty: 200 respondent resamples (seed 42, parties held fixed). Each resample re-estimates the shapes and the head-to-head order and forms the coalitions again: national resamples for the national coalitions (applied to each state's share of the draw), each state's own resamples for state-by-state coalitions. Senate seats follow the app's rule on each state's resample win shares (both seats to the leader unless the runner-up is within 21 points, `SPLIT_THRESHOLD_PP`); the presidency reports the share of national resamples each nominee wins the Electoral College.
 - Coalitions reported are the seat-holding lines that clear the majority, alone or as a smallest set of up to three; no fixed left / center / right grouping is used.
 - Electoral College: each state's plurality winner takes its electors (`sim_data.allocate_ec`, fptp).

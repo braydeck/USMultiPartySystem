@@ -1,9 +1,6 @@
 import { ToggleGroup } from '../shared/ToggleGroup';
 import { FIELD_LABEL } from '../../constants/typography';
-import {
-  FUSION_FLOORS, FUSION_MODELS, FUSION_MODEL_LABELS, FUSION_PULL, FUSION_RULES, FUSION_RULE_LABELS, FUSION_SCOPES,
-  FUSION_SCOPE_LABELS, type useFusionSetting,
-} from '../../lib/fusion';
+import { FUSION_FLOORS, FUSION_PULL, FUSION_SCOPES, FUSION_SCOPE_LABELS, type useFusionSetting } from '../../lib/fusion';
 
 type Ctl = ReturnType<typeof useFusionSetting>;
 
@@ -35,10 +32,10 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
   );
 }
 
-/** Coalition scope (Senate only), the overlap floor, the nominee rule, how voters without a
- *  candidate vote, and endorsement pull, for the sticky bar. */
+/** Coalition scope (Senate only), the overlap floor, and endorsement pull, for the sticky bar. The nominee
+ *  rule (best fit) and the vote of voters without a candidate (next choice) are fixed on the page. */
 export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: boolean }) {
-  const { setting, setScope, setFloor, setRule, setModel, setPull } = ctl;
+  const { setting, setScope, setFloor, setPull } = ctl;
   return (
     <>
       {scope && (
@@ -52,18 +49,6 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
       <StepSlider label="Overlap to merge" value={setting.floor} options={FUSION_FLOORS} onChange={setFloor}
         ends={['21', '28']} aria="Least overlap two coalitions' factor-space shapes need to merge"
         text={`Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
-      <span title={setting.rule === 'acceptable'
-        ? "A line nominates the member its own voters rank highest on average."
-        : "A line nominates the member whose voters' factor-space shape best fits the coalition's."}>
-        <ToggleGroup label="Nominee" value={setting.rule} onChange={setRule}
-          options={FUSION_RULES} labels={FUSION_RULE_LABELS} />
-      </span>
-      <span title={setting.model === 'rank'
-        ? 'A voter whose own party has no candidate votes for the candidate they rank highest.'
-        : "A voter whose own party has no candidate splits their vote across the candidates by how well they fit each party."}>
-        <ToggleGroup label="No candidate of their own" value={setting.model} onChange={setModel}
-          options={FUSION_MODELS} labels={FUSION_MODEL_LABELS} />
-      </span>
       <StepSlider label="Endorsement pull" value={setting.pull} options={FUSION_PULL} onChange={setPull}
         ends={['0%', '50%']} aria="Share of a party's voters who follow its endorsement against their own ranking"
         text={setting.pull === '0'
