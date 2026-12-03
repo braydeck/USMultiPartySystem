@@ -591,7 +591,7 @@ Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/
 
 | Measure | Value |
 | --- | ---: |
-| National lines at the defaults (nominee ← endorsers) | DSA; NAT ← CON; STY ← PRG, LBR, CUP, OAO, LP |
+| National lines at the defaults (nominee ← endorsers) | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG |
 | National formation at the defaults | NAT + CON (33.5); LBR + PRG (31.2); STY + CUP (25.2); OAO + CUP,STY (31.3); LP + CUP,STY,OAO (25.7); PRG,LBR + CUP,STY,OAO,LP (23.8) |
 | Electoral College at the defaults | STY 948, NAT 27 |
 | EC winner across resamples at the defaults | STY 100%, CON 0% |

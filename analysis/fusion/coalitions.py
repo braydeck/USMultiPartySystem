@@ -247,6 +247,15 @@ def nominee(race: Race, r: Rules, L) -> int:
     return max(L, key=lambda p: (round(score[p], 9), -race.pos[p]))
 
 
+def ranked(race: Race, r: Rules, L) -> list[int]:
+    """A line's parties in the nominee rule's order: the nominee, then the next most acceptable (or best
+    fitting) member, and so on; ties to the larger party."""
+    if len(L) == 1:
+        return list(L)
+    score = acceptability(race, frozenset(L)) if r.rule == "acceptable" else fit(race, frozenset(L))
+    return sorted(L, key=lambda p: (-round(score[p], 9), race.pos[p]))
+
+
 def nominees(race: Race, r: Rules, lines: list, noms: list | None = None) -> list[int]:
     return [nominee(race, r, L) for L in lines]
 
@@ -289,7 +298,7 @@ def best_merge(race: Race, r: Rules, lines: list, noms: list):
 
 
 def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS, steps: list | None = None):
-    """Returns ({nominee: [nominee, endorsers...]}, settled, rounds). With `steps`, appends each
+    """Returns ({nominee: [nominee, endorsers in the rule's order...]}, settled, rounds). With `steps`, appends each
     event: ("merge", line a, line b, overlap) or ("move", party, from line, to line)."""
     lines = [frozenset([p]) for p in sorted(race.present, key=lambda p: race.pos[p])]
     noms = nominees(race, r, lines)
@@ -316,7 +325,7 @@ def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS, steps: list | None 
             continue
         settled = True
         break
-    return as_dict(lines, noms), settled, rnd
+    return {n: ranked(race, r, L) for L, n in zip(lines, noms)}, settled, rnd
 
 
 def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:

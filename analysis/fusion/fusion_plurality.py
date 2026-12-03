@@ -491,7 +491,7 @@ def compute(stop: str, ballots, extras, partisan: dict[str, np.ndarray]) -> dict
             L = frozenset(m for m in ms if race.fp[m] > 0)
             if L:
                 n = C.nominee(race, r, L)
-                out[n] = [n] + sorted(L - {n})
+                out[n] = C.ranked(race, r, L)
         return out
 
     full: dict[str, list] = {}       # state -> per base cell (lines, settled, totals, line votes, race), own coalitions

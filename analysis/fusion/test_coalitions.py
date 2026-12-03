@@ -111,6 +111,8 @@ def test_nominee_rules():
     # Shape fit: equal weights would put the line's center on 1; here 0 is larger, pulling the center
     # toward it, but 1 still sits nearest.
     assert C.nominee(race, C.Rules("fit", "rank", 0), line) == 1
+    # The line lists its parties in the rule's order: nominee 1 (0.625), then 0 (0.525), then 2.
+    assert C.ranked(race, C.Rules("acceptable", "rank", 0), line) == [1, 0, 2]
     # Two parties, each ranking itself first: the larger one is more acceptable.
     assert C.nominee(race, C.Rules("acceptable", "rank", 0), frozenset([0, 2])) == 0
 
