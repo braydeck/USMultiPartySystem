@@ -252,7 +252,7 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
     return arr;
   }, [rows, sort]);
 
-  // Issue areas, those with the most bills likely to pass both chambers first; bills keep the
+  // Issue areas, the highest share of bills likely to pass both chambers first; bills keep the
   // chosen sort inside each area.
   const groups = useMemo(() => {
     const by: Record<string, typeof sorted> = {};
@@ -260,7 +260,7 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
     const mean = (rs: typeof sorted) => rs.reduce((a, r) => a + (r.congress ?? 0), 0) / rs.length;
     return Object.entries(by)
       .map(([name, rs]) => ({ name, rows: rs, likely: rs.filter(r => r.likely).length, mean: mean(rs) }))
-      .sort((a, b) => b.likely - a.likely || b.mean - a.mean || a.name.localeCompare(b.name));
+      .sort((a, b) => b.likely / b.rows.length - a.likely / a.rows.length || b.mean - a.mean || a.name.localeCompare(b.name));
   }, [sorted]);
 
   function toggleSort(key: SortKey) {
