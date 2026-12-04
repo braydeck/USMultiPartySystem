@@ -94,28 +94,47 @@ type SenateFiles = {
 };
 import { delegationSeats } from '../lib/senateDelegations';
 import { PAGE_TITLE, CARD_HEADING, FIELD_LABEL, CARD_HINT } from '../constants/typography';
-import { MechanismStrip, type Mechanism } from '../components/shared/MechanismStrip';
+import { RuleCards, type Rule } from '../components/shared/RuleCards';
+import { MethodSteps } from '../components/shared/MethodSteps';
 import { SYSTEM_COLORS } from '../constants/parties';
 
-// The chamber's rules, one card each. Consequence lines state what the charts below then show.
-const SENATE_RULES: Mechanism[] = [
+// The chamber's three counting rules, one card each.
+const SENATE_RULES: Rule[] = [
   {
+    key: 'condorcet',
     term: 'Condorcet',
     color: SYSTEM_COLORS.Condorcet,
     what: 'Elects the candidate who beats every rival one-on-one.',
-    consequence: 'Rewards broad acceptability, which lets real third parties hold seats.',
+    pros: ['Rewards broad acceptability: a candidate many voters rank second can beat one with more first choices.'],
+    cons: ['Leans to the center: a compromise candidate can beat a party with a strong but narrow base.'],
+    cost: 0,
   },
   {
+    key: 'irv',
     term: 'IRV',
     color: SYSTEM_COLORS.IRV,
-    what: 'Eliminates the lowest candidate each round until one holds a majority.',
-    consequence: "Amplifies strong-base parties, landing near today's two-party Senate.",
+    what: 'Drops the last-place candidate each round and moves those ballots to their next choice, until one holds a majority.',
+    pros: [
+      "A party's voters keep a say after its candidate is out.",
+      'Seats the most parties: six at the default, against four under Condorcet and five under fusion.',
+    ],
+    cons: ['Can knock out a broadly preferred candidate early, which helps parties with a strong first-choice base.'],
+    cost: 1,
   },
   {
+    key: 'fusion',
     term: 'Plurality + fusion',
     color: SYSTEM_COLORS.Fusion,
-    what: "Parties endorse a shared nominee, whose votes on every endorsing party's line add up. Most votes wins.",
-    consequence: 'Parties fold into a few broad ballot lines, two at the default setting.',
+    what: "Parties endorse shared nominees, and a nominee's votes on every endorsing party's line add up. Most votes wins.",
+    pros: [
+      "Uses today's one-mark ballot.",
+      'Each party keeps its own line, so the count shows which parties carried the winner.',
+    ],
+    cons: [
+      'Works only if parties agree on shared nominees before the election. The fusion counts here assume they do.',
+      'Folds most parties into a few broad lines, two at the default setting.',
+    ],
+    cost: 3,
   },
 ];
 
@@ -315,7 +334,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         <h2 className={`${PAGE_TITLE} mb-1`}>Senate</h2>
       </div>
 
-      <MechanismStrip items={SENATE_RULES} />
+      <RuleCards rules={SENATE_RULES} active={[fusionOn ? 'fusion' : method]} />
 
       <StickyControlBar label="Senate settings">
         {SHOW_CROSSOVER && !dzd && (
@@ -329,6 +348,8 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         {!fusionOn && <DissolveMenu status={dz.status} />}
         <DcToggle />
       </StickyControlBar>
+
+      <MethodSteps methods={[fusionOn ? 'fusion' : method]} office="senate" scope={fusionCtl.setting.scope} />
 
       {fusionOn && (
         <FusionSenateView stop={part} cond={unc?.senate.cond.states} irv={unc?.senate.irv.states} />

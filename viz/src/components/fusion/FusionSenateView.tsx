@@ -4,7 +4,6 @@ import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
 import { useDcStatehood } from '../../lib/dc';
 import { CoalitionFormation } from './CoalitionFormation';
-import { FusionIntroCard } from './FusionIntroCard';
 import { TodaySenateBar } from '../senate/SenateCompositionCard';
 import { TicketBars } from './BallotLines';
 import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
@@ -94,7 +93,6 @@ export function FusionSenateView({ stop, cond, irv }: {
 
   return (
     <>
-      <FusionIntroCard scope={ctl.setting.scope} office="senate" />
 
       <Card className="p-4 space-y-3">
         <h4 className={CARD_HEADING}>Senate Chamber · Plurality with Fusion · {total} seats</h4>

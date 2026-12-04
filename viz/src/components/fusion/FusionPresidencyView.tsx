@@ -9,7 +9,6 @@ import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
 import { allocateEC, ecWeights, type ECTally } from '../../lib/ecAllocation';
 import { ECBar } from '../presidential/ECScenarioCards';
-import { FusionIntroCard } from './FusionIntroCard';
 import { Button } from '@/components/ui/button';
 import type { HouseStateEntry, PresidentialStateWinner } from '../../types';
 import { useFusionCell, parseTickets, useFusionData, useFusionSetting } from '../../lib/fusion';
@@ -117,8 +116,6 @@ export function FusionPresidencyView({ stop, houseStateMap, ranked }: {
 
   return (
     <>
-      <FusionIntroCard office="president" />
-
       <Card className="p-4 space-y-3">
         <div>
           <h4 className={`${CARD_HEADING} mb-1`}>Presidency · Plurality with Fusion</h4>

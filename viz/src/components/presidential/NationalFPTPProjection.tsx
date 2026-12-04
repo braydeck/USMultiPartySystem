@@ -28,7 +28,7 @@ export function NationalFPTPProjection({ shares, label }: {
         National FPTP Projection
       </h4>
       <p className={`${CARD_HINT} mb-3`}>
-        Who would win under current first-past-the-post rules.
+        Most first choices nationwide wins outright, with no transfers.
       </p>
 
       <div className="text-sm mb-2">

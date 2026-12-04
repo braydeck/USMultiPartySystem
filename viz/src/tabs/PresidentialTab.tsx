@@ -43,8 +43,9 @@ import {
   ecWeights, allocateEC, contingentVote, nationalFirstChoice,
   EC_METHODS, type ECMethod, type ECTally,
 } from '../lib/ecAllocation';
-import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, GROUP_LABEL, FIELD_LABEL, CARD_HINT } from '../constants/typography';
-import { MechanismStrip, type Mechanism } from '../components/shared/MechanismStrip';
+import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, GROUP_LABEL, FIELD_LABEL, CARD_HINT, MINOR_HEADING } from '../constants/typography';
+import { RuleCards, type Rule } from '../components/shared/RuleCards';
+import { MethodSteps } from '../components/shared/MethodSteps';
 import { SYSTEM_COLORS } from '../constants/parties';
 import { SIGNAL } from '../lib/bam';
 import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
@@ -67,40 +68,44 @@ interface Props {
 
 const PRES_LABELS = PIPELINE_LABELS;
 
-// The ballot first, then the three counting rules it carries. Consequence lines state what the
-// cards below then show.
-//
-// The ballot card is deliberately left uncoloured while the three rules take their system
-// colours: it is the frame the rules operate inside, not a fourth option competing with them.
-const PRESIDENCY_RULES: Mechanism[] = [
+// The three counting rules the page switches between. The instructive ballot is the frame the two
+// ranked rules run inside, so it sits above these as a banner rather than as a fourth card.
+const PRESIDENCY_RULES: Rule[] = [
   {
-    term: 'Instructive Ballot',
-    what: 'Ballots instruct electors: count my vote for whichever top 2 finalist I ranked higher. Apportion electors proportionally.',
-    consequence: 'A near-national result. The Electoral College is intact, and the election is not thrown to the House.',
-  },
-  {
+    key: 'condorcet',
     term: 'Condorcet',
     color: SYSTEM_COLORS.Condorcet,
     what: 'Elects whoever beats every rival head-to-head.',
-    consequence: 'Can elect a candidate few rank first but most can live with.',
+    pros: ['Rewards broad acceptability: a candidate many voters rank second can beat one with more first choices.'],
+    cons: ['Leans to the center: a compromise candidate can beat a party with a strong but narrow base.'],
+    cost: 0,
   },
   {
+    key: 'irv',
     term: 'IRV',
     color: SYSTEM_COLORS.IRV,
-    what: 'Transfers votes from eliminated candidates until one holds a majority.',
-    consequence: 'Rewards the strongest first-choice base rather than the broadest appeal.',
+    what: 'Drops the last-place candidate each round and moves those ballots to their next choice, until one holds a majority.',
+    pros: [
+      "A party's voters keep a say after its candidate is out.",
+      'Rewards a strong first-choice base.',
+    ],
+    cons: ['Can knock out a broadly preferred candidate early, before transfers reach them.'],
+    cost: 1,
   },
   {
-    term: 'FPTP',
-    color: SYSTEM_COLORS.FPTP,
-    what: 'Most first choices wins outright, with no transfers.',
-    consequence: 'In a nine-party field the winner can hold barely a third of the vote.',
-  },
-  {
+    key: 'fusion',
     term: 'Plurality + fusion',
     color: SYSTEM_COLORS.Fusion,
-    what: "Parties endorse a shared nominee, whose votes on every endorsing party's line add up. Most votes wins.",
-    consequence: 'Parties fold into a few broad ballot lines, two at the default setting.',
+    what: "Parties endorse shared nominees, and a nominee's votes on every endorsing party's line add up. Most votes wins.",
+    pros: [
+      "Uses today's one-mark ballot.",
+      'Each party keeps its own line, so the count shows which parties carried the winner.',
+    ],
+    cons: [
+      'Works only if parties agree on shared nominees before the election. The fusion counts here assume they do.',
+      'Folds most parties into a few broad lines, two at the default setting.',
+    ],
+    cost: 3,
   },
 ];
 
@@ -301,7 +306,16 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         <h2 className={`${PAGE_TITLE} mb-1`}>Presidential General Election</h2>
       </div>
 
-      <MechanismStrip items={PRESIDENCY_RULES} />
+      <div className="rounded-lg border border-border bg-card px-3 py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1">
+        <h4 className={`${MINOR_HEADING} shrink-0`}>Instructive Ballot</h4>
+        <p className={`${CARD_HINT} leading-snug`}>
+          The ranked counts use it: each ballot tells the electors to count the vote for whichever of the
+          top two finalists the voter ranked higher, and states apportion electors proportionally. The
+          Electoral College stays intact, and the election is not thrown to the House.
+        </p>
+      </div>
+
+      <RuleCards rules={PRESIDENCY_RULES} active={fusionOn ? ['fusion'] : ['condorcet', 'irv']} />
 
       <StickyControlBar label="Presidency settings">
         {controlBarExtra}
@@ -319,6 +333,10 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         {fusionOn && <FusionMainControls ctl={fusionCtl} />}
         {!fusionOn && <DissolveMenu status={dz.status} />}
       </StickyControlBar>
+
+      {scenario === 'rawMulti' && (
+        <MethodSteps methods={fusionOn ? ['fusion'] : ['condorcet', 'irv']} office="president" scope={fusionCtl.setting.scope} />
+      )}
 
       {fusionOn ? (
         <FusionPresidencyView stop={part} houseStateMap={houseStateMap}

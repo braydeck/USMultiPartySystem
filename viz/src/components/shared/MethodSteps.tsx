@@ -1,0 +1,181 @@
+import type { ReactNode } from 'react';
+import { Card } from '@/components/ui/card';
+import { CARD_HINT, MINOR_HEADING } from '../../constants/typography';
+import { SYSTEM_COLORS } from '../../constants/parties';
+
+/**
+ * How one counting rule turns ballots into a winner, in three numbered steps, each with a small
+ * diagram. Sits under a tab's settings bar and follows the rule the reader has selected.
+ */
+export type StepMethod = 'condorcet' | 'irv' | 'fusion';
+
+const COLOR: Record<StepMethod, string> = {
+  condorcet: SYSTEM_COLORS.Condorcet, irv: SYSTEM_COLORS.IRV, fusion: SYSTEM_COLORS.Fusion,
+};
+const TERM: Record<StepMethod, string> = { condorcet: 'Condorcet', irv: 'IRV', fusion: 'Plurality + fusion' };
+
+// ---- Diagrams: 64 × 40, neutral strokes in currentColor, the rule's colour for what matters. ----
+
+const Svg = ({ children, label }: { children: ReactNode; label: string }) => (
+  <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0 text-muted-foreground" role="img" aria-label={label}>
+    {children}
+  </svg>
+);
+
+/** A ballot ranking three candidates. */
+function RankedBallot({ c }: { c: string }) {
+  return (
+    <Svg label="A ballot ranking candidates 1, 2, 3">
+      <rect x="14" y="2" width="36" height="36" rx="3" fill="none" stroke="currentColor" strokeOpacity=".5" />
+      {[0, 1, 2].map(i => (
+        <g key={i}>
+          <rect x="19" y={8 + i * 10} width="8" height="7" rx="1" fill={i === 0 ? c : 'none'} stroke={i === 0 ? c : 'currentColor'} />
+          <text x="23" y={13.6 + i * 10} fontSize="6" textAnchor="middle" fontWeight="700" fill={i === 0 ? '#fff' : 'currentColor'}>{i + 1}</text>
+          <line x1="30" x2="45" y1={11.5 + i * 10} y2={11.5 + i * 10} stroke="currentColor" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      ))}
+    </Svg>
+  );
+}
+
+/** Three candidates, every pair joined: each line is a one-on-one count. */
+function Pairs({ c }: { c: string }) {
+  const p = [[32, 7], [12, 33], [52, 33]] as const;
+  return (
+    <Svg label="Every pair of candidates compared one-on-one">
+      {[[0, 1], [0, 2], [1, 2]].map(([a, b]) => (
+        <line key={`${a}${b}`} x1={p[a][0]} y1={p[a][1]} x2={p[b][0]} y2={p[b][1]}
+          stroke={a === 0 ? c : 'currentColor'} strokeOpacity={a === 0 ? 1 : 0.5} strokeWidth="1.5" />
+      ))}
+      {p.map(([x, y], i) => <circle key={i} cx={x} cy={y} r="5" fill={i === 0 ? c : 'currentColor'} fillOpacity={i === 0 ? 1 : 0.45} />)}
+    </Svg>
+  );
+}
+
+/** A head-to-head grid whose top row wins every pairing. */
+function WinGrid({ c }: { c: string }) {
+  return (
+    <Svg label="The candidate who wins every head-to-head">
+      {[0, 1, 2].map(r => [0, 1, 2].map(k => (
+        <rect key={`${r}${k}`} x={17 + k * 11} y={4 + r * 11} width="9" height="9" rx="1.5"
+          fill={r === k ? 'none' : r === 0 ? c : 'currentColor'} fillOpacity={r === 0 ? 1 : 0.25}
+          stroke={r === k ? 'currentColor' : 'none'} strokeOpacity=".3" />
+      )))}
+    </Svg>
+  );
+}
+
+/** First-choice bars; the shortest is struck and its votes move to another. */
+function Eliminate({ c }: { c: string }) {
+  return (
+    <Svg label="The last-place candidate is out and its ballots move on">
+      <rect x="8" y="10" width="10" height="26" rx="1.5" fill={c} />
+      <rect x="27" y="16" width="10" height="20" rx="1.5" fill="currentColor" fillOpacity=".45" />
+      <rect x="46" y="28" width="10" height="8" rx="1.5" fill="currentColor" fillOpacity=".2" />
+      <path d="M47 25 L55 33 M55 25 L47 33" stroke="currentColor" strokeWidth="1.5" />
+      <path d="M51 23 C51 5, 16 2, 13 8" fill="none" stroke={c} strokeWidth="1.5" strokeDasharray="2 2" />
+      <path d="M11 5 L13 9 L16 6" fill="none" stroke={c} strokeWidth="1.5" />
+    </Svg>
+  );
+}
+
+/** Two bars against a dashed majority line, one past it. */
+function Majority({ c }: { c: string }) {
+  return (
+    <Svg label="Counting repeats until one candidate holds a majority">
+      <rect x="6" y="9" width="40" height="8" rx="1.5" fill={c} />
+      <rect x="6" y="23" width="22" height="8" rx="1.5" fill="currentColor" fillOpacity=".45" />
+      <line x1="32" x2="32" y1="4" y2="36" stroke="currentColor" strokeDasharray="2 2" />
+      <text x="34" y="38" fontSize="6" fill="currentColor">50%</text>
+    </Svg>
+  );
+}
+
+/** Two party shapes overlapping into one line, and one apart. */
+function Merge({ c }: { c: string }) {
+  return (
+    <Svg label="Parties whose voters overlap merge into one ballot line">
+      <ellipse cx="18" cy="20" rx="12" ry="11" fill={c} fillOpacity=".35" stroke={c} />
+      <ellipse cx="31" cy="20" rx="12" ry="11" fill={c} fillOpacity=".35" stroke={c} />
+      <circle cx="53" cy="20" r="7" fill="currentColor" fillOpacity=".3" />
+    </Svg>
+  );
+}
+
+/** A ballot with one mark among party lines. */
+function OneMark({ c }: { c: string }) {
+  return (
+    <Svg label="Each voter marks one candidate">
+      <rect x="14" y="2" width="36" height="36" rx="3" fill="none" stroke="currentColor" strokeOpacity=".5" />
+      {[0, 1, 2].map(i => (
+        <g key={i}>
+          <rect x="19" y={8 + i * 10} width="7" height="7" rx="1" fill="none" stroke={i === 1 ? c : 'currentColor'} />
+          <line x1="30" x2="45" y1={11.5 + i * 10} y2={11.5 + i * 10} stroke="currentColor" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      ))}
+      <path d="M20 19.5 L22.5 22 L26 16.5" fill="none" stroke={c} strokeWidth="1.8" />
+    </Svg>
+  );
+}
+
+/** Vote bars; the tallest wins. */
+function MostVotes({ c }: { c: string }) {
+  return (
+    <Svg label="The candidate with the most votes wins">
+      <rect x="10" y="8" width="11" height="28" rx="1.5" fill={c} />
+      <rect x="27" y="14" width="11" height="22" rx="1.5" fill="currentColor" fillOpacity=".45" />
+      <rect x="44" y="28" width="11" height="8" rx="1.5" fill="currentColor" fillOpacity=".25" />
+    </Svg>
+  );
+}
+
+function steps(method: StepMethod, office: 'president' | 'senate', scope: 'national' | 'state'): [ReactNode, string][] {
+  const c = COLOR[method];
+  const rank = office === 'president'
+    ? 'Voters rank the five finalists from the primary.'
+    : "A first round cuts each state's field to five finalists, and voters rank all five.";
+  if (method === 'condorcet') return [
+    [<RankedBallot c={c} />, rank],
+    [<Pairs c={c} />, 'Every pair of finalists goes head to head: each ballot counts for whichever of the two it ranks higher.'],
+    [<WinGrid c={c} />, 'The finalist who beats every rival wins. If none does, the largest margins decide.'],
+  ];
+  if (method === 'irv') return [
+    [<RankedBallot c={c} />, rank],
+    [<Eliminate c={c} />, 'The finalist with the fewest first choices is out, and those ballots move to their next choice.'],
+    [<Majority c={c} />, 'The count repeats until one finalist holds a majority.'],
+  ];
+  return [
+    [<Merge c={c} />, `Parties whose voters overlap most merge into shared ballot lines, until no two lines overlap enough. ${
+      scope === 'national' ? 'The same lines run in every state.' : 'Each state forms its own lines.'}`],
+    [<OneMark c={c} />, 'Each line backs one nominee. Each voter marks one candidate.'],
+    [<MostVotes c={c} />, office === 'president'
+      ? 'The most votes wins the state and all its electors.'
+      : 'The most votes wins the seat.'],
+  ];
+}
+
+export function MethodSteps({ methods, office, scope = 'national' }: {
+  methods: StepMethod[];
+  office: 'president' | 'senate';
+  scope?: 'national' | 'state';
+}) {
+  return (
+    <Card className="p-4 space-y-4">
+      {methods.map((m, mi) => (
+        <div key={m} className={mi > 0 ? 'pt-4 border-t border-border/50' : undefined}>
+          <h4 className={`${MINOR_HEADING} mb-2`} style={{ color: COLOR[m] }}>How {TERM[m]} works</h4>
+          <ol className="grid gap-3 sm:grid-cols-3">
+            {steps(m, office, scope).map(([art, text], i) => (
+              <li key={i} className="flex items-start gap-2">
+                <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full text-3xs font-bold flex items-center justify-center text-white"
+                  style={{ backgroundColor: COLOR[m] }}>{i + 1}</span>
+                {art}
+                <span className={`${CARD_HINT} leading-snug`}>{text}</span>
+              </li>
+            ))}
+          </ol>
+        </div>
+      ))}
+    </Card>
+  );
+}
