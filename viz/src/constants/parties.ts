@@ -253,6 +253,7 @@ export const SYSTEM_COLORS: Record<string, string> = {
   IRV: '#16a34a',
   STV: '#1d4ed8',
   'Party List': '#0369a1',
+  Fusion: '#0f766e',
 };
 
 /**

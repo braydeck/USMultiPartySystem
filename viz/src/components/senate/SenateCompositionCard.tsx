@@ -65,7 +65,7 @@ function SenateCompBar({ label, seats, segments, total: totalOverride, multiplie
 const TODAY_SENATE = { DEM: 47, GOP: 53 };
 
 /** Today's Senate at the height of the House card's two-party reference bar, so the two cards match. */
-function TodaySenateBar() {
+export function TodaySenateBar() {
   const { DEM: dem, GOP: gop } = TODAY_SENATE, total = dem + gop;
   return (
     <div>

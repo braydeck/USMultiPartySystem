@@ -4,6 +4,8 @@ import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
 import { useDcStatehood } from '../../lib/dc';
 import { CoalitionFormation } from './CoalitionFormation';
+import { FusionIntroCard } from './FusionIntroCard';
+import { TodaySenateBar } from '../senate/SenateCompositionCard';
 import { TicketBars } from './BallotLines';
 import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
 import { ChamberBar, PartySeatList } from './ChamberBar';
@@ -13,7 +15,7 @@ import { delegationSeats, delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
 import {
-  fusionSenateWithoutDC, gatesText, useFusionCell, parseLines, parseTickets, useFusionData, useFusionSetting,
+  fusionSenateWithoutDC, useFusionCell, parseLines, parseTickets, useFusionData, useFusionSetting,
 } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
@@ -92,14 +94,11 @@ export function FusionSenateView({ stop, cond, irv }: {
 
   return (
     <>
-      <Card className="p-4">
-        <p className={`${CARD_HINT} leading-relaxed max-w-3xl`}>
-          Each voter marks one candidate. {gatesText(ctl.setting.scope)} Each state elects by plurality.
-        </p>
-      </Card>
+      <FusionIntroCard scope={ctl.setting.scope} office="senate" />
 
       <Card className="p-4 space-y-3">
         <h4 className={CARD_HEADING}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
+        <TodaySenateBar />
         <ChamberBar label="Plurality with fusion" seats={cell.seats} total={total} majority={data.senateMajority} />
         {condSeats && <ChamberBar label="Condorcet" seats={condSeats} total={total} majority={data.senateMajority} />}
         {irvSeats && <ChamberBar label="IRV" seats={irvSeats} total={total} majority={data.senateMajority} />}

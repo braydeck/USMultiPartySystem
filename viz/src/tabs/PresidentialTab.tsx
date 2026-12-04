@@ -34,7 +34,7 @@ import { PresidentRangeCard } from '../components/presidential/PresidentRangeCar
 import { CollapsibleSection } from '../components/shared/CollapsibleSection';
 import { ECScenarioCards, ContingentVoteCard } from '../components/presidential/ECScenarioCards';
 import { ECCartogram } from '../components/presidential/ECCartogram';
-import { FusionPresidencyView } from '../components/fusion/FusionPresidencyView';
+import { FusionPresidencyView, FusionPresidencySummary } from '../components/fusion/FusionPresidencyView';
 import { FusionMainControls } from '../components/fusion/FusionControls';
 import { useFusionSetting } from '../lib/fusion';
 import { TopTwoScenarioCards } from '../components/presidential/TopTwoScenarioCards';
@@ -96,10 +96,17 @@ const PRESIDENCY_RULES: Mechanism[] = [
     what: 'Most first choices wins outright, with no transfers.',
     consequence: 'In a nine-party field the winner can hold barely a third of the vote.',
   },
+  {
+    term: 'Plurality + fusion',
+    color: SYSTEM_COLORS.Fusion,
+    what: "Parties endorse a shared nominee, whose votes on every endorsing party's line add up. Most votes wins.",
+    consequence: 'Parties fold into a few broad ballot lines, two at the default setting.',
+  },
 ];
 
-/** The three counting rules, in the order the page presents them. */
-type Method = 'Condorcet' | 'IRV' | 'FPTP';
+/** The two ranked counting rules, in the order the page presents them. FPTP and plurality with
+ *  fusion sit lower on the page, under results without ranked ballots. */
+type Method = 'Condorcet' | 'IRV';
 
 /**
  * One column per distinct winner. Tailwind needs the class as a literal, so these are
@@ -203,15 +210,12 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
   const fdWinner     = factorDev.condorcetWinner;
   const fdWinnerParty = fdWinner.split('_')[0];
 
-  // National FPTP is round one of the instant runoff: the same ballots stopped after the
-  // first preference. Grouped by winner rather than listed per rule, so rules that agree
-  // share one card instead of repeating it.
+  // Grouped by winner rather than listed per rule, so rules that agree share one card instead
+  // of repeating it.
   const nationalGroups = useMemo(() => {
-    const fptpWinner = nationalFirstChoice(data.irvRounds)[0]?.code;
     const entries: { method: Method; winner: string }[] = [
       { method: 'Condorcet', winner: data.condorcetWinner },
       { method: 'IRV', winner: data.irvWinner },
-      ...(fptpWinner ? [{ method: 'FPTP' as Method, winner: fptpWinner }] : []),
     ];
     const groups: { winner: string; methods: Method[] }[] = [];
     for (const e of entries) {
@@ -277,21 +281,18 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         </Card>
       );
     }
-    if (m === 'IRV') {
-      return (
-        <Card className="p-4">
-          <h4 className={`${CARD_HEADING} mb-1`}>
-            Vote Flow
-          </h4>
-          <p className={`${CARD_HINT} mb-3`}>
-            Each column is one elimination round. Eliminated candidates&apos; votes redistribute to the
-            remaining field.
-          </p>
-          <IRVSankey rounds={data.irvRounds} irvWinner={data.irvWinner} />
-        </Card>
-      );
-    }
-    return <NationalFPTPProjection shares={nationalFirstChoice(data.irvRounds)} label={rmLabel} />;
+    return (
+      <Card className="p-4">
+        <h4 className={`${CARD_HEADING} mb-1`}>
+          Vote Flow
+        </h4>
+        <p className={`${CARD_HINT} mb-3`}>
+          Each column is one elimination round. Eliminated candidates&apos; votes redistribute to the
+          remaining field.
+        </p>
+        <IRVSankey rounds={data.irvRounds} irvWinner={data.irvWinner} />
+      </Card>
+    );
   };
 
   return (
@@ -330,8 +331,8 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
           <h3 className={SECTION_HEADING}>Election Results w/ Instructive Ballot (National Override)</h3>
           <p className={CARD_HINT}>
             One nationwide vote, apportioned to electors by the instructive ballot in Condorcet and IRV. {nationalGroups.length === 1
-              ? 'All three counting rules elect the same president.'
-              : `The three counting rules elect ${nationalGroups.length} different presidents from the same ballots.`}
+              ? 'Condorcet and IRV elect the same president.'
+              : 'Condorcet and IRV elect different presidents from the same ballots.'}
           </p>
           <div className={`grid gap-4 items-start ${GROUP_COLS[nationalGroups.length] ?? ''}`}>
             {nationalGroups.map(g => (
@@ -339,9 +340,9 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
                 <h4 className={GROUP_LABEL}>
                   {g.methods.join(' · ')} — {rmLabel(g.winner)}
                 </h4>
-                {ud?.president && g.methods.some(m => m !== 'FPTP') && (
+                {ud?.president && (
                   <p className={CARD_HINT}>
-                    {g.methods.filter(m => m !== 'FPTP').map(m => {
+                    {g.methods.map(m => {
                       const share = ud.president[m === 'IRV' ? 'irv' : 'cond'].dist[g.winner.split('_')[0]] ?? 0;
                       return `${m === 'IRV' ? 'IRV' : 'Condorcet'} elects ${rmLabel(g.winner)} in ${Math.round(share * 100)}%`;
                     }).join('; ')} of {ud.nDraws.toLocaleString()} simulations.
@@ -350,8 +351,11 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
                 {clusterByParty[g.winner.split('_')[0]] && (
                   <PartyProfileCard cluster={clusterByParty[g.winner.split('_')[0]]} />
                 )}
-                {/* The evidence for each rule in this column, in the page's rule order. */}
-                {g.methods.map(m => <div key={m}>{methodVisual(m)}</div>)}
+                {/* The evidence for each rule in this column, in the page's rule order: side by
+                    side when one full-width column carries both rules. */}
+                <div className={`grid gap-3 items-start ${nationalGroups.length === 1 && g.methods.length > 1 ? 'lg:grid-cols-2' : ''}`}>
+                  {g.methods.map(m => <div key={m}>{methodVisual(m)}</div>)}
+                </div>
               </div>
             ))}
           </div>
@@ -406,7 +410,7 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
             {clusterByParty[fdWinnerParty] && (
               <div className="max-w-sm"><PartyProfileCard cluster={clusterByParty[fdWinnerParty]} /></div>
             )}
-            {(['Condorcet', 'IRV', 'FPTP'] as Method[]).map(m => <div key={m}>{methodVisual(m)}</div>)}
+            {(['Condorcet', 'IRV'] as Method[]).map(m => <div key={m}>{methodVisual(m)}</div>)}
           </div>
         </div>
       )}
@@ -477,6 +481,24 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         </Card>
         <ContingentVoteCard contingent={houseVote} />
       </CollapsibleSection>
+
+      {/* The plurality counts: no ranking at all. Smaller than the ranked results above, which
+          are the page's headline. */}
+      <div className="space-y-3">
+        <div>
+          <h3 className={`${SECTION_HEADING} mb-1`}>Election Results w/o Ranked Ballots</h3>
+          <p className={CARD_HINT}>Each voter marks one candidate, and the most votes wins.</p>
+        </div>
+        <div className="grid gap-4 md:grid-cols-2 items-start">
+          <NationalFPTPProjection shares={nationalFirstChoice(data.irvRounds)} label={rmLabel} />
+          {fusionAvailable && (
+            <FusionPresidencySummary stop={part} houseStateMap={houseStateMap} onOpen={() => {
+              setCount('fusion');
+              window.scrollTo({ top: 0, behavior: 'smooth' });
+            }} />
+          )}
+        </div>
+      </div>
 
       {/* Presidential Policy Comparison — Factor Dev only */}
       {scenario === 'factorDev' && (

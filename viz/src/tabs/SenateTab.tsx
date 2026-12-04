@@ -111,6 +111,12 @@ const SENATE_RULES: Mechanism[] = [
     what: 'Eliminates the lowest candidate each round until one holds a majority.',
     consequence: "Amplifies strong-base parties, landing near today's two-party Senate.",
   },
+  {
+    term: 'Plurality + fusion',
+    color: SYSTEM_COLORS.Fusion,
+    what: "Parties endorse a shared nominee, whose votes on every endorsing party's line add up. Most votes wins.",
+    consequence: 'Parties fold into a few broad ballot lines, two at the default setting.',
+  },
 ];
 
 interface Props {
