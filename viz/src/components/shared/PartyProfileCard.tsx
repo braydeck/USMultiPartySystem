@@ -23,14 +23,23 @@ const ENDPOINTS: Record<string, { low: string; high: string }> = {
 /** Within half a standard deviation of the average adult: no lean worth naming. */
 const NEAR_AVERAGE = 'near average';
 
-/** How far the party sits from the average adult, in standard deviations, as a word. */
-function leanLabel(z: number): string {
+/** Each end as an adjective, for the descriptor beside the factor name. */
+const POLE_ADJ: Record<string, { low: string; high: string }> = {
+  F1: { low: 'civil libertarian', high: 'law-and-order' },
+  F2: { low: 'trusting of government', high: 'distrustful of government' },
+  F4: { low: 'culturally progressive', high: 'culturally conservative' },
+  F5: { low: 'fiscally liberal', high: 'fiscally conservative' },
+};
+
+/** How far the party sits from the average adult, in standard deviations, toward which end. */
+function leanLabel(f: string, z: number): string {
   const az = Math.abs(z);
   if (az < 0.5) return NEAR_AVERAGE;
-  if (az < 1.0) return 'slight lean';
-  if (az < 1.5) return 'moderate lean';
-  if (az < 2.0) return 'strong lean';
-  return 'very strong lean';
+  const adj = z >= 0 ? POLE_ADJ[f].high : POLE_ADJ[f].low;
+  if (az < 1.0) return `slightly ${adj}`;
+  if (az < 1.5) return `moderately ${adj}`;
+  if (az < 2.0) return `strongly ${adj}`;
+  return `very strongly ${adj}`;
 }
 
 interface Props {
@@ -49,13 +58,14 @@ function FactorRow({ f, z, pctile, mode }: { f: string; z: number; pctile?: numb
   // half-width at 2.5), or from the median adult to the party's percentile.
   const width = usePct ? Math.abs(pctile - 50) : Math.min(Math.abs(z) / 2.5 * 50, 50);
   const right = usePct
-    ? `further than ${Math.round(isHigh ? pctile : 100 - pctile)}% of adults`
-    : leanLabel(z);
+    // The Government Trust row already names government, so the long phrase drops it here.
+    ? `more ${(isHigh ? POLE_ADJ[f].high : POLE_ADJ[f].low).replace(' of government', '')} than ${Math.round(isHigh ? pctile : 100 - pctile)}% of adults`
+    : leanLabel(f, z);
   const endClass = (side: boolean) => !near && side === isHigh ? 'font-semibold' : 'text-muted-foreground';
   return (
     <div>
-      <div className="flex items-baseline gap-1.5 text-xs mb-0.5">
-        <span className="text-foreground font-medium" title={FACTOR_DOMAINS[f]}>{FACTOR_SHORT_LABEL[f]}</span>
+      <div className="flex flex-wrap items-baseline gap-x-1.5 text-xs mb-0.5">
+        <span className="text-foreground font-medium whitespace-nowrap" title={FACTOR_DOMAINS[f]}>{FACTOR_SHORT_LABEL[f]}</span>
         <span className="text-muted-foreground"
           title={near ? 'Within half a standard deviation of the average American adult' : undefined}>· {right}</span>
       </div>
