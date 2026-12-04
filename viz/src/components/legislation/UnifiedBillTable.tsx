@@ -147,14 +147,17 @@ function ProbBar({ prob }: { prob: number | undefined }) {
   );
 }
 
-type SortKey = 'bill' | 'house' | 'senate' | 'pres';
+type SortKey = 'congress' | 'bill' | 'house' | 'senate' | 'pres';
+
+/** A bill likely to pass both chambers: 65% or more in each (Likely or Clearly Passes). */
+const LIKELY = 0.65;
 const GRID = 'md:grid-cols-[1fr_150px_150px_150px]';
 
 export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod, presWinner, wyoming = 'double',
                                    system = 'stv', voteModel = 'free', candidateVotes = [], houseSeats = {}, senateSeats = {},
                                    depth, reserve, fromSeats = false }: Props) {
   const [domain, setDomain] = useState<string>('All');
-  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'senate', dir: 'desc' });
+  const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'congress', dir: 'desc' });
   const whipped = voteModel === 'whipped';
 
   const combo          = `${pipeline}+${senateMethod}`;
@@ -199,6 +202,9 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
           const presSupport = cb ? (cb.parties[getPrimaryParty(presWinner)]?.observedPct ?? undefined) : undefined;
           return {
             variable, ref,
+            // Passing both chambers first, then the weaker chamber's yes-seat share.
+            congress: (house.pass && senate.pass ? 1 : 0) + Math.min(house.share ?? 0, senate.share ?? 0) / 100,
+            likely: house.pass && senate.pass,
             houseProb: house.share, senateProb: senate.share,
             signs: '', presPct: presSupport,
             presProb: presSupport !== undefined ? presSupport / 100 : undefined,
@@ -217,7 +223,11 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
         const presPct    = isFD ? (sr?.[fdPctField] as number | undefined) : sr?.presPctByParty?.[presParty];
         // The president's coalition-support % is the chance they sign (>50% → signs).
         const presProb   = presPct !== undefined ? presPct / 100 : undefined;
-        return { variable, ref, houseProb, senateProb, signs, presPct, presProb,
+        // A bill passes Congress only as easily as its harder chamber.
+        const both = [houseProb, senateProb].filter((x): x is number => x != null);
+        const congress = both.length ? Math.min(...both) : undefined;
+        return { variable, ref, houseProb, senateProb, signs, presPct, presProb, congress,
+                 likely: congress !== undefined && congress >= LIKELY,
                  housePass: undefined as boolean | undefined, senatePass: undefined as boolean | undefined, presSign: undefined as boolean | undefined };
       })
       .filter((r): r is typeof r & { ref: VoteModelRow } => !!r.ref);
@@ -231,7 +241,7 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
       return arr;
     }
     const pick = (r: typeof rows[number]) =>
-      sort.key === 'house' ? r.houseProb : sort.key === 'senate' ? r.senateProb : r.presPct;
+      sort.key === 'congress' ? r.congress : sort.key === 'house' ? r.houseProb : sort.key === 'senate' ? r.senateProb : r.presPct;
     arr.sort((a, b) => {
       const av = pick(a), bv = pick(b);
       if (av == null && bv == null) return 0;
@@ -241,6 +251,17 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
     });
     return arr;
   }, [rows, sort]);
+
+  // Issue areas, those with the most bills likely to pass both chambers first; bills keep the
+  // chosen sort inside each area.
+  const groups = useMemo(() => {
+    const by: Record<string, typeof sorted> = {};
+    for (const r of sorted) (by[r.ref.domain] ??= []).push(r);
+    const mean = (rs: typeof sorted) => rs.reduce((a, r) => a + (r.congress ?? 0), 0) / rs.length;
+    return Object.entries(by)
+      .map(([name, rs]) => ({ name, rows: rs, likely: rs.filter(r => r.likely).length, mean: mean(rs) }))
+      .sort((a, b) => b.likely - a.likely || b.mean - a.mean || a.name.localeCompare(b.name));
+  }, [sorted]);
 
   function toggleSort(key: SortKey) {
     setSort(s => s.key === key ? { key, dir: s.dir === 'desc' ? 'asc' : 'desc' } : { key, dir: 'desc' });
@@ -271,7 +292,10 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
       </div>
 
       <div className={`hidden md:grid grid-cols-[1fr_150px_150px_150px] gap-x-3 items-center px-3 py-1 text-xs text-muted-foreground border-b border-border mb-1`}>
-        {sortBtn('bill', 'Bill', 'text-left')}
+        <span className="flex items-baseline gap-3">
+          {sortBtn('bill', 'Bill', 'text-left')}
+          {sortBtn('congress', 'Both chambers', 'text-left')}
+        </span>
         {sortBtn('house', 'House')}
         {sortBtn('senate', 'Senate')}
         <button
@@ -285,8 +309,17 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
         </button>
       </div>
 
-      <div className="space-y-0.5">
-        {sorted.map(({ variable, ref, houseProb, senateProb, presProb, housePass, senatePass, presSign }) => {
+      <div className="space-y-5">
+        {groups.map(g => (
+        <div key={g.name}>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 px-3 pb-1.5 mb-1 border-b border-border/60">
+            <h5 className="text-sm font-semibold text-foreground">{g.name}</h5>
+            <span className="text-xs text-muted-foreground tabular-nums">
+              {g.likely} of {g.rows.length} {whipped ? 'pass' : 'likely to pass'} both chambers
+            </span>
+          </div>
+          <div className="space-y-0.5">
+        {g.rows.map(({ variable, ref, houseProb, senateProb, presProb, housePass, senatePass, presSign }) => {
           const houseLabel   = getBayesianLabel([houseProb]);
           const senateLabel  = getBayesianLabel([senateProb]);
 
@@ -307,7 +340,6 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
             >
               <div className="min-w-0">
                 <span className="text-foreground">{ref.question}</span>
-                <span className="text-xs text-muted-foreground ml-2">{ref.domain}</span>
               </div>
 
               <div className="mt-2 md:mt-0 w-full flex items-center justify-between gap-3 border-t border-border/40 pt-2 md:border-0 md:pt-0 md:block">
@@ -340,6 +372,9 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
             </div>
           );
         })}
+          </div>
+        </div>
+        ))}
       </div>
     </div>
   );
