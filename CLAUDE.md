@@ -4,6 +4,9 @@ Repo: `/Users/bdecker/Local Projects/Personal/STV`. Direct push to `main`, no PR
 This file auto-loads every session for this project only. Keep it short and current; when
 something here goes stale, fix it here rather than adding a second note elsewhere.
 
+Main-line app work: read `viz/NEXT.md` first (where it stands, what's next); app display rulings are in
+`viz/DECISIONS.md`.
+
 Supporting docs: `docs/METHODOLOGY.md` (how the pipeline works), `docs/EFA_FACTORS.md` (full
 factor loadings), `docs/DATA_SOURCES.md` (which file is authoritative for a given number).
 `docs/AGENTS.md`, `AGENT_CONTEXT.md` and `PROJECT_GUIDE.md` were deleted 2026-09-12; they
@@ -240,6 +243,12 @@ Claim-first and mechanism-named. No editorial commentary ("surprisingly", "unlik
 moderate than"). Party labels, never candidate codes (RH, MW, MRJ). Sparse em-dashes, never a
 spaced one. Propose moving UI elements rather than removing them. See the user's global
 `CLAUDE.md` and the `public-writing` skill.
+
+## Parallel work
+
+| Folder | For | Started | Status | Result |
+|---|---|---|---|---|
+| `docs/about_refresh/` | About tab copy and numbers brought to the nine-party model | 2026-12-04, DC statehood session | open | commit to main |
 
 ## Deeper notes
 
