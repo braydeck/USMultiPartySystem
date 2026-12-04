@@ -77,6 +77,7 @@ import { SenateWinnowCard } from '../components/senate/SenateWinnowCard';
 import SenateCondorcetView from '../components/senate/SenateCondorcetView';
 import { SenateCompositionCard } from '../components/senate/SenateCompositionCard';
 import { SenateRangeCard } from '../components/senate/SenateRangeCard';
+import { CondorcetFailureCard } from '../components/senate/CondorcetFailureCard';
 import { VariantImpactChart } from '../components/house/VariantImpactChart';
 import { VariantAttractionChart } from '../components/house/VariantAttractionChart';
 import { AttractionDriverChart } from '../components/house/AttractionDriverChart';
@@ -424,6 +425,10 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         <SenateMap seats={activeSeats}
           states={method === 'condorcet' ? unc?.senate.cond.states : unc?.senate.irv.states} />
       </Card>
+
+      {/* Same ballots, both rules: where IRV passes over the Condorcet winner. Party-line only,
+          since Crossover has no round-by-round or head-to-head files. */}
+      {rawMultiOn && <CondorcetFailureCard cond={condViewStops[gi]} irv={irvRoundsStops[gi]} />}
 
       {/* One slot, switched by method: IRV builds a coalition through transfers, so it
           gets the vote-flow view. Condorcet never transfers anything — it compares every
