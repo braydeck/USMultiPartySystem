@@ -11,9 +11,9 @@ const party = (code: string) => code.split('_')[0];
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
 /** Party code with its colour swatch; the text stays in the text ink. */
-function PartyTag({ p }: { p: string }) {
+function PartyTag({ p, small }: { p: string; small?: boolean }) {
   return (
-    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground" title={name(p)}>
+    <span className={`inline-flex items-center gap-1 ${small ? 'text-2xs' : 'text-xs'} font-medium text-foreground`} title={name(p)}>
       <span className="inline-block w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: PARTY_COLORS[p] ?? '#6b7280' }} />
       {p}
     </span>
@@ -55,42 +55,48 @@ function PairGrid({ rows }: { rows: Row[] }) {
   );
 }
 
-/** One row per state, sorted by how far the Condorcet winner beats the IRV winner. */
-function MarginBars({ rows }: { rows: Row[] }) {
-  const top = Math.max(10, Math.ceil(Math.max(...rows.map(r => r.margin)) / 10) * 10);
-  const ticks = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10);
-  const cols = 'grid-cols-[2.75rem_3.25rem_0.75rem_3.25rem_1fr_2.5rem]';
+/** Share of voters ranking one of the pair above the other who prefer the Condorcet winner. */
+const prefer = (r: Row) => Math.round(50 + r.margin / 2);  // banded on the shown, rounded value
+
+const BANDS: { label: string; test: (pct: number) => boolean }[] = [
+  { label: '60% or more', test: pct => pct >= 60 },
+  { label: '55 to 60%', test: pct => pct >= 55 && pct < 60 },
+  { label: 'Under 55%', test: pct => pct < 55 },
+];
+
+/** States grouped by how strongly voters prefer the Condorcet winner to the IRV winner. */
+function PreferenceBands({ rows }: { rows: Row[] }) {
   return (
     <div className="min-w-0">
-      <div className={`grid ${cols} gap-x-1.5 items-end mb-1`}>
-        <span className={`${FIELD_LABEL} text-3xs`}>State</span>
-        <span className={`${FIELD_LABEL} text-3xs`}>IRV</span>
-        <span />
-        <span className={`${FIELD_LABEL} text-3xs`}>Cond.</span>
-        <span className="relative h-3 text-3xs text-muted-foreground tabular-nums">
-          {ticks.map(t => (
-            <span key={t} className={`absolute ${t === 0 ? '' : t === top ? '-translate-x-full' : '-translate-x-1/2'}`}
-              style={{ left: `${(t / top) * 100}%` }}>{t}</span>
-          ))}
-        </span>
-        <span className={`${FIELD_LABEL} text-3xs text-right`}>Pts</span>
+      <div className={`${FIELD_LABEL} text-3xs mb-2`}>Voters preferring the Condorcet winner</div>
+      <div className="space-y-3">
+        {BANDS.map(band => {
+          const inBand = rows.filter(r => band.test(prefer(r)));
+          if (!inBand.length) return null;
+          return (
+            <div key={band.label} className="grid gap-x-4 gap-y-1.5 sm:grid-cols-[6rem_1fr]">
+              <div className="pt-1.5">
+                <div className="text-sm font-semibold text-foreground">{band.label}</div>
+                <div className="text-2xs text-muted-foreground">{inBand.length} state{inBand.length === 1 ? '' : 's'}</div>
+              </div>
+              <div className="grid gap-1.5 grid-cols-[repeat(auto-fill,minmax(6.5rem,1fr))]">
+                {inBand.map(r => (
+                  <div key={r.abbr} className="rounded-md border border-border/70 px-2 py-1.5"
+                    title={`${r.abbr}: IRV elects ${name(party(r.irv))}; ${prefer(r)}% of voters who rank one above the other prefer ${name(party(r.cw))}`}>
+                    <div className="flex items-baseline justify-between">
+                      <span className="text-xs font-semibold text-foreground">{r.abbr}</span>
+                      <span className="text-xs tabular-nums text-foreground">{prefer(r)}%</span>
+                    </div>
+                    <div className="flex items-center gap-1 mt-0.5 text-2xs text-muted-foreground">
+                      <PartyTag p={party(r.irv)} small />→<PartyTag p={party(r.cw)} small />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          );
+        })}
       </div>
-      {rows.map(r => (
-        <div key={r.abbr} className={`grid ${cols} gap-x-1.5 items-center h-6 rounded hover:bg-muted/50`}
-          title={`${r.abbr}: IRV elects ${name(party(r.irv))}; ${name(party(r.cw))} beats ${name(party(r.irv))} head to head by ${r.margin.toFixed(1)} points`}>
-          <span className="text-xs font-semibold text-foreground">{r.abbr}</span>
-          <PartyTag p={party(r.irv)} />
-          <span className="text-xs text-muted-foreground text-center">→</span>
-          <PartyTag p={party(r.cw)} />
-          <span className="relative h-full flex items-center">
-            {ticks.slice(1).map(t => (
-              <span key={t} className="absolute inset-y-0 border-l border-border/60" style={{ left: `${(t / top) * 100}%` }} />
-            ))}
-            <span className="relative h-2.5 rounded-r" style={{ width: `${(r.margin / top) * 100}%`, backgroundColor: SYSTEM_COLORS.Condorcet }} />
-          </span>
-          <span className="text-xs tabular-nums text-right text-foreground">{r.margin.toFixed(1)}</span>
-        </div>
-      ))}
     </div>
   );
 }
@@ -145,13 +151,13 @@ export function CondorcetFailureCard({ cond, irv }: {
       {rows.length > 0 && (
         <div className="grid gap-6 lg:grid-cols-[auto_1fr] pt-3 border-t border-border/50">
           <PairGrid rows={rows} />
-          <MarginBars rows={rows} />
+          <PreferenceBands rows={rows} />
         </div>
       )}
 
       <p className={FOOTNOTE}>
-        Points are the Condorcet winner&apos;s margin over the IRV winner among ballots ranking one above
-        the other.
+        Shares count only voters who rank one of the two finalists above the other. Each tile reads IRV
+        winner → Condorcet winner.
         {cycles > 0 && ` ${cycles} state${cycles === 1 ? ' has' : 's have'} no finalist who beats every rival and ${cycles === 1 ? 'is' : 'are'} left out.`}
       </p>
     </Card>
