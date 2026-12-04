@@ -21,16 +21,16 @@ const ENDPOINTS: Record<string, { low: string; high: string }> = {
 };
 
 /** Within half a standard deviation of the average adult: no lean worth naming. */
-const NEAR_AVERAGE = 'Near average';
+const NEAR_AVERAGE = 'near average';
 
 /** How far the party sits from the average adult, in standard deviations, as a word. */
 function leanLabel(z: number): string {
   const az = Math.abs(z);
   if (az < 0.5) return NEAR_AVERAGE;
-  if (az < 1.0) return 'Slight lean';
-  if (az < 1.5) return 'Moderate lean';
-  if (az < 2.0) return 'Strong lean';
-  return 'Very strong lean';
+  if (az < 1.0) return 'slight lean';
+  if (az < 1.5) return 'moderate lean';
+  if (az < 2.0) return 'strong lean';
+  return 'very strong lean';
 }
 
 interface Props {
@@ -49,15 +49,15 @@ function FactorRow({ f, z, pctile, mode }: { f: string; z: number; pctile?: numb
   // half-width at 2.5), or from the median adult to the party's percentile.
   const width = usePct ? Math.abs(pctile - 50) : Math.min(Math.abs(z) / 2.5 * 50, 50);
   const right = usePct
-    ? `Further than ${Math.round(isHigh ? pctile : 100 - pctile)}% of adults`
+    ? `further than ${Math.round(isHigh ? pctile : 100 - pctile)}% of adults`
     : leanLabel(z);
   const endClass = (side: boolean) => !near && side === isHigh ? 'font-semibold' : 'text-muted-foreground';
   return (
     <div>
-      <div className="flex items-baseline justify-between text-xs gap-2 mb-0.5">
-        <span className="text-foreground font-medium shrink-0" title={FACTOR_DOMAINS[f]}>{FACTOR_SHORT_LABEL[f]}</span>
-        <span className="font-medium" style={{ color: near ? '#6b7280' : lean }}
-          title={near ? 'Within half a standard deviation of the average American adult' : undefined}>{right}</span>
+      <div className="flex items-baseline gap-1.5 text-xs mb-0.5">
+        <span className="text-foreground font-medium" title={FACTOR_DOMAINS[f]}>{FACTOR_SHORT_LABEL[f]}</span>
+        <span className="text-muted-foreground"
+          title={near ? 'Within half a standard deviation of the average American adult' : undefined}>· {right}</span>
       </div>
       <div className="relative h-2 bg-muted rounded-full overflow-hidden">
         <div className={`absolute top-0 h-full ${isHigh ? 'rounded-r-full' : 'rounded-l-full'}`}
