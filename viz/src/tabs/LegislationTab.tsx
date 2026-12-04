@@ -46,12 +46,15 @@ import { senateSeatMap } from '../components/legislation/voteBloc';
 import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
 import { loadScenario, type ByStop } from '../lib/dissolve';
 import { DissolveMenu } from '../components/shared/DissolveMenu';
+import { DcToggle } from '../components/shared/DcToggle';
+import { useDcStatehood, houseSizeLabels, uncertaintyWithoutDC, rowsWithoutDC } from '../lib/dc';
+import { dcHouse, subtract } from '../lib/dcHouse';
 import { uncertaintyAt } from '../lib/uncertainty';
 import { delegationSeats } from '../lib/senateDelegations';
 import { ToggleGroup } from '../components/shared/ToggleGroup';
 import { ParticipationSlider, GAP_STOPS } from '../components/shared/ParticipationSlider';
 import { StickyControlBar } from '../components/shared/StickyControlBar';
-import { PIPELINE_LABELS, METHOD_LABELS, WYOMING_LABELS, VOTE_MODEL_LABELS, HOUSE_SYSTEM_LABELS } from '../constants/labels';
+import { PIPELINE_LABELS, METHOD_LABELS, VOTE_MODEL_LABELS, HOUSE_SYSTEM_LABELS } from '../constants/labels';
 import type { Pipeline, Method, WyomingRule, VoteMode, HouseSystem } from '../constants/labels';
 import { SHOW_CROSSOVER, PIPELINE_OPTIONS } from '../constants/features';
 import { DEPTH_KEYS, DEPTH_LABELS, type DepthKey } from '../constants/depth';
@@ -173,11 +176,14 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
   // Raw-Multi House columns are computed from. The Senate is the bootstrap's delegations, which
   // the Senate tab displays and the Senate columns are computed from. Crossover has no bootstrap
   // and keeps its own maps.
-  const unc = isRawMulti && !dzd ? uncertaintyAt(gi) : undefined;
+  // Without DC statehood (the default) DC's senators and House members leave both chambers, and
+  // every passage chance is computed from the seat maps below.
+  const [dc] = useDcStatehood();
+  const unc = uncertaintyWithoutDC(isRawMulti && !dzd ? uncertaintyAt(gi) : undefined, dc);
 
   // House seat composition for the coalition seat-stack and the computed pass probabilities.
   // Reserve and MMP read from their bundled national data; STV/list from the depth bundle.
-  const houseSeats = (() => {
+  const houseSeatsWithDC = (() => {
     if (system === 'mmp') return mmpNat?.mmpSeats ?? {};
     if (reserve === 'on' && reserveNat) {
       return system === 'list' ? (reserveNat.list.seats ?? {}) : (reserveNat.stv.seats ?? {});
@@ -186,12 +192,16 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
     if (isRawMulti) return houseNat?.stvSeats ?? toSeatMap(dzd ? dzd.houseSeats[part] : rmSeatStops[gi]);
     return toSeatMap((wyoming === 'triple' ? fdHouseSeatsTripleTurnout : fdHouseSeatsTurnout) as unknown as { party: number; national: number }[]);
   })();
+  const dcHouseKey = system === 'mmp' ? 'mmp' : reserve === 'on' ? (system === 'list' ? 'reserveList' : 'reserveStv') : system === 'list' ? 'list' : 'stv';
+  // A dissolved field's own DC seats aren't bundled; the full field's stand in (DC holds 2 of its seats).
+  const houseSeats = dc ? houseSeatsWithDC : subtract(houseSeatsWithDC, dcHouse(dcHouseKey, depth, wyoming, part)?.seats);
 
   // Senate composition by (pipeline × method), on the 102-seat basis — every state returns
   // two senators, so a bloc majority is 52. Crossover falls back to the rank-7 winnow /
   // its own senate. Method drives which map the passage view uses.
-  const senCondSrc = (pipeline === 'factorDev' ? fdSenateCondorcet : senCondStops[gi]) as unknown as { senatorParty: string }[];
-  const senIRVSrc  = (pipeline === 'factorDev' ? fdSenateIRV : senIrvStops[gi]) as unknown as { senatorParty: string }[];
+  const noDCRows = <T,>(rows: T[]) => rowsWithoutDC(rows, dc, r => (r as { stateFips?: string }).stateFips);
+  const senCondSrc = noDCRows((pipeline === 'factorDev' ? fdSenateCondorcet : senCondStops[gi]) as unknown as { senatorParty: string }[]);
+  const senIRVSrc  = noDCRows((pipeline === 'factorDev' ? fdSenateIRV : senIrvStops[gi]) as unknown as { senatorParty: string }[]);
   // The senate that votes here has to be the senate the Senate tab shows: contested
   // states send one senator from each of their two closest parties, so the chamber is no
   // longer one winner doubled and cannot be recovered by halving a party total.
@@ -211,7 +221,7 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
 
       <StickyControlBar label="Legislation settings">
         <ToggleGroup label="Wyoming" value={wyoming} onChange={setWyoming}
-          options={['double', 'triple'] as const} labels={WYOMING_LABELS} />
+          options={['double', 'triple'] as const} labels={houseSizeLabels(dc)} />
         <ToggleGroup label="House" value={system} onChange={setSystem}
           options={['stv', 'list', 'mmp'] as const} labels={HOUSE_SYSTEM_LABELS} />
         {system === 'stv' && (
@@ -232,6 +242,7 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
           options={['free', 'whipped'] as const} labels={VOTE_MODEL_LABELS} />
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         <DissolveMenu status={dz.status} />
+        <DcToggle />
       </StickyControlBar>
 
       <LegislationDivergences
@@ -248,12 +259,13 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
         senateSeatsIRV={senateSeatsIRV}
         depth={depth}
         reserve={reserve}
+        fromSeats={!dc}
       />
 
       <Card className="p-4">
         <h4 className={`${CARD_HEADING} mb-1`}>
           Bill Passage Likelihood — {[
-            WYOMING_LABELS[wyoming], HOUSE_SYSTEM_LABELS[system],
+            houseSizeLabels(dc)[wyoming], HOUSE_SYSTEM_LABELS[system],
             ...(system === 'stv' ? [`Rank ${DEPTH_LABELS[depth]}`] : []),
             ...(reserve === 'on' && system !== 'mmp' ? ['+ Reserve'] : []),
             ...(SHOW_CROSSOVER ? [PIPELINE_LABELS[pipeline]] : []), METHOD_LABELS[method],
@@ -278,6 +290,7 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
           senateSeats={senateSeats}
           depth={depth}
           reserve={reserve}
+          fromSeats={!dc}
         />
       </Card>
 

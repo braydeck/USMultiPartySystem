@@ -131,6 +131,9 @@ GROUPS = [
     ("house enpp", [
         "analysis/enpp/house_enpp.py", "scripts/sim_data.py",
         "viz/public/data/housePartyList.json", "viz/src/data/houseDepthNational.json"]),
+    ("dc house seats", [
+        "pipeline/build_dc_seats.py", "viz/public/data/housePartyList.json",
+        "viz/public/data/houseMmp.json", "viz/public/data/houseReserve.json"]),
     ("fusion plurality", SURVEY + TURNOUT + [
         "analysis/fusion/fusion_plurality.py", "analysis/fusion/coalitions.py", "scripts/sim_data.py",
         "data/processed/typology_cluster_assignments.csv",
@@ -164,6 +167,7 @@ REGEN = [
     ("mmp cartogram (2)", ["python3", "pipeline/build_hex_mmp_cartogram.py", "--triple"]),
     ("cross-party affinity", ["python3", "pipeline/build_cross_party_affinity.py"]),
     ("house enpp", ["python3", "analysis/enpp/house_enpp.py"]),
+    ("dc house seats", ["python3", "pipeline/build_dc_seats.py"]),
     ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
 ]
 

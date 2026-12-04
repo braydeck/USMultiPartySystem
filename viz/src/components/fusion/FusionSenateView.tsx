@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { Card } from '@/components/ui/card';
 import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
+import { useDcStatehood } from '../../lib/dc';
 import { CoalitionFormation } from './CoalitionFormation';
 import { TicketBars } from './BallotLines';
 import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
@@ -12,7 +13,7 @@ import { delegationSeats, delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
 import {
-  gatesText, useFusionCell, parseLines, parseTickets, useFusionData, useFusionSetting,
+  fusionSenateWithoutDC, gatesText, useFusionCell, parseLines, parseTickets, useFusionData, useFusionSetting,
 } from '../../lib/fusion';
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
@@ -26,7 +27,9 @@ export function FusionSenateView({ stop, cond, irv }: {
   irv?: Record<string, StateUncertainty>;
 }) {
   const ctl = useFusionSetting();
-  const data = useFusionData(stop);
+  const [dc] = useDcStatehood();
+  const raw = useFusionData(stop);
+  const data = useMemo(() => fusionSenateWithoutDC(raw, dc), [raw, dc]);
   const cell = useFusionCell(data, ctl.setting);
 
   // The map reads the same shape as the bootstrap payload, so the app's two-seat rule (leader

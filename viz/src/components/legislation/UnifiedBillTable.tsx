@@ -21,6 +21,9 @@ interface Props {
   senateSeats?: SeatMap;
   depth?: string;
   reserve?: string;
+  /** Compute every passage chance from the seat maps instead of the precomputed columns (which
+   *  are built with DC as a state). */
+  fromSeats?: boolean;
 }
 
 const SENATE_PROB_FIELD: Record<string, keyof VoteModelRow> = {
@@ -149,14 +152,14 @@ const GRID = 'md:grid-cols-[1fr_150px_150px_150px]';
 
 export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod, presWinner, wyoming = 'double',
                                    system = 'stv', voteModel = 'free', candidateVotes = [], houseSeats = {}, senateSeats = {},
-                                   depth, reserve }: Props) {
+                                   depth, reserve, fromSeats = false }: Props) {
   const [domain, setDomain] = useState<string>('All');
   const [sort, setSort] = useState<{ key: SortKey; dir: 'asc' | 'desc' }>({ key: 'senate', dir: 'desc' });
   const whipped = voteModel === 'whipped';
 
   const combo          = `${pipeline}+${senateMethod}`;
   const senateProbField = SENATE_PROB_FIELD[combo];
-  const houseField      = houseProbField(system, pipeline, wyoming, { depth, reserve });
+  const houseField      = fromSeats ? undefined : houseProbField(system, pipeline, wyoming, { depth, reserve });
   const isFD            = pipeline === 'factorDev';
   const presParty       = getPrimaryParty(presWinner);
   const fdSignField     = FD_SIGN_FIELD[combo] ?? 'presFDCondSigns';
@@ -205,7 +208,9 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
         const houseProb  = houseField
           ? hr?.[houseField] as number | undefined
           : candByVar[variable] ? passProbability(candByVar[variable], houseSeats) : undefined;
-        const senateProb = sr?.[senateProbField] as number | undefined;
+        const senateProb = fromSeats
+          ? (candByVar[variable] ? passProbability(candByVar[variable], senateSeats) : undefined)
+          : sr?.[senateProbField] as number | undefined;
         // See VoteModelRow.presSignsByParty: keyed on `presWinner`, the president this table
         // names in its own header, not on the fixed columns' full-depth winners.
         const signs      = (isFD ? (sr?.[fdSignField] as string | undefined) : sr?.presSignsByParty?.[presParty]) ?? '';
@@ -216,7 +221,7 @@ export function UnifiedBillTable({ houseRows, senateRows, pipeline, senateMethod
                  housePass: undefined as boolean | undefined, senatePass: undefined as boolean | undefined, presSign: undefined as boolean | undefined };
       })
       .filter((r): r is typeof r & { ref: VoteModelRow } => !!r.ref);
-  }, [allVars, domain, houseByVar, senateByVar, candByVar, houseField, senateProbField, fdSignField, fdPctField, isFD, presParty, whipped, houseSeats, senateSeats, presWinner]);
+  }, [allVars, domain, houseByVar, senateByVar, candByVar, houseField, senateProbField, fdSignField, fdPctField, isFD, presParty, whipped, houseSeats, senateSeats, presWinner, fromSeats]);
 
   const sorted = useMemo(() => {
     const arr = [...rows];

@@ -278,8 +278,8 @@ export function AboutTab() {
               {[
                 { n: '~60,000', label: 'Survey respondents' },
                 { n: '10',      label: 'Active parties' },
-                { n: '873',     label: 'House seats' },
-                { n: '102',     label: 'Senate seats' },
+                { n: '871',     label: 'House seats' },
+                { n: '100',     label: 'Senate seats' },
               ].map(s => (
                 <div key={s.label}>
                   <div className={PAGE_TITLE}>{s.n}</div>
@@ -298,8 +298,8 @@ export function AboutTab() {
                 { tab: 'Overview', desc: 'A proportional government at a glance: how each chamber\'s composition shifts from winner-take-all to STV, a population-vs-voters breakdown, and a turnout-robustness check across the whole model.', group: '' },
                 { tab: 'Parties', desc: `The nine parties as an ideological constellation and individual profiles, plus a policy-by-policy comparison across up to 4 parties${SHOW_CROSSOVER ? ' or crossover candidates' : ''}.`, group: '' },
                 { tab: 'Presidency', desc: 'A 4-round STV primary that consolidates a 9+ party field into finalists, then a head-to-head general where IRV and Condorcet often pick different winners.', group: 'Scenarios' },
-                { tab: 'Senate',   desc: 'Per-state elections filling 102 seats (two per state + DC). Condorcet tends to favor centrists; IRV often produces more polarized chambers.', group: 'Scenarios' },
-                { tab: 'House',    desc: 'Multi-seat STV across 873 seats, tiered by urban/suburban/rural district type, with a representation-gap analysis.', group: 'Scenarios' },
+                { tab: 'Senate',   desc: 'Per-state elections filling 100 seats, two per state (102 with DC statehood). Condorcet tends to favor centrists; IRV often produces more polarized chambers.', group: 'Scenarios' },
+                { tab: 'House',    desc: 'Multi-seat STV across 871 seats, tiered by urban/suburban/rural district type, with a representation-gap analysis.', group: 'Scenarios' },
                 { tab: 'Legislation', desc: 'Given the simulated chambers, which bills pass? A Normal approximation of chamber vote counts produces passage probabilities.', group: 'Scenarios' },
                 { tab: 'IRV Case Studies', desc: 'Alaska and Maine, the only states using ranked-choice voting for federal elections, comparing IRV with the Condorcet winner and a multi-seat STV what-if.', group: 'Scenarios' },
               ].map((r, i, arr) => (

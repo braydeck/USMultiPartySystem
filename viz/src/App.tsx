@@ -124,9 +124,13 @@ export default function App() {
   // Tab navigation resets the query string so a tab's filters don't follow you to the next tab.
   // The one exception is a dissolve selection, which describes the election rather than a view of
   // it, so it carries between the four tabs that rerun the counts.
+  // DC statehood also describes the election, so it carries to every tab.
   const [dissolveRaw] = useUrlState<string>('dissolve', '');
-  const carry = (next: string): Record<string, string> =>
-    dissolveRaw && DISSOLVE_TABS.has(tab) && DISSOLVE_TABS.has(next) ? { dissolve: dissolveRaw } : {};
+  const [dcRaw] = useUrlState<string>('dc', '');
+  const carry = (next: string): Record<string, string> => ({
+    ...(dissolveRaw && DISSOLVE_TABS.has(tab) && DISSOLVE_TABS.has(next) ? { dissolve: dissolveRaw } : {}),
+    ...(dcRaw === 'on' ? { dc: 'on' } : {}),
+  });
   const setTab = (next: TabId) => resetUrlParams({ tab: next, ...carry(next) });
   const tabHref = (next: string) => urlForParams({ tab: next, ...carry(next) }, true);
 
@@ -418,7 +422,7 @@ export default function App() {
           </a>
         </p>
         <p className="mt-1">
-          Built on CES 2024 survey data · 9-party STV simulation · 873 / 1,726 House seats · 51 Senate seats
+          Built on CES 2024 survey data · 9-party STV simulation · 871 / 1,722 House seats · 100 Senate seats
         </p>
       </footer>
     </div>

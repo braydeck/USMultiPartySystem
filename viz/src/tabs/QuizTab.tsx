@@ -1,4 +1,6 @@
 import { useState } from 'react';
+import { useDcStatehood } from '../lib/dc';
+import { dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
 import type { QuizQuestion as QuizQuestionType, ClusterProfile, HouseSeat } from '../types';
 import { QuizQuestion } from '../components/quiz/QuizQuestion';
 import { QuizProgress } from '../components/quiz/QuizProgress';
@@ -36,9 +38,13 @@ export function QuizTab({ questions: allQuestions, clusters, houseSeats }: Props
   const [submissionId, setSubmissionId] = useState<string>('');
   const [respondentFactors, setRespondentFactors] = useState<Record<string, number> | null>(null);
 
+  // The House at the default settings, without DC unless DC statehood is on.
+  const [dc] = useDcStatehood();
+  const chamber = dc ? houseSeats : houseSeatsWithoutDC(houseSeats, dcHouse('stv', 'top7', 'double', '5')?.seats);
   const seatsById: Record<string, number> = Object.fromEntries(
-    houseSeats.map(h => [String(h.party), h.national])
+    chamber.map(h => [String(h.party), h.national])
   );
+  const chamberTotal = chamber.reduce((a, h) => a + h.national, 0);
 
   function handleSelect(value: number) {
     if (Object.keys(answers).length === 0) track('quiz_started');
@@ -111,6 +117,7 @@ export function QuizTab({ questions: allQuestions, clusters, houseSeats }: Props
           <QuizResult
             cluster={cluster}
             seats={seatsById[cluster.id] ?? 0}
+            totalSeats={chamberTotal}
             shared={isShared}
             ranking={ranking ?? undefined}
             onRetake={handleRetake}

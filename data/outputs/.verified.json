@@ -1,5 +1,5 @@
 {
-  "commit": "dc840c93",
+  "commit": "9f39d43d",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
     "analysis/fusion/coalitions.py": "19abdb5b77c5d414",
@@ -32,6 +32,7 @@
     "data/processed/voter_county_fips.csv": "7fe8c50ec52fb763",
     "pipeline/build_budget_priorities.py": "90ce012a3769945f",
     "pipeline/build_cross_party_affinity.py": "3f760b40d2b86bc4",
+    "pipeline/build_dc_seats.py": "ae82216f9c439987",
     "pipeline/build_hex_mmp_cartogram.py": "b9bd628bc5a3de9b",
     "pipeline/build_hex_seat_cartogram.py": "cc149353de20a6f9",
     "pipeline/build_house_mmp.py": "f6a16677636e87b1",
@@ -76,5 +77,5 @@
     "viz/src/lib/senateDelegations.ts": "13adb113c7778705"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-12-03T22:39:55Z"
+  "verified_at": "2026-12-04T01:13:53Z"
 }

@@ -26,14 +26,23 @@ Cloudflare.
 |---|---|
 | Respondents | **49,431**: every post-weighted respondent who answered at least half of each factor's primary items (available-item scoring, nine-party typology of 2026-11-04). Not 45,214, the old listwise count. |
 | Parties | **9**, the cap-9 modal solution of the revised §3c rule on the four plain factor scores (ruled 2026-11-04, `analysis/efa/exploration/listwise_check/DECISIONS.md`): 17 of 20 seeds reach it, 8 of 9 clusters stable under resampling (LP at 0.75). The DPGMM fills every component it is given, so the count is a cap. Borders between neighboring parties are approximate; the re-clustering bootstrap carries that into every interval. No party is protected: a new typology may add, merge or drop parties on the evidence. |
-| House chamber | **873 seats** (double magnitude), 1,726 (triple). **Not 435.** |
+| House chamber | **873 seats** (double magnitude), 1,726 (triple) in every payload, which counts DC as a state. The app's default drops DC's district (2 seats double, 4 triple): **871 / 1,722**. **Not 435.** |
 | House districts | 154 double, 278 triple, seats following each district's people (4-9 double, 4-10 triple; big counties cut by ZIP; redrawn 2026-11-11). MMP and Single Race instead use the 436 real 119th-Congress districts. |
-| Senate | 51 seats, one per state plus DC |
+| Senate | 51 modelled races (50 states plus DC) in every payload. The app's default drops DC: **100 seats, 51 for a majority**; 102 and 52 with DC statehood on |
 | Electoral college | 975 electors |
 | Cluster to party | 0 CON, 1 LBR (Labor), 2 STY, 3 NAT, 5 LP, 6 CUP (Civic Union), 7 OAO (Order and Opportunity), 8 DSA, 9 PRG. Slot 4 (DAL) holds no voters. Left-right order is how often the parties vote together (first MDS dimension of party-majority agreement on the 37 Legislation bills, ruled 2026-11-06): DSA PRG LBR CUP STY OAO CON LP NAT (`analysis/coalitions/vote_agreement.py` → `data/processed/party_order.csv` → `party_codes.LEFT_RIGHT`, and it rewrites `F5_ORDER`). IDs stay stable across typologies; scripts get the live parties from `pipeline/party_codes.py`, which reads them off the typology, and keep length-10 arrays only where `prob_cluster_0..9` is positional. |
-| App defaults | ballot depth `top7`, turnout gap `5%`, magnitude `double`, field `rawMulti` |
+| App defaults | ballot depth `top7`, turnout gap `5%`, magnitude `double`, field `rawMulti`, DC statehood off (`dc`, ruled 2026-12-03) |
 
 Before quoting any chamber-level count, sum it out of the JSON. Do not reach for 435.
+
+**DC statehood** (settings-bar toggle on Senate, House, Legislation; default off, ruled 2026-12-03). Payloads
+stay built with DC as a state; the app drops DC's seats: `viz/src/lib/dc.ts` (Senate rows, bootstrap states,
+fusion Senate columns, majorities, labels) and `viz/src/lib/dcHouse.ts` (House configs subtract DC's own
+`byState` row; bundled national summaries read `viz/src/data/dcHouseSeats.json` from
+`pipeline/build_dc_seats.py`). Legislation computes every passage chance from the DC-free seat maps when DC is
+off (the precomputed columns include DC). DC keeps 4 electors under the 23rd Amendment, so the presidency is
+unchanged. Bootstrap seat ranges and national shares still include DC, deferred (a range edge moves by at most
+DC's own seats). `docs/AGENT_SUMMARY.md` tables count DC and say so in a note.
 
 ## The four factors
 

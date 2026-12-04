@@ -214,7 +214,7 @@ const ASSUMPTIONS: {
     label: 'The whole Senate is elected at once',
     lede: 'One race per state plus DC, filling both seats. Contested states split their delegation.',
     bias: 'design', tag: 'Scope choice',
-    body: 'The Senate has staggered six-year terms, so a real election fills only about a third of it. This simulation fills all 102 seats in one snapshot, because it is modeling what kind of senator each state’s 2024 electorate would choose, not reconstructing the class-by-class calendar. Only one race is modelled per state — two contests six years apart cannot be simulated separately — so a state gives both seats to its winner unless its top two parties finish within 12 points across resamples, in which case it sends one of each. That cutoff is a judgement, though not a free one: sorted, the gaps between first and second cluster below 11 points and then jump, so the split set holds anywhere in the empty space rather than turning on the exact line.',
+    body: 'The Senate has staggered six-year terms, so a real election fills only about a third of it. This simulation fills all 100 seats (102 with DC statehood) in one snapshot, because it is modeling what kind of senator each state’s 2024 electorate would choose, not reconstructing the class-by-class calendar. Only one race is modelled per state — two contests six years apart cannot be simulated separately — so a state gives both seats to its winner unless its top two parties finish within 12 points across resamples, in which case it sends one of each. That cutoff is a judgement, though not a free one: sorted, the gaps between first and second cluster below 11 points and then jump, so the split set holds anywhere in the empty space rather than turning on the exact line.',
   },
   {
     label: 'House districts are idealized',
@@ -375,7 +375,7 @@ export function CaveatsSection() {
           {house && (
             <>
               <div className="text-sm font-semibold text-foreground mb-1">
-                The House barely moves. 873 seats average out the noise
+                The House barely moves. 871 seats average out the noise
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
                 Every delegation lands inside a band a few seats wide. {partyName(house.first.party)}&apos;s

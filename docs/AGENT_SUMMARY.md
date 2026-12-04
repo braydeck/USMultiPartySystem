@@ -17,6 +17,9 @@ Generated 2026-12-03 by `scripts/build_agent_summary.py` from the site's payload
 | Senate races / seats | 51 / 102 | `viz/src/data/pureMultiSenate*.json` (one race per state); chamber seats two per state |
 | Legislation bills | 37 | `viz/src/data/candidateVoteModel.json` |
 | Legislation default vote model | free | app default (`voteModel`) |
+| DC statehood | off | app default (`dc`); see the note below |
+
+Every table below counts DC as a state, as every payload is built. The app's default drops DC's seats (DC statehood off): the double House has 871 seats without DC's 2 (LBR 1, PRG 1 at the defaults, `viz/src/data/dcHouseSeats.json`), and the Senate has 100 seats without DC's 2 (LBR 2 under Condorcet), so a Senate majority is 51. DC keeps its electors under the 23rd Amendment, so the Electoral College is unchanged.
 
 Sections: [Parties](#parties) · [House](#house) · [Presidency](#presidency) · [Senate](#senate) · [Legislation](#legislation) · [Coalitions by domain](#coalitions-by-domain) · [Budget priorities](#budget-priorities) · [Further analyses](#further-analyses)
 

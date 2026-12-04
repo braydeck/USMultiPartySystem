@@ -83,6 +83,8 @@ import { AttractionDriverChart } from '../components/house/AttractionDriverChart
 import { uncertaintyAt } from '../lib/uncertainty';
 import { useScenarioFiles } from '../hooks/useDissolve';
 import { DissolveMenu } from '../components/shared/DissolveMenu';
+import { DcToggle } from '../components/shared/DcToggle';
+import { useDcStatehood, rowsWithoutDC, statesWithoutDC, uncertaintyWithoutDC } from '../lib/dc';
 import type { ByStop } from '../lib/dissolve';
 
 const SENATE_FILES = ['pureMultiSenateCondorcet', 'pureMultiSenateIRV', 'senateIrvRounds', 'senateCondorcet', 'senateBuckets'] as const;
@@ -166,14 +168,18 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
   const rmIrvStops = useMemo(
     () => [irvRawMultiTurnout, senIrvL5, senIrvL10, senIrvL15, senIrvL20, senIrvL25, senIrvL30] as unknown as FDSenateSeat[][],
     [irvRawMultiTurnout]);
-  const condBase = (rawMultiOn ? rmCondStops : fdCondStops)[gi];
-  const irvBase  = (rawMultiOn ? rmIrvStops  : fdIrvStops )[gi];
-  const condRM = dzd ? dzd.pureMultiSenateCondorcet[part] : condBase;
-  const irvRM  = dzd ? dzd.pureMultiSenateIRV[part] : irvBase;
+  // Without DC statehood (the default) DC's race drops out of every per-state source, so every
+  // count below runs on 50 states.
+  const [dc] = useDcStatehood();
+  const byFips = (r: { stateFips: string }) => r.stateFips;
+  const condBase = useMemo(() => rowsWithoutDC((rawMultiOn ? rmCondStops : fdCondStops)[gi], dc, byFips), [rawMultiOn, rmCondStops, gi, dc]);
+  const irvBase  = useMemo(() => rowsWithoutDC((rawMultiOn ? rmIrvStops  : fdIrvStops )[gi], dc, byFips), [rawMultiOn, rmIrvStops, gi, dc]);
+  const condRM = useMemo(() => (dzd ? rowsWithoutDC(dzd.pureMultiSenateCondorcet[part], dc, byFips) : condBase), [dzd, part, dc, condBase]);
+  const irvRM  = useMemo(() => (dzd ? rowsWithoutDC(dzd.pureMultiSenateIRV[part], dc, byFips) : irvBase), [dzd, part, dc, irvBase]);
   // Sampling uncertainty at the active stop. Party-line only — the Crossover pipeline
   // is not bootstrapped, so these are undefined there and every consumer degrades. A
   // dissolved field has no bootstrap either.
-  const baseUnc = rawMultiOn ? uncertaintyAt(gi) : undefined;
+  const baseUnc = rawMultiOn ? uncertaintyWithoutDC(uncertaintyAt(gi), dc) : undefined;
   const unc = dzd ? undefined : baseUnc;
   // Coalition / head-to-head / winnow at the current stop. Party-line only — the
   // Crossover pipeline has no equivalent per-state round data.
@@ -184,9 +190,9 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
   const winnowBase    = [senWinnow0, senWinnow5, senWinnow10, senWinnow15,
                           senWinnow20, senWinnow25, senWinnow30] as unknown as SenateWinnowData[];
   const fromStops = <T,>(f: ByStop<T>) => GAP_STOPS.map(st => f[String(st)]);
-  const irvRoundsStops = dzd ? fromStops(dzd.senateIrvRounds) : irvRoundsBase;
-  const condViewStops  = (dzd ? fromStops(dzd.senateCondorcet) : condViewBase) as typeof condViewBase;
-  const winnowStops    = dzd ? fromStops(dzd.senateBuckets) : winnowBase;
+  const irvRoundsStops = (dzd ? fromStops(dzd.senateIrvRounds) : irvRoundsBase).map(x => statesWithoutDC(x, dc));
+  const condViewStops  = ((dzd ? fromStops(dzd.senateCondorcet) : condViewBase) as typeof condViewBase).map(x => statesWithoutDC(x, dc));
+  const winnowStops    = (dzd ? fromStops(dzd.senateBuckets) : winnowBase).map(x => statesWithoutDC(x, dc));
 
   const [parliamentFactor, setParliamentFactor] = useUrlState<string>('factor', 'F5', { allowed: [...DISPLAY_FACTORS] });
 
@@ -315,6 +321,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         {fusionOn && <FusionMainControls ctl={fusionCtl} scope />}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         {!fusionOn && <DissolveMenu status={dz.status} />}
+        <DcToggle />
       </StickyControlBar>
 
       {fusionOn && (

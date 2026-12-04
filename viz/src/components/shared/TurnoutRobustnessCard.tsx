@@ -1,4 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
+import { DC_FIPS } from '../../lib/dc';
+import { dcHouse } from '../../lib/dcHouse';
 import { Card } from '@/components/ui/card';
 import { PARTY_COLORS, PARTY_NAMES } from '../../constants/parties';
 import { uncertaintyAt } from '../../lib/uncertainty';
@@ -16,22 +18,23 @@ const party = (code: string) => String(code).split('_')[0];
 const STOPS = [0, 5, 10, 15, 20, 25, 30];
 const STOP_KEYS = ['0', '5', '10', '15', '20', '25', '30'];
 
-/** Largest party in the MODAL Condorcet senate, on the 51-seat basis (uncertainty seats are on
- *  102). This has to be the modal chamber: the Senate composition card on this same tab reports
+/** Largest party in the MODAL Condorcet senate, one seat per state, without DC (uncertainty seats
+ *  are on 102 and include DC, so DC's modal winner comes back out). This has to be the modal chamber: the Senate composition card on this same tab reports
  *  the modal headline, and a plurality tallied from the observed per-state JSONs contradicts it.
  *  Ties break on party code so the answer never depends on key insertion order. */
 function modalSenatePlurality(gi: number): [string, number] {
   const seats = uncertaintyAt(gi)?.senate.cond.seats ?? {};
-  const ranked = Object.entries(seats)
-    .map(([p, v]) => [p, v.modal / 2] as [string, number])
+  const ranked = Object.keys(seats)
+    .map(p => [p, modalSenateSeats(gi, p)] as [string, number])
     .filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   return ranked[0] ?? ['—', 0];
 }
 
-/** One party's modal Condorcet senate seats, 51-seat basis. */
+/** One party's modal Condorcet senate seats, one seat per state, without DC. */
 function modalSenateSeats(gi: number, p: string): number {
-  return (uncertaintyAt(gi)?.senate.cond.seats[p]?.modal ?? 0) / 2;
+  const u = uncertaintyAt(gi)?.senate.cond;
+  return (u?.seats[p]?.modal ?? 0) / 2 - (u?.states[DC_FIPS]?.modal === p ? 1 : 0);
 }
 
 function pill(code: string) {
@@ -70,7 +73,7 @@ export function TurnoutRobustnessCard() {
       senPlur: STOPS.map((_, gi) => modalSenatePlurality(gi)),
       senLBR: STOPS.map((_, gi) => modalSenateSeats(gi, 'LBR')),
       senSTY: STOPS.map((_, gi) => modalSenateSeats(gi, 'STY')),
-      houseSTY: STOP_KEYS.map(s => hpl.top7.double[s].national.stvSeats.STY ?? 0),
+      houseSTY: STOP_KEYS.map(s => (hpl.top7.double[s].national.stvSeats.STY ?? 0) - (dcHouse('stv', 'top7', 'double', s)?.seats.STY ?? 0)),
     };
   }, [hpl, gd]);
 
@@ -89,7 +92,7 @@ export function TurnoutRobustnessCard() {
     { office: 'President · IRV', winners: series.presIrv, cur: series.presIrvRaw[i],
       note: 'strongest first-choice base' },
     { office: 'Senate · Condorcet', winners: series.senPlur.map(p => p[0]), cur: series.senPlur[i][0],
-      note: `most likely plurality of 51 · ${series.senPlur[i][0]} ${series.senPlur[i][1]} seats` },
+      note: `most likely plurality of 50 · ${series.senPlur[i][0]} ${series.senPlur[i][1]} seats` },
   ].map(r => ({ ...r, flip: flipGap(r.winners) }));
 
   // House is a proportional chamber — plurality is uninformative. Track Solidarity's
@@ -153,7 +156,7 @@ export function TurnoutRobustnessCard() {
         <div className="contents">
           <div className="py-2 border-t border-border/50">
             <div className="text-foreground font-medium leading-tight">House · Solidarity delegation</div>
-            <div className="text-2xs text-muted-foreground">of 873 seats · plurality (CON) stable, composition is the story</div>
+            <div className="text-2xs text-muted-foreground">of 871 seats · plurality (CON) stable, composition is the story</div>
           </div>
           <div className="py-2 border-t border-border/50">
             <span className="font-semibold" style={{ color: PARTY_COLORS.STY }}>{series.houseSTY[i]} seats</span>

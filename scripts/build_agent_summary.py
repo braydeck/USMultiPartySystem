@@ -12,6 +12,7 @@ payloads carry one). Every figure is read from the JSON the site renders; see sc
 from __future__ import annotations
 
 import datetime as dt
+import json
 import math
 
 import sim_data as S
@@ -57,7 +58,19 @@ def main() -> None:
          "`viz/src/data/pureMultiSenate*.json` (one race per state); chamber seats two per state"],
         ["Legislation bills", len(S.bills()), "`viz/src/data/candidateVoteModel.json`"],
         ["Legislation default vote model", d["voteModel"], "app default (`voteModel`)"],
+        ["DC statehood", "off", "app default (`dc`); see the note below"],
     ], "lll"))
+    w("")
+    dc_house = S.load(S.src("dcHouseSeats.json"))
+    dc_h = dc_house["stv"][depth][mag][stop]["seats"]
+    dc_sen = S.delegation_seats({"11": S.uncertainty(stop)["senate"]["cond"]["states"]["11"]})
+    fmt = lambda c: ", ".join(f"{p} {n}" for p, n in c.items()) or "none"  # noqa: E731
+    w(f"Every table below counts DC as a state, as every payload is built. The app's default drops DC's "
+      f"seats (DC statehood off): the {mag} House has {seats_def - sum(dc_h.values())} seats without DC's "
+      f"{sum(dc_h.values())} ({fmt(dc_h)} at the defaults, `viz/src/data/dcHouseSeats.json`), and the Senate "
+      f"has {2 * len(S.senate('cond', stop)) - 2} seats without DC's 2 ({fmt(dc_sen)} under Condorcet), so a "
+      "Senate majority is 51. DC keeps its electors under the 23rd Amendment, so the Electoral College is "
+      "unchanged.")
     w("")
     w("Sections: [Parties](#parties) · [House](#house) · [Presidency](#presidency) · "
       "[Senate](#senate) · [Legislation](#legislation) · [Coalitions by domain](#coalitions-by-domain) · "

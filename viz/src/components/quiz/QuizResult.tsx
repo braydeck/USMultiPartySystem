@@ -14,6 +14,7 @@ export interface RankEntry { party: string; partyName: string; prob: number }
 interface Props {
   cluster: ClusterProfile;
   seats: number;
+  totalSeats: number;
   shared?: boolean;
   ranking?: RankEntry[];
   onRetake: () => void;
@@ -24,7 +25,7 @@ interface Props {
 
 const SUBSTACK = 'https://braydendecker.substack.com/';
 
-export function QuizResult({ cluster, seats, shared, ranking, onRetake, submissionId, onVibe, factors }: Props) {
+export function QuizResult({ cluster, seats, totalSeats, shared, ranking, onRetake, submissionId, onVibe, factors }: Props) {
   const color = PARTY_COLORS[cluster.party] ?? '#6b7280';
   const tagline = PARTY_TAGLINES[cluster.party] ?? '';
   const blurb = PARTY_BLURBS[cluster.party] ?? '';
@@ -68,7 +69,7 @@ export function QuizResult({ cluster, seats, shared, ranking, onRetake, submissi
           <div className="text-2xl font-bold" style={{ color }}>{cluster.partyName}</div>
           {tagline && <div className="text-sm font-medium text-foreground/80 mt-1">{tagline}</div>}
           {blurb && <p className={`${BODY_PROSE} mt-2`}>{blurb}</p>}
-          <div className="text-xs text-muted-foreground mt-3">{seats} of 873 House seats under proportional rules</div>
+          <div className="text-xs text-muted-foreground mt-3">{seats} of {totalSeats} House seats under proportional rules</div>
           {isBlend && (
             <div className="text-xs text-muted-foreground mt-1">
               Close call. You align almost as well with {ranking![1].partyName}.

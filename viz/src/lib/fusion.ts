@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { useLazyData, fetchJson } from '../hooks/useDissolve';
 import { useUrlState } from '../hooks/useUrlState';
 import { partyOrder } from '../constants/parties';
+import { DC_FIPS, senateMajority } from './dc';
 
 /**
  * Plurality with fusion endorsements, for the Senate and Presidency views. Coalitions come from
@@ -176,6 +177,20 @@ export function useFusionSetting() {
   const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
   const setting: FusionSetting = { scope, floor, rule, model, pull };
   return { setting, setScope, setFloor, setRule, setModel, setPull };
+}
+
+/** The payload's Senate side without DC's race, for the Senate view when DC is not a state: DC's
+ *  column leaves `states`, `abbr`, `st`, `supportSt` and every cell, and a majority needs 51 of 100.
+ *  The national rows stay as built, since DC still votes for president. */
+export function fusionSenateWithoutDC(data: FusionData | null, dc: boolean): FusionData | null {
+  if (!data || dc) return data;
+  const j = data.states.indexOf(DC_FIPS);
+  if (j < 0) return data;
+  const keep = <T,>(xs: T[]) => xs.filter((_, i) => i !== j);
+  return {
+    ...data, states: keep(data.states), abbr: keep(data.abbr), st: keep(data.st), supportSt: keep(data.supportSt),
+    cells: data.cells.map(r => r.filter((_, k) => k !== j + 1)), senateMajority: senateMajority(false),
+  };
 }
 
 export function useFusionData(stop: string): FusionData | null {

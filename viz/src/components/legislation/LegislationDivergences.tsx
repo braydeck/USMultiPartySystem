@@ -34,6 +34,9 @@ interface Props {
   senateSeatsIRV?: SeatMap;
   depth?: string;
   reserve?: string;
+  /** Compute every passage chance from the seat maps instead of the precomputed columns (which
+   *  are built with DC as a state). */
+  fromSeats?: boolean;
 }
 
 type Row = {
@@ -59,7 +62,7 @@ const SENATE_PROB: Record<string, keyof VoteModelRow> = {
 export function LegislationDivergences({ houseVotes, senateVotes, election, pipeline, wyoming = 'double',
                                          system = 'stv', voteModel = 'free', candidateVotes = [], houseSeats = {},
                                          senateSeatsCond = {}, senateSeatsIRV = {},
-                                         depth, reserve }: Props) {
+                                         depth, reserve, fromSeats = false }: Props) {
   const whipped = voteModel === 'whipped';
   const condWinner = election.condorcetWinner;
   const irvWinner  = election.irvWinner;
@@ -70,7 +73,7 @@ export function LegislationDivergences({ houseVotes, senateVotes, election, pipe
   const condPresParty = election.condorcetWinner.split('_')[0];
   const irvPresParty  = election.irvWinner.split('_')[0];
 
-  const HOUSE_PROB = houseProbField(system, pipeline, wyoming, { depth, reserve });
+  const HOUSE_PROB = fromSeats ? undefined : houseProbField(system, pipeline, wyoming, { depth, reserve });
 
   const houseByVar = useMemo(
     () => Object.fromEntries(houseVotes.map(r => [r.variable, r])),
@@ -110,8 +113,11 @@ export function LegislationDivergences({ houseVotes, senateVotes, election, pipe
 
         const houseFreeProb  = !HOUSE_PROB && candByVar[row.variable] ? passProbability(candByVar[row.variable], houseSeats) : undefined;
         const houseLabel     = getBayesianLabel([HOUSE_PROB ? hr?.[HOUSE_PROB] as number | undefined : houseFreeProb]);
-        const senateCondLabel = getBayesianLabel([row[SENATE_PROB[condCombo]] as number | undefined]);
-        const senateIRVLabel  = getBayesianLabel([row[SENATE_PROB[irvCombo]] as number | undefined]);
+        const cand = candByVar[row.variable];
+        const senateCondLabel = getBayesianLabel([fromSeats
+          ? (cand ? passProbability(cand, senateSeatsCond) : undefined) : row[SENATE_PROB[condCombo]] as number | undefined]);
+        const senateIRVLabel  = getBayesianLabel([fromSeats
+          ? (cand ? passProbability(cand, senateSeatsIRV) : undefined) : row[SENATE_PROB[irvCombo]] as number | undefined]);
         // See VoteModelRow.presSignsByParty: the party-line side must key on the president this
         // panel displays, not on the fixed columns, which carry the full-depth tree's winners.
         const condPresSign    = isFD ? (row[FD_SIGN[condCombo]] as string | undefined) : row.presSignsByParty?.[condPresParty];
@@ -140,7 +146,7 @@ export function LegislationDivergences({ houseVotes, senateVotes, election, pipe
       })
       .filter(Boolean)
       .sort((a, b) => b!.score - a!.score) as Row[];
-  }, [senateVotes, houseByVar, candByVar, condCombo, irvCombo, HOUSE_PROB, whipped, houseSeats, senateSeatsCond, senateSeatsIRV, condWinner, irvWinner, isFD, condPresParty, irvPresParty]);
+  }, [senateVotes, houseByVar, candByVar, condCombo, irvCombo, HOUSE_PROB, whipped, houseSeats, senateSeatsCond, senateSeatsIRV, condWinner, irvWinner, isFD, condPresParty, irvPresParty, fromSeats]);
 
   if (divergentBills.length === 0) {
     return (

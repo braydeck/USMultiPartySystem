@@ -16,6 +16,8 @@ import { SenateCompositionCard } from '../components/senate/SenateCompositionCar
 import { ConceptStrip } from '../components/shared/ConceptStrip';
 import { seatMapToHouseSeats } from '../components/house/PartyListView';
 import { uncertaintyAt } from '../lib/uncertainty';
+import { useDcStatehood, rowsWithoutDC, uncertaintyWithoutDC } from '../lib/dc';
+import { configWithoutDC, dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
 import { DEFAULT_STOP_INDEX } from '../lib/participationStops';
 import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, MINOR_HEADING, GROUP_LABEL, METRIC_VALUE, CARD_HINT, FOOTNOTE } from '../constants/typography';
 
@@ -73,17 +75,24 @@ export function OverviewTab({
     fetch(`${import.meta.env.BASE_URL}data/generalDepth.json`).then(r => r.json()).then(setGd).catch(() => {});
   }, []);
 
+  // Without DC statehood (the default, and carried here from the other tabs' setting) DC's House
+  // members and senators leave both chambers.
+  const [dc] = useDcStatehood();
+  const hplDefault = useMemo(() => {
+    const cfg = hpl?.top7?.double?.['5'];
+    return dc ? cfg : configWithoutDC(cfg);
+  }, [hpl, dc]);
   const houseSeats7 = useMemo<HouseSeat[] | null>(() => {
-    const stv = hpl?.top7?.double?.['5']?.national?.stvSeats;
+    const stv = hplDefault?.national?.stvSeats;
     return stv ? seatMapToHouseSeats(stv) : null;
-  }, [hpl]);
+  }, [hplDefault]);
   const houseListSeats7 = useMemo<HouseSeat[] | null>(() => {
-    const list = hpl?.top7?.double?.['5']?.national?.listSeats;
+    const list = hplDefault?.national?.listSeats;
     return list ? seatMapToHouseSeats(list) : null;
-  }, [hpl]);
-  const wasted = hpl?.top7?.double?.['5']?.national;
+  }, [hplDefault]);
+  const wasted = hplDefault?.national;
   const election = gd?.top7?.['5'] ?? rawMultiElection;
-  const seats = houseSeats7 ?? houseSeats;
+  const seats = houseSeats7 ?? (dc ? houseSeats : houseSeatsWithoutDC(houseSeats, dcHouse('stv', 'top7', 'double', '5')?.seats));
 
   const condWinner = election.condorcetWinner; // e.g. "STY_1"
   const irvWinner  = election.irvWinner;
@@ -99,7 +108,9 @@ export function OverviewTab({
   // Overview is pinned to the app's default stop, the same one the Senate tab opens on, so
   // both cards report the same chamber. Derived rather than hardcoded so changing the
   // default in one place cannot leave the two silently disagreeing.
-  const senateUnc = uncertaintyAt(DEFAULT_STOP_INDEX);
+  const senateUnc = uncertaintyWithoutDC(uncertaintyAt(DEFAULT_STOP_INDEX), dc);
+  const senateCond = useMemo(() => rowsWithoutDC(rawMultiSenateCond, dc, r => r.stateFips), [rawMultiSenateCond, dc]);
+  const senateIRV = useMemo(() => rowsWithoutDC(rawMultiSenateIRV, dc, r => r.stateFips), [rawMultiSenateIRV, dc]);
   // Win share across the bootstrap, where each draw refits the parties before its election. The
   // cards below show the run on the full sample; this line says how often that party wins.
   const winShare = (method: 'irv' | 'cond', party: string) => {
@@ -229,7 +240,7 @@ export function OverviewTab({
       {/* The Senate — shared card, identical to the Senate tab. */}
       <div className="space-y-3">
         <h4 className={GROUP_LABEL}>The Senate</h4>
-        <SenateCompositionCard condSeats={rawMultiSenateCond} irvSeats={rawMultiSenateIRV}
+        <SenateCompositionCard condSeats={senateCond} irvSeats={senateIRV}
           condU={senateUnc?.senate.cond} irvU={senateUnc?.senate.irv} />
         <DiveCard label="Dive into the Senate →" onClick={() => onNavigate('senate')} />
       </div>
