@@ -1,32 +1,111 @@
 import { useMemo } from 'react';
 import { Card } from '@/components/ui/card';
-import { PARTY_COLORS, PARTY_NAMES, getContrastText } from '../../constants/parties';
+import { PARTY_COLORS, PARTY_NAMES, SYSTEM_COLORS, partyOrder } from '../../constants/parties';
 import { CARD_HEADING, CARD_HINT, FIELD_LABEL, FOOTNOTE } from '../../constants/typography';
 
 interface Matchup { candidateA: string; candidateB: string; margin: number; winner: string }
 interface CondState { abbr: string; matchups: Matchup[] }
+interface Row { abbr: string; irv: string; cw: string; margin: number }
 
 const party = (code: string) => code.split('_')[0];
+const name = (p: string) => PARTY_NAMES[p] ?? p;
 
-function Pill({ code }: { code: string }) {
-  const p = party(code), c = PARTY_COLORS[p] ?? '#6b7280';
+/** Party code with its colour swatch; the text stays in the text ink. */
+function PartyTag({ p }: { p: string }) {
   return (
-    <span className="inline-block text-3xs font-bold rounded px-1.5 py-0.5 tabular-nums chip-text"
-      style={{ backgroundColor: c, color: getContrastText(c) }} title={PARTY_NAMES[p] ?? p}>{p}</span>
+    <span className="inline-flex items-center gap-1 text-xs font-medium text-foreground" title={name(p)}>
+      <span className="inline-block w-2.5 h-2.5 rounded-sm shrink-0" style={{ backgroundColor: PARTY_COLORS[p] ?? '#6b7280' }} />
+      {p}
+    </span>
+  );
+}
+
+/** IRV winner (rows) against the Condorcet winner (columns): how many states each pairing covers. */
+function PairGrid({ rows }: { rows: Row[] }) {
+  const order = partyOrder();
+  const irvP = order.filter(p => rows.some(r => party(r.irv) === p));
+  const cwP = order.filter(p => rows.some(r => party(r.cw) === p));
+  const cell = (a: string, b: string) => rows.filter(r => party(r.irv) === a && party(r.cw) === b);
+  const max = Math.max(...irvP.flatMap(a => cwP.map(b => cell(a, b).length)));
+  return (
+    <div>
+      <div className={`${FIELD_LABEL} text-3xs mb-2`}>States by pairing</div>
+      <div className="inline-grid gap-0.5" style={{ gridTemplateColumns: `3.5rem repeat(${cwP.length}, 2.75rem)` }}>
+        <span className="text-3xs text-muted-foreground self-end leading-tight pb-1">IRV ↓<br />Cond. →</span>
+        {cwP.map(b => <span key={b} className="flex justify-center items-end pb-1"><PartyTag p={b} /></span>)}
+        {irvP.map(a => (
+          <div key={a} className="contents">
+            <span className="flex items-center"><PartyTag p={a} /></span>
+            {cwP.map(b => {
+              const hits = cell(a, b);
+              const alpha = Math.round(40 + 120 * hits.length / max).toString(16).padStart(2, '0');
+              return (
+                <span key={b}
+                  className={`h-8 rounded flex items-center justify-center text-xs tabular-nums ${hits.length ? 'font-semibold text-foreground' : 'bg-muted/50'}`}
+                  style={hits.length ? { backgroundColor: SYSTEM_COLORS.Condorcet + alpha } : undefined}
+                  title={hits.length ? `IRV elects ${name(a)} where ${name(b)} wins head to head: ${hits.map(h => h.abbr).join(', ')}` : undefined}>
+                  {hits.length || ''}
+                </span>
+              );
+            })}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** One row per state, sorted by how far the Condorcet winner beats the IRV winner. */
+function MarginBars({ rows }: { rows: Row[] }) {
+  const top = Math.max(10, Math.ceil(Math.max(...rows.map(r => r.margin)) / 10) * 10);
+  const ticks = Array.from({ length: top / 10 + 1 }, (_, i) => i * 10);
+  const cols = 'grid-cols-[2.75rem_3.25rem_0.75rem_3.25rem_1fr_2.5rem]';
+  return (
+    <div className="min-w-0">
+      <div className={`grid ${cols} gap-x-1.5 items-end mb-1`}>
+        <span className={`${FIELD_LABEL} text-3xs`}>State</span>
+        <span className={`${FIELD_LABEL} text-3xs`}>IRV</span>
+        <span />
+        <span className={`${FIELD_LABEL} text-3xs`}>Cond.</span>
+        <span className="relative h-3 text-3xs text-muted-foreground tabular-nums">
+          {ticks.map(t => (
+            <span key={t} className={`absolute ${t === 0 ? '' : t === top ? '-translate-x-full' : '-translate-x-1/2'}`}
+              style={{ left: `${(t / top) * 100}%` }}>{t}</span>
+          ))}
+        </span>
+        <span className={`${FIELD_LABEL} text-3xs text-right`}>Pts</span>
+      </div>
+      {rows.map(r => (
+        <div key={r.abbr} className={`grid ${cols} gap-x-1.5 items-center h-6 rounded hover:bg-muted/50`}
+          title={`${r.abbr}: IRV elects ${name(party(r.irv))}; ${name(party(r.cw))} beats ${name(party(r.irv))} head to head by ${r.margin.toFixed(1)} points`}>
+          <span className="text-xs font-semibold text-foreground">{r.abbr}</span>
+          <PartyTag p={party(r.irv)} />
+          <span className="text-xs text-muted-foreground text-center">→</span>
+          <PartyTag p={party(r.cw)} />
+          <span className="relative h-full flex items-center">
+            {ticks.slice(1).map(t => (
+              <span key={t} className="absolute inset-y-0 border-l border-border/60" style={{ left: `${(t / top) * 100}%` }} />
+            ))}
+            <span className="relative h-2.5 rounded-r" style={{ width: `${(r.margin / top) * 100}%`, backgroundColor: SYSTEM_COLORS.Condorcet }} />
+          </span>
+          <span className="text-xs tabular-nums text-right text-foreground">{r.margin.toFixed(1)}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
 /**
  * States where IRV elects a finalist whom the Condorcet winner, the finalist who beats every rival
- * one-on-one, beats head to head. Both counts read the same full-sample ballots: the head-to-head
- * file for the Condorcet winner and the margin, the round-by-round file for the IRV winner.
+ * one-on-one, beats head to head. Both read the same full-sample ballots: the head-to-head file for
+ * the Condorcet winner and the margin, the round-by-round file for the IRV winner.
  */
 export function CondorcetFailureCard({ cond, irv }: {
   cond: { states: Record<string, CondState> };
   irv: { states: Record<string, { winner: string }> };
 }) {
-  const { rows, withWinner, cycles, pairs } = useMemo(() => {
-    const rows: { abbr: string; irv: string; cw: string; margin: number }[] = [];
+  const { rows, withWinner, cycles } = useMemo(() => {
+    const rows: Row[] = [];
     let withWinner = 0, cycles = 0;
     for (const [fips, s] of Object.entries(cond.states)) {
       const iw = irv.states[fips]?.winner;
@@ -42,61 +121,39 @@ export function CondorcetFailureCard({ cond, irv }: {
       rows.push({ abbr: s.abbr, irv: iw, cw, margin: m?.margin ?? 0 });
     }
     rows.sort((a, b) => b.margin - a.margin || a.abbr.localeCompare(b.abbr));
-    const byPair: Record<string, { irv: string; cw: string; n: number }> = {};
-    for (const r of rows) {
-      const k = `${party(r.irv)}>${party(r.cw)}`;
-      (byPair[k] ??= { irv: r.irv, cw: r.cw, n: 0 }).n += 1;
-    }
-    return { rows, withWinner, cycles, pairs: Object.values(byPair).sort((a, b) => b.n - a.n) };
+    return { rows, withWinner, cycles };
   }, [cond, irv]);
 
   return (
-    <Card className="p-4 space-y-3">
-      <div>
-        <h4 className={`${CARD_HEADING} mb-1`}>Where IRV Elects Someone Condorcet Would Not</h4>
-        <p className="text-sm text-foreground">
-          In <span className="font-semibold">{rows.length} of {withWinner}</span> states, IRV elects a
-          senator whom another finalist beats head to head.
-        </p>
-        <p className={`${CARD_HINT} mt-1`}>
-          IRV can eliminate the finalist most voters prefer to every rival before transfers reach that
-          finalist. Margins are points of the head-to-head vote.
-        </p>
+    <Card className="p-4 space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-center gap-x-5 gap-y-2">
+        <div className="shrink-0">
+          <div className="text-3xl font-bold tabular-nums text-foreground leading-none">
+            {rows.length}<span className="text-lg font-semibold text-muted-foreground"> of {withWinner}</span>
+          </div>
+          <div className="text-2xs text-muted-foreground mt-1">states</div>
+        </div>
+        <div>
+          <h4 className={`${CARD_HEADING} mb-1`}>Where IRV Elects Someone Condorcet Would Not</h4>
+          <p className={`${CARD_HINT} max-w-2xl`}>
+            In these states, IRV elects a senator whom another finalist beats head to head. IRV can
+            eliminate that finalist before transfers reach them.
+          </p>
+        </div>
       </div>
 
-      {pairs.length > 0 && (
-        <div className="flex flex-wrap gap-x-4 gap-y-1.5">
-          {pairs.map(p => (
-            <span key={`${p.irv}${p.cw}`} className="flex items-center gap-1 text-2xs text-muted-foreground">
-              IRV elects <Pill code={p.irv} /> where <Pill code={p.cw} /> wins head to head
-              <span className="font-semibold text-foreground tabular-nums">· {p.n}</span>
-            </span>
-          ))}
-        </div>
-      )}
-
       {rows.length > 0 && (
-        <div className="pt-2 border-t border-border/50">
-          <div className={`${FIELD_LABEL} text-3xs mb-1`}>State · IRV winner · Condorcet winner · margin</div>
-          <div className="columns-1 sm:columns-2 lg:columns-3 gap-x-6">
-            {rows.map(r => (
-              <div key={r.abbr} className="break-inside-avoid grid grid-cols-[2.5rem_2.75rem_2.75rem_3rem] gap-x-2 items-center py-0.5 text-xs">
-                <span className="font-semibold text-foreground">{r.abbr}</span>
-                <Pill code={r.irv} />
-                <Pill code={r.cw} />
-                <span className="text-right tabular-nums text-foreground">+{r.margin.toFixed(1)}</span>
-              </div>
-            ))}
-          </div>
+        <div className="grid gap-6 lg:grid-cols-[auto_1fr] pt-3 border-t border-border/50">
+          <PairGrid rows={rows} />
+          <MarginBars rows={rows} />
         </div>
       )}
 
-      {cycles > 0 && (
-        <p className={FOOTNOTE}>
-          {cycles} state{cycles === 1 ? ' has' : 's have'} no finalist who beats every rival, so no
-          Condorcet winner to miss; {cycles === 1 ? 'it is' : 'they are'} left out of the count.
-        </p>
-      )}
+      <p className={FOOTNOTE}>
+        Points are the Condorcet winner&apos;s margin over the IRV winner among ballots ranking one above
+        the other.
+        {cycles > 0 && ` ${cycles} state${cycles === 1 ? ' has' : 's have'} no finalist who beats every rival and ${cycles === 1 ? 'is' : 'are'} left out.`}
+      </p>
     </Card>
   );
 }
