@@ -1,5 +1,5 @@
 import type { ClusterProfile } from '../../types';
-import { getBlendColor, FACTOR_POLES, DISPLAY_FACTORS, PARTY_BLURBS } from '../../constants/parties';
+import { getBlendColor, DISPLAY_FACTORS, PARTY_BLURBS } from '../../constants/parties';
 import { bamForZ, bamForPctile, BAM_TEXT_LOW, BAM_TEXT_HIGH } from '../../lib/bam';
 import { popShareLabel } from '../../lib/population';
 import { Card } from '@/components/ui/card';
@@ -7,30 +7,41 @@ import { CARD_HINT } from '../../constants/typography';
 
 const FACTOR_SHORT_LABEL: Record<string, string> = {
   F1: 'Security',
-  F2: 'Government',
+  F2: 'Government Trust',
   F4: 'Culture',
   F5: 'Economy',
 };
 
+/** Each pole as an adjective phrase, so "Leans …" and "More … than" read as sentences. */
+const POLE_PHRASE: Record<string, { low: string; high: string }> = {
+  F1: { low: 'civil libertarian', high: 'law-and-order' },
+  F2: { low: 'trusting of government', high: 'distrustful of government' },
+  F4: { low: 'culturally progressive', high: 'culturally conservative' },
+  F5: { low: 'economically left', high: 'economically right' },
+};
+
+/** Within half a standard deviation of the average adult: no lean worth naming. */
+const NEAR_AVERAGE = 'Near average';
+
 function zDescriptor(factor: string, z: number): string {
-  const poles = FACTOR_POLES[factor];
+  const poles = POLE_PHRASE[factor];
   if (!poles) return '';
   const az = Math.abs(z);
   const direction = z >= 0 ? poles.high : poles.low;
-  if (az < 0.5) return 'Mixed';
-  if (az < 1.0) return `Leans ${direction.toLowerCase()}`;
-  if (az < 1.5) return `Moderately ${direction.toLowerCase()}`;
-  if (az < 2.0) return `Strongly ${direction.toLowerCase()}`;
-  return `Very strongly ${direction.toLowerCase()}`;
+  if (az < 0.5) return NEAR_AVERAGE;
+  if (az < 1.0) return `Leans ${direction}`;
+  if (az < 1.5) return `Moderately ${direction}`;
+  if (az < 2.0) return `Strongly ${direction}`;
+  return `Very strongly ${direction}`;
 }
 
 function pctileDescriptor(factor: string, pctile: number): string {
-  const poles = FACTOR_POLES[factor];
+  const poles = POLE_PHRASE[factor];
   if (!poles) return '';
   const isHigh = pctile >= 50;
   const pole = isHigh ? poles.high : poles.low;
   const magnitude = isHigh ? pctile : 100 - pctile;
-  return `More ${pole.toLowerCase()} than ${Math.round(magnitude)}%`;
+  return `More ${pole} than ${Math.round(magnitude)}%`;
 }
 
 interface Props {
@@ -88,13 +99,14 @@ export function PartyProfileCard({ cluster, mode = 'strength' }: Props) {
           const desc = zDescriptor(f, z);
           const isHigh = z >= 0;
           const fill = bamForZ(z);
-          const textColor = desc === 'Mixed' ? '#6b7280' : (isHigh ? BAM_TEXT_HIGH : BAM_TEXT_LOW);
+          const textColor = desc === NEAR_AVERAGE ? '#6b7280' : (isHigh ? BAM_TEXT_HIGH : BAM_TEXT_LOW);
           const barPct = Math.min(Math.abs(z) / 2.5 * 50, 50);
           return (
             <div key={f}>
               <div className="flex items-center justify-between text-xs gap-2 mb-0.5">
                 <span className="text-muted-foreground shrink-0">{label}</span>
-                <span className="font-medium" style={{ color: textColor }}>{desc}</span>
+                <span className="font-medium" style={{ color: textColor }}
+                  title={desc === NEAR_AVERAGE ? 'Within half a standard deviation of the average American adult' : undefined}>{desc}</span>
               </div>
               <div className="relative h-2 bg-muted rounded-full overflow-hidden">
                 {isHigh ? (

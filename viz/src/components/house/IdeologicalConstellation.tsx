@@ -183,7 +183,7 @@ export function IdeologicalConstellation({ nodes: inputNodes, transfers, cluster
         { from: -2.0, to: -1.5, label: 'Strongly' },
         { from: -1.5, to: -1.0, label: 'Moderately' },
         { from: -1.0, to: -0.5, label: 'Leans' },
-        { from: -0.5, to:  0.5, label: 'Mixed' },
+        { from: -0.5, to:  0.5, label: 'Near average' },
         { from:  0.5, to:  1.0, label: 'Leans' },
         { from:  1.0, to:  1.5, label: 'Moderately' },
         { from:  1.5, to:  2.0, label: 'Strongly' },
