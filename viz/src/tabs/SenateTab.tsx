@@ -13,7 +13,7 @@ import { FACTOR_LABELS, DISPLAY_FACTORS, partyOrder } from '../constants/parties
 import { PIPELINE_LABELS, METHOD_LABELS } from '../constants/labels';
 import { SHOW_CROSSOVER, PIPELINE_OPTIONS } from '../constants/features';
 import { ToggleGroup } from '../components/shared/ToggleGroup';
-import { FusionSenateView } from '../components/fusion/FusionSenateView';
+import { FusionSenateView, useFusionSenate } from '../components/fusion/FusionSenateView';
 import { FusionMainControls } from '../components/fusion/FusionControls';
 import { useFusionSetting } from '../lib/fusion';
 import { ParticipationSlider, GAP_STOPS } from '../components/shared/ParticipationSlider';
@@ -179,6 +179,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
   const fusionAvailable = rawMultiOn && !dzd;
   const fusionCtl = useFusionSetting();
   const fusionOn = methodSel === 'fusion' && fusionAvailable;
+  const fusionSenate = useFusionSenate(part);
   const gi = Math.max(0, GAP_STOPS.indexOf(Number(part) as typeof GAP_STOPS[number]));
   // Each state elects one senator among 5 finalists via IRV/Condorcet; voters rank all 5 (full
   // ranking), so there is no ballot-depth toggle here.
@@ -351,15 +352,15 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
 
       <MethodSteps methods={[fusionOn ? 'fusion' : method]} office="senate" scope={fusionCtl.setting.scope} />
 
-      {fusionOn && (
-        <FusionSenateView stop={part} cond={unc?.senate.cond.states} irv={unc?.senate.irv.states} />
-      )}
-
-      {/* FPTP vs Preferential Senate Comparison (shared with Overview) */}
-      {!fusionOn && <SenateCompositionCard condSeats={condRM} irvSeats={irvRM}
+      {/* Today's Senate against each counting rule (shared with Overview), in every view. Fusion is
+          party-line and full-field only, so its bar drops out under Crossover or a dissolved field. */}
+      <SenateCompositionCard condSeats={condRM} irvSeats={irvRM}
         condU={unc?.senate.cond} irvU={unc?.senate.irv}
+        fusion={fusionAvailable ? fusionSenate.states : undefined}
         dissolved={dzd ? dz.dissolved : undefined}
-        fullField={dzd ? { condSeats: condBase, irvSeats: irvBase, condU: baseUnc?.senate.cond, irvU: baseUnc?.senate.irv } : undefined} />}
+        fullField={dzd ? { condSeats: condBase, irvSeats: irvBase, condU: baseUnc?.senate.cond, irvU: baseUnc?.senate.irv } : undefined} />
+
+      {fusionOn && <FusionSenateView stop={part} />}
 
       {/* Same section, id and content as the House tab, so a reader who opened it
           there finds it open here. */}

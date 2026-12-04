@@ -4,13 +4,11 @@ import { SenateMap } from '../senate/SenateMap';
 import { FusionGridCard } from './FusionGridCard';
 import { useDcStatehood } from '../../lib/dc';
 import { CoalitionFormation } from './CoalitionFormation';
-import { TodaySenateBar } from '../senate/SenateCompositionCard';
 import { TicketBars } from './BallotLines';
 import { CarriedMatrix, type CarriedRow } from './CarriedMatrix';
-import { ChamberBar, PartySeatList } from './ChamberBar';
 import { CARD_HEADING, CARD_HINT, FIELD_LABEL } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
-import { delegationSeats, delegations } from '../../lib/senateDelegations';
+import { delegations } from '../../lib/senateDelegations';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import type { SenateSeat } from '../../types';
 import {
@@ -19,22 +17,15 @@ import {
 
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 
-/** The Senate under plurality with fusion, in place of the ranked-ballot cards. `cond` and `irv`
- *  are this page's own Condorcet and IRV states, for the side-by-side chamber. Settings live in the
- *  tab's sticky bar. */
-export function FusionSenateView({ stop, cond, irv }: {
-  stop: string;
-  cond?: Record<string, StateUncertainty>;
-  irv?: Record<string, StateUncertainty>;
-}) {
+/** The Senate under plurality with fusion at the page's fusion setting, without DC unless statehood
+ *  is on. `states` reads the same shape as the bootstrap payload, so the app's two-seat rule (leader
+ *  twice, or leader and runner-up when their resample win shares are close) applies unchanged. */
+export function useFusionSenate(stop: string) {
   const ctl = useFusionSetting();
   const [dc] = useDcStatehood();
   const raw = useFusionData(stop);
   const data = useMemo(() => fusionSenateWithoutDC(raw, dc), [raw, dc]);
   const cell = useFusionCell(data, ctl.setting);
-
-  // The map reads the same shape as the bootstrap payload, so the app's two-seat rule (leader
-  // twice, or leader and runner-up when their resample win shares are close) applies unchanged.
   const { seats, states } = useMemo(() => {
     if (!data || !cell) return { seats: [] as SenateSeat[], states: {} as Record<string, StateUncertainty> };
     const seats: SenateSeat[] = [];
@@ -48,6 +39,13 @@ export function FusionSenateView({ stop, cond, irv }: {
     });
     return { seats, states };
   }, [data, cell]);
+  return { ctl, data, cell, seats, states };
+}
+
+/** The Senate under plurality with fusion, in place of the ranked-ballot cards. The chamber itself
+ *  is in the tab's composition card, beside Condorcet and IRV. Settings live in the tab's sticky bar. */
+export function FusionSenateView({ stop }: { stop: string }) {
+  const { ctl, data, cell, seats, states } = useFusionSenate(stop);
 
   // Seats by the party that won them, and how many each other party's line helped carry.
   const carried = useMemo((): CarriedRow[] => {
@@ -86,22 +84,10 @@ export function FusionSenateView({ stop, cond, irv }: {
   }
 
   const si = pick ? Math.max(0, data.states.indexOf(pick)) : closest;
-  const total = Object.values(cell.seats).reduce((a, b) => a + b, 0);
-  const condSeats = cond ? delegationSeats(cond) : undefined;
-  const irvSeats = irv ? delegationSeats(irv) : undefined;
   const [stDist, stPoint, , stVotes] = cell.st[si];
 
   return (
     <>
-
-      <Card className="p-4 space-y-3">
-        <h4 className={CARD_HEADING}>Senate Chamber · Plurality with Fusion · {total} seats</h4>
-        <TodaySenateBar />
-        <ChamberBar label="Plurality with fusion" seats={cell.seats} total={total} majority={data.senateMajority} />
-        {condSeats && <ChamberBar label="Condorcet" seats={condSeats} total={total} majority={data.senateMajority} />}
-        {irvSeats && <ChamberBar label="IRV" seats={irvSeats} total={total} majority={data.senateMajority} />}
-        <PartySeatList seats={cell.seats} />
-      </Card>
 
       <Card className="p-4">
         <h4 className={`${CARD_HEADING} mb-1`}>Who Endorsed the Winners</h4>

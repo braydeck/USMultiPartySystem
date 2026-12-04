@@ -5,7 +5,7 @@ import type { FDSenateSeat } from '../../types';
 import { PARTY_COLORS, PARTY_NAMES, F5_ORDER, getContrastText } from '../../constants/parties';
 import { BAR_HEIGHT, LABEL_MIN_WIDTH, TODAY_BAR_HEIGHT, DEM_COLOR, GOP_COLOR } from '../house/FPTPvsSTV';
 import { useElementWidth } from '../../hooks/useElementWidth';
-import type { MethodUncertainty } from '../../lib/uncertainty';
+import type { MethodUncertainty, StateUncertainty } from '../../lib/uncertainty';
 import { CARD_HEADING, FOOTNOTE } from '../../constants/typography';
 import { MajorityMark, MajorityLine } from '../shared/MajorityMark';
 
@@ -112,9 +112,11 @@ interface ChamberInput { condSeats: FDSenateSeat[]; irvSeats: FDSenateSeat[]; co
 
 /** With `fullField`, the bars compare the full field against the dissolved one (`dissolved` names
  *  the parties out) under each method, in place of today's FPTP chamber. */
-export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullField, dissolved }: ChamberInput & {
+export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullField, dissolved, fusion }: ChamberInput & {
   fullField?: ChamberInput;
   dissolved?: string[];
+  /** Plurality with fusion, by the same two-seat rule, as a third bar after Condorcet and IRV. */
+  fusion?: Record<string, StateUncertainty>;
 }) {
   const [rootRef, rootWidth] = useElementWidth<HTMLDivElement>();
 
@@ -128,8 +130,14 @@ export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullFi
         { label: 'IRV · full field', ...fi }, { label: `IRV · ${tag}`, ...irv },
       ];
     }
-    return [{ label: 'Condorcet ×2', ...cond }, { label: 'IRV ×2', ...irv }];
-  }, [condSeats, irvSeats, condU, irvU, fullField, dissolved]);
+    const out = [{ label: 'Condorcet', ...cond }, { label: 'IRV', ...irv }];
+    if (fusion && Object.keys(fusion).length) {
+      const d = delegationSeats(fusion);
+      out.push({ label: 'Plurality + fusion', counts: d, total: Object.values(d).reduce((a, b) => a + b, 0),
+        split: delegations(fusion).filter(x => x.split).length });
+    }
+    return out;
+  }, [condSeats, irvSeats, condU, irvU, fullField, dissolved, fusion]);
   const comparing = bars.length === 4;
 
   // Parties whose sliver is too narrow for its inline label in any bar, listed below with their
@@ -146,7 +154,7 @@ export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullFi
   return (
     <Card ref={rootRef} className="p-5 space-y-3">
       <h4 className={`${CARD_HEADING} mb-1`}>
-        {comparing ? 'Full Field vs Dissolved Senate' : 'FPTP Today vs Preferential Senate'}
+        {comparing ? 'Full Field vs Dissolved Senate' : 'FPTP Today vs Multiparty Senate'}
       </h4>
       {!comparing && <TodaySenateBar />}
       {bars.map(b => (
@@ -159,7 +167,7 @@ export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullFi
           label; a plainly legible bar segment doesn't need restating below. */}
       {shownRows.length > 0 && (
         <div className="space-y-1 pt-2 border-t border-border/50">
-          <div className="text-xs font-semibold text-foreground">{comparing ? 'Condorcet full / dissolved · IRV full / dissolved' : 'Condorcet / IRV'}</div>
+          <div className="text-xs font-semibold text-foreground">{bars.map(b => b.label).join(' / ')}</div>
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
             {shownRows.map(p => (
               <span key={p} className="flex items-center gap-1.5" title={PARTY_NAMES[p] ?? p}>
@@ -177,7 +185,7 @@ export function SenateCompositionCard({ condSeats, irvSeats, condU, irvU, fullFi
         {comparing
           ? `In the full field a state splits its delegation when its top two parties finish within ${SPLIT_THRESHOLD_PP} points across resamples; with parties dissolved, each state's winner holds both seats.`
           : <>A state splits its delegation when its top two parties finish within {SPLIT_THRESHOLD_PP} points across resamples
-            {bars[0].split > 0 && `: ${bars[0].split} under Condorcet, ${bars[1].split} under IRV`}.</>}
+            {bars[0].split > 0 && `: ${bars.map(b => `${b.split} under ${b.label}`).join(', ')}`}.</>}
       </p>
     </Card>
   );
