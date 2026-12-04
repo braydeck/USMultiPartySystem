@@ -143,7 +143,8 @@ export function CondorcetFailureCard({ cond, irv }: {
           <h4 className={`${CARD_HEADING} mb-1`}>Where IRV Elects Someone Condorcet Would Not</h4>
           <p className={`${CARD_HINT} max-w-2xl`}>
             In these states, IRV elects a senator whom another finalist beats head to head. IRV can
-            eliminate that finalist before transfers reach them.
+            eliminate that finalist before transfers reach them. In Scottish council elections with four
+            or more competitive parties, the two rules pick different parties in about 1 in 5 wards.
           </p>
         </div>
       </div>
@@ -157,7 +158,8 @@ export function CondorcetFailureCard({ cond, irv }: {
 
       <p className={FOOTNOTE}>
         Shares count only voters who rank one of the two finalists above the other. Each tile reads IRV
-        winner → Condorcet winner.
+        winner → Condorcet winner. Scottish rate: 1,070 council wards, 2007 to 2022, counted by party, with
+        incomplete ballots extended from voters who share the same first choice.
         {cycles > 0 && ` ${cycles} state${cycles === 1 ? ' has' : 's have'} no finalist who beats every rival and ${cycles === 1 ? 'is' : 'are'} left out.`}
       </p>
     </Card>
