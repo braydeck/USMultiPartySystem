@@ -15,11 +15,11 @@ import { DC_FIPS } from './dc';
 type Counts = Record<string, number>;
 type Entry = { seats: Counts; districtSeats?: Counts; reserveSeats?: Counts; tier: string | null; districts?: number };
 type ByStop = Record<string, Record<string, Record<string, Entry>>>;
-const DC_HOUSE = dcHouseSeats as unknown as Record<'stv' | 'list' | 'mmp' | 'reserveStv' | 'reserveList', ByStop>;
+const DC_HOUSE = dcHouseSeats as unknown as Record<'stv' | 'list' | 'mmp' | 'reserveStv' | 'reserveList' | 'crossover', ByStop>;
 
-/** DC's seats in one full-field configuration. MMP has no depth level. */
+/** DC's seats in one full-field configuration. MMP and the crossover field (rank-7 STV) have no depth level. */
 export function dcHouse(system: keyof typeof DC_HOUSE, depth: string, mag: string, stop: string): Entry | undefined {
-  return DC_HOUSE[system]?.[system === 'mmp' ? 'all' : depth]?.[mag]?.[stop];
+  return DC_HOUSE[system]?.[system === 'mmp' || system === 'crossover' ? 'all' : depth]?.[mag]?.[stop];
 }
 
 export function subtract(a: Counts | undefined, b: Counts | undefined): Counts {

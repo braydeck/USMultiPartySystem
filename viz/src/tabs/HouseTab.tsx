@@ -380,7 +380,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       byCluster[cluster].national += s.national;
     }
     const fdTotal = Object.values(byCluster).reduce((s, r) => s + r.national, 0) || 1;
-    return Object.entries(byCluster).map(([k, v]) => ({
+    const rows = Object.entries(byCluster).map(([k, v]) => ({
       party: Number(k),
       partyName: PARTY_NAMES[CLUSTER_TO_PARTY[k]] ?? '',
       urban: v.urban, suburban: v.suburban, rural: v.rural,
@@ -388,7 +388,8 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       pctNational: v.national / fdTotal * 100,
       pctPopulation: seats.find(s => s.party === Number(k))?.pctPopulation ?? 0,
     }));
-  }, [fdSeatsGi, seats]);
+    return noDC ? houseSeatsWithoutDC(rows, electedCounts(fdDistrictRaw[DC_FIPS])) : rows;
+  }, [fdSeatsGi, seats, noDC, fdDistrictRaw]);
 
   // FD aggregation for triple Wyoming
   const fdSeatsTripleAggregated: HouseSeat[] = useMemo(() => {
@@ -403,7 +404,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       byCluster[cluster].national += s.national;
     }
     const fdTotal = Object.values(byCluster).reduce((s, r) => s + r.national, 0) || 1;
-    return Object.entries(byCluster).map(([k, v]) => ({
+    const rows = Object.entries(byCluster).map(([k, v]) => ({
       party: Number(k),
       partyName: PARTY_NAMES[CLUSTER_TO_PARTY[k]] ?? '',
       urban: v.urban, suburban: v.suburban, rural: v.rural,
@@ -411,7 +412,8 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       pctNational: v.national / fdTotal * 100,
       pctPopulation: seats.find(s => s.party === Number(k))?.pctPopulation ?? 0,
     }));
-  }, [fdSeatsTripleGi, seats]);
+    return noDC ? houseSeatsWithoutDC(rows, electedCounts(fdDistrictTripleRaw[DC_FIPS])) : rows;
+  }, [fdSeatsTripleGi, seats, noDC, fdDistrictTripleRaw]);
 
   // Helper: convert cluster to percentile-based constellation node
   const clusterToNode = (c: ClusterProfile) => {

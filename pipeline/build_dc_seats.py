@@ -10,10 +10,12 @@ Inputs (all written by the house pipeline, all carry `byState`):
   viz/public/data/housePartyList.json   STV and party-list seats, depth x magnitude x turnout stop
   viz/public/data/houseMmp.json         MMP seats, magnitude x turnout stop
   viz/public/data/houseReserve.json     reserve tier on STV or list, depth x magnitude x turnout stop
+  viz/src/data/fdDistrictStvResults{,Triple}Turnout{,L5..L30}.json   crossover field's STV districts
 Output:
   viz/src/data/dcHouseSeats.json        {system: {depth: {magnitude: {stop: {"seats": {party: n},
                                          "tier": density tier of DC's district}}}}}; MMP has no
-                                         depth level ("all")
+                                         depth level ("all"), nor does the crossover
+                                         field ("crossover", rank-7 STV only)
 
 No randomness; a pure read of committed payloads.
 """
@@ -22,6 +24,8 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent.parent
 PUB = BASE / "viz/public/data"
+SRC = BASE / "viz/src/data"
+STOPS = ["0", "5", "10", "15", "20", "25", "30"]
 OUT = BASE / "viz/src/data/dcHouseSeats.json"
 DC = "11"
 
@@ -40,7 +44,7 @@ def dc_tier(cell: dict) -> str | None:
 
 
 def main() -> None:
-    out: dict = {"stv": {}, "list": {}, "mmp": {"all": {}}, "reserveStv": {}, "reserveList": {}}
+    out: dict = {"stv": {}, "list": {}, "mmp": {"all": {}}, "reserveStv": {}, "reserveList": {}, "crossover": {"all": {}}}
     pl = json.loads((PUB / "housePartyList.json").read_text())
     for depth, mags in pl.items():
         for mag, stops in mags.items():
@@ -67,6 +71,17 @@ def main() -> None:
                         "districtSeats": nonzero(st.get(f"{pre}DistrictSeats", {})),
                         "reserveSeats": nonzero(st.get(f"{pre}ReserveSeats", {})),
                         "tier": dc_tier(cell)}
+    for mag, tag in (("double", ""), ("triple", "Triple")):
+        for stop in STOPS:
+            rows = json.loads((SRC / f"fdDistrictStvResults{tag}Turnout{'' if stop == '0' else 'L' + stop}.json").read_text())[DC]
+            seats: dict = {}
+            for r in rows:
+                for cand in r["elected"]:
+                    p = cand.split("_")[0]
+                    seats[p] = seats.get(p, 0) + 1
+            tiers = {str(r.get("densityTier", "")).lower() for r in rows if r.get("densityTier")}
+            out["crossover"]["all"].setdefault(mag, {})[stop] = {
+                "seats": nonzero(seats), "tier": tiers.pop() if len(tiers) == 1 else None}
     OUT.write_text(json.dumps(out, separators=(",", ":"), sort_keys=True) + "\n")
     print(f"wrote {OUT.relative_to(BASE)} ({OUT.stat().st_size / 1e3:.1f} kB)")
 

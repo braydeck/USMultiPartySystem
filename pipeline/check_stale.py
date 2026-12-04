@@ -133,7 +133,9 @@ GROUPS = [
         "viz/public/data/housePartyList.json", "viz/src/data/houseDepthNational.json"]),
     ("dc house seats", [
         "pipeline/build_dc_seats.py", "viz/public/data/housePartyList.json",
-        "viz/public/data/houseMmp.json", "viz/public/data/houseReserve.json"]),
+        "viz/public/data/houseMmp.json", "viz/public/data/houseReserve.json"] + [
+        f"viz/src/data/fdDistrictStvResults{t}Turnout{'' if s == 0 else f'L{s}'}.json"
+        for t in ("", "Triple") for s in (0, 5, 10, 15, 20, 25, 30)]),
     ("fusion plurality", SURVEY + TURNOUT + [
         "analysis/fusion/fusion_plurality.py", "analysis/fusion/coalitions.py", "scripts/sim_data.py",
         "data/processed/typology_cluster_assignments.csv",

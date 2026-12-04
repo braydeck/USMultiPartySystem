@@ -1,5 +1,5 @@
 {
-  "commit": "9f39d43d",
+  "commit": "34acfcc1",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
     "analysis/fusion/coalitions.py": "19abdb5b77c5d414",
@@ -32,7 +32,7 @@
     "data/processed/voter_county_fips.csv": "7fe8c50ec52fb763",
     "pipeline/build_budget_priorities.py": "90ce012a3769945f",
     "pipeline/build_cross_party_affinity.py": "3f760b40d2b86bc4",
-    "pipeline/build_dc_seats.py": "ae82216f9c439987",
+    "pipeline/build_dc_seats.py": "b70927ac39b32e4b",
     "pipeline/build_hex_mmp_cartogram.py": "b9bd628bc5a3de9b",
     "pipeline/build_hex_seat_cartogram.py": "cc149353de20a6f9",
     "pipeline/build_house_mmp.py": "f6a16677636e87b1",
@@ -68,6 +68,20 @@
     "viz/src/constants/parties.ts": "bc09d16477273b8c",
     "viz/src/data/districtStvResults.json": "3dc5f9c321e2db8b",
     "viz/src/data/districtStvResultsTriple.json": "ee72be566c7cdc63",
+    "viz/src/data/fdDistrictStvResultsTripleTurnout.json": "dde92aea2534cbb8",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL10.json": "ac801b095e156fe1",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL15.json": "f4b22a77a529357f",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL20.json": "ac08be34ed2bc1ad",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL25.json": "a21b70818c68f232",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL30.json": "60c87aa4c7607f2a",
+    "viz/src/data/fdDistrictStvResultsTripleTurnoutL5.json": "589699c37f9b6671",
+    "viz/src/data/fdDistrictStvResultsTurnout.json": "a754713e673ca73a",
+    "viz/src/data/fdDistrictStvResultsTurnoutL10.json": "a632b3ae556d1232",
+    "viz/src/data/fdDistrictStvResultsTurnoutL15.json": "f04d12b5a0e054f4",
+    "viz/src/data/fdDistrictStvResultsTurnoutL20.json": "0ec2cb72fcf8f40a",
+    "viz/src/data/fdDistrictStvResultsTurnoutL25.json": "ebb87e2adf3394c5",
+    "viz/src/data/fdDistrictStvResultsTurnoutL30.json": "fadffed07f283d79",
+    "viz/src/data/fdDistrictStvResultsTurnoutL5.json": "becc18d37af54a90",
     "viz/src/data/houseDepthNational.json": "d95b3713137b1af3",
     "viz/src/data/houseStateMap.json": "ffa0fda48fa3a411",
     "viz/src/data/partyFactorEllipses.json": "a6766dfd67dc7fcf",
@@ -77,5 +91,5 @@
     "viz/src/lib/senateDelegations.ts": "13adb113c7778705"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-12-04T01:13:53Z"
+  "verified_at": "2026-12-04T03:54:26Z"
 }

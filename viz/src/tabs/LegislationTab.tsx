@@ -47,7 +47,7 @@ import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
 import { loadScenario, type ByStop } from '../lib/dissolve';
 import { DissolveMenu } from '../components/shared/DissolveMenu';
 import { DcToggle } from '../components/shared/DcToggle';
-import { useDcStatehood, houseSizeLabels, uncertaintyWithoutDC, rowsWithoutDC } from '../lib/dc';
+import { useDcStatehood, houseSizeLabels, uncertaintyWithoutDC, rowsWithoutDC, DC_FIPS } from '../lib/dc';
 import { dcHouse, subtract } from '../lib/dcHouse';
 import { uncertaintyAt } from '../lib/uncertainty';
 import { delegationSeats } from '../lib/senateDelegations';
@@ -97,6 +97,12 @@ const CLUSTER_TO_PARTY: Record<number, string> = Object.fromEntries(
 );
 const toSeatMap = (arr: { party: number; national: number }[]): Record<string, number> =>
   Object.fromEntries(arr.map((r) => [CLUSTER_TO_PARTY[r.party], r.national]));
+/** The crossover House lists one row per variant candidate (`LBR_hi_so`, …), keyed by party code. */
+const crossoverSeatMap = (arr: { party: string; national: number }[]): Record<string, number> => {
+  const out: Record<string, number> = {};
+  for (const r of arr) out[r.party] = (out[r.party] ?? 0) + r.national;
+  return out;
+};
 /** Both of a state's seats to its single modelled winner, for the pipelines that have no
  *  resampling to split on. Keeps every senate map on the 102-seat basis. */
 const doubled = (m: Record<string, number>): Record<string, number> =>
@@ -190,11 +196,19 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
     }
     if (system === 'list') return houseNat?.listSeats ?? {};
     if (isRawMulti) return houseNat?.stvSeats ?? toSeatMap(dzd ? dzd.houseSeats[part] : rmSeatStops[gi]);
-    return toSeatMap((wyoming === 'triple' ? fdHouseSeatsTripleTurnout : fdHouseSeatsTurnout) as unknown as { party: number; national: number }[]);
+    return crossoverSeatMap((wyoming === 'triple' ? fdHouseSeatsTripleTurnout : fdHouseSeatsTurnout) as unknown as { party: string; national: number }[]);
   })();
-  const dcHouseKey = system === 'mmp' ? 'mmp' : reserve === 'on' ? (system === 'list' ? 'reserveList' : 'reserveStv') : system === 'list' ? 'list' : 'stv';
-  // A dissolved field's own DC seats aren't bundled; the full field's stand in (DC holds 2 of its seats).
-  const houseSeats = dc ? houseSeatsWithDC : subtract(houseSeatsWithDC, dcHouse(dcHouseKey, depth, wyoming, part)?.seats);
+  // DC's House seats in the chamber above. A dissolved field elects different members in DC, so it
+  // reads DC's row from its own config; the full field reads dcHouseSeats.json.
+  const crossoverStv = !isRawMulti && system === 'stv' && reserve !== 'on';
+  const dcHouseKey = crossoverStv ? 'crossover' : system === 'mmp' ? 'mmp' : reserve === 'on' ? (system === 'list' ? 'reserveList' : 'reserveStv') : system === 'list' ? 'list' : 'stv';
+  const dcFile = dc || !dzd ? null : system === 'mmp' ? 'houseMmp' : `${reserve === 'on' ? 'houseReserve' : 'housePartyList'}.${depth}`;
+  const dcCfgs = useLazyData<Record<string, Record<string, { byState?: Record<string, Record<string, unknown>> }>>>(
+    dcFile ? `${dz.key}/${dcFile}` : null, () => loadScenario(dz.key, dcFile!));
+  const dcSeats = dc ? undefined
+    : dzd ? dcCfgs?.[wyoming]?.[part]?.byState?.[DC_FIPS]?.[system === 'mmp' ? 'mmpSeats' : system === 'list' ? 'listSeats' : 'stvSeats'] as Record<string, number> | undefined
+    : dcHouse(dcHouseKey, depth, wyoming, crossoverStv ? '0' : part)?.seats;
+  const houseSeats = dc ? houseSeatsWithDC : subtract(houseSeatsWithDC, dcSeats);
 
   // Senate composition by (pipeline × method), on the 102-seat basis — every state returns
   // two senators, so a bloc majority is 52. Crossover falls back to the rank-7 winnow /
