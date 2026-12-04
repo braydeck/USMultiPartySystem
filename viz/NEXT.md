@@ -10,7 +10,7 @@
 - Verified: `npx tsc -b`, 108 tests, `npm run build`, headless Playwright at 390/820/1400 px with 0 console errors. Unverified: dark mode.
 
 ## Waiting on the researcher
-- Real-ballot benchmark on the Condorcet-failure card? Model 23/50 (46%) vs real 1/86 contests with 3+ effective candidates (1.9%), 1/19 at 3.5+ (8.3% [1.2-24.9]); model Senate races median 4.6 (`docs/analysis/irv_vs_condorcet_real_ballots.md`). If the gap is a model artifact (untested guess: perfect slate discipline), every IRV-vs-Condorcet difference inherits it.
+- What the Condorcet-failure card says about the rate. Scottish council wards (1,070, party level, `analysis/irv_condorcet/scotland_benchmark.py`) with ballots completed: 20% [16-25] at 4+ effective candidates, 18% in 2017 and 17% in 2022 (IRV elects SNP or Conservative where Labour, Lib Dem or an Independent wins head to head). Model finals (ENC median 4.56): 46%. Australian/Alaskan benchmark set aside (Brayden: too few competitive parties).
 - Add "most seats outside the two largest parties" to Condorcet's Senate advantages? 26 vs 21 for IRV at the default, holds at every stop (`SENATE_RULES` in `src/tabs/SenateTab.tsx`).
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `PartyProfileCard.tsx`).
 - About tab questions: `docs/about_refresh/NEXT.md`.
