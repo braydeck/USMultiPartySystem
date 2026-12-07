@@ -18,6 +18,10 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   behind it); rebuilding the parties by nearest center (no stable solution). The 2026 "posterior beats proximity"
   ruling rested on agreement with each respondent's own party, which the posterior wins by construction; that test
   is dropped.
+- **Ranks 2+ use pooled Mahalanobis distance, not plain standardized distance.** The four factors are correlated
+  (oblimin), and plain distance counts their shared ground twice. Rejected: standardized Euclidean, which scored
+  0.236 against pooled's 0.220 on EES ratings, untested as a paired difference and measured on seven separate
+  issue items, not correlated factors; it would change 8 more Senate IRV winners than the pooled hybrid.
 - **Slates size on expected votes, one rule across chambers.** A party's slate follows the Droop rule (k expected
   quotas, k+1 candidates) on its turnout-weighted average membership probability, recomputed at every turnout stop,
   since parties nominate for the electorate they expect. The Senate winnow uses the same rule with 5 seats.
