@@ -1,0 +1,1824 @@
+{
+ "parity": {
+  "house_double_stv": true,
+  "house_double_list": true,
+  "house_triple_stv": true,
+  "house_triple_list": true,
+  "senate_irv": true,
+  "senate_condorcet": true,
+  "general": true,
+  "primary": true,
+  "baseline_equals_hybrid_slates_on_p": true
+ },
+ "senate_slates": {
+  "AL": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "AK": {
+   "thresholds": {
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CON": 2,
+    "CUP": 2,
+    "PRG": 2,
+    "LP": 1,
+    "OAO": 1
+   },
+   "droop": {
+    "STY": 3,
+    "NAT": 2,
+    "CON": 1,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "AZ": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "PRG": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "AR": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "CA": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "CUP": 3,
+    "NAT": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "CO": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LP": 2,
+    "CUP": 2,
+    "PRG": 2,
+    "OAO": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "NAT": 2,
+    "CON": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "CT": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "DSA": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "DE": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "CUP": 3,
+    "OAO": 3,
+    "LBR": 2,
+    "NAT": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CUP": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "DC": {
+   "thresholds": {
+    "LBR": 3,
+    "STY": 3,
+    "PRG": 3,
+    "CON": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 2,
+    "NAT": 1,
+    "LP": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "STY": 2,
+    "PRG": 2,
+    "CON": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1
+   }
+  },
+  "FL": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "GA": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "HI": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "CUP": 3,
+    "NAT": 2,
+    "LP": 2,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "ID": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "IL": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "IN": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "IA": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "LBR": 2,
+    "PRG": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "KS": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "KY": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "LA": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "ME": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "LP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "LBR": 1,
+    "STY": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MD": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MA": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "CUP": 3,
+    "NAT": 2,
+    "OAO": 2,
+    "DSA": 2,
+    "PRG": 2,
+    "LP": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MI": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MN": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "LBR": 2,
+    "STY": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MS": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MO": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "MT": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "PRG": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NE": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NV": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NH": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "DSA": 2,
+    "PRG": 2,
+    "LP": 1,
+    "OAO": 1
+   },
+   "droop": {
+    "CON": 2,
+    "LBR": 1,
+    "STY": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NJ": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NM": {
+   "thresholds": {
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CON": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "STY": 2,
+    "CON": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NY": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "CUP": 3,
+    "NAT": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "STY": 2,
+    "CON": 1,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "NC": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "ND": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "LBR": 2,
+    "OAO": 2,
+    "LP": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "OH": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "OK": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "OR": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "PRG": 3,
+    "CUP": 2,
+    "DSA": 2,
+    "LP": 1,
+    "OAO": 1
+   },
+   "droop": {
+    "NAT": 2,
+    "CON": 1,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "PA": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "RI": {
+   "thresholds": {
+    "LBR": 3,
+    "STY": 3,
+    "CUP": 3,
+    "CON": 2,
+    "NAT": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "STY": 2,
+    "CON": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "SC": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "SD": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 2,
+    "LP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "TN": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "TX": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "LP": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "UT": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "LP": 1,
+    "DSA": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "VT": {
+   "thresholds": {
+    "LBR": 3,
+    "STY": 3,
+    "PRG": 3,
+    "CON": 2,
+    "NAT": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "DSA": 2,
+    "LP": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "PRG": 2,
+    "CON": 1,
+    "STY": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1
+   }
+  },
+  "VA": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "LBR": 2,
+    "CUP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "LP": 1,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "WA": {
+   "thresholds": {
+    "CON": 3,
+    "LBR": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "OAO": 2,
+    "DSA": 2,
+    "PRG": 2,
+    "LP": 1
+   },
+   "droop": {
+    "LBR": 2,
+    "STY": 2,
+    "CON": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "WV": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 2,
+    "OAO": 2,
+    "LBR": 1,
+    "LP": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "STY": 2,
+    "LBR": 1,
+    "NAT": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "WI": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "LBR": 2,
+    "LP": 2,
+    "OAO": 2,
+    "PRG": 2,
+    "DSA": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  },
+  "WY": {
+   "thresholds": {
+    "CON": 3,
+    "STY": 3,
+    "NAT": 3,
+    "CUP": 3,
+    "LBR": 2,
+    "LP": 2,
+    "OAO": 1,
+    "PRG": 1
+   },
+   "droop": {
+    "CON": 2,
+    "NAT": 2,
+    "LBR": 1,
+    "STY": 1,
+    "LP": 1,
+    "CUP": 1,
+    "OAO": 1,
+    "DSA": 1,
+    "PRG": 1
+   }
+  }
+ },
+ "variants": {
+  "current": {
+   "house": {
+    "double": {
+     "stv": {
+      "CON": 185,
+      "NAT": 183,
+      "STY": 149,
+      "LBR": 140,
+      "CUP": 122,
+      "PRG": 59,
+      "OAO": 31,
+      "DSA": 3,
+      "LP": 1
+     },
+     "enp_stv": 5.91,
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "below_quota_seats": 44,
+     "seats_changed_vs_baseline": 52,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 1810,
+     "district_party_slates": 1386,
+     "reach_depth7": 5.043
+    },
+    "triple": {
+     "stv": {
+      "NAT": 371,
+      "CON": 357,
+      "STY": 285,
+      "LBR": 261,
+      "CUP": 232,
+      "PRG": 120,
+      "OAO": 71,
+      "DSA": 18,
+      "LP": 11
+     },
+     "enp_stv": 6.1,
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "below_quota_seats": 197,
+     "seats_changed_vs_baseline": 87,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 3419,
+     "district_party_slates": 2502,
+     "reach_depth7": 4.778
+    }
+   },
+   "presidency_equals_baseline": false,
+   "senate_changes_vs_baseline": {
+    "irv": [
+     "AK LBR\u2192STY",
+     "AZ NAT\u2192STY",
+     "CO LBR\u2192CON",
+     "CT LBR\u2192CON",
+     "DE OAO\u2192CUP",
+     "DC LBR\u2192PRG",
+     "FL CON\u2192STY",
+     "HI LBR\u2192CON",
+     "KS NAT\u2192CON",
+     "MI NAT\u2192CON",
+     "MN LBR\u2192CON",
+     "MO STY\u2192CON",
+     "MT CON\u2192CUP",
+     "NM LBR\u2192STY",
+     "OK NAT\u2192STY",
+     "RI LBR\u2192CUP",
+     "TN CON\u2192NAT",
+     "WA LBR\u2192CUP",
+     "WI NAT\u2192CUP"
+    ],
+    "condorcet": [
+     "AR CON\u2192STY",
+     "CA STY\u2192CUP",
+     "HI STY\u2192CUP",
+     "NJ STY\u2192CUP",
+     "NY STY\u2192CUP",
+     "OH CON\u2192STY",
+     "RI STY\u2192CUP",
+     "WI CUP\u2192STY"
+    ]
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 50,
+     "STY": 32,
+     "CUP": 10,
+     "LBR": 4,
+     "NAT": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 40,
+     "STY": 32,
+     "CUP": 26,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "irv_winner": "STY",
+    "condorcet_winner": "STY",
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ]
+   },
+   "seconds": {
+    "house": 4.4,
+    "ballots": 0.5,
+    "senate": 2.3,
+    "primary": 1.2,
+    "general": 0.3,
+    "total": 5.2
+   }
+  },
+  "baseline": {
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 185,
+      "CON": 180,
+      "LBR": 138,
+      "STY": 138,
+      "CUP": 111,
+      "PRG": 72,
+      "OAO": 39,
+      "DSA": 9,
+      "LP": 1
+     },
+     "enp_stv": 6.16,
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "below_quota_seats": 32,
+     "seats_changed_vs_baseline": 0,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 1810,
+     "district_party_slates": 1386,
+     "reach_depth7": 5.1
+    },
+    "triple": {
+     "stv": {
+      "NAT": 380,
+      "CON": 345,
+      "LBR": 268,
+      "STY": 257,
+      "CUP": 222,
+      "PRG": 135,
+      "OAO": 88,
+      "DSA": 23,
+      "LP": 8
+     },
+     "enp_stv": 6.24,
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "below_quota_seats": 197,
+     "seats_changed_vs_baseline": 0,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 3419,
+     "district_party_slates": 2502,
+     "reach_depth7": 4.85
+    }
+   },
+   "presidency_equals_baseline": true,
+   "senate_changes_vs_baseline": {
+    "irv": [],
+    "condorcet": []
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 42,
+     "STY": 24,
+     "LBR": 20,
+     "NAT": 10,
+     "OAO": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 44,
+     "STY": 36,
+     "CUP": 18,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "irv_winner": "CON",
+    "condorcet_winner": "STY",
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ]
+   },
+   "seconds": {
+    "house": 8.5,
+    "ballots": 0.5,
+    "senate": 2.6,
+    "primary": 1.0,
+    "general": 0.3,
+    "total": 5.4
+   }
+  },
+  "house_turnout": {
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 189,
+      "CON": 175,
+      "STY": 140,
+      "LBR": 139,
+      "CUP": 114,
+      "PRG": 72,
+      "OAO": 36,
+      "DSA": 7,
+      "LP": 1
+     },
+     "enp_stv": 6.11,
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "below_quota_seats": 32,
+     "seats_changed_vs_baseline": 11,
+     "slates_changed_vs_baseline": 173,
+     "districts_with_slate_change": 112,
+     "candidates_fielded": 1799,
+     "district_party_slates": 1386,
+     "reach_depth7": 5.287
+    },
+    "triple": {
+     "stv": {
+      "NAT": 389,
+      "CON": 334,
+      "LBR": 274,
+      "STY": 257,
+      "CUP": 223,
+      "PRG": 133,
+      "OAO": 86,
+      "DSA": 24,
+      "LP": 6
+     },
+     "enp_stv": 6.21,
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "below_quota_seats": 212,
+     "seats_changed_vs_baseline": 21,
+     "slates_changed_vs_baseline": 302,
+     "districts_with_slate_change": 196,
+     "candidates_fielded": 3415,
+     "district_party_slates": 2502,
+     "reach_depth7": 4.96
+    }
+   },
+   "presidency_equals_baseline": true,
+   "senate_changes_vs_baseline": {
+    "irv": [],
+    "condorcet": []
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 42,
+     "STY": 24,
+     "LBR": 20,
+     "NAT": 10,
+     "OAO": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 44,
+     "STY": 36,
+     "CUP": 18,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "irv_winner": "CON",
+    "condorcet_winner": "STY",
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ]
+   },
+   "seconds": {
+    "house": 8.9,
+    "ballots": 0.5,
+    "senate": 2.3,
+    "primary": 1.2,
+    "general": 0.3,
+    "total": 5.2
+   }
+  },
+  "senate_droop": {
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 185,
+      "CON": 180,
+      "LBR": 138,
+      "STY": 138,
+      "CUP": 111,
+      "PRG": 72,
+      "OAO": 39,
+      "DSA": 9,
+      "LP": 1
+     },
+     "enp_stv": 6.16,
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "below_quota_seats": 32,
+     "seats_changed_vs_baseline": 0,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 1810,
+     "district_party_slates": 1386,
+     "reach_depth7": 5.1
+    },
+    "triple": {
+     "stv": {
+      "NAT": 380,
+      "CON": 345,
+      "LBR": 268,
+      "STY": 257,
+      "CUP": 222,
+      "PRG": 135,
+      "OAO": 88,
+      "DSA": 23,
+      "LP": 8
+     },
+     "enp_stv": 6.24,
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "below_quota_seats": 197,
+     "seats_changed_vs_baseline": 0,
+     "slates_changed_vs_baseline": 0,
+     "districts_with_slate_change": 0,
+     "candidates_fielded": 3419,
+     "district_party_slates": 2502,
+     "reach_depth7": 4.85
+    }
+   },
+   "presidency_equals_baseline": true,
+   "senate_changes_vs_baseline": {
+    "irv": [
+     "NC STY\u2192CON"
+    ],
+    "condorcet": [
+     "ME CUP\u2192STY",
+     "PA CUP\u2192STY",
+     "WI CUP\u2192STY"
+    ]
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 44,
+     "STY": 22,
+     "LBR": 20,
+     "NAT": 10,
+     "OAO": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 44,
+     "STY": 42,
+     "CUP": 12,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "irv_winner": "CON",
+    "condorcet_winner": "STY",
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ]
+   },
+   "seconds": {
+    "house": 8.6,
+    "ballots": 0.5,
+    "senate": 1.3,
+    "primary": 1.4,
+    "general": 0.3,
+    "total": 4.6
+   }
+  },
+  "both": {
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 189,
+      "CON": 175,
+      "STY": 140,
+      "LBR": 139,
+      "CUP": 114,
+      "PRG": 72,
+      "OAO": 36,
+      "DSA": 7,
+      "LP": 1
+     },
+     "enp_stv": 6.11,
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "below_quota_seats": 32,
+     "seats_changed_vs_baseline": 11,
+     "slates_changed_vs_baseline": 173,
+     "districts_with_slate_change": 112,
+     "candidates_fielded": 1799,
+     "district_party_slates": 1386,
+     "reach_depth7": 5.287
+    },
+    "triple": {
+     "stv": {
+      "NAT": 389,
+      "CON": 334,
+      "LBR": 274,
+      "STY": 257,
+      "CUP": 223,
+      "PRG": 133,
+      "OAO": 86,
+      "DSA": 24,
+      "LP": 6
+     },
+     "enp_stv": 6.21,
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "below_quota_seats": 212,
+     "seats_changed_vs_baseline": 21,
+     "slates_changed_vs_baseline": 302,
+     "districts_with_slate_change": 196,
+     "candidates_fielded": 3415,
+     "district_party_slates": 2502,
+     "reach_depth7": 4.96
+    }
+   },
+   "presidency_equals_baseline": true,
+   "senate_changes_vs_baseline": {
+    "irv": [
+     "NC STY\u2192CON"
+    ],
+    "condorcet": [
+     "ME CUP\u2192STY",
+     "PA CUP\u2192STY",
+     "WI CUP\u2192STY"
+    ]
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 44,
+     "STY": 22,
+     "LBR": 20,
+     "NAT": 10,
+     "OAO": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 44,
+     "STY": 42,
+     "CUP": 12,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "irv_winner": "CON",
+    "condorcet_winner": "STY",
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ]
+   },
+   "seconds": {
+    "house": 8.7,
+    "ballots": 0.5,
+    "senate": 1.3,
+    "primary": 1.4,
+    "general": 0.4,
+    "total": 4.5
+   }
+  }
+ },
+ "senate_slate_changes": {
+  "party_slates_changed": 342,
+  "states_with_change": 51,
+  "candidates_thresholds": 977,
+  "candidates_droop": 571
+ },
+ "wall_seconds": 10.4
+}
