@@ -13,9 +13,10 @@ Emits, per configuration:
   parties       — whose ballots elected each party's seats, by the voters' own first choice.
 
 Reuses run_stv_instrumented() from quota_composition so the counting and the recording cannot
-drift from the validated single-config version. Ballot generation is hoisted out of the config
-loop: candidate pools and ballots depend only on the apportionment, while turnout changes the
-counting weights and depth truncates the ballot, so the expensive part runs twice, not 70 times.
+drift from the validated single-config version. Ballot generation is hoisted out of the depth
+loop: candidate pools depend on the apportionment and the turnout stop (slates size on the
+expected vote at the stop), while depth only truncates the ballot, so the expensive part runs
+14 times, not 70.
 
 Validates every configuration against housePartyList's own stvElected lists before writing.
 
@@ -39,6 +40,7 @@ sys.path.insert(0, str(BASE / "pipeline" / "pure_only"))
 
 import quota_composition as Q  # noqa: E402
 H = Q.H
+from hybrid_ballots import hybrid_scores  # noqa: E402  (quota_composition puts pipeline/ on the path)
 
 DEPTHS = {"full": 0, "top3": 3, "top5": 5, "top7": 7, "top10": 10}
 GAPS = [0, 5, 10, 15, 20, 25, 30]
@@ -70,9 +72,10 @@ def district_assignment(apportion_df, county_path):
     return H.assign_voter_districts(apportion_df, county_path, None, n)
 
 
-def prepare(wyo, cfg, weights, prob_matrix):
-    """Per-district candidate pools, ballots and origins for one apportionment. None of it
-    depends on turnout or depth, so it is built once and reused across 35 configurations."""
+def prepare(wyo, cfg, weights, prob_matrix, ballot_matrix):
+    """Per-district candidate pools, ballots and origins for one apportionment and turnout stop
+    (`weights` = the stop's count weights, which size the slates). None of it depends on depth,
+    so it is reused across the five depths."""
     apportion_df = pd.read_csv(cfg["apport"])
     district_ids = district_assignment(apportion_df, cfg["county"])
     state_of_voter = np.array([d[:2] if isinstance(d, str) and len(d) >= 2 else ''
@@ -95,14 +98,14 @@ def prepare(wyo, cfg, weights, prob_matrix):
             {f"prob_cluster_{k}": float(shares[k]) for k in range(10)}, n_seats)
         if not cands:
             continue
-        scores = H.compute_candidate_scores_prob(prob_matrix[mask], cands)
+        scores = H.compute_candidate_scores_prob(ballot_matrix[mask], cands)
         ballots = H.generate_ballots(scores, rng, cands)
         prepared.append({
             "did": did, "mask": mask, "codes": [c["code"] for c in cands],
             "n_seats": min(n_seats, len(cands)), "ballots": ballots,
             "first": np.array([b[0].rsplit("_", 1)[0] for b in ballots], dtype=object),
         })
-    print(f"  {wyo}: prepared {len(prepared)} districts")
+    print(f"  {wyo}: prepared {len(prepared)} districts", end="")
     return prepared
 
 
@@ -169,6 +172,7 @@ def main():
     typology = pd.read_csv(H.TYPOLOGY_PATH)
     weights = efa["commonpostweight"].values.astype(np.float64)
     prob_matrix = typology[H.PROB_COLS].values.astype(np.float64)
+    ballot_matrix = hybrid_scores(prob_matrix, efa[H.FACTOR_COLS].values.astype(np.float64), weights)
     # Same turnout construction as build_house_partylist: t + lambda*(1 - t), per respondent.
     t = pd.read_csv(TURNOUT_CSV)["turnout_cluster"].values.astype(float)
     assert len(t) == len(efa), f"turnout rows {len(t)} != data rows {len(efa)}"
@@ -178,10 +182,11 @@ def main():
     total_bad = 0
 
     for wyo, cfg in WYOMING.items():
-        prepared = prepare(wyo, cfg, weights, prob_matrix)
-        for dkey, depth in DEPTHS.items():
-            for gap in GAPS:
-                cw = weights * (t + gap / 100.0 * (1.0 - t))
+        for gap in GAPS:
+            cw = weights * (t + gap / 100.0 * (1.0 - t))
+            prepared = prepare(wyo, cfg, cw, prob_matrix, ballot_matrix)
+            print(f" at gap {gap}")
+            for dkey, depth in DEPTHS.items():
                 block = pub[dkey][wyo][str(gap)]["districts"]
                 published = {r["districtId"]: r["stvElected"]
                              for rows in block.values() for r in rows}
@@ -195,6 +200,7 @@ def main():
 
     if total_bad:
         sys.exit(f"ABORT: {total_bad} district mismatches across configurations.")
+    configs = {k: configs[k] for k in (f"{d}|{w}|{g}" for w in WYOMING for d in DEPTHS for g in GAPS)}
 
     OUT_PATH.write_text(json.dumps({
         "meta": {"depths": list(DEPTHS), "wyoming": list(WYOMING), "gaps": GAPS,

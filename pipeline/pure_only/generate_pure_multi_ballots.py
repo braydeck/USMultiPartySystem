@@ -2,30 +2,16 @@
 """
 generate_pure_multi_ballots.py
 -------------------------------
-Generate ranked ballots for 27 intra-party multi-candidates using
-Plackett-Luce sampling.
+Ranked ballots over the presidential field: every live party fields 3 candidates.
 
-Candidate design
-----------------
-Every party that holds voters fields 3 candidates. Candidates from the same party
-share the same factor-space centroid, so cross-party ordering is
-identical to the 9-party pure simulation. Within-party ordering is
-governed by a "prominence weight" that scales each candidate's
-Plackett-Luce score:
+Party order is the hybrid ballot (pipeline/hybrid_ballots.py; docs/framework.md): the voter's
+argmax-posterior party first, the other parties by pooled Mahalanobis distance to each party's
+center. Within a party the slate order is fixed for every voter (_1, then _2, then _3), the
+strong-discipline limit. No random draws: the ranking is deterministic.
 
-  All parties: _1 = 0.40, _2 = 0.35, _3 = 0.25
-
-Because all same-party candidates sit at the same centroid, their
-Gaussian proximity scores (with σ=0.35) are equal. The prominence
-weight determines the exact split, and Plackett-Luce sequential
-sampling produces the correct proportional within-party transfers:
-
-  e.g. STY_1 voters who had STY_1 eliminated rank STY_2 next with
-  probability 0.35/(0.35+0.25) ≈ 58%, STY_3 with ≈ 42%.
-
-Cross-party rankings follow the existing distance-based logic; with
-σ=0.35 all same-party candidates rank well above any cross-party
-candidate for voters near that party's centroid.
+The primary, the general, the top-two bundle, the stage shares and the fusion views all read
+these ballots. The House and Senate runners build their own district and state ballots with the
+same rule.
 
 Outputs
 -------
@@ -41,6 +27,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from party_codes import CLUSTER_TO_PARTY, PARTIES
+from hybrid_ballots import hybrid_scores
 
 BASE_DIR        = Path(__file__).parent.parent.parent
 TYPOLOGY_PATH   = BASE_DIR / "data" / "processed" / "typology_cluster_assignments.csv"
@@ -130,17 +117,19 @@ def compute_cluster_centroids(efa_df: pd.DataFrame, typology_df: pd.DataFrame) -
 
 
 def compute_candidate_scores_prob(prob_matrix: np.ndarray) -> np.ndarray:
-    """Equal PL scores for same-party candidates (prob_cluster_k only).
-
-    All candidates from the same party get identical scores = the voter's
-    GMM posterior for that party. This ensures same-party candidates cluster
-    naturally in the PL draw. Prominence ordering is applied AFTER PL sampling
-    in generate_ballots(), not here.
-    """
+    """Each candidate scores its party's column of a (N, 10) party matrix, so same-party
+    candidates tie and generate_ballots() orders them by slate position."""
     scores = np.zeros((len(prob_matrix), N_CANDIDATES))
     for j, cand in enumerate(CANDIDATES):
         scores[:, j] = prob_matrix[:, cand["cluster"]]
     return scores
+
+
+def compute_candidate_scores_hybrid(prob_matrix: np.ndarray, voter_factors: np.ndarray,
+                                    weights: np.ndarray, geometry: dict | None = None) -> np.ndarray:
+    """Candidate scores under the hybrid ballot rule (pipeline/hybrid_ballots.py); `weights` is
+    commonpostweight, row-aligned."""
+    return compute_candidate_scores_prob(hybrid_scores(prob_matrix, voter_factors, weights, geometry))
 
 
 def compute_candidate_scores(voter_factors: np.ndarray,
@@ -148,7 +137,7 @@ def compute_candidate_scores(voter_factors: np.ndarray,
                               sigma: float = POSITIONAL_SIGMA) -> np.ndarray:
     """Gaussian proximity × prominence weight. Returns (N, N_CANDIDATES).
 
-    Kept for reference. The canonical pipeline now uses compute_candidate_scores_prob().
+    Kept for reference. The canonical pipeline uses compute_candidate_scores_hybrid().
     """
     positions   = np.array([cluster_centroids[c["cluster"]] for c in CANDIDATES])  # (21, 5)
     prominence  = np.array([c["prominence"] for c in CANDIDATES])                  # (21,)
@@ -248,10 +237,10 @@ def main():
     print("\nComputing cluster centroids…")
     cluster_centroids = compute_cluster_centroids(efa, typology)
 
-    print("\nComputing candidate scores (prob-cluster)…")
-    scores = compute_candidate_scores_prob(prob_matrix)
+    print("\nComputing candidate scores (hybrid: own party first, the rest by distance)…")
+    scores = compute_candidate_scores_hybrid(prob_matrix, voter_factors, weights)
 
-    print(f"\nGenerating {N:,} ranked ballots (Plackett-Luce, seed=42)…")
+    print(f"\nGenerating {N:,} ranked ballots…")
     ballots    = generate_ballots(scores, rng)
     ballot_df  = build_ballot_df(ballots)
 

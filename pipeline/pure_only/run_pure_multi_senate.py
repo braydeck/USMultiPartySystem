@@ -5,10 +5,13 @@ run_pure_multi_senate.py
 State-by-state senate simulation with state-proportional candidate pools.
 
 For each state:
-  1. Read cluster shares from state_candidate_profiles.csv
-  2. Build a state-specific candidate pool (variable count based on thresholds)
-  3. Generate per-state Plackett-Luce ballots using the same proximity/prominence
-     logic as generate_pure_multi_ballots.py
+  1. Each party's expected vote: its mean membership probability under the turnout-scaled
+     count weights of the stop being built
+  2. Slates by the House's Droop rule with five seats (n_candidates_for_district(share, 5)):
+     a party expecting k of the five finalist quotas runs k+1, at most 3; every party with
+     voters runs at least one (docs/framework.md; viz/DECISIONS.md 2026-12-07)
+  3. Hybrid ballots (pipeline/hybrid_ballots.py): own party first, the rest by pooled
+     Mahalanobis distance, each slate in fixed order
   4. Run STV (Weighted Inclusive Gregory) elimination → 5 finalists
   5. Run Ranked Pairs Condorcet → 1 senator  (senate_composition.csv)
   6. Run IRV → 1 senator  (senate_irv_composition.csv)
@@ -32,6 +35,8 @@ from itertools import combinations
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from party_codes import PARTY_TO_CLUSTER
+from hybrid_ballots import hybrid_scores
+from run_pure_multi_house_stv import n_candidates_for_district, prominence_weights
 from turnout_weights import turnout_multiplier, output_tree
 from tiebreak import History, stable_key
 
@@ -40,7 +45,6 @@ _BALLOT_TREE   = "pure_multi"
 _OUT_TREE      = output_tree(_BALLOT_TREE)  # turnout-weighted output → parallel _turnout tree
 TYPOLOGY_PATH  = BASE_DIR / "data" / "processed" / "typology_cluster_assignments.csv"
 EFA_PATH       = BASE_DIR / "data" / "processed" / "efa_factor_scores.csv"
-STATE_PROFILES = BASE_DIR / "data" / "outputs" / _BALLOT_TREE / "state_candidate_profiles.csv"
 OUTPUT_DIR     = BASE_DIR / "data" / "outputs" / _OUT_TREE / "senate"
 
 # ── Ballot-generation constants (must match generate_pure_multi_ballots.py) ───
@@ -49,19 +53,9 @@ FACTOR_WEIGHTS   = np.ones(4)  # uniform — centroid geometry handles discrimin
 FACTOR_COLS      = ["FS_RT", "FS_TR", "FS_SO", "FS_PC"]
 PROB_COLS        = [f"prob_cluster_{k}" for k in range(10)]
 
-# ── State-proportional pool thresholds ────────────────────────────────────────
-THRESH_3 = 0.12   # >= 12% share → 3 candidates  (0.40 / 0.35 / 0.25)
-THRESH_2 = 0.05   # >=  5% share → 2 candidates  (0.60 / 0.40)
-THRESH_1 = 0.01   # >=  1% share → 1 candidate   (1.00)
-                  # <   1% share → 0 candidates (party doesn't run)
-
-PROMINENCE_3 = [0.40, 0.35, 0.25]
-PROMINENCE_2 = [0.60, 0.40]
-PROMINENCE_1 = [1.00]
-
 # ── Party → cluster index (the parties that hold voters) ──────────────────────
 PARTY_CLUSTER = PARTY_TO_CLUSTER
-STV_SURVIVORS   = 5
+STV_SURVIVORS   = 5   # finalists; also the seat count the slate rule sizes against
 MIN_RESPONDENTS = 10
 
 FIPS_TO_ABBR = {
@@ -83,23 +77,18 @@ def party_of(code: str) -> str:
 # ── Per-state candidate pool ───────────────────────────────────────────────────
 
 def build_state_candidates(cluster_shares: dict) -> list:
-    """Build state-specific candidate list based on cluster shares.
+    """Build state-specific candidate list from each party's expected vote share.
 
-    Returns a list of dicts: {code, party, cluster, prominence}.
-    Candidates are ordered by party (PARTY_CLUSTER key order), then by
-    prominence descending within each party.
+    Droop rule with STV_SURVIVORS seats; a party with no expected vote fields no one, as in
+    the House builder. Returns a list of dicts: {code, party, cluster, prominence}, ordered by
+    party (PARTY_CLUSTER key order), then by slate position.
     """
     candidates = []
     for party, cluster_idx in PARTY_CLUSTER.items():
         share = cluster_shares.get(f"prob_cluster_{cluster_idx}", 0.0)
-        if share >= THRESH_3:
-            prominences = PROMINENCE_3
-        elif share >= THRESH_2:
-            prominences = PROMINENCE_2
-        elif share >= THRESH_1:
-            prominences = PROMINENCE_1
-        else:
-            continue  # party doesn't run in this state
+        if share <= 0:
+            continue
+        prominences = prominence_weights(n_candidates_for_district(share, STV_SURVIVORS))
         for i, prom in enumerate(prominences, start=1):
             candidates.append({
                 "code":       f"{party}_{i}",
@@ -142,8 +131,8 @@ def compute_candidate_scores(voter_factors: np.ndarray,
 
 
 def compute_candidate_scores_prob(prob_matrix: np.ndarray, candidates: list) -> np.ndarray:
-    """Equal PL scores for same-party candidates (prob_cluster_k only).
-    Prominence ordering is applied after PL sampling in generate_ballots()."""
+    """Each candidate scores its party's column of a (N, 10) party matrix (the hybrid ballot
+    matrix in main), so same-party candidates tie and generate_ballots() orders them."""
     n_cands = len(candidates)
     scores  = np.zeros((len(prob_matrix), n_cands))
     for j, cand in enumerate(candidates):
@@ -508,9 +497,8 @@ def main(ballot_depth=0):
     print("Computing cluster centroids…")
     cluster_centroids = compute_cluster_centroids(efa, typology)
     prob_matrix       = typology[PROB_COLS].values.astype(np.float64)
-
-    print("Loading state profiles…")
-    state_profiles = pd.read_csv(STATE_PROFILES).set_index("state_fips")
+    ballot_matrix     = hybrid_scores(prob_matrix, voter_factors,
+                                      efa["commonpostweight"].values.astype(np.float64))  # orders parties only
 
     all_states = sorted(s for s in np.unique(inputstate) if s != 72)
 
@@ -537,14 +525,9 @@ def main(ballot_depth=0):
             print(f"  {state_abbr:4s}  SKIPPED (N={n_resp})")
             continue
 
-        # Build state-specific candidate pool from cluster shares
-        if int(state_fips) in state_profiles.index:
-            row_shares = state_profiles.loc[int(state_fips)]
-            cluster_shares = {f"prob_cluster_{k}": float(row_shares.get(f"prob_cluster_{k}", 0.0))
-                              for k in range(10)}
-        else:
-            # Fallback: give every party a token presence (1 candidate each)
-            cluster_shares = {f"prob_cluster_{k}": 0.05 for k in range(10)}
+        # Slates on each party's expected vote at this stop (turnout-scaled weights)
+        state_shares   = np.average(prob_matrix[mask], weights=weights[mask], axis=0)
+        cluster_shares = {f"prob_cluster_{k}": float(state_shares[k]) for k in range(10)}
 
         candidates = build_state_candidates(cluster_shares)
         cand_codes = [c["code"] for c in candidates]
@@ -553,8 +536,8 @@ def main(ballot_depth=0):
         # Generate state-specific ballots
         state_voter_factors = voter_factors[mask]
         state_weights       = weights[mask]
-        state_prob_matrix   = prob_matrix[mask]
-        scores              = compute_candidate_scores_prob(state_prob_matrix, candidates)
+        state_ballot_matrix = ballot_matrix[mask]
+        scores              = compute_candidate_scores_prob(state_ballot_matrix, candidates)
         state_ballots_full  = generate_ballots(scores, rng, candidates)
         # Ballot depth truncates only the WINNOW (which 5 finalists advance). The final IRV/Condorcet
         # among those 5 uses the full ballots — voters rank all 5.
@@ -622,8 +605,7 @@ def main(ballot_depth=0):
         )
 
         # ── Prob-cluster scoring variant ───────────────────────────────────────
-        state_prob_matrix  = prob_matrix[mask]
-        prob_scores        = compute_candidate_scores_prob(state_prob_matrix, candidates)
+        prob_scores        = compute_candidate_scores_prob(state_ballot_matrix, candidates)
         prob_ballots_full  = generate_ballots(prob_scores, rng_prob, candidates)
         prob_ballots       = prob_ballots_full[:, :ballot_depth] if ballot_depth else prob_ballots_full
 

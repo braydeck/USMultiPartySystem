@@ -63,18 +63,27 @@ def _recluster_inputs(seed: int, tmp: Path):
     """Write draw (seed - 42)'s typology, turnout, ballots and state profiles to `tmp`.
 
     Returns (idx, substitutes). Ballots and state profiles are rebuilt with the generator's own
-    functions, because both are functions of the posteriors, which change with the parties.
+    functions, because both are functions of the posteriors, which change with the parties. The
+    hybrid ballot's party centers and distance metric come from the draw's own resample (its
+    refit posteriors on the resampled rows), as the House and Senate runners compute them from
+    the resampled files they read.
     """
     from . import recluster as rc
     sys.path.insert(0, str(BASE / "pipeline" / "pure_only"))
+    sys.path.insert(0, str(BASE / "pipeline"))
     import generate_pure_multi_ballots as gb
+    from hybrid_ballots import FACTOR_COLS, party_geometry
     d = seed - 42
     idx = rc.draw_index(d)
     typ = rc.draw_typology(d)
     probs = typ[rc.PROB_COLS].values.astype(np.float64)
     turn = rc.draw_turnout(d, typ["cluster"].values, idx)
-    ballots = gb.build_ballot_df(gb.generate_ballots(gb.compute_candidate_scores_prob(probs), None))
     efa = pd.read_csv(PROCESSED / "efa_factor_scores.csv")
+    X = efa[FACTOR_COLS].values.astype(np.float64)
+    w = efa["commonpostweight"].values.astype(np.float64)
+    geometry = party_geometry(X[idx], probs[idx], w[idx])
+    ballots = gb.build_ballot_df(gb.generate_ballots(
+        gb.compute_candidate_scores_hybrid(probs, X, w, geometry), None))
     profiles = gb.build_state_profiles(ballots.iloc[idx].reset_index(drop=True), probs[idx],
                                        efa["inputstate"].values[idx], efa["commonpostweight"].values[idx])
     files = {PROCESSED / "typology_cluster_assignments.csv": (typ, False),

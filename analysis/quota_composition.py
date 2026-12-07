@@ -65,6 +65,7 @@ if os.environ.get("TURNOUT_WEIGHT") != "1":
     os.environ["TURNOUT_WEIGHT"] = "1"
 
 import run_pure_multi_house_stv as H  # noqa: E402  (needs the env vars set first)
+from hybrid_ballots import hybrid_scores  # noqa: E402  (H puts pipeline/ on the path)
 
 
 def active_choice(ballot_row, active_set):
@@ -196,6 +197,7 @@ def main():
     weights = efa["commonpostweight"].values.astype(np.float64)
     count_weights = weights * H.turnout_multiplier(len(efa))
     prob_matrix = typology[H.PROB_COLS].values.astype(np.float64)
+    ballot_matrix = hybrid_scores(prob_matrix, voter_factors, weights)
 
     apportion_df = pd.read_csv(H.APPORTIONMENT)
     dist_seats = dict(zip(apportion_df["district_id"], apportion_df["seat_count"]))
@@ -245,11 +247,10 @@ def main():
                 continue
             mask = state_mask
 
-        d_weights = weights[mask]
         d_count_weights = count_weights[mask]
         d_prob_matrix = prob_matrix[mask]
 
-        d_shares = np.average(d_prob_matrix, weights=d_weights, axis=0)
+        d_shares = np.average(d_prob_matrix, weights=d_count_weights, axis=0)  # expected vote at the stop
         shares_dict = {f"prob_cluster_{k}": float(d_shares[k]) for k in range(10)}
         candidates = H.build_district_candidates(shares_dict, n_seats)
         if not candidates:
@@ -258,7 +259,7 @@ def main():
         cand_codes = [c["code"] for c in candidates]
         n_seats_eff = min(n_seats, len(candidates))
 
-        scores = H.compute_candidate_scores_prob(d_prob_matrix, candidates)
+        scores = H.compute_candidate_scores_prob(ballot_matrix[mask], candidates)
         ballots = H.generate_ballots(scores, rng_prob, candidates)
         bal_stv = ballots if not BALLOT_DEPTH else ballots[:, :BALLOT_DEPTH]
         first_party = np.array([b[0].rsplit("_", 1)[0] for b in ballots], dtype=object)

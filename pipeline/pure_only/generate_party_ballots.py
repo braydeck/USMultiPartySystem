@@ -2,16 +2,15 @@
 """
 generate_party_ballots.py
 -------------------------
-Generate ranked-choice ballots over the parties using GMM posteriors.
+Ranked ballots over the parties, one entry per party (the party IS the candidate).
 
-Each voter ranks every party via Plackett-Luce sampling weighted by their
-personal GMM cluster probabilities. No intra-party candidate distinction —
-the party IS the candidate. Multiple "slots" for strong parties are
-determined downstream by Droop quota allocation.
+Party order is the hybrid ballot (pipeline/hybrid_ballots.py): the voter's argmax-posterior
+party first, the other parties by pooled Mahalanobis distance. viz/scripts/prepare_data.py
+reads rank 2 for houseTransfers.json.
 
 Outputs to data/outputs/pure_multi/:
   party_ballots.csv           — (N, 9) rankings of party codes
-  party_state_profiles.csv    — per-state vote shares
+  party_state_profiles.csv    — per-state mean membership probability (population-weighted)
 """
 
 import sys
@@ -22,6 +21,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from party_codes import CLUSTER_TO_PARTY
+from hybrid_ballots import FACTOR_COLS, hybrid_scores
 
 BASE_DIR    = Path(__file__).parent.parent.parent
 EFA_PATH    = BASE_DIR / "data" / "processed" / "efa_factor_scores.csv"
@@ -73,17 +73,16 @@ def main():
     weights    = efa["commonpostweight"].values
     inputstate = efa["inputstate"].values
 
-    # GMM posteriors for each party
-    scores = np.zeros((N, N_PARTIES), dtype=np.float64)
-    for j, p in enumerate(PARTIES):
-        col = f"prob_cluster_{p['cluster']}"
-        scores[:, j] = typology[col].values
+    # Membership posteriors (state profiles) and the hybrid ballot order (ballots)
+    post = typology[PROB_COLS].values.astype(np.float64)
+    order_scores = hybrid_scores(post, efa[FACTOR_COLS].values.astype(np.float64), weights)
+    scores = post[:, CLUSTER_IDS]
 
     print(f"  {N:,} respondents, {N_PARTIES} parties")
 
     # Generate ballots
-    print("\nGenerating Plackett-Luce ballots…")
-    ballots = generate_ballots(scores, rng)
+    print("\nGenerating hybrid ballots…")
+    ballots = generate_ballots(order_scores[:, CLUSTER_IDS], rng)
 
     # Convert to party codes
     rank_cols = [f"rank_{k+1}" for k in range(N_PARTIES)]

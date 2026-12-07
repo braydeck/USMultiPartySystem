@@ -14,7 +14,8 @@ probability), and endorsement pull (an assumption: the share of an endorsing par
 voters who follow anyway).
 
 Inputs
-  data/outputs/pure_multi/presidential_ballots.csv   ranked ballots (posterior order; slates fixed, so
+  data/outputs/pure_multi/presidential_ballots.csv   ranked ballots (hybrid order: own party first, the rest
+                                                     by distance, pipeline/hybrid_ballots.py; slates fixed, so
                                                      party order is the same for every office)
   data/processed/efa_factor_scores.csv               commonpostweight, inputstate (row-aligned, as the
                                                      pipeline runners read them)
@@ -1015,8 +1016,9 @@ def write_md(d: dict) -> None:
     w("")
     w("## Method")
     w("")
-    w("- Ballots: each voter's party order from `data/outputs/pure_multi/presidential_ballots.csv` (posterior "
-      "order). Weights: post-stratification weight × cluster turnout compressed 5% toward parity, as in "
+    w("- Ballots: each voter's party order from `data/outputs/pure_multi/presidential_ballots.csv` (own party "
+      "first, the other parties by distance to each party's center, so a voter whose party has no nominee votes "
+      "for the nearest party that has one). Weights: post-stratification weight × cluster turnout compressed 5% toward parity, as in "
       "`pipeline/pure_only/turnout_weights.py`.")
     w(f"- Closeness: the Bhattacharyya overlap (0 to 100) of two lines' Gaussian shapes in the four factors, each "
       "shape the weighted mean and covariance of the line's voters, so it counts the centers, the spreads and the "

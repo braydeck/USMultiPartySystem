@@ -5,16 +5,18 @@ run_pure_multi_house_stv.py
 House STV per district using state-proportional intra-party candidate pools.
 
 Reuses district assignments and density tiers from the canonical ballot checkpoint.
-For each state, builds a variable-length candidate pool from that state's cluster
-shares via n_candidates_for_district(): a party expecting to win k seats runs k+1,
-capped at floor(n_seats/2)+1, and MIN_SHARE=0.00 means every party fields at least
-one candidate in every district. Because expected seats come from the Droop quota,
-the share needed for a second candidate scales with district magnitude — 12.5% in a
-7-seat district, 25% in a 3-seat one — rather than sitting at a fixed threshold.
+For each district, builds a variable-length candidate pool via n_candidates_for_district():
+a party expecting to win k seats runs k+1, capped at floor(n_seats/2)+1, and MIN_SHARE=0.00
+means every party fields at least one candidate in every district. Because expected seats
+come from the Droop quota, the share needed for a second candidate scales with district
+magnitude — 12.5% in a 7-seat district, 25% in a 3-seat one — rather than sitting at a fixed
+threshold. The share is the party's expected vote: its mean membership probability under the
+turnout-scaled count weights of the stop being built, so slates differ by turnout stop
+(docs/framework.md; viz/DECISIONS.md 2026-12-07).
 
-All districts within a state share the same candidate pool; voters are
-assigned to districts by density tier (URBAN / SUBURBAN / RURAL) as stored
-in the canonical checkpoint.
+Ballots are hybrid (pipeline/hybrid_ballots.py): the voter's argmax-posterior party first, the
+other parties by pooled Mahalanobis distance, each party's slate in fixed order. The hybrid
+order never sizes a slate.
 
 Outputs to data/outputs/pure_multi/house/:
   stv_seat_summary.csv        — seat counts by party × density tier
@@ -33,6 +35,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).parent))
 sys.path.insert(0, str(Path(__file__).parent.parent))
 from party_codes import PARTY_TO_CLUSTER, LIVE_CLUSTERS
+from hybrid_ballots import hybrid_scores
 from turnout_weights import turnout_multiplier, output_tree, TURNOUT_WEIGHT
 from tiebreak import History
 import district_assign
@@ -166,8 +169,8 @@ def compute_candidate_scores(voter_factors: np.ndarray,
 
 
 def compute_candidate_scores_prob(prob_matrix: np.ndarray, candidates: list) -> np.ndarray:
-    """Equal PL scores for same-party candidates (prob_cluster_k only).
-    Prominence ordering is applied after PL sampling in generate_ballots()."""
+    """Each candidate scores its party's column of a (N, 10) party matrix (the hybrid ballot
+    matrix in the runner), so same-party candidates tie and generate_ballots() orders them."""
     n_cands = len(candidates)
     scores  = np.zeros((len(prob_matrix), n_cands))
     for j, cand in enumerate(candidates):
@@ -368,8 +371,8 @@ def main(apportionment_path=None, checkpoint_path=None, county_dist_path=None,
     assert len(efa) == len(typology), f"Row mismatch: {len(efa)} vs {len(typology)}"
     voter_factors = efa[FACTOR_COLS].values.astype(np.float64)
     weights       = efa["commonpostweight"].values.astype(np.float64)
-    # Population weights build the district candidate pool (party field fixed across
-    # cells); count_weights add turnout so only vote-counting reflects participation.
+    # Turnout-scaled count weights both count the votes and size each party's slate (its
+    # expected vote at this stop).
     count_weights = weights * turnout_multiplier(len(efa))
 
     print("Loading district apportionment…")
@@ -384,6 +387,7 @@ def main(apportionment_path=None, checkpoint_path=None, county_dist_path=None,
     print("Computing cluster centroids…")
     cluster_centroids = compute_cluster_centroids(efa, typology)
     prob_matrix       = typology[PROB_COLS].values.astype(np.float64)
+    ballot_matrix     = hybrid_scores(prob_matrix, voter_factors, weights)   # orders parties only
 
     # ── Pre-compute state-level voter masks for fallback ──────────────────────
     state_fips_of_voter = np.array([
@@ -432,13 +436,12 @@ def main(apportionment_path=None, checkpoint_path=None, county_dist_path=None,
             mask   = state_mask
             N_dist = N_state
 
-        d_factors       = voter_factors[mask]
-        d_weights       = weights[mask]          # population — district pool composition
-        d_count_weights = count_weights[mask]    # turnout-scaled — STV vote counting
+        d_count_weights = count_weights[mask]    # turnout-scaled: slate sizes and STV counting
         d_prob_matrix   = prob_matrix[mask]
+        d_ballot_matrix = ballot_matrix[mask]
 
-        # Build district-specific candidate pool using Droop-based thresholds
-        d_shares    = np.average(d_prob_matrix, weights=d_weights, axis=0)
+        # Slates: Droop rule on each party's expected vote (mean posterior at this stop's weights)
+        d_shares    = np.average(d_prob_matrix, weights=d_count_weights, axis=0)
         shares_dict = {f"prob_cluster_{k}": float(d_shares[k]) for k in range(10)}
         candidates  = build_district_candidates(shares_dict, n_seats)
         if not candidates:
@@ -449,7 +452,7 @@ def main(apportionment_path=None, checkpoint_path=None, county_dist_path=None,
         cand_codes  = [c["code"] for c in candidates]
         n_seats_eff = min(n_seats, len(candidates))
 
-        scores    = compute_candidate_scores_prob(d_prob_matrix, candidates)
+        scores    = compute_candidate_scores_prob(d_ballot_matrix, candidates)
         ballots   = generate_ballots(scores, rng, candidates)
         elected, _, _ = run_stv(ballots, d_count_weights, cand_codes, n_seats_eff, lot_label=did)
 
@@ -471,7 +474,7 @@ def main(apportionment_path=None, checkpoint_path=None, county_dist_path=None,
         })
 
         # ── Prob-cluster scoring variant ───────────────────────────────────────
-        prob_scores    = compute_candidate_scores_prob(d_prob_matrix, candidates)
+        prob_scores    = compute_candidate_scores_prob(d_ballot_matrix, candidates)
         prob_ballots   = generate_ballots(prob_scores, rng_prob, candidates)
         # Truncate to the top-`ballot_depth` preferences for the STV count; truncated ballots
         # exhaust when all ranked candidates are eliminated (they stop transferring).

@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Dissolve-a-party scenarios: rerun every election with one or more parties removed from the field.
 
-A dissolved party fields no candidates anywhere. Each of its voters' ballots goes to their next
-preference: the party's column of the DPGMM posterior is zeroed and every row renormalized, so the
-ranking over the remaining parties is unchanged, and `cluster` (each voter's first choice) moves to
-the voter's next party. Everything downstream is then rebuilt from those posteriors exactly as the
-production pipeline builds it: ballots, state profiles, candidate counts per district and state
-(a party that inherits voters fields more candidates where its share now earns them), every count.
+A dissolved party fields no candidates anywhere. The party's column of the DPGMM posterior is
+zeroed and every row renormalized, and `cluster` (each voter's first choice) moves to the argmax of
+the renormalized posterior. Ballots are hybrid (pipeline/hybrid_ballots.py): that party first, the
+surviving parties after it by distance to their centers, which come from the M-step on the
+renormalized posteriors (the dissolved party holds no mass, so it ranks nowhere). Everything
+downstream is then rebuilt from those posteriors exactly as the production pipeline builds it:
+ballots, state profiles, candidate counts per district and state (a party that inherits voters
+fields more candidates where its expected vote now earns them), every count.
 Turnout stays per person: a dissolved party's voters keep the validated turnout of the cluster they
 were scored in, because they are the same people. Bootstrap ranges are not rebuilt.
 
@@ -61,7 +63,7 @@ _SCRIPTS = ["pipeline/pure_only/" + f for f in (
     "run_pure_multi_house_stv.py", "run_pure_multi_senate.py", "run_pure_multi_primary.py",
     "run_pure_multi_presidential.py", "generate_pure_multi_ballots.py", "turnout_weights.py")] + [
     "pipeline/" + f for f in (
-        "party_codes.py", "build_house_partylist.py", "build_house_mmp.py", "build_house_reserve.py",
+        "party_codes.py", "hybrid_ballots.py", "build_house_partylist.py", "build_house_mmp.py", "build_house_reserve.py",
         "build_house_rep_by_rank.py", "build_top_two_bundle.py", "compute_primary_state_shares.py",
         "build_dissolve_scenarios.py")] + [
     "viz/scripts/prepare_data.py", "analysis/quota_flows.py", "analysis/quota_composition.py",
@@ -181,7 +183,8 @@ def run_combo(combo: tuple, parity: bool = False) -> dict:
             typ[prob_cols] = P
             typ["cluster"] = P.argmax(axis=1).astype(float)
         efa = pd.read_csv(PROCESSED / "efa_factor_scores.csv")
-        ballots = gb.build_ballot_df(gb.generate_ballots(gb.compute_candidate_scores_prob(P), None))
+        ballots = gb.build_ballot_df(gb.generate_ballots(gb.compute_candidate_scores_hybrid(
+            P, efa[["FS_RT", "FS_TR", "FS_SO", "FS_PC"]].values, efa["commonpostweight"].values), None))
         profiles = gb.build_state_profiles(ballots, P, efa["inputstate"].values,
                                            efa["commonpostweight"].values)
         subs = {}

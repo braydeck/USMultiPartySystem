@@ -46,9 +46,11 @@ STAMP = BASE / "data" / "outputs" / ".verified.json"
 
 PROCESSED = "data/processed/"
 # party_codes.py derives the party set from the typology and the order from party_order.csv, so both travel with it
-# Every count breaks ties through tiebreak.py, so it rides with the survey inputs into each group.
+# Every count breaks ties through tiebreak.py and ranks parties through hybrid_ballots.py, so both
+# ride with the survey inputs into each group.
 SURVEY = [PROCESSED + "efa_factor_scores.csv", PROCESSED + "typology_cluster_assignments.csv",
-          "pipeline/party_codes.py", PROCESSED + "party_order.csv", "pipeline/tiebreak.py"]
+          "pipeline/party_codes.py", PROCESSED + "party_order.csv", "pipeline/tiebreak.py",
+          "pipeline/hybrid_ballots.py"]
 # The drawn map: whole counties, ZIP-area pieces of split counties, and how respondents are placed.
 GEO = [PROCESSED + "county_to_district.csv", PROCESSED + "county_split_zcta.csv",
        PROCESSED + "county_to_district_triple.csv", PROCESSED + "county_split_zcta_triple.csv",
@@ -86,7 +88,8 @@ GROUPS = [
     ("presidential", SURVEY + TURNOUT + [
         "data/outputs/pure_multi/presidential_ballots.csv",
         "pipeline/pure_only/run_pure_multi_presidential.py"]),
-    ("ballots", SURVEY + ["pipeline/pure_only/generate_pure_multi_ballots.py"]),
+    ("ballots", SURVEY + ["pipeline/pure_only/generate_pure_multi_ballots.py",
+                          "pipeline/pure_only/generate_party_ballots.py"]),
     ("viz payloads", SURVEY + TURNOUT + [
         "viz/scripts/prepare_data.py", "pipeline/build_house_partylist.py",
         "pipeline/build_house_reserve.py", "pipeline/build_legislation_rank7.py",

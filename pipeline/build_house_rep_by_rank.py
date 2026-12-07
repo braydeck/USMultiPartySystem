@@ -13,11 +13,12 @@ only state-tier seats in the voter's scope, the voter counts as represented by t
 so the chart can show how much representation the reserve and top-off seats supply.
 
 Ballots are rebuilt rather than stored. With every party fielding at least one candidate per
-district, a voter's party order is the argsort of their cluster posterior, and each party's
-slate length comes from the runner's own n_candidates_for_district() on the district's
-population-weighted shares. A depth-N ballot reaches a party when that party's first slot is
-inside the top N. Checked against the runner: the rebuilt ballots reproduce its per-district
-nonfirst_weight and unrep_weight exactly.
+district, a voter's party order is the hybrid ballot (pipeline/hybrid_ballots.py: own party
+first, the rest by pooled Mahalanobis distance), and each party's slate length comes from the
+runner's own n_candidates_for_district() on the district's expected vote at each stop (mean
+posterior under the turnout-scaled weights). A depth-N ballot reaches a party when that party's
+first slot is inside the top N. Checked against the runner: the rebuilt ballots reproduce its
+per-district nonfirst_weight and unrep_weight exactly.
 
 Voters are attributed to districts the way each system counted them: STV by the runner's
 assign_voter_districts(), party list by the checkpoint (as build_house_partylist.py and
@@ -48,6 +49,7 @@ from run_pure_multi_house_stv import (  # noqa: E402
     MIN_RESPONDENTS, assign_voter_districts, n_candidates_for_district)
 sys.path.insert(0, str(Path(__file__).parent))
 from party_codes import ALL_PARTIES, CLUSTER_TO_PARTY  # noqa: E402
+from hybrid_ballots import FACTOR_COLS, party_order  # noqa: E402
 
 PROCESSED = BASE_DIR / "data" / "processed"
 OUTPUTS = BASE_DIR / "data" / "outputs"
@@ -110,8 +112,10 @@ def main():
     N = len(typ)
     P = typ[[f"prob_cluster_{k}" for k in range(10)]].values.astype(np.float64)
     fc = P.argmax(axis=1)
-    order = np.argsort(-P, axis=1, kind="stable")
+    efa = pd.read_csv(PROCESSED / "efa_factor_scores.csv")
+    assert np.array_equal(efa["caseid"].values, typ["caseid"].values), "efa and typology rows differ"
     cpw = typ["commonpostweight"].values.astype(np.float64)
+    order = party_order(P, efa[FACTOR_COLS].values.astype(np.float64), efa["commonpostweight"].values)
     inputstate = typ["inputstate"].astype(int).values
     state_key = np.array([f"{s:02d}" for s in inputstate])
     tp = pd.read_csv(PROCESSED / "turnout_propensity.csv")
@@ -134,25 +138,33 @@ def main():
                                               OUTPUTS / canon / "ballots_checkpoint.parquet", N)
         list_dist = pd.read_parquet(OUTPUTS / canon / "ballots_checkpoint.parquet")["district_id"].values
 
-        # Slate lengths per district, on the runner's pool: population-weighted shares, with the
-        # whole state standing in for a district below MIN_RESPONDENTS.
-        slate = {}
+        # Slate lengths per district and stop, on the runner's pool: expected vote under the stop's
+        # turnout-scaled weights, with the whole state standing in for a district below
+        # MIN_RESPONDENTS.
+        voters_of = {}
         for d, f, S in zip(app["district_id"], app["state_fips"], app["seat_count"]):
             m = stv_dist == d
             if m.sum() < MIN_RESPONDENTS:
                 m = inputstate == int(f)
-            sh = np.average(P[m], weights=cpw[m], axis=0)
-            slate[d] = np.array([n_candidates_for_district(float(sh[c]), int(S)) for c in range(10)])
-        k_voter = np.stack([slate.get(d, np.ones(10, int)) for d in stv_dist])
-        k_in_order = np.take_along_axis(k_voter, order, axis=1)
-        slot_start = np.cumsum(k_in_order, axis=1) - k_in_order
+            voters_of[d] = (m, int(S))
+        slot_start_by_part = {}
+        for part in PARTS:
+            w = cpw * (t + part / 100.0 * (1.0 - t))
+            slate = {}
+            for d, (m, S) in voters_of.items():
+                sh = np.average(P[m], weights=w[m], axis=0)
+                slate[d] = np.array([n_candidates_for_district(float(sh[c]), S) for c in range(10)])
+            k_voter = np.stack([slate.get(d, np.ones(10, int)) for d in stv_dist])
+            k_in_order = np.take_along_axis(k_voter, order, axis=1)
+            slot_start_by_part[part] = np.cumsum(k_in_order, axis=1) - k_in_order
         unassigned = int((~np.isin(stv_dist, app["district_id"])).sum())
         if unassigned:
             print(f"  {wyo}/{reserve}: {unassigned} voters outside every district count as unrepresented")
 
         for dkey, depth in DEPTHS.items():
-            reached = slot_start < depth if depth else np.ones_like(slot_start, dtype=bool)
             for part in PARTS:
+                slot_start = slot_start_by_part[part]
+                reached = slot_start < depth if depth else np.ones_like(slot_start, dtype=bool)
                 w = cpw * (t + part / 100.0 * (1.0 - t))
                 if reserve == "off":
                     dists = pl[dkey][wyo][str(part)]["districts"]
