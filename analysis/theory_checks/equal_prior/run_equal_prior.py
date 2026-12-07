@@ -118,6 +118,10 @@ def house_job(args):
         d = pd.read_csv(keep / f"{m}_top{DEPTH}" / "house" / "stv_representation_by_district.csv")
         seats[m]["below_quota"] = int(d["below_quota_seats"].sum())
         seats[m]["districts"] = int(len(d))
+        res = pd.read_csv(keep / f"{m}_top{DEPTH}" / "house" / "stv_results_by_district.csv")
+        cols = [c for c in res.columns if c.startswith("elected_")]
+        seats[m]["by_district"] = {str(r["district_id"]): {k: int(v) for k, v in pd.Series([r[c] for c in cols]).dropna().value_counts().items()}
+                                   for _, r in res.iterrows()}
     shutil.rmtree(keep, ignore_errors=True)
     seats["seconds"] = round(time.time() - t0, 1)
     return seats
