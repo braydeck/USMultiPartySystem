@@ -5,6 +5,15 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-04
 
+- **Scottish benchmark on the Condorcet-failure card.** The card's hint names the real-ballot rate: IRV and
+  Condorcet pick different parties in about 1 in 5 Scottish council wards with four or more competitive
+  parties (1,070 wards, 2007-2022, party level, incomplete ballots completed). US and Australian single-member
+  data are not the benchmark: too few competitive third parties. Model ballots stay ranked to all five
+  finalists; no rank-3 truncation rerun ("rank 5 is the design").
+- **Bill passage grouped by issue area.** The Legislation table groups bills by issue area. Areas order by
+  the share of their bills likely to pass both chambers (free vote: at least 65% in each chamber; whipped:
+  passes both), ties broken by the average chance; bills within an area sort by their chance in the weaker
+  chamber. The per-row issue tag is gone; the group header carries it.
 - **Rule cards on Presidency and Senate.** Each counting rule gets a card: what it does, advantages,
   tradeoffs, and the cost of running its own candidate (Condorcet almost nothing, IRV a little,
   plurality a lot). The selected rule is ringed; on phones only it shows. A three-step card with small

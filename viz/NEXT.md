@@ -1,16 +1,16 @@
-# NEXT: STV app, main line   (written 2026-12-04 by the session that added the rule cards, method steps, Condorcet-failure card and party-card labels)
+# NEXT: STV app, main line   (written 2026-12-07 by the session that added the rule cards, method steps, Condorcet-failure card with its Scottish benchmark, party-card labels and issue-area bill grouping)
 
 ## Where it stands
-- Presidency and Senate open with rule cards and a three-step method card (`src/components/shared/RuleCards.tsx`, `MethodSteps.tsx`; commit 019d0fc3). Rulings: `viz/DECISIONS.md` 2026-12-04.
+- Presidency and Senate open with rule cards and a three-step method card (`src/components/shared/RuleCards.tsx`, `MethodSteps.tsx`; 019d0fc3). Rulings: `viz/DECISIONS.md` 2026-12-04.
 - Senate composition chart shows Today, Condorcet, IRV and Plurality + fusion in every view (`src/components/senate/SenateCompositionCard.tsx`, f968770a).
 - Presidency: FPTP and a fusion winner card under "Election Results w/o Ranked Ballots" (`src/tabs/PresidentialTab.tsx`, `FusionPresidencySummary` in `src/components/fusion/FusionPresidencyView.tsx`).
-- Senate Condorcet-failure card: 23 of 50 states at the defaults (`src/components/senate/CondorcetFailureCard.tsx`, c0c5f7eb).
+- Senate Condorcet-failure card: 23 of 50 states at the defaults, with the Scottish rate (about 1 in 5 wards at 4+ competitive parties) in the hint and footnote (`src/components/senate/CondorcetFailureCard.tsx`, c0c5f7eb, cb85c020).
+- Analysis behind the card: `analysis/irv_condorcet/condorcet_failure_swing.py` (factor-space size of each failure, dissolved fields) and `scotland_benchmark.py` (1,070 Scottish wards; raw data in `data/raw/irv_real/scot/`, gitignored); outputs in `data/outputs/condorcet_failures/`.
 - Party cards: endpoints and directional descriptors (`src/components/shared/PartyProfileCard.tsx`, 63b97891).
-- DC statehood subtracts each field's own DC seats (e5eaf30b).
-- Verified: `npx tsc -b`, 108 tests, `npm run build`, headless Playwright at 390/820/1400 px with 0 console errors. Unverified: dark mode.
+- Legislation: bill passage grouped by issue area, areas ordered by share likely to pass both chambers (`src/components/legislation/UnifiedBillTable.tsx`, 212fe5e3, 43c51256). At the defaults Immigration (5 of 5) leads and Abortion (1 of 3) is last.
+- Verified: `npx tsc -b`, 108 tests, headless Playwright at 390/820/1400 px with 0 console errors. Unverified: dark mode.
 
 ## Waiting on the researcher
-- What the Condorcet-failure card says about the rate. Scottish council wards (1,070, party level, `analysis/irv_condorcet/scotland_benchmark.py`) with ballots completed: 20% [16-25] at 4+ effective candidates, 18% in 2017 and 17% in 2022 (IRV elects SNP or Conservative where Labour, Lib Dem or an Independent wins head to head). Model finals (ENC median 4.56): 46%. Australian/Alaskan benchmark set aside (Brayden: too few competitive parties).
 - Add "most seats outside the two largest parties" to Condorcet's Senate advantages? 26 vs 21 for IRV at the default, holds at every stop (`SENATE_RULES` in `src/tabs/SenateTab.tsx`).
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `PartyProfileCard.tsx`).
 - About tab questions: `docs/about_refresh/NEXT.md`.
@@ -32,5 +32,7 @@
 - The fusion negotiation caveat lives in the fusion card's tradeoffs; the separate caveat block was removed on purpose.
 - Fusion's accent is indigo `#4338ca` (`SYSTEM_COLORS.Fusion`); teal read as IRV green.
 - The failure card reads the full-sample `senateCondorcet` + `senateIrvRounds` files, not the bootstrap modal winners (18/50); deliberate.
+- The failure benchmark is Scottish multi-party STV. Don't reach for US, Alaskan or Australian single-member data (too few competitive parties), and don't rerun model ballots truncated at rank 3 (rank 5 is the design).
+- Every Senate final is five finalists from a per-state rank-7 STV winnow; measure field size by finalists' distinct parties, not parties on the national ballot.
 - Party-card percentile bars run from the centre (the old left-edge fill was a bug).
 - `viz/package.json` and `viz/package-lock.json` are the researcher's uncommitted edits: never commit them.
