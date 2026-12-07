@@ -1,0 +1,29 @@
+sample,stat,value,lo,hi,n_elections,n_countries,k
+all restricted,median enep,4.7300,4.0800,5.5650,67,20,
+all restricted,median enpp,4.1800,3.3200,4.5605,67,20,
+all restricted,median first_seat_share,37.5000,32.5400,43.7000,67,20,
+all restricted,median second_seat_share,25.7000,23.6700,28.9100,67,20,
+all restricted,median sd,2.3604,2.2196,2.5540,67,20,
+all restricted,median share5,0.2853,0.2509,0.3150,67,20,
+all restricted,median first_expert_minus_voter,-0.1967,-1.2339,1.4220,63,20,
+all restricted,median first_resp_minus_voter,-0.2543,-1.2095,1.7868,67,20,
+all restricted,median |first_expert_minus_voter|,1.6633,1.2776,2.2068,63,20,
+all restricted,median |first_resp_minus_voter|,1.7272,1.3042,2.3833,67,20,
+all restricted,share ENPP >= 5.5,0.1343,0.0728,0.2364,67,7,9.0000
+all restricted,share largest seat share <= 25%,0.0448,0.0163,0.1236,67,3,3.0000
+all restricted,share ENPP >= 5.5 and largest <= 25%,0.0448,0.0163,0.1236,67,3,3.0000
+all restricted,share one smoothed peak,0.8209,0.7120,0.8941,67,16,55.0000
+flagged seat data excluded,median enep,4.6700,4.0350,5.4400,62,18,
+flagged seat data excluded,median enpp,4.0150,3.1850,4.4300,62,18,
+flagged seat data excluded,median first_seat_share,37.5000,32.7000,44.4269,62,18,
+flagged seat data excluded,median second_seat_share,25.8500,23.4000,30.1600,62,18,
+flagged seat data excluded,median sd,2.3585,2.2245,2.5540,62,18,
+flagged seat data excluded,median share5,0.2843,0.2499,0.3188,62,18,
+flagged seat data excluded,median first_expert_minus_voter,-0.5476,-1.2776,1.4225,59,18,
+flagged seat data excluded,median first_resp_minus_voter,-0.3678,-1.2460,1.8645,62,18,
+flagged seat data excluded,median |first_expert_minus_voter|,1.6601,1.2776,2.1967,59,18,
+flagged seat data excluded,median |first_resp_minus_voter|,1.7064,1.3042,2.4041,62,18,
+flagged seat data excluded,share ENPP >= 5.5,0.0968,0.0459,0.1959,62,5,6.0000
+flagged seat data excluded,share largest seat share <= 25%,0.0161,0.0039,0.0853,62,1,1.0000
+flagged seat data excluded,share ENPP >= 5.5 and largest <= 25%,0.0161,0.0039,0.0853,62,1,1.0000
+flagged seat data excluded,share one smoothed peak,0.8065,0.6909,0.8853,62,14,50.0000

@@ -1,0 +1,52 @@
+M-step reconstruction vs saved posteriors: {
+ "max_abs_diff": 0.27349028928634694,
+ "mean_abs_diff": 0.002434423290169393,
+ "p99_row_max_abs_diff": 0.05567112922810528,
+ "first_choice_changed_unweighted_pct": 1.1773987983249377,
+ "first_choice_changed_weighted_pct": 1.0517148368591875,
+ "unweighted_mstep_max_abs_diff": 0.11828220170909892,
+ "unweighted_mstep_first_choice_changed_unweighted_pct": 0.13958851732718333
+}
+harness baseline reproduces committed housePartyList.json top7/5%: {'double': True, 'triple': True}
+
+=== double map: 873 seats, Seat Product Model reference 4.13 ===
+baseline seat return: {'DSA': 0.0912, 'PRG': 0.7941, 'LBR': 1.2099, 'CUP': 1.2364, 'STY': 1.3591, 'OAO': 0.5512, 'CON': 1.1227, 'LP': 0.0633, 'NAT': 0.8927}
+reconstruction control (no merge): STV {'DSA': 3, 'PRG': 61, 'LBR': 140, 'CUP': 119, 'STY': 154, 'OAO': 30, 'CON': 182, 'LP': 1, 'NAT': 183}  ENPP 5.92 / list 6.08
+baseline
+   STV {'DSA': 3, 'PRG': 59, 'LBR': 140, 'CUP': 122, 'STY': 149, 'OAO': 31, 'CON': 185, 'LP': 1, 'NAT': 183}  ENPP 5.91
+   List {'DSA': 13, 'PRG': 67, 'LBR': 130, 'CUP': 112, 'STY': 127, 'OAO': 42, 'CON': 168, 'LP': 1, 'NAT': 213}  ENPP 6.07
+   seat return after: {'DSA': 0.0912, 'PRG': 0.7941, 'LBR': 1.2099, 'CUP': 1.2364, 'STY': 1.3591, 'OAO': 0.5512, 'CON': 1.1227, 'LP': 0.0633, 'NAT': 0.8927}
+fold 1: LP -> STY at seat return 0.063; overlap {'STY': 23.92, 'CUP': 15.19, 'CON': 14.57, 'NAT': 11.9, 'LBR': 6.23, 'PRG': 1.17, 'OAO': 0.83, 'DSA': 0.49}; folded share 0.166; core loss 4.13% (reconstruction alone 0.59%) to {'CON': 1.64, 'LBR': 0.69, 'CUP': 0.77, 'OAO': 1.04}
+   STV {'DSA': 1, 'PRG': 60, 'LBR': 141, 'CUP': 109, 'STY': 172, 'OAO': 30, 'CON': 178, 'LP': 0, 'NAT': 182}  ENPP 5.83
+   List {'DSA': 11, 'PRG': 67, 'LBR': 128, 'CUP': 106, 'STY': 147, 'OAO': 43, 'CON': 164, 'LP': 0, 'NAT': 207}  ENPP 6.08
+   seat return after: {'DSA': 0.0314, 'PRG': 0.798, 'LBR': 1.2136, 'CUP': 1.16, 'STY': 1.3078, 'OAO': 0.5323, 'CON': 1.1015, 'NAT': 0.8819}
+fold 2: DSA -> PRG at seat return 0.031; overlap {'PRG': 23.16, 'LBR': 9.28, 'STY': 0.86, 'CUP': 0.05, 'OAO': 0.0, 'CON': 0.0, 'NAT': 0.0}; folded share 0.345; core loss 4.30% (reconstruction alone 0.00%) to {'LBR': 2.84, 'CUP': 0.0, 'OAO': 1.45}
+   STV {'DSA': 0, 'PRG': 68, 'LBR': 134, 'CUP': 112, 'STY': 173, 'OAO': 33, 'CON': 172, 'LP': 0, 'NAT': 181}  ENPP 5.93
+   List {'DSA': 0, 'PRG': 96, 'LBR': 131, 'CUP': 97, 'STY': 144, 'OAO': 44, 'CON': 159, 'LP': 0, 'NAT': 202}  ENPP 6.12
+   seat return after: {'PRG': 0.6436, 'LBR': 1.1504, 'CUP': 1.1919, 'STY': 1.3154, 'OAO': 0.5748, 'CON': 1.0644, 'NAT': 0.8771}
+dissolve ['LP']: STV {'DSA': 3, 'PRG': 58, 'LBR': 141, 'CUP': 120, 'STY': 153, 'OAO': 30, 'CON': 183, 'LP': 0, 'NAT': 185} ENPP 5.88; List ENPP 6.00; store match True
+   seat return: {'DSA': 0.0912, 'PRG': 0.7807, 'LBR': 1.2176, 'CUP': 1.1866, 'STY': 1.2907, 'OAO': 0.5334, 'CON': 1.0934, 'NAT': 0.8949}
+dissolve ['LP', 'DSA']: STV {'DSA': 0, 'PRG': 63, 'LBR': 142, 'CUP': 120, 'STY': 151, 'OAO': 30, 'CON': 185, 'LP': 0, 'NAT': 182} ENPP 5.88; List ENPP 6.06; store match True
+   seat return: {'PRG': 0.6236, 'LBR': 1.1644, 'CUP': 1.1866, 'STY': 1.2738, 'OAO': 0.5334, 'CON': 1.1054, 'NAT': 0.8803}
+
+=== triple map: 1726 seats, Seat Product Model reference 4.70 ===
+baseline seat return: {'DSA': 0.2769, 'PRG': 0.8169, 'LBR': 1.1409, 'CUP': 1.1893, 'STY': 1.3149, 'OAO': 0.6385, 'CON': 1.0958, 'LP': 0.3524, 'NAT': 0.9154}
+reconstruction control (no merge): STV {'DSA': 16, 'PRG': 117, 'LBR': 267, 'CUP': 230, 'STY': 286, 'OAO': 70, 'CON': 352, 'LP': 10, 'NAT': 378}  ENPP 6.06 / list 6.15
+baseline
+   STV {'DSA': 18, 'PRG': 120, 'LBR': 261, 'CUP': 232, 'STY': 285, 'OAO': 71, 'CON': 357, 'LP': 11, 'NAT': 371}  ENPP 6.10
+   List {'DSA': 29, 'PRG': 134, 'LBR': 240, 'CUP': 210, 'STY': 253, 'OAO': 87, 'CON': 339, 'LP': 11, 'NAT': 423}  ENPP 6.13
+   seat return after: {'DSA': 0.2769, 'PRG': 0.8169, 'LBR': 1.1409, 'CUP': 1.1893, 'STY': 1.3149, 'OAO': 0.6385, 'CON': 1.0958, 'LP': 0.3524, 'NAT': 0.9154}
+fold 1: DSA -> PRG at seat return 0.277; overlap {'PRG': 23.43, 'LBR': 9.8, 'STY': 0.7, 'LP': 0.49, 'CUP': 0.06, 'OAO': 0.0, 'CON': 0.0, 'NAT': 0.0}; folded share 0.345; core loss 4.35% (reconstruction alone 0.36%) to {'LBR': 2.96, 'CUP': 0.0, 'OAO': 1.38}
+   STV {'DSA': 0, 'PRG': 157, 'LBR': 250, 'CUP': 232, 'STY': 287, 'OAO': 70, 'CON': 351, 'LP': 11, 'NAT': 368}  ENPP 6.12
+   List {'DSA': 0, 'PRG': 207, 'LBR': 236, 'CUP': 200, 'STY': 252, 'OAO': 84, 'CON': 330, 'LP': 10, 'NAT': 407}  ENPP 6.16
+   seat return after: {'PRG': 0.7516, 'LBR': 1.0845, 'CUP': 1.2002, 'STY': 1.3064, 'OAO': 0.6245, 'CON': 1.0794, 'LP': 0.3632, 'NAT': 0.9063}
+fold 2: LP -> STY at seat return 0.363; overlap {'STY': 24.15, 'CUP': 15.3, 'CON': 14.94, 'NAT': 12.24, 'LBR': 5.91, 'PRG': 1.07, 'OAO': 0.81}; folded share 0.166; core loss 4.75% (reconstruction alone 0.00%) to {'CON': 1.72, 'LBR': 0.51, 'CUP': 1.05, 'OAO': 1.48}
+   STV {'DSA': 0, 'PRG': 158, 'LBR': 251, 'CUP': 209, 'STY': 327, 'OAO': 68, 'CON': 336, 'LP': 0, 'NAT': 377}  ENPP 5.98
+   List {'DSA': 0, 'PRG': 203, 'LBR': 233, 'CUP': 184, 'STY': 296, 'OAO': 83, 'CON': 319, 'LP': 0, 'NAT': 408}  ENPP 6.05
+   seat return after: {'PRG': 0.7564, 'LBR': 1.0899, 'CUP': 1.125, 'STY': 1.2576, 'OAO': 0.5991, 'CON': 1.0517, 'NAT': 0.924}
+dissolve ['DSA']: STV {'DSA': 0, 'PRG': 138, 'LBR': 269, 'CUP': 232, 'STY': 281, 'OAO': 69, 'CON': 356, 'LP': 10, 'NAT': 371} ENPP 6.04; List ENPP 6.12; store match True
+   seat return: {'PRG': 0.6909, 'LBR': 1.1165, 'CUP': 1.1893, 'STY': 1.2964, 'OAO': 0.6205, 'CON': 1.0927, 'LP': 0.3204, 'NAT': 0.9154}
+dissolve ['DSA', 'LP']: STV {'DSA': 0, 'PRG': 135, 'LBR': 271, 'CUP': 233, 'STY': 292, 'OAO': 69, 'CON': 352, 'LP': 0, 'NAT': 374} ENPP 5.96; List ENPP 6.07; store match True
+   seat return: {'PRG': 0.6759, 'LBR': 1.1239, 'CUP': 1.1653, 'STY': 1.2459, 'OAO': 0.6205, 'CON': 1.0638, 'NAT': 0.915}
+
+wrote /Users/bdecker/Local Projects/Personal/STV/analysis/consolidation/outputs/consolidation.json

@@ -1,0 +1,14 @@
+[imd] 395,797 respondents, 230 election studies, years 1996-2021
+[weights] IMD1010_2 (demographic election-study weight): 503 zero weights kept as zero (dropped from weighted stats), 0 missing -> 1
+[lr] self-placement codes outside 0-10: {"98 don't know": 39468, '99 missing': 28964, '95 never heard': 10057, '97 refused': 9158}
+[check] macro variables constant within every study: True
+[des] matched 201 of 230 studies to a DES lower-house election; unmatched: ['BLR_2001', 'BLR_2008', 'CHL_1999', 'CZE_2021', 'DEU_2021', 'HKG_1998', 'HKG_2000', 'HKG_2004', 'HKG_2008', 'HKG_2012', 'HKG_2016', 'JPN_2004', 'JPN_2007', 'JPN_2013', 'KGZ_2005', 'LTU_1997', 'MEX_1997', 'NLD_2021', 'PER_2000', 'PER_2021', 'ROU_2009', 'ROU_2014', 'RUS_1999', 'RUS_2000', 'RUS_2004', 'SLV_2019', 'THA_2007', 'THA_2019', 'TWN_1996']
+[mag] IMD vs DES lowest-tier magnitude, 151 studies with both; differ by >0.5 seats in 11: AUT_2008 IMD 1.67 DES 4.26; AUT_2013 IMD 1.92 DES 4.26; GRC12015 IMD 4.25 DES 5.14; GRC_2012 IMD 4.25 DES 5.14; ISL_2003 IMD 9.0 DES 10.5; ISL_2007 IMD 9.0 DES 10.5; ISL_2009 IMD 9.0 DES 10.5; ISL_2013 IMD 9.0 DES 10.5; ROU_1996 IMD 11.0 DES 7.81; ZAF_2009 IMD 22.22 DES 44.44; ZAF_2014 IMD 22.2 DES 44.44
+[democracy] FH<=2.5 rule vs DES bmr_democracy disagree in 10 of 150 matched studies: ['ALB_2005', 'KEN_2013', 'MEX_2012', 'MEX_2015', 'PHL_2010', 'SRB_2012', 'THA_2011', 'TUR_2011', 'TUR_2015', 'UKR_1998']
+[tier] DES multi_linked vs IMD5041_2 agree in 32 of 34
+[A] 223 studies with >=100 valid self-placements; skipped: ['JPN_1996', 'JPN_2004', 'THA_2001', 'THA_2011', 'TWN_2012', 'TWN_2016', 'TWN_2020']
+[A] studies with >25% missing self-placement: BLR_2001 59%; BLR_2008 65%; BRA_2006 42%; BRA_2010 45%; BRA_2014 44%; CAN_1997 32%; CAN_2008 61%; CAN_2011 69%; CAN_2015 70%; CRI_2018 44%; GBR_2005 27%; HKG_2000 34%; HKG_2008 25%; HKG_2012 34%; HKG_2016 39%; HRV_2007 42%; IND_2019 37%; IRL_2007 37%; ITA_2006 37%; KEN_2013 58%; KGZ_2005 51%; KOR_2012 28%; LTU_1997 33%; LTU_2016 37%; LTU_2020 32%; LVA_2018 25%; MEX_2000 28%; MEX_2003 28%; MNE_2012 53%; MNE_2016 52%; PER_2011 27%; PHL_2010 29%; ROU_1996 37%; ROU_2004 34%; ROU_2009 38%; ROU_2012 48%; ROU_2014 36%; ROU_2016 33%; RUS_1999 34%; RUS_2000 35%; RUS_2004 34%; SRB_2012 30%; SVN_1996 33%; SVN_2004 40%; SVN_2008 32%; SVN_2011 35%; SWE_2006 33%; THA_2007 39%; THA_2019 75%; TWN_1996 52%; TWN_2001 52%; TWN_2004 56%; TWN_2008 45%; UKR_1998 39%; ZAF_2014 26%
+[B] restricted: 67 studies, 23 polities
+[B] near misses (magnitude 3-4 or 12-14): BELF2019 13.64; BELW2019 13.64; BEL_2003 13.60; DNK_2007 13.50; DNK_2019 13.90; FIN_2003 13.33; FIN_2007 13.33; FIN_2011 13.33; HRV_2007 14.00; IRL_2002 3.95; IRL_2007 3.86; IRL_2011 3.86; IRL_2016 3.95
+[B] seat shares A-I sum >101% (alliance and member parties both listed): POL_2001 146.5; SVN_2011 111.1
+[B] IMD vs DES ENPP differ by >0.3: ARG_2015 IMD 3.52 DES 3.07; CHL_2017 IMD 7.68 DES 3.14; POL_2019 IMD 4.41 DES 2.76

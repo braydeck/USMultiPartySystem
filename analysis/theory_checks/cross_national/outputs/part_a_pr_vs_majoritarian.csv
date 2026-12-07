@@ -1,0 +1,5 @@
+stat,pr_minus_maj_median,lo,hi,P(PR>Maj),signal,n_pr,n_pr_countries,n_maj,n_maj_countries
+sd,0.2226,-0.0738,0.4979,0.9386,Moderate evidence,124,35,28,7
+share5,-0.0546,-0.0979,-0.0039,0.0204,Strong evidence,124,35,28,7
+left_tail,0.0310,-0.0087,0.0572,0.9308,Moderate evidence,124,35,28,7
+right_tail,0.0564,-0.0555,0.0961,0.8764,Directional,124,35,28,7
