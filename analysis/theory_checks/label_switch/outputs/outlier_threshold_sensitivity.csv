@@ -1,0 +1,11 @@
+system,threshold,outliers,flagged,nonoutliers_flagged
+stv,50,104,45,23
+stv,60,71,40,28
+stv,80,43,31,37
+stv,100,30,22,46
+stv,120,18,14,54
+list,50,95,45,23
+list,60,65,40,28
+list,80,42,32,36
+list,100,18,14,54
+list,120,1,1,67

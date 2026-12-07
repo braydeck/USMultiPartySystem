@@ -5,3 +5,5 @@ outputs/*per_draw*.csv
 mass_null/RESULTS.md
 equal_prior/README.md
 label_switch/RESULTS.md
+label_switch/outputs/*per_draw*.csv
+label_switch/outputs/matching_cost_per_party.csv
