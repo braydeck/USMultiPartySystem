@@ -131,8 +131,10 @@ member that best fits the coalition's voters.
 each party, scaled by how spread out that party's voters are, plus a bonus for larger parties (the
 mixing weight, the same for every voter). Ranks 1 to 3 carry 98.6% of a voter's probability.
 Slates vote as blocks (strong party discipline). The posterior beat factor-space distance as a
-ballot model (memory `ballot-model-posterior-vs-proximity`); the size bonus is being measured
-(`analysis/theory_checks/`).
+ballot model (memory `ballot-model-posterior-vs-proximity`). Removing the size bonus changes 9.1% of
+voters' first choice and 19.3% of their top-three sets; Solidarity's first-choice share falls from
+22.1% to 17.8% and Libertarian's rises from 2.9% to 6.7%, and no presidential finalist head-to-head
+changes winner (`analysis/theory_checks/`).
 
 **Opinion is held fixed.** Voters take positions from party leaders (Lenz, *Follow the Leader?*,
 2012; Barber and Pope 2019), so 2024 opinion was measured under two-party cues. Divides that neither
@@ -142,9 +144,11 @@ parties sort on hardest.
 
 **Party borders are approximate.** Most voters sit in one continuous mass, and a cluster is a region
 of it. The bootstrap refits the parties in every draw, so seat intervals carry border uncertainty.
-Ranked counting depends on exact borders less than single-choice counting, because a voter near a
-border ranks both neighbors high. Party List counts each voter's top party only, so it should depend
-on borders more (being tested, `analysis/theory_checks/`).
+The prediction that ranked counting depends on exact borders less than single-choice counting did not
+hold: across 1,000 re-clustered draws, Party List and STV seat intervals are the same width (median
+ratio 1.00 over 140 configurations), and the two rules' seats correlate 0.69-0.98 across draws because
+both count the same refit parties. List ranges run wider for the flank-side parties CON, DSA, and NAT;
+STV ranges run wider for the center parties STY and CUP (`analysis/theory_checks/`).
 
 **Turnout is observed, with a mobilization range.** Each group votes at its validated 2024 rate. The
 turnout stops close part of the gap between groups, standing in for mobilization under a system

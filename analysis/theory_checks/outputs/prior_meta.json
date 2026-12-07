@@ -1,0 +1,51 @@
+{
+ "inspect": {
+  "n_rows": 49431,
+  "dup_caseid": 0,
+  "na_probs": 0,
+  "slot4_max": 0.0,
+  "row_sum_min": 0.9999999999999989,
+  "row_sum_max": 1.0000000000000009,
+  "weight_min": 9.795092596676803e-05,
+  "weight_max": 14.692638895015204,
+  "weight_na": 0,
+  "kish_n_eff": 12573.809094308077,
+  "argmax_equals_cluster": 1.0,
+  "exact_zero_probs_share": 0.0
+ },
+ "pi_mean": {
+  "CON": 0.17591,
+  "LBR": 0.12885,
+  "STY": 0.17905,
+  "NAT": 0.15608,
+  "LP": 0.03579,
+  "CUP": 0.13928,
+  "OAO": 0.07706,
+  "DSA": 0.03059,
+  "PRG": 0.07741
+ },
+ "pi_mean_weighted": {
+  "CON": 0.1789,
+  "LBR": 0.11322,
+  "STY": 0.22337,
+  "NAT": 0.16546,
+  "LP": 0.04455,
+  "CUP": 0.11653,
+  "OAO": 0.07,
+  "DSA": 0.03032,
+  "PRG": 0.05766
+ },
+ "pi_exact": {
+  "CON": 0.17591,
+  "LBR": 0.12886,
+  "STY": 0.17904,
+  "NAT": 0.15603,
+  "LP": 0.03577,
+  "CUP": 0.13929,
+  "OAO": 0.07705,
+  "DSA": 0.03056,
+  "PRG": 0.07741
+ },
+ "refit_ok": true,
+ "refit_note": "refit seed 52: max |posterior - saved| = 1.11e-16; weights_ = CON 0.1759, LBR 0.1289, STY 0.1790, NAT 0.1560, LP 0.0358, CUP 0.1393, OAO 0.0771, DSA 0.0306, PRG 0.0774"
+}

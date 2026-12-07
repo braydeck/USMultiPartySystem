@@ -1,0 +1,76 @@
+{
+ "meta": {
+  "hsr_nDraws": 1000,
+  "hsr_seed": 42,
+  "plr_nDraws": 1000,
+  "plr_seed": 42,
+  "plr_reclustered": true,
+  "unc_nDraws": [
+   1000
+  ],
+  "list_per_draw_draws": 1000,
+  "list_per_draw_mismatches": 0,
+  "stv_rows_filled_zero": 260,
+  "stv_per_draw_draws": 1000,
+  "stv_per_draw_mismatches": 0
+ },
+ "summary": {
+  "default": {
+   "raw": {
+    "k": 4,
+    "n": 9,
+    "ties": 0,
+    "lo": 0.18708602844739855,
+    "hi": 0.7376219233930549,
+    "label": "Mixed signal"
+   },
+   "rel": {
+    "k": 2,
+    "n": 9,
+    "ties": null,
+    "lo": 0.06673951117773447,
+    "hi": 0.5560954623076415,
+    "label": "Possibly low"
+   },
+   "median_ratio": 0.9743589743589743
+  },
+  "configs": {
+   "n_configs": 140,
+   "k_raw_min": 1,
+   "k_raw_median": 4.0,
+   "k_raw_max": 7,
+   "k_rel_min": 0,
+   "k_rel_median": 3.0,
+   "k_rel_max": 7,
+   "configs_majority_raw": 40,
+   "configs_majority_rel": 24,
+   "party_configs_raw": "543 of 1260 (148 ties)",
+   "party_configs_rel": "434 of 1259",
+   "median_ratio_all": 1.0,
+   "median_of_config_median_ratios": 1.0
+  }
+ },
+ "sd": {
+  "summary": {
+   "party_configs": 180,
+   "list_sd_greater": 99,
+   "list_cv_greater": 65,
+   "strong_list": 79,
+   "strong_stv": 60,
+   "median_sd_ratio": 1.0039212536178725,
+   "median_cv_ratio": 0.9847343822995542,
+   "list_mad_greater": 56,
+   "median_mad_ratio": 1.0,
+   "default_draws_any_party_80_from_median": 43
+  },
+  "default_count": {
+   "k": 4,
+   "n": 9,
+   "lo": 0.18708602844739855,
+   "hi": 0.7376219233930549,
+   "label": "Mixed signal",
+   "k_cv": 3,
+   "median_sd_ratio": 0.9574276177592043
+  }
+ }
+}

@@ -1,0 +1,144 @@
+  A   B  change_pp  change_lo  change_hi  P_change_gt_0  flip_share
+LBR NAT   0.086308   0.052588   0.131992            1.0    0.000863
+LBR CON   0.441518   0.326093   0.571667            1.0    0.004415
+LBR STY   0.936937   0.752191   1.141795            1.0    0.009369
+LBR CUP   0.390047   0.272089   0.530935            1.0    0.003900
+NAT CON   0.542553   0.446135   0.647466            1.0    0.005426
+NAT STY   0.169314   0.116885   0.236185            1.0    0.001693
+NAT CUP  -0.158231  -0.225576  -0.104710            0.0    0.001582
+CON STY   0.130837   0.055156   0.227601            1.0    0.001308
+CON CUP  -0.829777  -0.998024  -0.673024            0.0    0.008298
+STY CUP  -2.631633  -2.910310  -2.378892            0.0    0.026316
+{
+ "inspect": {
+  "n_rows": 49431,
+  "dup_caseid": 0,
+  "na_probs": 0,
+  "slot4_max": 0.0,
+  "row_sum_min": 0.9999999999999989,
+  "row_sum_max": 1.0000000000000009,
+  "weight_min": 9.795092596676803e-05,
+  "weight_max": 14.692638895015204,
+  "weight_na": 0,
+  "kish_n_eff": 12573.809094308077,
+  "argmax_equals_cluster": 1.0,
+  "exact_zero_probs_share": 0.0
+ },
+ "pi_mean": {
+  "CON": 0.17591,
+  "LBR": 0.12885,
+  "STY": 0.17905,
+  "NAT": 0.15608,
+  "LP": 0.03579,
+  "CUP": 0.13928,
+  "OAO": 0.07706,
+  "DSA": 0.03059,
+  "PRG": 0.07741
+ },
+ "pi_mean_weighted": {
+  "CON": 0.1789,
+  "LBR": 0.11322,
+  "STY": 0.22337,
+  "NAT": 0.16546,
+  "LP": 0.04455,
+  "CUP": 0.11653,
+  "OAO": 0.07,
+  "DSA": 0.03032,
+  "PRG": 0.05766
+ },
+ "pi_exact": {
+  "CON": 0.17591,
+  "LBR": 0.12886,
+  "STY": 0.17904,
+  "NAT": 0.15603,
+  "LP": 0.03577,
+  "CUP": 0.13929,
+  "OAO": 0.07705,
+  "DSA": 0.03056,
+  "PRG": 0.07741
+ },
+ "refit_ok": true,
+ "refit_note": "refit seed 52: max |posterior - saved| = 1.11e-16; weights_ = CON 0.1759, LBR 0.1289, STY 0.1790, NAT 0.1560, LP 0.0358, CUP 0.1393, OAO 0.0771, DSA 0.0306, PRG 0.0774"
+}
+                         pi                                         measure  weighting    share       lo       hi     n       label
+mean posterior (unweighted)                            rank-1 party changes   weighted 0.090987 0.086086 0.096141 12574 Clearly low
+mean posterior (unweighted)                            rank-1 party changes unweighted 0.087415 0.084957 0.089937 49431 Clearly low
+mean posterior (unweighted)                             top-3 order changes   weighted 0.389204 0.380717 0.397759 12574  Likely low
+mean posterior (unweighted)                             top-3 order changes unweighted 0.397220 0.392915 0.401542 49431  Likely low
+mean posterior (unweighted)                               top-3 set changes   weighted 0.193101 0.186297 0.200095 12574 Clearly low
+mean posterior (unweighted)                               top-3 set changes unweighted 0.206389 0.202844 0.209980 49431 Clearly low
+mean posterior (unweighted) top-3 order changes, rank-3 party >= 1% under p   weighted 0.314871 0.306811 0.323046 12574  Likely low
+mean posterior (unweighted) top-3 order changes, rank-3 party >= 1% under p unweighted 0.328984 0.324856 0.333139 49431  Likely low
+mean posterior (unweighted)   top-3 set changes, rank-3 party >= 1% under p   weighted 0.144902 0.138860 0.151165 12574 Clearly low
+mean posterior (unweighted)   top-3 set changes, rank-3 party >= 1% under p unweighted 0.156906 0.153726 0.160139 49431 Clearly low
+       refit exp(E[log pi])                            rank-1 party changes   weighted 0.091009 0.086107 0.096163 12574 Clearly low
+       refit exp(E[log pi])                            rank-1 party changes unweighted 0.087455 0.084997 0.089978 49431 Clearly low
+       refit exp(E[log pi])                             top-3 order changes   weighted 0.389275 0.380788 0.397831 12574  Likely low
+       refit exp(E[log pi])                             top-3 order changes unweighted 0.397322 0.393016 0.401643 49431  Likely low
+       refit exp(E[log pi])                               top-3 set changes   weighted 0.193130 0.186326 0.200125 12574 Clearly low
+       refit exp(E[log pi])                               top-3 set changes unweighted 0.206429 0.202884 0.210020 49431 Clearly low
+       refit exp(E[log pi]) top-3 order changes, rank-3 party >= 1% under p   weighted 0.314943 0.306882 0.323118 12574  Likely low
+       refit exp(E[log pi]) top-3 order changes, rank-3 party >= 1% under p unweighted 0.329065 0.324936 0.333220 49431  Likely low
+       refit exp(E[log pi])   top-3 set changes, rank-3 party >= 1% under p   weighted 0.144932 0.138889 0.151195 12574 Clearly low
+       refit exp(E[log pi])   top-3 set changes, rank-3 party >= 1% under p unweighted 0.156946 0.153766 0.160180 49431 Clearly low
+                         pi party     pi_k  rank1_share_p  rank1_share_pprime  change_pp  change_lo  change_hi  P_change_gt_0
+mean posterior (unweighted)   CON 0.175906       0.176362            0.160821  -1.554156  -1.763953  -1.364300            0.0
+mean posterior (unweighted)   LBR 0.128849       0.116935            0.106648  -1.028679  -1.265385  -0.796021            0.0
+mean posterior (unweighted)   STY 0.179047       0.220544            0.178049  -4.249475  -4.653959  -3.815790            0.0
+mean posterior (unweighted)   NAT 0.156083       0.180311            0.182754   0.244291   0.098551   0.384944            1.0
+mean posterior (unweighted)    LP 0.035785       0.028786            0.066511   3.772424   3.398117   4.143750            1.0
+mean posterior (unweighted)   CUP 0.139276       0.108331            0.101356  -0.697428  -0.947394  -0.448988            0.0
+mean posterior (unweighted)   OAO 0.077056       0.074576            0.100139   2.556333   2.266913   2.846138            1.0
+mean posterior (unweighted)   DSA 0.030587       0.033354            0.040696   0.734215   0.581002   0.909092            1.0
+mean posterior (unweighted)   PRG 0.077410       0.060802            0.063027   0.222476   0.103446   0.337864            1.0
+                  pi party     pi_k  rank1_share_p  rank1_share_pprime  change_pp
+refit exp(E[log pi])   CON 0.175910       0.176362            0.160821  -1.554156
+refit exp(E[log pi])   LBR 0.128862       0.116935            0.106627  -1.030832
+refit exp(E[log pi])   STY 0.179037       0.220544            0.178049  -4.249477
+refit exp(E[log pi])   NAT 0.156029       0.180311            0.182754   0.244291
+refit exp(E[log pi])    LP 0.035775       0.028786            0.066511   3.772426
+refit exp(E[log pi])   CUP 0.139287       0.108331            0.101356  -0.697428
+refit exp(E[log pi])   OAO 0.077049       0.074576            0.100139   2.556333
+refit exp(E[log pi])   DSA 0.030558       0.033354            0.040718   0.736368
+refit exp(E[log pi])   PRG 0.077410       0.060802            0.063027   0.222476
+                         pi   A   B posterior  A_over_B  B_over_A  tie  A_share_of_decided
+mean posterior (unweighted) LBR NAT         p  0.552487  0.447513  0.0            0.552487
+mean posterior (unweighted) LBR NAT        p'  0.553350  0.446650  0.0            0.553350
+mean posterior (unweighted) LBR CON         p  0.387890  0.612110  0.0            0.387890
+mean posterior (unweighted) LBR CON        p'  0.392305  0.607695  0.0            0.392305
+mean posterior (unweighted) LBR STY         p  0.258267  0.741733  0.0            0.258267
+mean posterior (unweighted) LBR STY        p'  0.267637  0.732363  0.0            0.267637
+mean posterior (unweighted) LBR CUP         p  0.266182  0.733818  0.0            0.266182
+mean posterior (unweighted) LBR CUP        p'  0.270083  0.729917  0.0            0.270083
+mean posterior (unweighted) NAT CON         p  0.183564  0.816436  0.0            0.183564
+mean posterior (unweighted) NAT CON        p'  0.188989  0.811011  0.0            0.188989
+mean posterior (unweighted) NAT STY         p  0.274165  0.725835  0.0            0.274165
+mean posterior (unweighted) NAT STY        p'  0.275858  0.724142  0.0            0.275858
+mean posterior (unweighted) NAT CUP         p  0.293252  0.706748  0.0            0.293252
+mean posterior (unweighted) NAT CUP        p'  0.291670  0.708330  0.0            0.291670
+mean posterior (unweighted) CON STY         p  0.387508  0.612492  0.0            0.387508
+mean posterior (unweighted) CON STY        p'  0.388816  0.611184  0.0            0.388816
+mean posterior (unweighted) CON CUP         p  0.474101  0.525899  0.0            0.474101
+mean posterior (unweighted) CON CUP        p'  0.465803  0.534197  0.0            0.465803
+mean posterior (unweighted) STY CUP         p  0.599528  0.400472  0.0            0.599528
+mean posterior (unweighted) STY CUP        p'  0.573212  0.426788  0.0            0.573212
+       refit exp(E[log pi]) LBR NAT         p  0.552487  0.447513  0.0            0.552487
+       refit exp(E[log pi]) LBR NAT        p'  0.553350  0.446650  0.0            0.553350
+       refit exp(E[log pi]) LBR CON         p  0.387890  0.612110  0.0            0.387890
+       refit exp(E[log pi]) LBR CON        p'  0.392305  0.607695  0.0            0.392305
+       refit exp(E[log pi]) LBR STY         p  0.258267  0.741733  0.0            0.258267
+       refit exp(E[log pi]) LBR STY        p'  0.267637  0.732363  0.0            0.267637
+       refit exp(E[log pi]) LBR CUP         p  0.266182  0.733818  0.0            0.266182
+       refit exp(E[log pi]) LBR CUP        p'  0.270083  0.729917  0.0            0.270083
+       refit exp(E[log pi]) NAT CON         p  0.183564  0.816436  0.0            0.183564
+       refit exp(E[log pi]) NAT CON        p'  0.188989  0.811011  0.0            0.188989
+       refit exp(E[log pi]) NAT STY         p  0.274165  0.725835  0.0            0.274165
+       refit exp(E[log pi]) NAT STY        p'  0.275858  0.724142  0.0            0.275858
+       refit exp(E[log pi]) NAT CUP         p  0.293252  0.706748  0.0            0.293252
+       refit exp(E[log pi]) NAT CUP        p'  0.291670  0.708330  0.0            0.291670
+       refit exp(E[log pi]) CON STY         p  0.387508  0.612492  0.0            0.387508
+       refit exp(E[log pi]) CON STY        p'  0.388816  0.611184  0.0            0.388816
+       refit exp(E[log pi]) CON CUP         p  0.474101  0.525899  0.0            0.474101
+       refit exp(E[log pi]) CON CUP        p'  0.465803  0.534197  0.0            0.465803
+       refit exp(E[log pi]) STY CUP         p  0.599528  0.400472  0.0            0.599528
+       refit exp(E[log pi]) STY CUP        p'  0.573227  0.426773  0.0            0.573227

@@ -1,0 +1,21 @@
+pi,measure,weighting,share,lo,hi,n,label
+mean posterior (unweighted),rank-1 party changes,weighted,0.09098716356673006,0.08608638117680129,0.0961412363267847,12574,Clearly low
+mean posterior (unweighted),rank-1 party changes,unweighted,0.08741478019866077,0.08495731655668334,0.08993724870190076,49431,Clearly low
+mean posterior (unweighted),top-3 order changes,weighted,0.38920367823052204,0.38071689448751067,0.39775907658375875,12574,Likely low
+mean posterior (unweighted),top-3 order changes,unweighted,0.3972203677853978,0.39291497208260523,0.4015419570281411,49431,Likely low
+mean posterior (unweighted),top-3 set changes,weighted,0.1931007870833249,0.18629672775073247,0.20009490363139934,12574,Clearly low
+mean posterior (unweighted),top-3 set changes,unweighted,0.20638870344520646,0.20284413725249623,0.20997952977399872,49431,Clearly low
+mean posterior (unweighted),"top-3 order changes, rank-3 party >= 1% under p",weighted,0.3148710221532687,0.3068109421273782,0.3230457498254323,12574,Likely low
+mean posterior (unweighted),"top-3 order changes, rank-3 party >= 1% under p",unweighted,0.32898383605429793,0.3248555089958572,0.3331391077157801,49431,Likely low
+mean posterior (unweighted),"top-3 set changes, rank-3 party >= 1% under p",weighted,0.1449023105768858,0.13885965754036542,0.15116486827650213,12574,Clearly low
+mean posterior (unweighted),"top-3 set changes, rank-3 party >= 1% under p",unweighted,0.1569055855637151,0.15372631812897566,0.1601389094266667,49431,Clearly low
+refit exp(E[log pi]),rank-1 party changes,weighted,0.09100871023129158,0.08610738594875661,0.09616331154250994,12574,Clearly low
+refit exp(E[log pi]),rank-1 party changes,unweighted,0.08745524063846574,0.08499725294819661,0.08997822681549429,49431,Clearly low
+refit exp(E[log pi]),top-3 order changes,weighted,0.38927532096434403,0.3807882306885766,0.3978309814830483,12574,Likely low
+refit exp(E[log pi]),top-3 order changes,unweighted,0.3973215188849103,0.3930159280320251,0.401643287340794,49431,Likely low
+refit exp(E[log pi]),top-3 set changes,weighted,0.1931302602968248,0.18632579152927295,0.2001247680280166,12574,Clearly low
+refit exp(E[log pi]),top-3 set changes,unweighted,0.20642916388501142,0.20288433579829102,0.21002024573307043,49431,Clearly low
+refit exp(E[log pi]),"top-3 order changes, rank-3 party >= 1% under p",weighted,0.3149425665026146,0.3068819662052093,0.3231177701401131,12574,Likely low
+refit exp(E[log pi]),"top-3 order changes, rank-3 party >= 1% under p",unweighted,0.32906475693390785,0.32493616394528047,0.33322028177602386,49431,Likely low
+refit exp(E[log pi]),"top-3 set changes, rank-3 party >= 1% under p",weighted,0.1449317837903857,0.138888602257816,0.15119485173473202,12574,Clearly low
+refit exp(E[log pi]),"top-3 set changes, rank-3 party >= 1% under p",unweighted,0.15694604600352005,0.15376643900151948,0.16017970305902768,49431,Clearly low
