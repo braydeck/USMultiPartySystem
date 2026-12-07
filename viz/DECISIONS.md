@@ -3,6 +3,31 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-07
+
+- **Framework adopted** (`docs/framework.md`). The claim is where parties could form and how counting rules
+  translate the divides, not a forecast. The survey measures the values element of a cleavage directly, the
+  social-structural element through cluster demographics, and not the organizing element. Proportional
+  systems show the mechanical effect only; fusion and the dissolve scenarios stand in for consolidation.
+- **Dissolve gets a below-threshold indicator**, starting from the four parties under the effective threshold
+  (DSA, LP, OAO, PRG; about 11% double, 10% triple). How the consolidation view chooses and absorbs parties is open.
+- **Consolidation rules:** a party folds when its STV seat share is under half its vote share, one at a time,
+  lowest first; the most-overlapping party absorbs it and widens in proportion to the folded party's share of
+  their combined voters. The Seat Product Model is a reference line, never a target. Rejected: folding on the
+  vote threshold alone (PRG and OAO win seats); next-choice dissolve as the consolidation model (no party moves).
+- **Fusion view leads with the count claim:** plurality with fusion leaves two competitive lines; the right
+  forms in one merge, the center and left in five. The existing Harris/Trump mapping is the composition evidence.
+- **The broad view is a first election.** The Seat Product Model is a reference for a consolidated system,
+  not a target. The default presidency (STV winnow to five, ranked general) is built against consolidation;
+  the final five may still pull toward five or six parties. STV's competition inside parties is named as a force
+  for broad parties the model omits (framework, "The broad view is a first election").
+- **Presidential pull is conditional** (same day, plurality, few candidates; Brazil as the counterexample;
+  midterms have none). Party cohesion under STV added: competition inside parties is over service, not
+  ideology; presidentialism, not STV, is the reason to expect looser floor votes in a US House.
+- **Where theory docs live:** `docs/framework.md` is committed to this (public) repo. Any other theory
+  document goes only to the private repo `braydeck/multiparty-america-theory`, not to `docs/` here.
+- **New Zealand retrodiction noted** as a validation study (tests which groups became parties; NZ is MMP).
+
 ## 2026-12-04
 
 - **Scottish benchmark on the Condorcet-failure card.** The card's hint names the real-ballot rate: IRV and

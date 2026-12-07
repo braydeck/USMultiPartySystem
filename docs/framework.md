@@ -1,0 +1,252 @@
+# Framework: what the simulation claims and why
+
+The agreed theory behind the app. When code and this file disagree, ask first whether this file is
+right, then treat the code as the gap. Rulings that change this file are logged in `viz/DECISIONS.md`.
+Adopted 2026-12-07.
+
+## The claim
+
+The simulation does not predict which parties America would have under proportional representation.
+It makes four narrower claims:
+
+1. American opinion already divides along durable lines, and those lines mark where parties could form.
+2. The divides are measurable now: four policy dimensions, and nine groups of voters along them.
+3. The groups are spread across the country in ways that decide where each could win seats.
+4. The counting rule decides how those groups turn into seats, offices, and laws.
+
+The app shows the broad version: every group fields its own party, as in the first election under a
+new system. It also shows how that field could consolidate (the dissolve scenarios, and fusion under
+plurality).
+
+## Where the model sits in the literature
+
+**Cleavages.** Bartolini and Mair (*Identity, Competition, and Electoral Availability*, 1990) define a
+cleavage by three elements: a social-structural divide (class, religion, region), a set of values and
+a group identity attached to it, and an organization that mobilizes it (Lipset and Rokkan 1967 is the
+origin). The survey measures the values directly: the four factors and the nine clusters are policy
+opinion. It measures the social-structural element indirectly, through each cluster's demographics
+(region, income, religion, education). It does not measure organization. Engagement (validated
+turnout) is the closest proxy for how easily a group could be organized.
+
+**Divisions times rules.** The number of parties depends on how divided society is, multiplied by how
+permissive the electoral rules are (Ordeshook and Shvetsova 1994; Clark and Golder 2006; Cox,
+*Making Votes Count*, 1997). The app holds the divisions fixed (one set of ballots) and varies the
+rules. That is what makes "the counting rule changes the answer" a controlled comparison.
+
+**Mechanical effect only.** Duverger separated how a rule converts votes to seats (the mechanical
+effect) from how voters and parties change their behavior in anticipation (the psychological effect;
+Blais and Carty 1991). Ballots here are sincere and the parties are fixed, so the proportional
+systems show the mechanical effect alone. Two measured excesses are consistent with the missing
+psychological effect (an inference, not a measurement):
+- The default House seats 5.91 effective parties against 4.13 from the Seat Product Model
+  (Taagepera, *Predicting Party Sizes*, 2007), which predicts party counts from assembly size and
+  average district size alone.
+- IRV and Condorcet disagree in 23 of 50 Senate races against about 1 in 5 Scottish council wards
+  with four or more competitive parties. In real races, candidates who would split a bloc often do not run.
+
+Fusion under plurality is the one place parties respond to the rule: they form coalitions before the
+election. The proportional systems' counterpart is pre-electoral coalitions and mergers (Golder,
+*The Logic of Pre-Electoral Coalition Formation*, 2006), which the dissolve scenarios stand in for.
+
+## The broad view is a first election
+
+The Seat Product Model describes systems whose parties have had decades to consolidate. It is an
+average with wide scatter, not a law: Belgium's and Finland's largest parties hold about a sixth and a
+quarter of seats (Belgium 2024: N-VA 24 of 150; Finland 2023: National Coalition 48 of 200). The app's House is the first election under the new rules, before strategic
+withdrawal, inherited party organizations, and the pull of the executive act on it. Real systems at
+these district sizes usually seat a largest party near a third; the simulated House's largest holds
+about a fifth. Across 67 proportional elections with average district sizes of 4 to 12 seats (20
+countries), the median is 4.18 effective parties on seats and a largest party with 37.5% of seats; 9 of
+67 reach 5.5 effective parties and 3 have a largest party at a quarter of seats or less (Tunisia 2019 the
+one clean case). The largest party usually sits about 1.7 points from the mean voter on a 0-10 scale, on
+either side. The simulated House sits at the fragmented edge of real systems, with opinion shaped like
+theirs.
+
+**A presidency pulls legislative parties together only under three conditions.** The pull appears
+when legislative and presidential elections fall on the same day (Shugart and Carey, *Presidents and
+Assemblies*, 1992; Amorim Neto and Cox 1997), when the president is elected by plurality rather than
+runoff (Mainwaring and Shugart, *Presidentialism and Democracy in Latin America*, 1997), and when few
+presidential candidates run (Golder, "Presidential Coattails and Legislative Fragmentation," 2006;
+with many candidates the effect fades and can reverse). Brazil, with a runoff presidency, crowded first
+rounds, and open-list PR, keeps one of the most fragmented legislatures in the world despite same-day
+elections. The default presidency is a first-round STV primary that winnows 27 candidates to 5, then a
+ranked general among those 5: closer to a runoff than to plurality, so its pull should be weak. Every
+party can run its own candidate without splitting its side, and coalitions form inside the count
+through transfers. Half of US House elections are midterms with no presidential race, so the pull would
+act on every other House election at most. Plurality with fusion is the case where all three
+conditions line up, and parties merge before the vote. Ranked counting also rewards finalists who win other parties' voters as second
+preferences (Horowitz, *Ethnic Groups in Conflict*, 1985; Reilly, *Democracy in Divided Societies*,
+2001), which moves positioning in the general, not the number of parties. Australia elects its House by
+single-member IRV: minor parties survive by trading preferences, and government alternates between two
+blocs, one a standing two-party coalition.
+
+**The final five may be its own attractor (hypothesis).** A contest with M places supports up to about
+M+1 viable candidates (Cox, *Making Votes Count*, 1997), so a winnow to five could settle presidential
+competition at five or six parties, with House parties aligning behind them. At the defaults the five
+finalists (LBR, NAT, CON, STY, CUP) are exactly the five parties above the House's effective threshold;
+the four below it (DSA, LP, OAO, PRG) reach neither.
+
+**STV's competition inside parties favors broad parties.** STV lets voters choose among a party's own
+candidates, which rewards candidates for cultivating a personal vote (Carey and Shugart 1995). Factions
+can then compete inside one party instead of splitting off, as in Ireland's and Malta's large parties.
+The model has no competition inside parties: slates vote in a fixed order at the strong-discipline limit.
+
+**Party cohesion under STV.** STV lets voters choose among a party's own candidates, which rewards a
+personal following and constituency service (Katz, *A Theory of Parties and Electoral Systems*, 1980;
+Carey and Shugart 1995). The competition is over service, not ideology: Ireland's two large parties are
+loose catch-all parties for reasons rooted in the civil war, while Malta's STV parties are among the
+most polarized in Europe. Both parliaments vote cohesively because governments must survive confidence
+votes. A US House has no confidence vote, and legislators answering to more than one principal vote
+together less (Carey, "Competing Principals, Political Institutions, and Party Unity in Legislative
+Voting," 2007). So floor cohesion in a US STV House would likely look more like today's Congress than
+like a parliament. The model's fixed slate order is the strong-discipline limit, an upper bound on
+cohesion; the Legislation tab's free-vote mode uses observed support rates instead.
+
+## Assumptions, and where each is strongest
+
+**Each party stands at the middle of its own voters.** Real parties choose where to stand. Cox (1990,
+"Centripetal and Centrifugal Incentives in Electoral Systems") shows that large multi-member
+districts reward parties for staying near their own voters, while plurality pushes parties toward
+the median. So the assumption is most realistic for STV, Party List, and MMP. It is least realistic
+under plurality, which is why the plurality views use fusion: coalitions form and nominate the
+member that best fits the coalition's voters.
+
+**A ballot ranks parties by membership probability.** The ranking follows each voter's distance to
+each party, scaled by how spread out that party's voters are, plus a bonus for larger parties (the
+mixing weight, the same for every voter). Ranks 1 to 3 carry 98.6% of a voter's probability.
+Slates vote as blocks (strong party discipline). The posterior beat factor-space distance as a
+ballot model (memory `ballot-model-posterior-vs-proximity`); the size bonus is being measured
+(`analysis/theory_checks/`).
+
+**Opinion is held fixed.** Voters take positions from party leaders (Lenz, *Follow the Leader?*,
+2012; Barber and Pope 2019), so 2024 opinion was measured under two-party cues. Divides that neither
+party mobilizes are probably under-measured (Schattschneider, *The Semisovereign People*, 1960).
+Cultural Conservatism, which separates the nine parties most (η² 0.75), is the dimension the two
+parties sort on hardest.
+
+**Party borders are approximate.** Most voters sit in one continuous mass, and a cluster is a region
+of it. The bootstrap refits the parties in every draw, so seat intervals carry border uncertainty.
+Ranked counting depends on exact borders less than single-choice counting, because a voter near a
+border ranks both neighbors high. Party List counts each voter's top party only, so it should depend
+on borders more (being tested, `analysis/theory_checks/`).
+
+**Turnout is observed, with a mobilization range.** Each group votes at its validated 2024 rate. The
+turnout stops close part of the gap between groups, standing in for mobilization under a system
+where every vote counts toward seats.
+
+## Constitutional limits
+
+House seats are apportioned to states, so every compensating tier (MMP's top-up and the reserve)
+corrects within a state, never nationally. A party's statewide share can be made whole; its national
+share cannot.
+
+## Geography
+
+A party's voters hold nearly the same positions everywhere (about 6 points of within-party spread by
+region or by urban/rural; memory `parties-are-ideological-not-regional`). Geography acts through how
+many of each group live where, not through regional parties. This fits the nationalization of
+American political attention and behavior (Hopkins, *The Increasingly United States*, 2018) and the
+stacking of social identities onto partisanship (Mason, *Uncivil Agreement*, 2018).
+
+Nationalization cuts two ways for the party count. It removes the regional route to extra parties,
+the route that gave Canada the Bloc Québécois (Caramani, *The Nationalization of Politics*, 2004, on
+Europe). It also spreads small parties evenly, and an evenly spread small party wins no seats in
+districts of four to nine. Under single-member districts, concentrated urban voters waste votes
+(Rodden, *Why Cities Lose*, 2019); under the app's multi-member districts, city districts seat more
+parties than rural ones (pooled effective parties 6.23 urban, 4.57 rural).
+
+District make-up comes from CES respondents placed into districts, with no MRP step (multilevel
+regression and poststratification: Park, Gelman, and Bafumi 2004; Lax and Phillips 2009). State and
+density-tier readings are solid; single districts are estimates whose sampling noise the bootstrap carries.
+
+## Which groups would consolidate
+
+A district of M seats needs roughly 75%/(M+1) of the vote to win a seat reliably (Lijphart,
+*Electoral Systems and Party Systems*, 1994): about 11% on the double map (average 5.67 seats) and
+10% on the triple map (6.21). A larger House raises the Seat Product Model's expected party count
+(4.13 double, 4.70 triple) through assembly size more than through district size.
+
+Four parties fall below the threshold: DSA, LP, OAO, and PRG. They differ on every other
+characteristic that bears on whether a group would organize or fold:
+
+| Party | Voters % | Seat share ÷ vote share, double / triple STV | Voters ÷ adults (engagement) | Under fusion (defaults) |
+| --- | ---: | --- | ---: | --- |
+| DSA | 3.8 | 0.09 / 0.27 | 1.15 | runs alone |
+| LP | 1.8 | 0.06 / 0.35 | 0.59 | joins the STY line |
+| OAO | 6.4 | 0.55 / 0.64 | 0.84 | joins the STY line |
+| PRG | 8.5 | 0.80 / 0.82 | 1.43 | merges with LBR first |
+
+Sources: `docs/AGENT_SUMMARY.md` (House, top 7, 5% stop; party table), `docs/analysis/fusion_plurality.md`.
+
+Hypotheses this supports, untested: LP is the likeliest to fold (small, low engagement, close to a
+larger line). DSA is small but engaged and ideologically distant, the profile of a persistent minor
+party where districts are large. PRG and OAO win seats; under-seated is not the same as unviable.
+
+STV already consolidates mechanically: a small party's votes transfer to its neighbors when it is
+eliminated. DSA wins 3 seats under STV, 13 under Party List, and 31 under MMP on the double map.
+
+## Fusion's argument
+
+Plurality with fusion collapses the nine parties into two competitive lines; proportional counting
+gives each of the nine its own seats. At the defaults the national lines are CON ← NAT, STY ← CUP,
+LBR, OAO, LP, PRG, and DSA alone. Two separate claims follow, and they need separate evidence:
+- **Count.** Plurality produces two competitive blocs (Duverger's law at the level of coalitions).
+- **Composition.** The coalitions rebuild two parties, not necessarily today's two. The right forms
+  in one merge (NAT and CON, the closest pair, overlap 33.5); the center and left take five merges to
+  form STY's line, and DSA joins none. That fits the Republicans as an ideological movement and the
+  Democrats as a coalition of groups (Grossmann and Hopkins, *Asymmetric Politics*, 2016). The
+  Harris/Trump and party-ID mapping is on the page (`TwoPartyCard.tsx`).
+
+The strongest counterargument is that fusion gives minor parties leverage: the threat to withhold an
+endorsement moves the major party (Argersinger 1980; Disch, *The Tyranny of the Two-Party System*,
+2002). Leverage can move a coalition's nominee or platform, but the count still falls to two
+competitive lines. The endorsement-pull setting partly models the leverage.
+
+## Validation program
+
+- **Cross-wave stability.** Factor structure is near-identical 2018-2024 (Tucker φ 0.90-0.99), and
+  STY and CON are the most recoverable groups. That work predates the score correction and the
+  nine-party typology; rerun it on 2018 and 2020. CES 2022 stays held back as the confirmation run.
+- **Retrodiction.** New Zealand moved from first-past-the-post to MMP by referendum in 1993 and held
+  its first MMP election in 1996. Clustering pre-1996 opinion and checking it against the parties
+  that emerged tests claim 1 against a known answer. It tests which groups became parties, not the
+  counting rule (New Zealand uses MMP).
+- **Cross-national shape (run 2026-12-07, `analysis/theory_checks/cross_national/`, CSES IMD plus Bormann
+  and Golder's electoral-systems data).** Left-right self-placement has one interior peak in all 124
+  proportional-democracy election studies (35 countries), usually at 5. Opinion in proportional systems is
+  slightly more spread than in majoritarian ones, with fewer people at 5 (26.7% against 32.2%). The US sits
+  between the two (SD 2.37, 28.7% at 5). Shape does not predict party count or the largest party's share
+  across 20 countries, though 20 countries cannot resolve correlations below about 0.45. One left-right
+  scale, not four policy dimensions.
+- **External typologies.** Other typologies show the same single overlapping mass (Echelon Insights' three-axis plot: economic conservatism, social conservatism, anti-establishment; source to cite). Pew's 2021 Political Typology also found nine groups. Echelon Insights'
+  factors are reported to resemble these four (citation needed). Security & Order has no external
+  corroboration yet.
+
+## The consolidation view (ruled 2026-12-07)
+
+The broad view gives every group its own party. The consolidation view asks which of them would
+fold. Rules, fixed before any result is seen:
+1. A party folds when its House STV seat share is under half its vote share.
+2. Parties fold one at a time, lowest seat return first, rechecking after each.
+3. The absorbing party is the one whose voters' positions overlap the folded party's most (the
+   overlap measure fusion uses).
+4. The absorbing party widens to take in the folded party's voters (accommodation; Meguid 2005). Its
+   platform moves toward the folded party in proportion to the folded party's share of their combined
+   voters, so a small party moves a large one little. The share of the absorber's own voters who then
+   prefer another party measures what accommodation costs it.
+
+The Seat Product Model's figure sits beside the result as a reference. It is never a target.
+
+First run (2026-12-07, `analysis/consolidation/`, STV, top 7, 5% stop): on the triple map Libertarian folds
+into Solidarity and DSA into Progressive, leaving seven parties at 6.01 effective parties (reference 4.70). On
+the double map Organisation and Opportunity also folds, into Civic Union, leaving six at 5.64 (reference 4.13).
+That third fold is marginal: a seat return of 0.470 against the 0.5 cutoff, and Civic Union (overlap 25.3)
+only narrowly ahead of Solidarity (24.6) as its absorber. Folding the parties that win few seats leaves most of
+the gap to the Seat Product Model in place. The remaining parties are all mid-sized (the largest holds about a
+fifth of the seats, where the model implies about a third), so any further consolidation would be among
+mid-sized parties, the merging fusion does. A party that large would come from neighboring mid-sized parties merging; Nationalist's positions keep it from growing that way. An untested alternative: splitting one continuous opinion mass into
+nine clusters may itself produce evenly sized parties.
+
+## Open
+
+- How to measure the social-structural element per group (demographic distinctiveness).

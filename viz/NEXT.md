@@ -15,11 +15,17 @@
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `PartyProfileCard.tsx`).
 - About tab questions: `docs/about_refresh/NEXT.md`.
 
+
 ## Next steps
 1. House tab: rule cards and method steps for STV, Party List, MMP and the reserve tier. Reuse `RuleCards`/`MethodSteps` (add `StepMethod` keys); House still uses `MechanismStrip`. Measure every advantage and tradeoff from the payloads before writing it.
 2. Senate winner files disagree at non-default stops: `senateIrvRoundsTurnoutL*` vs `pureMultiSenateIRVTurnoutL*` (AZ L20-30, WI L25-30); `senateCondorcetTurnout*` vs `pureMultiSenateCondorcetTurnout*` (CO L0, WA L10-15, OR L20-30). Trace each file to its writer (`grep -rln senateIrvRounds pipeline/ viz/scripts/`) before fixing.
 3. Optional: the same failure card for the presidency's states (22 of 51 differ at the default) under "w/o Instructive Ballot".
 4. Deferred: bootstrap seat ranges still include DC (memory `dc-statehood-toggle`).
+5. Dissolve indicator (ruled 2026-12-07): mark parties whose seat return is under 0.5 on the selected map and offer them as a preset. Consolidation prototype in `analysis/consolidation/` (rules in `docs/framework.md`).
+5a. Consolidation: OAO's fold on the double map is marginal (seat return 0.470, cutoff 0.5). Run the fold rule on the bootstrap fits to report how often it folds before showing it in the app.
+5b. Fusion view: lead with the count claim (two competitive lines; right forms in one merge, center and left in five), with `TwoPartyCard` as the composition evidence.
+6. Validation backlog (`docs/framework.md`): cross-wave rerun on 2018/2020 with the nine-party typology (2022 stays held back); NZ retrodiction; European Social Survey check on whether opinion is one continuous mass in PR countries.
+7. Bring `docs/METHODOLOGY.md` to nine parties, four factors, 41 items, 49,431 respondents.
 
 ## Handed off in parallel
 - `docs/about_refresh/`: About tab refresh, open (CLAUDE.md Parallel work).

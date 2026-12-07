@@ -7,7 +7,8 @@ something here goes stale, fix it here rather than adding a second note elsewher
 Main-line app work: read `viz/NEXT.md` first (where it stands, what's next); app display rulings are in
 `viz/DECISIONS.md`.
 
-Supporting docs: `docs/METHODOLOGY.md` (how the pipeline works), `docs/EFA_FACTORS.md` (full
+Theory: `docs/framework.md` (what the simulation claims, its assumptions, the validation program; outranks the code).
+Supporting docs: `docs/METHODOLOGY.md` (how the pipeline works; stale on counts as of 2026-12-07), `docs/EFA_FACTORS.md` (full
 factor loadings), `docs/DATA_SOURCES.md` (which file is authoritative for a given number).
 `docs/AGENTS.md`, `AGENT_CONTEXT.md` and `PROJECT_GUIDE.md` were deleted 2026-09-12; they
 described a two-worktree layout that no longer exists and held nothing the three above lack.
