@@ -1,0 +1,165 @@
+80 fits to run, 0 cached
+observed 0 3 9 0.176 163.4s
+observed 0 52 9 0.176 191.6s
+observed 0 2 9 0.175 218.7s
+observed 0 4 9 0.176 219.7s
+observed 0 1 9 0.176 221.3s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 42 52 5 0.492 451.6s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 42 1 7 0.311 470.4s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 42 2 5 0.370 465.7s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 43 52 5 0.398 463.5s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 42 4 6 0.383 466.7s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 42 3 5 0.267 472.2s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 43 1 6 0.523 454.1s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 43 2 5 0.439 457.0s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 43 3 6 0.373 451.2s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 43 4 6 0.306 445.1s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 44 52 6 0.356 445.1s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 44 1 5 0.474 448.6s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 44 2 5 0.368 425.0s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 44 3 4 0.505 361.3s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 44 4 7 0.336 404.1s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 45 52 6 0.363 407.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 45 1 4 0.517 409.3s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 45 2 6 0.238 413.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 45 3 7 0.294 411.0s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 45 4 5 0.373 408.4s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 46 52 6 0.516 402.5s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 46 1 6 0.364 398.3s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 46 2 4 0.408 399.0s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 46 3 6 0.330 398.4s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+gauss 46 4 5 0.431 394.3s
+smooth50 42 1 8 0.292 321.5s
+smooth50 42 52 9 0.334 399.6s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 42 3 9 0.276 339.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 42 4 8 0.284 335.7s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 42 2 9 0.337 403.4s
+smooth50 43 52 8 0.319 388.8s
+smooth50 43 1 8 0.253 360.6s
+smooth50 43 3 8 0.317 331.6s
+smooth50 43 4 8 0.318 353.2s
+smooth50 43 2 8 0.319 385.9s
+smooth50 44 52 7 0.295 420.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 44 1 8 0.277 365.0s
+smooth50 44 2 7 0.296 329.9s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 44 3 7 0.283 330.1s
+smooth50 45 52 8 0.192 313.0s
+smooth50 44 4 7 0.296 324.3s
+smooth50 45 1 8 0.178 270.7s
+smooth50 45 3 8 0.201 236.0s
+smooth50 45 2 8 0.216 286.6s
+smooth50 45 4 8 0.233 298.7s
+smooth50 46 1 8 0.273 329.7s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth50 46 52 8 0.261 391.3s
+smooth50 46 2 8 0.275 337.1s
+smooth50 46 3 8 0.275 244.4s
+smooth25 42 52 9 0.292 207.4s
+smooth25 42 1 9 0.291 196.9s
+smooth25 42 3 9 0.291 133.9s
+smooth50 46 4 8 0.271 341.6s
+smooth25 42 2 9 0.291 189.2s
+smooth25 42 4 9 0.291 156.4s
+smooth25 43 2 9 0.182 151.6s
+smooth25 43 52 9 0.180 217.4s
+smooth25 43 1 9 0.182 175.4s
+smooth25 43 4 9 0.183 189.5s
+smooth25 44 52 9 0.236 179.8s
+smooth25 43 3 9 0.184 233.4s
+smooth25 44 1 9 0.219 121.7s
+smooth25 44 2 9 0.261 118.4s
+smooth25 44 3 9 0.232 156.9s
+smooth25 45 52 9 0.211 101.3s
+smooth25 45 1 9 0.211 95.6s
+smooth25 44 4 9 0.234 159.9s
+smooth25 45 2 9 0.193 124.4s
+/Library/Frameworks/Python.framework/Versions/3.13/lib/python3.13/site-packages/sklearn/mixture/_base.py:293: ConvergenceWarning: Best performing initialization did not converge. Try different init parameters, or increase max_iter, tol, or check for degenerate data.
+  warnings.warn(
+smooth25 45 3 9 0.210 125.4s
+smooth25 45 4 9 0.194 111.7s
+smooth25 46 52 9 0.235 130.4s
+smooth25 46 1 9 0.243 173.0s
+smooth25 46 2 9 0.242 153.3s
+smooth25 46 3 9 0.240 143.7s
+smooth25 46 4 9 0.239 139.8s
+rows 49431
+duplicate caseid 0
+missing in factor columns 0
+rows with identical factor-score vectors (beyond first) 82
+skew {"FS_RT": -0.098, "FS_TR": 0.053, "FS_SO": 0.49, "FS_PC": -0.639}
+excess kurtosis {"FS_RT": -1.209, "FS_TR": -0.37, "FS_SO": -0.469, "FS_PC": -0.265}
+mean {"FS_RT": -0.1073, "FS_TR": -0.097, "FS_SO": -0.0601, "FS_PC": 0.0487}
+commonpostweight min/median/max 9.795e-05/0.5657/14.69
+identical to efa_factor_scores.csv (production fit input): True
+seed-52 refit vs saved `cluster`: agreement after label matching 1.000000, ARI 1.000000
+  saved sizes [8703, 8414, 8360, 6643, 6365, 4124, 4104, 1668, 1050]
+  refit sizes [8703, 8414, 8360, 6643, 6365, 4124, 4104, 1668, 1050]
+    kind  weighting  fits  converged n_ge1pct             largest          smallest            eff_n  P(null largest <= obs)  P(null smallest >= obs)  P(null eff_n >= obs)
+observed unweighted     5          5  9 [9-9] 17.6% [17.5%-17.6%]  2.1% [2.1%-2.1%] 7.21 [7.21-7.21]                     NaN                      NaN                   NaN
+observed   weighted     5          5  9 [9-9] 22.1% [22.0%-22.1%]  2.9% [2.9%-2.9%] 6.72 [6.71-6.72]                     NaN                      NaN                   NaN
+   gauss unweighted    25          0  6 [4-7] 37.3% [23.8%-52.3%] 3.7% [1.1%-12.7%] 3.74 [2.29-5.52]                    0.00                     0.64                  0.00
+smooth50 unweighted    25         19  8 [7-9] 27.7% [17.8%-33.7%]  2.5% [1.1%-6.4%] 5.58 [5.26-7.25]                    0.00                     0.64                  0.04
+smooth50   weighted    25         19  8 [8-9] 28.7% [18.6%-34.3%]  1.3% [1.0%-7.0%] 5.44 [5.09-7.35]                    0.16                     0.28                  0.12
+smooth25 unweighted    25         24  9 [9-9] 23.4% [18.0%-29.2%]  1.7% [1.0%-2.3%] 6.97 [6.12-7.44]                    0.00                     0.20                  0.40
+smooth25   weighted    25         24  9 [9-9] 23.8% [19.3%-29.2%]  2.4% [1.4%-2.8%] 6.74 [6.11-7.35]                    0.40                     0.00                  0.60

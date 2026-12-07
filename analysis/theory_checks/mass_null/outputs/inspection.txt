@@ -1,0 +1,12 @@
+rows 49431
+duplicate caseid 0
+missing in factor columns 0
+rows with identical factor-score vectors (beyond first) 82
+skew {"FS_RT": -0.098, "FS_TR": 0.053, "FS_SO": 0.49, "FS_PC": -0.639}
+excess kurtosis {"FS_RT": -1.209, "FS_TR": -0.37, "FS_SO": -0.469, "FS_PC": -0.265}
+mean {"FS_RT": -0.1073, "FS_TR": -0.097, "FS_SO": -0.0601, "FS_PC": 0.0487}
+commonpostweight min/median/max 9.795e-05/0.5657/14.69
+identical to efa_factor_scores.csv (production fit input): True
+seed-52 refit vs saved `cluster`: agreement after label matching 1.000000, ARI 1.000000
+  saved sizes [8703, 8414, 8360, 6643, 6365, 4124, 4104, 1668, 1050]
+  refit sizes [8703, 8414, 8360, 6643, 6365, 4124, 4104, 1668, 1050]

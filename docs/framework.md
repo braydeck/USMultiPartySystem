@@ -265,8 +265,11 @@ only narrowly ahead of Solidarity (24.6) as its absorber. Folding the parties th
 effective number of parties; the remaining parties are all mid-sized, and further consolidation would mean
 mid-sized parties merging, the merging fusion does. Both results sit inside the presidential reference range
 above. The fusion and consolidation views show what happens if parties stay together; they are scenarios, not
-expectations. Whether splitting one continuous opinion mass into nine clusters itself produces evenly sized
-parties is being tested.
+expectations. The even party sizes are not a product of the clustering method: the same fit on a single bell-shaped
+cloud with the observed spread gives a largest cluster of 37% and 3.7 effective clusters (fits not fully
+converged), and on the observed data blurred enough to erase local clumps (h = 0.5) gives 28% and 5.6,
+against 17.6% and 7.2 observed (unweighted). Only lightly blurred data (h = 0.25) comes out about as even.
+The evenness reflects structure in American opinion (`analysis/theory_checks/mass_null/`).
 
 ## Open
 
