@@ -24,6 +24,11 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 - **Presidential pull is conditional** (same day, plurality, few candidates; Brazil as the counterexample;
   midterms have none). Party cohesion under STV added: competition inside parties is over service, not
   ideology; presidentialism, not STV, is the reason to expect looser floor votes in a US House.
+- **Framework revised on the cross-national results.** Dropped "first election, then consolidation": proportional
+  systems fragment with age (+0.16 effective parties per decade), and New Zealand consolidated after 1996 then
+  fragmented again. The Seat Product Model reference is adjusted for presidentialism (about 5.5 [4.7, 6.5] for the
+  double map; the House's 5.91 is inside). Same-day elections lower fragmentation; plurality against runoff is
+  inconclusive. Consolidation, dissolve, and fusion views are scenarios of parties staying together, not expectations.
 - **Where theory docs live:** `docs/framework.md` is committed to this (public) repo. Any other theory
   document goes only to the private repo `braydeck/multiparty-america-theory`, not to `docs/` here.
 - **New Zealand retrodiction noted** as a validation study (tests which groups became parties; NZ is MMP).

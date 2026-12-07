@@ -14,9 +14,9 @@ It makes four narrower claims:
 3. The groups are spread across the country in ways that decide where each could win seats.
 4. The counting rule decides how those groups turn into seats, offices, and laws.
 
-The app shows the broad version: every group fields its own party, as in the first election under a
-new system. It also shows how that field could consolidate (the dissolve scenarios, and fusion under
-plurality).
+The app shows the broad version: every group fields its own party. It also shows what happens if
+parties stay together instead of dividing (the consolidation and dissolve scenarios, and fusion under
+plurality). Those are scenarios, not expectations.
 
 ## Where the model sits in the literature
 
@@ -48,26 +48,42 @@ Fusion under plurality is the one place parties respond to the rule: they form c
 election. The proportional systems' counterpart is pre-electoral coalitions and mergers (Golder,
 *The Logic of Pre-Electoral Coalition Formation*, 2006), which the dissolve scenarios stand in for.
 
-## The broad view is a first election
+## Where the simulated House sits among real systems
 
-The Seat Product Model describes systems whose parties have had decades to consolidate. It is an
-average with wide scatter, not a law: Belgium's and Finland's largest parties hold about a sixth and a
-quarter of seats (Belgium 2024: N-VA 24 of 150; Finland 2023: National Coalition 48 of 200). The app's House is the first election under the new rules, before strategic
-withdrawal, inherited party organizations, and the pull of the executive act on it. Real systems at
-these district sizes usually seat a largest party near a third; the simulated House's largest holds
-about a fifth. Across 67 proportional elections with average district sizes of 4 to 12 seats (20
-countries), the median is 4.18 effective parties on seats and a largest party with 37.5% of seats; 9 of
-67 reach 5.5 effective parties and 3 have a largest party at a quarter of seats or less (Tunisia 2019 the
-one clean case). The largest party usually sits about 1.7 points from the mean voter on a 0-10 scale, on
-either side. The simulated House sits at the fragmented edge of real systems, with opinion shaped like
-theirs.
+The broad view is what the counting rules produce from sincere ballots when every group fields its own
+party. It is not a forecast of a first election that later consolidates: real proportional systems show
+no general tendency to consolidate. Across 66 elections with average district sizes of 4 to 12 seats (20
+countries), effective parties on seats rise by 0.16 per decade of system age and the largest party's
+share falls by 1.45 points per decade; across all proportional democracies, the first election under a
+system seats 0.51 fewer effective parties than later ones (`analysis/theory_checks/cross_national/`).
+Age and calendar year rise together, so this is partly the fragmentation of party systems since the
+1990s, and founding elections in new democracies are often won by broad fronts that later split. New
+Zealand, the closest case to an American reform (plurality to proportional, two established parties),
+consolidated for two decades after 1996 (National and Labour 62% of the party vote in 1996, 81% in 2017)
+and has since fragmented again (each just under 30% in the preliminary 2026 count).
 
-**A presidency pulls legislative parties together only under three conditions.** The pull appears
-when legislative and presidential elections fall on the same day (Shugart and Carey, *Presidents and
-Assemblies*, 1992; Amorim Neto and Cox 1997), when the president is elected by plurality rather than
-runoff (Mainwaring and Shugart, *Presidentialism and Democracy in Latin America*, 1997), and when few
-presidential candidates run (Golder, "Presidential Coattails and Legislative Fragmentation," 2006;
-with many candidates the effect fades and can reverse). Brazil, with a runoff presidency, crowded first
+The Seat Product Model (Taagepera, *Predicting Party Sizes*, 2007) is an average with wide scatter, and
+it runs low: real elections at these district sizes average 0.75 effective parties above it. Belgium's
+and Finland's largest parties hold about a sixth and a quarter of seats (Belgium 2024: N-VA 24 of 150;
+Finland 2023: National Coalition 48 of 200). Across 67 proportional elections with average district sizes
+of 4 to 12 seats, the median is 4.18 effective parties on seats and a largest party with 37.5% of seats;
+the largest party usually sits about 1.7 points from the mean voter on a 0-10 scale, on either side.
+
+**Presidential systems seat more parties, not fewer.** Presidential systems at these district sizes sit
+1.41 effective parties above the Seat Product Model [0.58, 2.33] (14 elections, 6 countries; fragile to
+how Switzerland is coded), against 0.71 for parliamentary systems. Adjusted for presidentialism, the
+reference for the double map is about 5.5 [4.7, 6.5], and the simulated House's 5.91 falls inside it.
+Same-day elections pull the number down: across the electoral-systems dataset, presidential systems
+voting the same day sit 0.28 above the model and those voting on other days 1.08 above (difference 0.79,
+24 countries). For this design that suggests about 4.4 for House elections in presidential years and
+about 5.2 for midterms.
+
+**A presidency pulls legislative parties together only under conditions.** The literature names
+three: legislative and presidential elections on the same day (Shugart and Carey, *Presidents and
+Assemblies*, 1992; Amorim Neto and Cox 1997), a plurality rather than runoff presidency (Mainwaring and
+Shugart, *Presidentialism and Democracy in Latin America*, 1997), and few presidential candidates
+(Golder, "Presidential Coattails and Legislative Fragmentation," 2006). The cross-national data support
+the first; plurality against runoff is inconclusive in them. On the third, Golder finds that with many candidates the effect fades and can reverse. Brazil, with a runoff presidency, crowded first
 rounds, and open-list PR, keeps one of the most fragmented legislatures in the world despite same-day
 elections. The default presidency is a first-round STV primary that winnows 27 candidates to 5, then a
 ranked general among those 5: closer to a runoff than to plurality, so its pull should be weak. Every
@@ -241,11 +257,12 @@ First run (2026-12-07, `analysis/consolidation/`, STV, top 7, 5% stop): on the t
 into Solidarity and DSA into Progressive, leaving seven parties at 6.01 effective parties (reference 4.70). On
 the double map Organisation and Opportunity also folds, into Civic Union, leaving six at 5.64 (reference 4.13).
 That third fold is marginal: a seat return of 0.470 against the 0.5 cutoff, and Civic Union (overlap 25.3)
-only narrowly ahead of Solidarity (24.6) as its absorber. Folding the parties that win few seats leaves most of
-the gap to the Seat Product Model in place. The remaining parties are all mid-sized (the largest holds about a
-fifth of the seats, where the model implies about a third), so any further consolidation would be among
-mid-sized parties, the merging fusion does. A party that large would come from neighboring mid-sized parties merging; Nationalist's positions keep it from growing that way. An untested alternative: splitting one continuous opinion mass into
-nine clusters may itself produce evenly sized parties.
+only narrowly ahead of Solidarity (24.6) as its absorber. Folding the parties that win few seats barely moves the
+effective number of parties; the remaining parties are all mid-sized, and further consolidation would mean
+mid-sized parties merging, the merging fusion does. Both results sit inside the presidential reference range
+above. The fusion and consolidation views show what happens if parties stay together; they are scenarios, not
+expectations. Whether splitting one continuous opinion mass into nine clusters itself produces evenly sized
+parties is being tested.
 
 ## Open
 
