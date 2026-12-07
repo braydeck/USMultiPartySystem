@@ -1,0 +1,1781 @@
+{
+ "info": {
+  "det_quarter_root": {
+   "CON": 0.264,
+   "LBR": 0.209,
+   "STY": 0.379,
+   "NAT": 0.173,
+   "LP": 0.589,
+   "CUP": 0.28,
+   "OAO": 0.202,
+   "DSA": 0.051,
+   "PRG": 0.107
+  },
+  "geo_mean_det_quarter_root": 0.206,
+  "pooled_det_quarter_root": 0.289
+ },
+ "parity": {
+  "house_double_stv": true,
+  "house_double_list": true,
+  "house_double_below_quota_pct": true,
+  "house_triple_stv": true,
+  "house_triple_list": true,
+  "house_triple_below_quota_pct": true,
+  "first_choice_vs_voteShare": true,
+  "senate_irv": true,
+  "senate_condorcet": true,
+  "general": true,
+  "primary": true
+ },
+ "first_choice_equals_current_cluster_pct": {
+  "current": 100.0,
+  "equal_prior": 90.9,
+  "equal_volume": 87.48,
+  "pooled": 79.81,
+  "tempered": 95.6
+ },
+ "ballots": {
+  "current": {
+   "first_choice_pct": {
+    "DSA": 3.77,
+    "PRG": 8.51,
+    "LBR": 13.25,
+    "CUP": 11.3,
+    "STY": 12.56,
+    "OAO": 6.44,
+    "CON": 18.88,
+    "LP": 1.81,
+    "NAT": 23.48
+   },
+   "house": {
+    "double": {
+     "stv": {
+      "CON": 185,
+      "NAT": 183,
+      "STY": 149,
+      "LBR": 140,
+      "CUP": 122,
+      "PRG": 59,
+      "OAO": 31,
+      "DSA": 3,
+      "LP": 1
+     },
+     "list": {
+      "CON": 168,
+      "LBR": 130,
+      "STY": 127,
+      "NAT": 213,
+      "LP": 1,
+      "CUP": 112,
+      "OAO": 42,
+      "DSA": 13,
+      "PRG": 67
+     },
+     "enp_stv": 5.91,
+     "enp_list": 6.07,
+     "below_quota_seats": 44
+    },
+    "triple": {
+     "stv": {
+      "NAT": 371,
+      "CON": 357,
+      "STY": 285,
+      "LBR": 261,
+      "CUP": 232,
+      "PRG": 120,
+      "OAO": 71,
+      "DSA": 18,
+      "LP": 11
+     },
+     "list": {
+      "CON": 339,
+      "LBR": 240,
+      "STY": 253,
+      "NAT": 423,
+      "LP": 11,
+      "CUP": 210,
+      "OAO": 87,
+      "DSA": 29,
+      "PRG": 134
+     },
+     "enp_stv": 6.1,
+     "enp_list": 6.13,
+     "below_quota_seats": 197
+    }
+   },
+   "senate": {
+    "irv": {
+     "01": "STY",
+     "02": "STY",
+     "04": "STY",
+     "05": "STY",
+     "06": "STY",
+     "08": "CON",
+     "09": "CON",
+     "10": "CUP",
+     "11": "PRG",
+     "12": "STY",
+     "13": "STY",
+     "15": "CON",
+     "16": "CON",
+     "17": "CON",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "STY",
+     "23": "CON",
+     "24": "STY",
+     "25": "LBR",
+     "26": "CON",
+     "27": "CON",
+     "28": "CON",
+     "29": "CON",
+     "30": "CUP",
+     "31": "CON",
+     "32": "CON",
+     "33": "CON",
+     "34": "CON",
+     "35": "STY",
+     "36": "STY",
+     "37": "STY",
+     "38": "CON",
+     "39": "CON",
+     "40": "STY",
+     "41": "LBR",
+     "42": "CON",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "NAT",
+     "48": "STY",
+     "49": "CON",
+     "50": "PRG",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    },
+    "condorcet": {
+     "01": "CON",
+     "02": "STY",
+     "04": "CON",
+     "05": "STY",
+     "06": "CUP",
+     "08": "STY",
+     "09": "STY",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "STY",
+     "13": "STY",
+     "15": "CUP",
+     "16": "CON",
+     "17": "STY",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "CON",
+     "23": "CUP",
+     "24": "STY",
+     "25": "CUP",
+     "26": "CON",
+     "27": "CUP",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "STY",
+     "33": "CUP",
+     "34": "CUP",
+     "35": "STY",
+     "36": "CUP",
+     "37": "STY",
+     "38": "CON",
+     "39": "STY",
+     "40": "CON",
+     "41": "CUP",
+     "42": "CUP",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "CON",
+     "48": "STY",
+     "49": "CON",
+     "50": "LBR",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "STY",
+     "56": "CON"
+    }
+   },
+   "senate_abbr": {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY"
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 50,
+     "STY": 32,
+     "CUP": 10,
+     "LBR": 4,
+     "NAT": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 40,
+     "STY": 32,
+     "CUP": 26,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ],
+    "irv_winner": "STY",
+    "condorcet_winner": "STY",
+    "head_to_head": {
+     "CON-CUP": {
+      "a_pct": 49.647,
+      "winner": "CUP"
+     },
+     "CON-LBR": {
+      "a_pct": 60.635,
+      "winner": "CON"
+     },
+     "CON-NAT": {
+      "a_pct": 76.314,
+      "winner": "CON"
+     },
+     "CON-STY": {
+      "a_pct": 45.21,
+      "winner": "STY"
+     },
+     "CUP-LBR": {
+      "a_pct": 71.07,
+      "winner": "CUP"
+     },
+     "CUP-NAT": {
+      "a_pct": 64.964,
+      "winner": "CUP"
+     },
+     "CUP-STY": {
+      "a_pct": 45.219,
+      "winner": "STY"
+     },
+     "LBR-NAT": {
+      "a_pct": 51.798,
+      "winner": "LBR"
+     },
+     "LBR-STY": {
+      "a_pct": 30.073,
+      "winner": "STY"
+     },
+     "NAT-STY": {
+      "a_pct": 33.318,
+      "winner": "STY"
+     }
+    },
+    "electors": {
+     "irv": {
+      "STY": 484,
+      "CON": 364,
+      "CUP": 45,
+      "NAT": 41,
+      "LBR": 41
+     },
+     "condorcet": {
+      "STY": 442,
+      "CUP": 283,
+      "CON": 242,
+      "LBR": 8
+     },
+     "total": 975
+    }
+   },
+   "seconds": {
+    "house_both_maps": 3.5,
+    "ballots": 0.5,
+    "senate": 1.9,
+    "primary": 0.9,
+    "general": 0.3,
+    "total": 4.6
+   }
+  },
+  "equal_prior": {
+   "first_choice_pct": {
+    "DSA": 4.68,
+    "PRG": 8.68,
+    "LBR": 11.9,
+    "CUP": 10.45,
+    "STY": 10.14,
+    "OAO": 8.44,
+    "CON": 17.18,
+    "LP": 4.86,
+    "NAT": 23.68
+   },
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 184,
+      "CON": 167,
+      "LBR": 128,
+      "STY": 128,
+      "CUP": 108,
+      "PRG": 62,
+      "OAO": 53,
+      "LP": 35,
+      "DSA": 8
+     },
+     "list": {
+      "CON": 156,
+      "LBR": 120,
+      "STY": 96,
+      "NAT": 215,
+      "LP": 20,
+      "CUP": 108,
+      "OAO": 67,
+      "DSA": 20,
+      "PRG": 71
+     },
+     "enp_stv": 6.68,
+     "enp_list": 6.56,
+     "below_quota_seats": 41
+    },
+    "triple": {
+     "stv": {
+      "NAT": 372,
+      "CON": 329,
+      "LBR": 240,
+      "STY": 228,
+      "CUP": 218,
+      "PRG": 129,
+      "OAO": 109,
+      "LP": 72,
+      "DSA": 29
+     },
+     "list": {
+      "CON": 304,
+      "LBR": 218,
+      "STY": 204,
+      "NAT": 424,
+      "LP": 48,
+      "CUP": 196,
+      "OAO": 135,
+      "DSA": 53,
+      "PRG": 144
+     },
+     "enp_stv": 6.8,
+     "enp_list": 6.71,
+     "below_quota_seats": 188
+    }
+   },
+   "senate": {
+    "irv": {
+     "01": "STY",
+     "02": "STY",
+     "04": "NAT",
+     "05": "STY",
+     "06": "CUP",
+     "08": "LBR",
+     "09": "STY",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "STY",
+     "13": "STY",
+     "15": "CON",
+     "16": "CON",
+     "17": "CON",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "STY",
+     "22": "STY",
+     "23": "CON",
+     "24": "STY",
+     "25": "STY",
+     "26": "CON",
+     "27": "CON",
+     "28": "CON",
+     "29": "CON",
+     "30": "CUP",
+     "31": "CON",
+     "32": "CUP",
+     "33": "CON",
+     "34": "CON",
+     "35": "STY",
+     "36": "STY",
+     "37": "STY",
+     "38": "CON",
+     "39": "STY",
+     "40": "CUP",
+     "41": "LBR",
+     "42": "CON",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "NAT",
+     "48": "STY",
+     "49": "STY",
+     "50": "PRG",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    },
+    "condorcet": {
+     "01": "CON",
+     "02": "STY",
+     "04": "CON",
+     "05": "LP",
+     "06": "CUP",
+     "08": "LP",
+     "09": "CUP",
+     "10": "STY",
+     "11": "LBR",
+     "12": "STY",
+     "13": "STY",
+     "15": "LP",
+     "16": "CON",
+     "17": "CUP",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "CON",
+     "23": "CUP",
+     "24": "CUP",
+     "25": "CUP",
+     "26": "CON",
+     "27": "CUP",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "LP",
+     "33": "CUP",
+     "34": "LP",
+     "35": "STY",
+     "36": "CUP",
+     "37": "STY",
+     "38": "CON",
+     "39": "STY",
+     "40": "CON",
+     "41": "CUP",
+     "42": "CUP",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "CON",
+     "48": "STY",
+     "49": "CON",
+     "50": "LBR",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    }
+   },
+   "senate_abbr": {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY"
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 38,
+     "STY": 36,
+     "CUP": 16,
+     "NAT": 4,
+     "LBR": 4,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 40,
+     "CUP": 28,
+     "STY": 20,
+     "LP": 10,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ],
+    "irv_winner": "STY",
+    "condorcet_winner": "STY",
+    "head_to_head": {
+     "CON-CUP": {
+      "a_pct": 49.022,
+      "winner": "CUP"
+     },
+     "CON-LBR": {
+      "a_pct": 60.275,
+      "winner": "CON"
+     },
+     "CON-NAT": {
+      "a_pct": 75.735,
+      "winner": "CON"
+     },
+     "CON-STY": {
+      "a_pct": 45.305,
+      "winner": "STY"
+     },
+     "CUP-LBR": {
+      "a_pct": 70.707,
+      "winner": "CUP"
+     },
+     "CUP-NAT": {
+      "a_pct": 65.127,
+      "winner": "CUP"
+     },
+     "CUP-STY": {
+      "a_pct": 47.987,
+      "winner": "STY"
+     },
+     "LBR-NAT": {
+      "a_pct": 51.865,
+      "winner": "LBR"
+     },
+     "LBR-STY": {
+      "a_pct": 30.813,
+      "winner": "STY"
+     },
+     "NAT-STY": {
+      "a_pct": 33.497,
+      "winner": "STY"
+     }
+    },
+    "electors": {
+     "irv": {
+      "STY": 421,
+      "CON": 278,
+      "CUP": 173,
+      "LBR": 58,
+      "NAT": 45
+     },
+     "condorcet": {
+      "CUP": 370,
+      "STY": 355,
+      "CON": 242,
+      "LBR": 8
+     },
+     "total": 975
+    }
+   },
+   "seconds": {
+    "house_both_maps": 4.1,
+    "ballots": 0.5,
+    "senate": 2.0,
+    "primary": 0.9,
+    "general": 0.3,
+    "total": 4.7
+   },
+   "senate_changes": {
+    "irv": [
+     "AZ STY\u2192NAT",
+     "CA STY\u2192CUP",
+     "CO CON\u2192LBR",
+     "CT CON\u2192STY",
+     "DC PRG\u2192LBR",
+     "KY CON\u2192STY",
+     "MA LBR\u2192STY",
+     "NV CON\u2192CUP",
+     "OH CON\u2192STY",
+     "OK STY\u2192CUP",
+     "UT CON\u2192STY"
+    ],
+    "condorcet": [
+     "AR STY\u2192LP",
+     "CO STY\u2192LP",
+     "CT STY\u2192CUP",
+     "DE CUP\u2192STY",
+     "HI CUP\u2192LP",
+     "IL STY\u2192CUP",
+     "MD STY\u2192CUP",
+     "NV STY\u2192LP",
+     "NJ CUP\u2192LP",
+     "WI STY\u2192CUP"
+    ]
+   }
+  },
+  "equal_volume": {
+   "first_choice_pct": {
+    "DSA": 6.08,
+    "PRG": 8.58,
+    "LBR": 11.04,
+    "CUP": 10.42,
+    "STY": 9.92,
+    "OAO": 8.45,
+    "CON": 17.02,
+    "LP": 4.3,
+    "NAT": 24.19
+   },
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 195,
+      "CON": 172,
+      "LBR": 124,
+      "CUP": 117,
+      "STY": 107,
+      "PRG": 66,
+      "OAO": 58,
+      "DSA": 18,
+      "LP": 16
+     },
+     "list": {
+      "CON": 159,
+      "LBR": 113,
+      "STY": 90,
+      "NAT": 218,
+      "LP": 15,
+      "CUP": 109,
+      "OAO": 68,
+      "DSA": 32,
+      "PRG": 69
+     },
+     "enp_stv": 6.55,
+     "enp_list": 6.56,
+     "below_quota_seats": 37
+    },
+    "triple": {
+     "stv": {
+      "NAT": 396,
+      "CON": 320,
+      "LBR": 230,
+      "CUP": 217,
+      "STY": 213,
+      "OAO": 125,
+      "PRG": 124,
+      "DSA": 56,
+      "LP": 45
+     },
+     "list": {
+      "CON": 306,
+      "LBR": 196,
+      "STY": 189,
+      "NAT": 431,
+      "LP": 44,
+      "CUP": 197,
+      "OAO": 141,
+      "DSA": 83,
+      "PRG": 139
+     },
+     "enp_stv": 6.76,
+     "enp_list": 6.76,
+     "below_quota_seats": 199
+    }
+   },
+   "senate": {
+    "irv": {
+     "01": "CON",
+     "02": "LBR",
+     "04": "NAT",
+     "05": "STY",
+     "06": "CUP",
+     "08": "LBR",
+     "09": "CON",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "CON",
+     "13": "STY",
+     "15": "CON",
+     "16": "NAT",
+     "17": "CON",
+     "18": "CON",
+     "19": "CON",
+     "20": "NAT",
+     "21": "CON",
+     "22": "STY",
+     "23": "CON",
+     "24": "STY",
+     "25": "CON",
+     "26": "NAT",
+     "27": "CON",
+     "28": "CON",
+     "29": "CON",
+     "30": "CUP",
+     "31": "CUP",
+     "32": "LBR",
+     "33": "CON",
+     "34": "CON",
+     "35": "LBR",
+     "36": "CUP",
+     "37": "STY",
+     "38": "CUP",
+     "39": "CON",
+     "40": "CUP",
+     "41": "LBR",
+     "42": "CON",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "CON",
+     "48": "STY",
+     "49": "CON",
+     "50": "PRG",
+     "51": "STY",
+     "53": "LBR",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    },
+    "condorcet": {
+     "01": "CON",
+     "02": "STY",
+     "04": "CON",
+     "05": "STY",
+     "06": "CUP",
+     "08": "CUP",
+     "09": "CUP",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "CUP",
+     "13": "STY",
+     "15": "CUP",
+     "16": "CON",
+     "17": "CUP",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "CON",
+     "23": "CUP",
+     "24": "CUP",
+     "25": "CUP",
+     "26": "CON",
+     "27": "CUP",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "CUP",
+     "33": "CUP",
+     "34": "CUP",
+     "35": "STY",
+     "36": "CUP",
+     "37": "CUP",
+     "38": "CON",
+     "39": "CON",
+     "40": "CON",
+     "41": "LBR",
+     "42": "CUP",
+     "44": "CUP",
+     "45": "CON",
+     "46": "CON",
+     "47": "CON",
+     "48": "CON",
+     "49": "CON",
+     "50": "LBR",
+     "51": "CUP",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    }
+   },
+   "senate_abbr": {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY"
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 44,
+     "CUP": 18,
+     "STY": 16,
+     "LBR": 12,
+     "NAT": 8,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 46,
+     "CUP": 42,
+     "STY": 8,
+     "LBR": 4
+    }
+   },
+   "presidency": {
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ],
+    "irv_winner": "CON",
+    "condorcet_winner": "CUP",
+    "head_to_head": {
+     "CON-CUP": {
+      "a_pct": 49.433,
+      "winner": "CUP"
+     },
+     "CON-LBR": {
+      "a_pct": 58.794,
+      "winner": "CON"
+     },
+     "CON-NAT": {
+      "a_pct": 75.5,
+      "winner": "CON"
+     },
+     "CON-STY": {
+      "a_pct": 46.802,
+      "winner": "STY"
+     },
+     "CUP-LBR": {
+      "a_pct": 69.2,
+      "winner": "CUP"
+     },
+     "CUP-NAT": {
+      "a_pct": 62.068,
+      "winner": "CUP"
+     },
+     "CUP-STY": {
+      "a_pct": 60.798,
+      "winner": "CUP"
+     },
+     "LBR-NAT": {
+      "a_pct": 50.27,
+      "winner": "LBR"
+     },
+     "LBR-STY": {
+      "a_pct": 32.898,
+      "winner": "STY"
+     },
+     "NAT-STY": {
+      "a_pct": 37.077,
+      "winner": "STY"
+     }
+    },
+    "electors": {
+     "irv": {
+      "CON": 435,
+      "CUP": 212,
+      "STY": 174,
+      "LBR": 94,
+      "NAT": 60
+     },
+     "condorcet": {
+      "CUP": 558,
+      "CON": 399,
+      "STY": 10,
+      "LBR": 8
+     },
+     "total": 975
+    }
+   },
+   "seconds": {
+    "house_both_maps": 4.0,
+    "ballots": 0.5,
+    "senate": 2.0,
+    "primary": 0.9,
+    "general": 0.3,
+    "total": 4.8
+   },
+   "senate_changes": {
+    "irv": [
+     "AL STY\u2192CON",
+     "AK STY\u2192LBR",
+     "AZ STY\u2192NAT",
+     "CA STY\u2192CUP",
+     "CO CON\u2192LBR",
+     "DC PRG\u2192LBR",
+     "FL STY\u2192CON",
+     "ID CON\u2192NAT",
+     "KS CON\u2192NAT",
+     "MA LBR\u2192CON",
+     "MI CON\u2192NAT",
+     "NE CON\u2192CUP",
+     "NV CON\u2192LBR",
+     "NM STY\u2192LBR",
+     "NY STY\u2192CUP",
+     "ND CON\u2192CUP",
+     "OK STY\u2192CUP",
+     "TN NAT\u2192CON",
+     "WA CUP\u2192LBR"
+    ],
+    "condorcet": [
+     "CO STY\u2192CUP",
+     "CT STY\u2192CUP",
+     "FL STY\u2192CUP",
+     "IL STY\u2192CUP",
+     "MD STY\u2192CUP",
+     "NV STY\u2192CUP",
+     "NC STY\u2192CUP",
+     "OH STY\u2192CON",
+     "OR CUP\u2192LBR",
+     "SC STY\u2192CON",
+     "TX STY\u2192CON",
+     "VA STY\u2192CUP",
+     "WI STY\u2192CUP"
+    ]
+   }
+  },
+  "pooled": {
+   "first_choice_pct": {
+    "DSA": 8.1,
+    "PRG": 8.49,
+    "LBR": 10.07,
+    "CUP": 10.0,
+    "STY": 10.54,
+    "OAO": 7.43,
+    "CON": 19.16,
+    "LP": 3.58,
+    "NAT": 22.64
+   },
+   "house": {
+    "double": {
+     "stv": {
+      "CON": 184,
+      "NAT": 184,
+      "LBR": 124,
+      "STY": 119,
+      "CUP": 107,
+      "PRG": 62,
+      "OAO": 53,
+      "DSA": 34,
+      "LP": 6
+     },
+     "list": {
+      "CON": 175,
+      "LBR": 95,
+      "STY": 102,
+      "NAT": 210,
+      "LP": 7,
+      "CUP": 101,
+      "OAO": 51,
+      "DSA": 62,
+      "PRG": 70
+     },
+     "enp_stv": 6.54,
+     "enp_list": 6.58,
+     "below_quota_seats": 38
+    },
+    "triple": {
+     "stv": {
+      "NAT": 364,
+      "CON": 353,
+      "STY": 217,
+      "LBR": 209,
+      "CUP": 198,
+      "PRG": 146,
+      "OAO": 122,
+      "DSA": 91,
+      "LP": 26
+     },
+     "list": {
+      "CON": 338,
+      "LBR": 174,
+      "STY": 201,
+      "NAT": 413,
+      "LP": 27,
+      "CUP": 191,
+      "OAO": 109,
+      "DSA": 121,
+      "PRG": 152
+     },
+     "enp_stv": 6.89,
+     "enp_list": 6.74,
+     "below_quota_seats": 183
+    }
+   },
+   "senate": {
+    "irv": {
+     "01": "CON",
+     "02": "LBR",
+     "04": "NAT",
+     "05": "CON",
+     "06": "CUP",
+     "08": "CON",
+     "09": "LBR",
+     "10": "OAO",
+     "11": "LBR",
+     "12": "CON",
+     "13": "CON",
+     "15": "CON",
+     "16": "NAT",
+     "17": "CON",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "STY",
+     "23": "CON",
+     "24": "LBR",
+     "25": "LBR",
+     "26": "CON",
+     "27": "CON",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "CON",
+     "33": "CON",
+     "34": "CON",
+     "35": "LBR",
+     "36": "STY",
+     "37": "CON",
+     "38": "CUP",
+     "39": "CON",
+     "40": "CON",
+     "41": "LBR",
+     "42": "CON",
+     "44": "LBR",
+     "45": "CON",
+     "46": "CON",
+     "47": "CON",
+     "48": "CON",
+     "49": "CON",
+     "50": "PRG",
+     "51": "STY",
+     "53": "LBR",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    },
+    "condorcet": {
+     "01": "CON",
+     "02": "STY",
+     "04": "CON",
+     "05": "STY",
+     "06": "STY",
+     "08": "CUP",
+     "09": "STY",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "STY",
+     "13": "STY",
+     "15": "STY",
+     "16": "CON",
+     "17": "STY",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "CON",
+     "23": "OAO",
+     "24": "STY",
+     "25": "CUP",
+     "26": "CON",
+     "27": "CUP",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "CUP",
+     "33": "CUP",
+     "34": "STY",
+     "35": "CUP",
+     "36": "STY",
+     "37": "STY",
+     "38": "CON",
+     "39": "CON",
+     "40": "CON",
+     "41": "LBR",
+     "42": "CUP",
+     "44": "STY",
+     "45": "STY",
+     "46": "CON",
+     "47": "CON",
+     "48": "STY",
+     "49": "CON",
+     "50": "LBR",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    }
+   },
+   "senate_abbr": {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY"
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 64,
+     "LBR": 16,
+     "CUP": 6,
+     "STY": 6,
+     "NAT": 4,
+     "OAO": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 42,
+     "STY": 32,
+     "CUP": 20,
+     "LBR": 4,
+     "OAO": 2
+    }
+   },
+   "presidency": {
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ],
+    "irv_winner": "CON",
+    "condorcet_winner": "STY",
+    "head_to_head": {
+     "CON-CUP": {
+      "a_pct": 49.123,
+      "winner": "CUP"
+     },
+     "CON-LBR": {
+      "a_pct": 56.859,
+      "winner": "CON"
+     },
+     "CON-NAT": {
+      "a_pct": 77.055,
+      "winner": "CON"
+     },
+     "CON-STY": {
+      "a_pct": 46.419,
+      "winner": "STY"
+     },
+     "CUP-LBR": {
+      "a_pct": 68.021,
+      "winner": "CUP"
+     },
+     "CUP-NAT": {
+      "a_pct": 59.884,
+      "winner": "CUP"
+     },
+     "CUP-STY": {
+      "a_pct": 41.117,
+      "winner": "STY"
+     },
+     "LBR-NAT": {
+      "a_pct": 51.244,
+      "winner": "LBR"
+     },
+     "LBR-STY": {
+      "a_pct": 33.815,
+      "winner": "STY"
+     },
+     "NAT-STY": {
+      "a_pct": 37.955,
+      "winner": "STY"
+     }
+    },
+    "electors": {
+     "irv": {
+      "CON": 630,
+      "CUP": 115,
+      "LBR": 110,
+      "STY": 74,
+      "NAT": 46
+     },
+     "condorcet": {
+      "STY": 649,
+      "CON": 275,
+      "CUP": 43,
+      "LBR": 8
+     },
+     "total": 975
+    }
+   },
+   "seconds": {
+    "house_both_maps": 4.1,
+    "ballots": 0.5,
+    "senate": 2.0,
+    "primary": 0.9,
+    "general": 0.3,
+    "total": 4.7
+   },
+   "senate_changes": {
+    "irv": [
+     "AL STY\u2192CON",
+     "AK STY\u2192LBR",
+     "AZ STY\u2192NAT",
+     "AR STY\u2192CON",
+     "CA STY\u2192CUP",
+     "CT CON\u2192LBR",
+     "DE CUP\u2192OAO",
+     "DC PRG\u2192LBR",
+     "FL STY\u2192CON",
+     "GA STY\u2192CON",
+     "ID CON\u2192NAT",
+     "MD STY\u2192LBR",
+     "MT CUP\u2192CON",
+     "NM STY\u2192LBR",
+     "NC STY\u2192CON",
+     "ND CON\u2192CUP",
+     "OK STY\u2192CON",
+     "RI CUP\u2192LBR",
+     "SC STY\u2192CON",
+     "TN NAT\u2192CON",
+     "TX STY\u2192CON",
+     "WA CUP\u2192LBR"
+    ],
+    "condorcet": [
+     "CA CUP\u2192STY",
+     "CO STY\u2192CUP",
+     "HI CUP\u2192STY",
+     "ME CUP\u2192OAO",
+     "NV STY\u2192CUP",
+     "NJ CUP\u2192STY",
+     "NM STY\u2192CUP",
+     "NY CUP\u2192STY",
+     "OH STY\u2192CON",
+     "OR CUP\u2192LBR",
+     "RI CUP\u2192STY",
+     "WI STY\u2192CUP"
+    ]
+   }
+  },
+  "tempered": {
+   "first_choice_pct": {
+    "DSA": 4.29,
+    "PRG": 8.63,
+    "LBR": 12.56,
+    "CUP": 10.97,
+    "STY": 11.44,
+    "OAO": 7.39,
+    "CON": 18.04,
+    "LP": 3.02,
+    "NAT": 23.66
+   },
+   "house": {
+    "double": {
+     "stv": {
+      "NAT": 183,
+      "CON": 179,
+      "STY": 139,
+      "LBR": 137,
+      "CUP": 122,
+      "PRG": 58,
+      "OAO": 41,
+      "LP": 9,
+      "DSA": 5
+     },
+     "list": {
+      "CON": 167,
+      "LBR": 124,
+      "STY": 112,
+      "NAT": 209,
+      "LP": 9,
+      "CUP": 108,
+      "OAO": 56,
+      "DSA": 17,
+      "PRG": 71
+     },
+     "enp_stv": 6.16,
+     "enp_list": 6.37,
+     "below_quota_seats": 47
+    },
+    "triple": {
+     "stv": {
+      "NAT": 375,
+      "CON": 344,
+      "STY": 261,
+      "LBR": 256,
+      "CUP": 229,
+      "PRG": 124,
+      "OAO": 86,
+      "LP": 26,
+      "DSA": 25
+     },
+     "list": {
+      "CON": 316,
+      "LBR": 224,
+      "STY": 233,
+      "NAT": 431,
+      "LP": 19,
+      "CUP": 204,
+      "OAO": 117,
+      "DSA": 46,
+      "PRG": 136
+     },
+     "enp_stv": 6.35,
+     "enp_list": 6.39,
+     "below_quota_seats": 197
+    }
+   },
+   "senate": {
+    "irv": {
+     "01": "STY",
+     "02": "STY",
+     "04": "CON",
+     "05": "STY",
+     "06": "CUP",
+     "08": "LBR",
+     "09": "STY",
+     "10": "CUP",
+     "11": "PRG",
+     "12": "STY",
+     "13": "STY",
+     "15": "CON",
+     "16": "CON",
+     "17": "CON",
+     "18": "STY",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "STY",
+     "23": "CON",
+     "24": "STY",
+     "25": "LBR",
+     "26": "CON",
+     "27": "CON",
+     "28": "CON",
+     "29": "CON",
+     "30": "CUP",
+     "31": "CON",
+     "32": "CUP",
+     "33": "CON",
+     "34": "CON",
+     "35": "STY",
+     "36": "STY",
+     "37": "STY",
+     "38": "CON",
+     "39": "STY",
+     "40": "STY",
+     "41": "LBR",
+     "42": "CON",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "NAT",
+     "48": "STY",
+     "49": "CON",
+     "50": "PRG",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    },
+    "condorcet": {
+     "01": "CON",
+     "02": "STY",
+     "04": "CON",
+     "05": "STY",
+     "06": "CUP",
+     "08": "CUP",
+     "09": "CUP",
+     "10": "CUP",
+     "11": "LBR",
+     "12": "STY",
+     "13": "STY",
+     "15": "CUP",
+     "16": "CON",
+     "17": "CUP",
+     "18": "CON",
+     "19": "CON",
+     "20": "CON",
+     "21": "CON",
+     "22": "CON",
+     "23": "CUP",
+     "24": "CUP",
+     "25": "CUP",
+     "26": "CON",
+     "27": "CUP",
+     "28": "CON",
+     "29": "CON",
+     "30": "CON",
+     "31": "CON",
+     "32": "STY",
+     "33": "CUP",
+     "34": "CUP",
+     "35": "STY",
+     "36": "CUP",
+     "37": "STY",
+     "38": "CON",
+     "39": "STY",
+     "40": "CON",
+     "41": "CUP",
+     "42": "CUP",
+     "44": "CUP",
+     "45": "STY",
+     "46": "CON",
+     "47": "CON",
+     "48": "STY",
+     "49": "CON",
+     "50": "LBR",
+     "51": "STY",
+     "53": "CUP",
+     "54": "CON",
+     "55": "CUP",
+     "56": "CON"
+    }
+   },
+   "senate_abbr": {
+    "01": "AL",
+    "02": "AK",
+    "04": "AZ",
+    "05": "AR",
+    "06": "CA",
+    "08": "CO",
+    "09": "CT",
+    "10": "DE",
+    "11": "DC",
+    "12": "FL",
+    "13": "GA",
+    "15": "HI",
+    "16": "ID",
+    "17": "IL",
+    "18": "IN",
+    "19": "IA",
+    "20": "KS",
+    "21": "KY",
+    "22": "LA",
+    "23": "ME",
+    "24": "MD",
+    "25": "MA",
+    "26": "MI",
+    "27": "MN",
+    "28": "MS",
+    "29": "MO",
+    "30": "MT",
+    "31": "NE",
+    "32": "NV",
+    "33": "NH",
+    "34": "NJ",
+    "35": "NM",
+    "36": "NY",
+    "37": "NC",
+    "38": "ND",
+    "39": "OH",
+    "40": "OK",
+    "41": "OR",
+    "42": "PA",
+    "44": "RI",
+    "45": "SC",
+    "46": "SD",
+    "47": "TN",
+    "48": "TX",
+    "49": "UT",
+    "50": "VT",
+    "51": "VA",
+    "53": "WA",
+    "54": "WV",
+    "55": "WI",
+    "56": "WY"
+   },
+   "senate_seats_without_dc": {
+    "irv": {
+     "CON": 42,
+     "STY": 34,
+     "CUP": 14,
+     "LBR": 6,
+     "NAT": 2,
+     "PRG": 2
+    },
+    "condorcet": {
+     "CON": 40,
+     "CUP": 36,
+     "STY": 22,
+     "LBR": 2
+    }
+   },
+   "presidency": {
+    "finalists": [
+     "CON",
+     "CUP",
+     "LBR",
+     "NAT",
+     "STY"
+    ],
+    "irv_winner": "STY",
+    "condorcet_winner": "STY",
+    "head_to_head": {
+     "CON-CUP": {
+      "a_pct": 49.306,
+      "winner": "CUP"
+     },
+     "CON-LBR": {
+      "a_pct": 60.452,
+      "winner": "CON"
+     },
+     "CON-NAT": {
+      "a_pct": 75.988,
+      "winner": "CON"
+     },
+     "CON-STY": {
+      "a_pct": 45.239,
+      "winner": "STY"
+     },
+     "CUP-LBR": {
+      "a_pct": 70.846,
+      "winner": "CUP"
+     },
+     "CUP-NAT": {
+      "a_pct": 65.057,
+      "winner": "CUP"
+     },
+     "CUP-STY": {
+      "a_pct": 46.689,
+      "winner": "STY"
+     },
+     "LBR-NAT": {
+      "a_pct": 51.837,
+      "winner": "LBR"
+     },
+     "LBR-STY": {
+      "a_pct": 30.501,
+      "winner": "STY"
+     },
+     "NAT-STY": {
+      "a_pct": 33.409,
+      "winner": "STY"
+     }
+    },
+    "electors": {
+     "irv": {
+      "STY": 442,
+      "CON": 273,
+      "CUP": 161,
+      "LBR": 58,
+      "NAT": 41
+     },
+     "condorcet": {
+      "CUP": 366,
+      "STY": 359,
+      "CON": 242,
+      "LBR": 8
+     },
+     "total": 975
+    }
+   },
+   "seconds": {
+    "house_both_maps": 4.0,
+    "ballots": 0.5,
+    "senate": 1.9,
+    "primary": 0.9,
+    "general": 0.3,
+    "total": 4.7
+   },
+   "senate_changes": {
+    "irv": [
+     "AZ STY\u2192CON",
+     "CA STY\u2192CUP",
+     "CO CON\u2192LBR",
+     "CT CON\u2192STY",
+     "IN CON\u2192STY",
+     "NV CON\u2192CUP",
+     "OH CON\u2192STY"
+    ],
+    "condorcet": [
+     "CO STY\u2192CUP",
+     "CT STY\u2192CUP",
+     "IL STY\u2192CUP",
+     "MD STY\u2192CUP",
+     "WI STY\u2192CUP"
+    ]
+   }
+  }
+ },
+ "wall_seconds": 6.3
+}
