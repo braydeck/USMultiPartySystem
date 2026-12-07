@@ -69,10 +69,21 @@ TikTok item, `QUIZ_EXCLUDE`), keys and classifier built by
 
 ## How a voter becomes a ballot
 
-The DPGMM gives each respondent a membership probability across the nine clusters. Candidate
-scores come from that posterior, and `argsort` on the scores is the ranked ballot. Ranks 1
-through 3 carry 98.6% of a voter's probability mass. Slate order within a party is fixed and
-identical for every voter, so the model represents slate voting at the strong-discipline limit.
+The DPGMM gives each respondent a membership probability across the nine clusters. Rank 1 is
+the party with the highest probability (each voter's party). Ranks 2+ order the other parties by
+Mahalanobis distance from the voter's raw factor scores (FS_RT/TR/SO/PC) to each party's mean,
+under the pooled within-party covariance; means and covariance come from one unweighted M-step on
+the posteriors in use (ruled 2026-12-07, `docs/framework.md`). The rule lives in one module,
+`pipeline/hybrid_ballots.py`, which every ballot generator imports (presidential and party
+ballots, House and Senate runners, representation by choice, quota flows, bootstrap draws,
+dissolve scenarios); its `DISTANCE` switch also offers standardized Euclidean. A bootstrap draw
+computes its own centers from its refit; a dissolve scenario from its renormalized posteriors.
+Slate order within a party is fixed and identical for every voter, so the model represents
+slate voting at the strong-discipline limit. A slate's size never comes from the ranking: each
+party's expected vote (mean posterior under the turnout-scaled weights of the stop being built)
+goes through `n_candidates_for_district()`, in House districts and, with 5 seats, in the
+Senate's first round. So slates differ by turnout stop. The crossover field and the Single Race
+head-to-heads still rank lower preferences by the posterior.
 
 Two candidate fields exist. **`rawMulti` (pure_multi) is the only one displayed**: pure party
 candidates, 1 to 3 per party by local strength. The **crossover** (`factor_deviation`) field
@@ -159,13 +170,13 @@ Reading a script in `pipeline/` is not evidence the app uses it. Use
    *trust* items are a different category and stay in (`docs/EFA_ITEM_SELECTION_ROBUSTNESS.md` Stage A).
 
 1. **Ballot depth counts CANDIDATES, not parties.** Every party fields at least one candidate
-   per district and strong parties field 2 to 4 (about 11.8 candidates across 9 parties per
-   district), so a depth-7 House ballot reaches about **5 parties** at the defaults (5.04 on the
-   double map, 4.78 triple; measured 2026-12-07), never 7. Sizing is `n_candidates_for_district()`
-   in `pipeline/pure_only/run_pure_multi_house_stv.py` (a party expecting k Droop quotas runs k+1).
-   Ruled 2026-12-07, pending rollout (`viz/NEXT.md` 4a): slates size on turnout-weighted shares at
-   each turnout stop, and the Senate winnow uses the same rule with 5 seats in place of its
-   12/5/1% thresholds.
+   per district and strong parties field 2 to 4 (11.7 candidates across 9 parties per district
+   on the double map, 12.3 triple), so a depth-7 House ballot reaches about **5 parties** at the
+   defaults (5.29 on the double map, 4.96 triple; turnout-weighted, measured 2026-12-07 on the
+   landed rules), never 7. Sizing is `n_candidates_for_district()` in
+   `pipeline/pure_only/run_pure_multi_house_stv.py` (a party expecting k Droop quotas runs k+1) on
+   each party's turnout-weighted share at the stop being built; the Senate winnow uses the same
+   rule with 5 seats (the old 12/5/1% thresholds are gone).
 
 2. **`pipeline/party_stv.py` is dead code**, but `party_ballots.csv` is NOT. Only
    `run_party_*.py` import the module and nothing displayed reads its output. The ballots file
