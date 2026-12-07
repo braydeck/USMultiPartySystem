@@ -7,3 +7,5 @@ equal_prior/README.md
 label_switch/RESULTS.md
 label_switch/outputs/*per_draw*.csv
 label_switch/outputs/matching_cost_per_party.csv
+ballot_test/data/
+spatial_fixed_point/RESULTS.md

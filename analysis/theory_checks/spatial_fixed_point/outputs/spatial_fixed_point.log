@@ -1,0 +1,53 @@
+n = 49431, Kish effective n = 12574
+pooled-ballot agreement with cluster (weighted): 79.81%
+iterations: 76 converged=True; changes per iteration: [4264, 2541, 1976, 1623, 1385, 1173, 1037, 811, 698, 600, 487, 396, 372, 326, 295, 288, 271, 278, 327, 385, 523, 704, 864, 1069, 1103, 903, 753, 606, 501, 389, 352, 333, 304, 290, 244, 227, 166, 143, 140, 129, 127, 110, 107, 97, 84, 78, 78, 58, 45, 33, 18, 23, 19, 19, 25, 21, 17, 19, 10, 8, 6, 8, 9, 15, 12, 8, 10, 9, 7, 7, 4, 7, 4, 3, 0]
+pooled SD per factor: {'FS_RT': 0.449, 'FS_TR': 0.75, 'FS_SO': 0.5, 'FS_PC': 0.509}
+
+== iteration_1 (unit-weight M-step) ==
+assignment differs from cluster: weighted 20.19%  unweighted 20.26%  boot95 [19.57, 20.99]
+below 1%: []  empty: []  (bootstrap draws with any <1%: 0/200, any empty: 0)
+party  cur_w  new_w        boot95  cur_u  new_u      n  FS_RT  FS_TR  FS_SO  FS_PC  mahal       boot95
+DSA     3.34   7.11   6.68- 7.61   3.37   6.87   3394  +0.31  +0.04  -0.15  -0.20   0.43  0.41- 0.45
+PRG     6.08   6.35   6.03- 6.71   8.34   8.89   4393  -0.02  -0.21  -0.43  -0.05   0.48  0.45- 0.50
+LBR    11.69   9.65   9.09-10.11  13.44  10.44   5162  +0.15  -0.03  -0.02  -0.22   0.29  0.27- 0.30
+CUP    10.83   9.70   9.26-10.22  12.88  12.23   6046  -0.22  -0.01  -0.18  -0.10   0.31  0.29- 0.32
+STY    22.05  17.87  17.08-18.57  17.02  13.42   6633  +0.49  -0.12  +0.13  +0.12   0.53  0.51- 0.55
+OAO     7.46   8.64   8.15- 9.13   8.30   9.91   4901  +0.06  -0.02  -0.12  +0.01   0.14  0.12- 0.16
+CON    17.64  17.57  16.98-18.17  17.61  17.40   8599  +0.10  -0.12  -0.17  +0.33   0.37  0.35- 0.38
+LP      2.88   5.16   4.69- 5.56   2.12   4.00   1976  -0.13  -0.14  +0.07  -0.10   0.23  0.20- 0.28
+NAT    18.03  17.94  17.38-18.57  16.91  16.85   8327  -0.10  +0.16  +0.17  -0.33   0.38  0.37- 0.39
+
+== converged (unit-weight M-step) ==
+assignment differs from cluster: weighted 51.79%  unweighted 52.14%  boot95 [49.12, 55.84]
+below 1%: []  empty: []  (bootstrap draws with any <1%: 0/200, any empty: 0)
+party  cur_w  new_w        boot95  cur_u  new_u      n  FS_RT  FS_TR  FS_SO  FS_PC  mahal       boot95
+DSA     3.34  10.28   9.13-10.89   3.37  10.94   5406  +0.20  -0.37  -0.61  -0.20   0.77  0.65- 0.82
+PRG     6.08  11.25   9.70-12.01   8.34  14.79   7313  +0.41  -0.26  -0.75  -0.45   1.05  0.78- 1.17
+LBR    11.69   9.29   8.26-10.41  13.44   7.24   3579  +1.85  +0.60  +0.47  -0.24   2.06  1.33- 2.48
+CUP    10.83   6.48   6.11-10.16  12.88   7.43   3675  -0.66  +0.35  +0.18  -0.52   0.85  0.77- 2.04
+STY    22.05  13.84  11.66-14.75  17.02  10.56   5218  +1.05  -0.36  -0.49  +0.26   1.17  0.52- 1.39
+OAO     7.46   9.85   8.24-10.76   8.30  10.91   5391  -0.13  +0.10  +0.05  -0.66   0.67  0.57- 1.66
+CON    17.64  13.86  13.19-16.51  17.61  13.19   6519  +0.86  +0.06  -0.04  +0.20   0.87  0.42- 0.94
+LP      2.88  10.30   6.12-11.25   2.12  10.67   5274  +0.27  -0.96  -2.12  +0.90   2.31  1.18- 2.98
+NAT    18.03  14.84  14.06-16.19  16.91  14.27   7056  -0.31  +0.19  +0.07  -0.57   0.64  0.54- 0.69
+
+reference: drift of means rebuilt from hard current clusters (no reassignment), Mahalanobis:
+{'CON': 0.157, 'LBR': 0.083, 'STY': 0.235, 'NAT': 0.081, 'LP': 0.949, 'CUP': 0.262, 'OAO': 0.185, 'DSA': 0.033, 'PRG': 0.167}
+
+== sensitivity: commonpostweight in the M-step ==  iterations 55 converged=True
+differs from cluster at convergence (weighted): 44.91%; iteration 1: 21.21%
+below 1%: []  empty: []
+DSA   share_w  10.58  mahal drift 0.73
+PRG   share_w  13.87  mahal drift 1.36
+LBR   share_w   8.37  mahal drift 2.09
+CUP   share_w   8.37  mahal drift 0.82
+STY   share_w   9.27  mahal drift 1.37
+OAO   share_w  10.53  mahal drift 0.66
+CON   share_w  17.10  mahal drift 0.36
+LP    share_w   5.91  mahal drift 0.88
+NAT   share_w  16.00  mahal drift 0.56
+
+== sensitivity: start from means of hard current clusters ==  iterations 143 converged=True same fixed point as main=False
+differs from cluster at convergence (weighted): 53.27%
+
+bootstrap: iterations 95% [52.0, 174.10000000000002], all converged=False
