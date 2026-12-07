@@ -127,14 +127,20 @@ the median. So the assumption is most realistic for STV, Party List, and MMP. It
 under plurality, which is why the plurality views use fusion: coalitions form and nominate the
 member that best fits the coalition's voters.
 
-**A ballot ranks parties by membership probability.** The ranking follows each voter's distance to
-each party, scaled by how spread out that party's voters are, plus a bonus for larger parties (the
-mixing weight, the same for every voter). Ranks 1 to 3 carry 98.6% of a voter's probability.
-Slates vote as blocks (strong party discipline). The posterior beat factor-space distance as a
-ballot model (memory `ballot-model-posterior-vs-proximity`). Removing the size bonus changes 9.1% of
-voters' first choice and 19.3% of their top-three sets; Solidarity's first-choice share falls from
-22.1% to 17.8% and Libertarian's rises from 2.9% to 6.7%, and no presidential finalist head-to-head
-changes winner (`analysis/theory_checks/`).
+**A ballot ranks the voter's own party first, then the rest by distance.** The first choice is the
+party whose voters the respondent most resembles, the membership probability that also assigns
+respondents to parties. Lower preferences follow the distance from the voter to each party's center,
+measured with one covariance shared by every party, so no party gains from being large or broad.
+Across 19 electorates in the 2019 European Election Study, distance predicts voters' ratings of the
+parties they did not vote for better than size-weighted membership (rank correlation 0.213 against
+0.176, 12,337 respondents, strong signal), membership predicts the party rated highest slightly
+better, and party size adds nothing to ratings beyond distance (`analysis/theory_checks/ballot_test/`).
+Party positions hold under the distance rule: reassigning every respondent to the nearest center once
+moves 20% of respondents and no center more than 0.53 (Mahalanobis). Slates vote as blocks (strong
+party discipline). A party's slate in a district is sized by the Droop rule from its average
+membership probability there: a party expecting k quotas runs k+1 candidates. Solidarity wins every
+presidential head-to-head; the national IRV count eliminates it in round 2 (21.1% against
+Conservative's 22.3%) because Civic Union's transfers follow distance.
 
 **Opinion is held fixed.** Voters take positions from party leaders (Lenz, *Follow the Leader?*,
 2012; Barber and Pope 2019), so 2024 opinion was measured under two-party cues. Divides that neither

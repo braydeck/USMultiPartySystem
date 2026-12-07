@@ -5,6 +5,21 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-07
 
+- **Ballots are hybrid: own party first, the rest by distance** (framework, ballot assumption). Rank 1 is the
+  membership-posterior party; ranks 2+ order the other parties by Mahalanobis distance to each party's center
+  under the pooled within-party covariance. Slates keep the existing Droop rule on mean membership probability
+  (`n_candidates_for_district`, Senate share thresholds), unchanged. Why: on EES 2019 (19 electorates), distance
+  beats size-weighted membership at predicting ratings of non-voted parties (0.213 vs 0.176), membership predicts
+  the top party slightly better, and party size adds nothing beyond distance. Accepted that the app's outcomes move:
+  national IRV president STY to CON (STY stays the Condorcet winner), 18 Senate states change under IRV, 54 House
+  STV seats on the double map. Rejected: the size-weighted posterior for every rank (lower preferences drift toward
+  big parties, unsupported by the EES ratings); equal prior (hands edge voters to LP, the broadest party); equal
+  volume and fully pooled ballots (move first choices off the typology and favor DSA); tempered prior (no theory
+  behind it); rebuilding the parties by nearest center (no stable solution). The 2026 "posterior beats proximity"
+  ruling rested on agreement with each respondent's own party, which the posterior wins by construction; that test
+  is dropped.
+- **House seat ranges keep all 1,000 re-clustered draws.** The widest swings are STY and CUP merging in a refit,
+  real border uncertainty; only 6 outlier draws are naming artefacts and dropping them moves no bound over 8 seats.
 - **Framework adopted** (`docs/framework.md`). The claim is where parties could form and how counting rules
   translate the divides, not a forecast. The survey measures the values element of a cleavage directly, the
   social-structural element through cluster demographics, and not the organizing element. Proportional
