@@ -1,0 +1,121 @@
+IMD1004,label,year,ck,restricted,mag,S,S_source,MS,comp_tier,enpp,spm_enpp,resid_enpp,first_seat_share_clean,spm_s1,resid_s1,regime,regime_source,concurrent,pres_rule,election_type
+ARG_2015,Argentina,2015,ARG,True,5.220,257,IMD5027,1341.540,0.000,3.520,3.321,0.199,43.850,40.649,3.201,presidential,DES regime,True,runoff (qualified majority),12
+AUT_2008,Austria,2008,AUT,False,1.670,183,IMD5027,305.610,1.000,4.270,2.595,1.675,31.150,48.905,-17.755,semi-presidential,DES regime,False,runoff (absolute majority),10
+AUT_2013,Austria,2013,AUT,False,1.920,183,IMD5027,351.360,1.000,4.590,2.656,1.934,28.420,48.060,-19.640,semi-presidential,DES regime,False,runoff (absolute majority),10
+AUT_2017,Austria,2017,AUT,False,1.840,183,IMD5027,336.720,1.000,3.600,2.638,0.962,33.880,48.316,-14.436,semi-presidential,DES regime,False,runoff (absolute majority),10
+BELF1999,Belgium-Flanders,1999,BEL,True,7.500,150,IMD5027,1125.000,1.000,9.050,3.225,5.825,,41.553,,parliamentary,DES regime,,,10
+BELF2019,Belgium-Flanders,2019,BEL,False,13.640,150,IMD5027,2046.000,0.000,5.440,3.563,1.877,28.740,38.560,-9.820,parliamentary,DES regime,,,10
+BEL_2003,Belgium,2003,BEL,False,13.600,150,IMD5027,2040.000,0.000,7.030,3.561,3.469,16.670,38.574,-21.904,parliamentary,DES regime,,,10
+BGR_2001,Bulgaria,2001,BGR,True,7.740,240,IMD5027,1857.600,0.000,2.920,3.506,-0.586,50.000,39.028,10.972,semi-presidential,DES regime,False,runoff (absolute majority),10
+BGR_2014,Bulgaria,2014,BGR,True,7.740,240,IMD5027,1857.600,0.000,5.060,3.506,1.554,35.000,39.028,-4.028,semi-presidential,DES regime,False,runoff (absolute majority),10
+BRA_2002,Brazil,2002,BRA,False,19.000,513,IMD5027,9747.000,0.000,8.470,4.622,3.848,17.700,31.724,-14.024,presidential,DES regime,True,runoff (absolute majority),12
+BRA_2006,Brazil,2006,BRA,False,19.000,513,IMD5027,9747.000,0.000,9.730,4.622,5.108,17.300,31.724,-14.424,presidential,DES regime,True,runoff (absolute majority),12
+BRA_2010,Brazil,2010,BRA,False,19.000,513,IMD5027,9747.000,0.000,10.360,4.622,5.738,17.200,31.724,-14.524,presidential,DES regime,True,runoff (absolute majority),12
+BRA_2014,Brazil,2014,BRA,False,19.000,513,IMD5027,9747.000,0.000,13.330,4.622,8.708,13.450,31.724,-18.274,presidential,DES regime,True,runoff (absolute majority),12
+BRA_2018,Brazil,2018,BRA,False,19.000,513,IMD5027,9747.000,0.000,16.540,4.622,11.918,10.530,31.724,-21.194,presidential,DES regime,True,runoff (absolute majority),12
+CHE_1999,Switzerland,1999,CHE,True,7.600,200,IMD5027,1520.000,0.000,5.160,3.391,1.769,25.500,40.019,-14.519,presidential,DES regime,,,10
+CHE_2003,Switzerland,2003,CHE,True,7.690,200,IMD5027,1538.000,0.000,5.010,3.397,1.613,27.500,39.960,-12.460,presidential,DES regime,,,10
+CHE_2007,Switzerland,2007,CHE,True,7.690,200,IMD5027,1538.000,0.000,4.970,3.397,1.573,31.000,39.960,-8.960,presidential,DES regime,,,10
+CHE_2011,Switzerland,2011,CHE,True,7.690,200,IMD5027,1538.000,0.000,5.570,3.397,2.173,27.000,39.960,-12.960,presidential,DES regime,,,10
+CHE_2019,Switzerland,2019,CHE,True,7.690,200,IMD5027,1538.000,0.000,5.830,3.397,2.433,26.500,39.960,-13.460,presidential,DES regime,,,10
+CHL_2005,Chile,2005,CHL,False,2.000,120,IMD5027,240.000,0.000,2.020,2.493,-0.473,27.500,50.405,-22.905,presidential,DES regime,True,runoff (absolute majority),12
+CHL_2009,Chile,2009,CHL,False,2.000,120,IMD5027,240.000,0.000,5.120,2.493,2.627,33.330,50.405,-17.075,presidential,DES regime,True,runoff (absolute majority),12
+CHL_2017,Chile,2017,CHL,True,5.540,155,IMD5027,858.700,0.000,7.680,3.083,4.597,,42.980,,presidential,DES regime,True,runoff (absolute majority),12
+CRI_2018,Costa Rica,2018,CRI,True,8.140,57,IMD5027,463.980,0.000,4.730,2.782,1.948,29.820,46.418,-16.598,presidential,DES regime,True,runoff (qualified majority),12
+CZE_1996,Czech Republic/Czechia,1996,CZE,False,25.000,200,IMD5027,5000.000,1.000,4.150,4.135,0.015,34.000,34.485,-0.485,parliamentary,DES regime,False,,10
+CZE_2002,Czech Republic/Czechia,2002,CZE,False,14.290,200,IMD5027,2858.000,0.000,3.670,3.767,-0.097,35.000,36.982,-1.982,parliamentary,DES regime,False,,10
+CZE_2006,Czech Republic/Czechia,2006,CZE,False,14.290,200,IMD5027,2858.000,0.000,3.100,3.767,-0.667,40.500,36.982,3.518,parliamentary,DES regime,False,,10
+CZE_2010,Czech Republic/Czechia,2010,CZE,False,14.290,200,IMD5027,2858.000,0.000,4.510,3.767,0.743,28.000,36.982,-8.982,parliamentary,DES regime,False,,10
+CZE_2013,Czech Republic/Czechia,2013,CZE,False,14.290,200,IMD5027,2858.000,0.000,5.620,3.767,1.853,25.000,36.982,-11.982,semi-presidential,DES regime,False,runoff (absolute majority),10
+CZE_2017,Czech Republic/Czechia,2017,CZE,False,14.290,200,IMD5027,2858.000,0.000,4.810,3.767,1.043,39.000,36.982,2.018,semi-presidential,DES regime,False,runoff (absolute majority),10
+CZE_2021,Czech Republic/Czechia,2021,CZE,False,,200,IMD5027,,,3.340,,,36.000,,,parliamentary,IMD5048,False,runoff (absolute majority),10
+DNK_1998,Denmark,1998,DNK,True,7.900,179,IMD5027,1414.100,1.000,4.710,3.350,1.360,35.100,40.382,-5.282,parliamentary,DES regime,,,10
+DNK_2001,Denmark,2001,DNK,True,7.900,179,IMD5027,1414.100,1.000,4.480,3.350,1.130,32.000,40.382,-8.382,parliamentary,DES regime,,,10
+DNK_2007,Denmark,2007,DNK,False,13.500,179,IMD5027,2416.500,1.000,5.340,3.663,1.677,26.300,37.766,-11.466,parliamentary,DES regime,,,10
+DNK_2019,Denmark,2019,DNK,False,13.900,179,IMD5027,2488.100,1.000,5.860,3.681,2.179,26.820,37.628,-10.808,parliamentary,DES regime,,,10
+ESP_1996,Spain,1996,ESP,True,6.730,350,IMD5027,2355.500,0.000,2.720,3.648,-0.928,44.500,37.887,6.613,parliamentary,DES regime,,,10
+ESP_2000,Spain,2000,ESP,True,6.730,350,IMD5027,2355.500,0.000,2.480,3.648,-1.168,52.200,37.887,14.313,parliamentary,DES regime,,,10
+ESP_2004,Spain,2004,ESP,True,6.730,350,IMD5027,2355.500,0.000,2.530,3.648,-1.118,46.860,37.887,8.973,parliamentary,DES regime,,,10
+ESP_2008,Spain,2008,ESP,True,6.730,350,IMD5027,2355.500,0.000,2.340,3.648,-1.308,48.290,37.887,10.403,parliamentary,DES regime,,,10
+EST_2011,Estonia,2011,EST,True,8.420,101,IMD5027,850.420,1.000,3.850,3.078,0.772,32.700,43.032,-10.332,parliamentary,DES regime,,,10
+FIN_2003,Finland,2003,FIN,False,13.330,200,IMD5027,2666.000,0.000,4.930,3.724,1.206,27.500,37.305,-9.805,semi-presidential,DES regime,False,runoff (absolute majority),10
+FIN_2007,Finland,2007,FIN,False,13.330,200,IMD5027,2666.000,0.000,5.130,3.724,1.406,25.500,37.305,-11.805,semi-presidential,DES regime,False,runoff (absolute majority),10
+FIN_2011,Finland,2011,FIN,False,13.330,200,IMD5027,2666.000,0.000,5.830,3.724,2.106,22.000,37.305,-15.305,semi-presidential,DES regime,False,runoff (absolute majority),10
+FIN_2015,Finland,2015,FIN,False,15.300,200,IMD5027,3060.000,0.000,5.840,3.810,2.030,24.500,36.668,-12.168,semi-presidential,DES regime,False,runoff (absolute majority),10
+FIN_2019,Finland,2019,FIN,False,15.380,200,IMD5027,3076.000,0.000,6.360,3.814,2.546,20.000,36.644,-16.644,semi-presidential,DES regime,False,runoff (absolute majority),10
+GRC12015,Greece (Jan),2015,GRC,True,4.250,300,IMD5027,1275.000,1.000,3.090,3.293,-0.203,49.670,40.908,8.762,parliamentary,DES regime,,,10
+GRC22015,Greece (Sep),2015,GRC,True,5.140,300,IMD5027,1542.000,1.000,3.240,3.399,-0.159,48.330,39.947,8.383,parliamentary,DES regime,,,10
+GRC_2009,Greece,2009,GRC,True,4.420,300,IMD5027,1326.000,1.000,2.600,3.315,-0.715,53.330,40.708,12.622,parliamentary,DES regime,,,10
+GRC_2012,Greece,2012,GRC,True,4.250,300,IMD5027,1275.000,1.000,3.760,3.293,0.467,43.000,40.908,2.092,parliamentary,DES regime,,,10
+GRC_2019,Greece,2019,GRC,True,5.140,300,IMD5027,1542.000,1.000,2.710,3.399,-0.689,52.670,39.947,12.723,parliamentary,DES regime,,,10
+HRV_2007,Croatia,2007,HRV,False,14.000,153,IMD5027,2142.000,0.000,3.020,3.590,-0.570,43.140,38.340,4.800,semi-presidential,DES regime,False,runoff (absolute majority),10
+IRL_2002,Ireland,2002,IRL,False,3.950,166,IMD5027,655.700,0.000,3.380,2.947,0.433,48.800,44.454,4.346,semi-presidential,DES regime,False,alternative vote,10
+IRL_2007,Ireland,2007,IRL,False,3.860,166,IMD5027,640.760,0.000,3.010,2.936,0.074,47.000,44.582,2.418,semi-presidential,DES regime,False,alternative vote,10
+IRL_2011,Ireland,2011,IRL,False,3.860,166,IMD5027,640.760,0.000,3.440,2.936,0.504,46.060,44.582,1.478,semi-presidential,DES regime,False,alternative vote,10
+IRL_2016,Ireland,2016,IRL,False,3.950,158,IMD5027,624.100,0.000,4.930,2.923,2.007,31.650,44.729,-13.079,semi-presidential,DES regime,False,alternative vote,10
+ISL_1999,Iceland,1999,ISL,True,6.250,63,IMD5027,393.750,1.000,3.450,2.707,0.743,41.200,47.380,-6.180,semi-presidential,DES regime,False,plurality,10
+ISL_2003,Iceland,2003,ISL,True,9.000,63,IMD5027,567.000,1.000,3.710,2.877,0.833,34.920,45.269,-10.349,semi-presidential,DES regime,False,plurality,10
+ISL_2007,Iceland,2007,ISL,True,9.000,63,IMD5027,567.000,1.000,3.630,2.877,0.753,39.700,45.269,-5.569,semi-presidential,DES regime,False,plurality,10
+ISL_2009,Iceland,2009,ISL,True,9.000,63,IMD5027,567.000,1.000,4.180,2.877,1.303,31.750,45.269,-13.519,semi-presidential,DES regime,False,plurality,10
+ISL_2013,Iceland,2013,ISL,True,9.000,63,IMD5027,567.000,1.000,4.430,2.877,1.553,30.160,45.269,-15.109,semi-presidential,DES regime,False,plurality,10
+ISL_2016,Iceland,2016,ISL,True,9.000,63,IMD5027,567.000,1.000,5.100,2.877,2.223,33.330,45.269,-11.939,semi-presidential,DES regime,False,plurality,10
+ISL_2017,Iceland,2017,ISL,True,9.000,63,IMD5027,567.000,1.000,6.540,2.877,3.663,25.400,45.269,-19.869,semi-presidential,DES regime,False,plurality,10
+ISR_1996,Israel,1996,ISR,False,120.000,120,IMD5027,14400.000,0.000,5.610,4.932,0.678,28.300,30.214,-1.914,parliamentary,DES regime,,,13
+ISR_2003,Israel,2003,ISR,False,120.000,120,IMD5027,14400.000,0.000,6.170,4.932,1.238,31.670,30.214,1.456,parliamentary,DES regime,,,10
+ISR_2006,Israel,2006,ISR,False,120.000,120,IMD5027,14400.000,0.000,7.840,4.932,2.908,24.170,30.214,-6.044,parliamentary,DES regime,,,10
+ISR_2013,Israel,2013,ISR,False,120.000,120,IMD5027,14400.000,0.000,7.280,4.932,2.348,25.830,30.214,-4.384,parliamentary,DES regime,,,10
+ISR_2020,Israel,2020,ISR,False,120.000,120,IMD5027,14400.000,0.000,5.010,4.932,0.078,30.000,30.214,-0.214,parliamentary,DES regime,,,10
+ITA_2006,Italy,2006,ITA,False,23.730,630,IMD5027,14949.900,0.000,5.060,4.963,0.097,34.920,30.073,4.847,parliamentary,DES regime,,,10
+LVA_2010,Latvia,2010,LVA,False,20.000,100,IMD5027,2000.000,0.000,3.930,3.550,0.380,33.000,38.670,-5.670,parliamentary,DES regime,,,10
+LVA_2011,Latvia,2011,LVA,False,20.000,100,IMD5027,2000.000,0.000,4.530,3.550,0.980,31.000,38.670,-7.670,parliamentary,DES regime,,,10
+LVA_2014,Latvia,2014,LVA,False,20.000,100,IMD5027,2000.000,0.000,5.130,3.550,1.580,24.000,38.670,-14.670,parliamentary,DES regime,,,10
+LVA_2018,Latvia,2018,LVA,False,20.000,100,IMD5027,2000.000,0.000,6.390,3.550,2.840,23.000,38.670,-15.670,parliamentary,DES regime,,,10
+MNE_2012,Montenegro,2012,MNE,False,81.000,81,IMD5027,6561.000,0.000,3.180,4.327,-1.147,48.150,33.333,14.817,semi-presidential,DES regime,False,runoff (absolute majority),10
+NLD_1998,Netherlands,1998,NLD,False,150.000,150,IMD5027,22500.000,0.000,4.810,5.313,-0.503,30.000,28.574,1.426,parliamentary,DES regime,,,10
+NLD_2002,Netherlands,2002,NLD,False,150.000,150,IMD5027,22500.000,0.000,5.790,5.313,0.477,28.670,28.574,0.096,parliamentary,DES regime,,,10
+NLD_2006,Netherlands,2006,NLD,False,150.000,150,IMD5027,22500.000,0.000,5.540,5.313,0.227,27.330,28.574,-1.244,parliamentary,DES regime,,,10
+NLD_2010,Netherlands,2010,NLD,False,150.000,150,IMD5027,22500.000,0.000,6.750,5.313,1.437,20.670,28.574,-7.904,parliamentary,DES regime,,,10
+NLD_2017,Netherlands,2017,NLD,False,150.000,150,IMD5027,22500.000,0.000,8.120,5.313,2.807,22.000,28.574,-6.574,parliamentary,DES regime,,,10
+NLD_2021,Netherlands,2021,NLD,False,,150,IMD5027,,,8.540,,,22.670,,,parliamentary,IMD5048,,,10
+NOR_1997,Norway,1997,NOR,True,8.260,165,IMD5027,1362.900,1.000,4.360,3.330,1.030,39.300,40.569,-1.269,parliamentary,DES regime,,,10
+NOR_2001,Norway,2001,NOR,True,8.260,165,IMD5027,1362.900,1.000,5.350,3.330,2.020,26.060,40.569,-14.509,parliamentary,DES regime,,,10
+NOR_2005,Norway,2005,NOR,True,7.890,169,IMD5027,1333.410,1.000,4.560,3.318,1.242,36.090,40.680,-4.590,parliamentary,DES regime,,,10
+NOR_2009,Norway,2009,NOR,True,7.890,169,IMD5027,1333.410,1.000,4.070,3.318,0.752,37.870,40.680,-2.810,parliamentary,DES regime,,,10
+NOR_2013,Norway,2013,NOR,True,7.890,169,IMD5027,1333.410,1.000,4.390,3.318,1.072,32.540,40.680,-8.140,parliamentary,DES regime,,,10
+NOR_2017,Norway,2017,NOR,True,7.890,169,IMD5027,1333.410,1.000,4.950,3.318,1.632,28.990,40.680,-11.690,parliamentary,DES regime,,,10
+PER_2001,Peru,2001,PER,True,4.800,120,IMD5027,576.000,0.000,4.370,2.884,1.486,37.500,45.180,-7.680,presidential,DES regime,True,runoff (absolute majority),12
+PER_2006,Peru,2006,PER,True,4.800,120,IMD5027,576.000,0.000,3.780,2.884,0.896,37.500,45.180,-7.680,presidential,DES regime,True,runoff (absolute majority),12
+PER_2011,Peru,2011,PER,True,5.200,130,IMD5027,676.000,0.000,3.960,2.962,0.998,36.200,44.285,-8.085,presidential,DES regime,True,runoff (absolute majority),12
+PER_2016,Peru,2016,PER,True,5.000,130,IMD5027,650.000,0.000,2.730,2.943,-0.213,56.150,44.503,11.647,presidential,DES regime,True,runoff (absolute majority),12
+POL_1997,Poland,1997,POL,True,7.500,460,IMD5027,3450.000,0.000,2.950,3.887,-0.937,43.700,36.122,7.578,semi-presidential,DES regime,False,runoff (absolute majority),10
+POL_2001,Poland,2001,POL,True,11.220,460,IMD5027,5161.200,0.000,3.600,4.157,-0.557,46.960,34.348,12.612,semi-presidential,DES regime,False,runoff (absolute majority),10
+POL_2005,Poland,2005,POL,True,11.220,460,IMD5027,5161.200,0.000,4.260,4.157,0.103,33.700,34.348,-0.648,semi-presidential,DES regime,False,runoff (absolute majority),10
+POL_2007,Poland,2007,POL,True,11.220,460,IMD5027,5161.200,0.000,2.820,4.157,-1.337,45.400,34.348,11.052,semi-presidential,DES regime,False,runoff (absolute majority),10
+POL_2011,Poland,2011,POL,True,11.220,460,IMD5027,5161.200,0.000,3.000,4.157,-1.157,45.000,34.348,10.652,semi-presidential,DES regime,False,runoff (absolute majority),10
+POL_2019,Poland,2019,POL,True,11.220,460,IMD5027,5161.200,0.000,4.410,4.157,0.253,,34.348,,semi-presidential,DES regime,False,runoff (absolute majority),10
+PRT_2002,Portugal,2002,PRT,True,10.400,230,IMD5027,2392.000,0.000,2.500,3.657,-1.157,45.600,37.814,7.786,semi-presidential,DES regime,False,runoff (absolute majority),10
+PRT_2005,Portugal,2005,PRT,True,10.450,230,IMD5027,2403.500,0.000,2.560,3.660,-1.100,52.610,37.792,14.818,semi-presidential,DES regime,False,runoff (absolute majority),10
+PRT_2009,Portugal,2009,PRT,True,10.450,230,IMD5027,2403.500,0.000,3.130,3.660,-0.530,42.170,37.792,4.378,semi-presidential,DES regime,False,runoff (absolute majority),10
+PRT_2015,Portugal,2015,PRT,True,10.450,230,IMD5027,2403.500,0.000,2.710,3.660,-0.950,46.520,37.792,8.728,semi-presidential,DES regime,False,runoff (absolute majority),10
+PRT_2019,Portugal,2019,PRT,True,10.450,230,IMD5027,2403.500,0.000,2.870,3.660,-0.790,46.960,37.792,9.168,semi-presidential,DES regime,False,runoff (absolute majority),10
+ROU_1996,Romania,1996,ROU,True,11.000,343,IMD5027,3773.000,1.000,4.310,3.946,0.364,37.100,35.720,1.380,semi-presidential,DES regime,True,runoff (absolute majority),12
+ROU_2004,Romania,2004,ROU,True,7.900,332,IMD5027,2622.800,1.000,3.360,3.714,-0.354,35.990,37.381,-1.391,semi-presidential,DES regime,True,runoff (absolute majority),12
+ROU_2016,Romania,2016,ROU,True,7.260,329,IMD5027,2388.540,,3.540,3.656,-0.116,46.810,37.821,8.989,semi-presidential,DES regime,False,runoff (absolute majority),10
+SRB_2012,Serbia,2012,SRB,False,250.000,250,IMD5027,62500.000,0.000,4.870,6.300,-1.430,29.200,25.149,4.051,semi-presidential,DES regime,True,runoff (absolute majority),12
+SVK_2010,Slovakia,2010,SVK,False,150.000,150,IMD5027,22500.000,0.000,4.010,5.313,-1.303,41.330,28.574,12.756,semi-presidential,DES regime,False,runoff (absolute majority),10
+SVK_2016,Slovakia,2016,SVK,False,150.000,150,IMD5027,22500.000,0.000,5.670,5.313,0.357,32.670,28.574,4.096,semi-presidential,DES regime,False,runoff (absolute majority),10
+SVK_2020,Slovakia,2020,SVK,False,150.000,150,IMD5027,22500.000,0.000,4.370,5.313,-0.943,35.330,28.574,6.756,semi-presidential,DES regime,False,runoff (absolute majority),10
+SVN_1996,Slovenia,1996,SVN,True,11.000,90,IMD5027,990.000,1.000,5.530,3.157,2.373,27.700,42.223,-14.523,semi-presidential,DES regime,False,plurality,10
+SVN_2004,Slovenia,2004,SVN,True,11.000,90,IMD5027,990.000,1.000,4.900,3.157,1.743,32.220,42.223,-10.003,parliamentary,DES regime,False,runoff (absolute majority),10
+SVN_2008,Slovenia,2008,SVN,True,11.000,90,IMD5027,990.000,1.000,4.430,3.157,1.273,32.200,42.223,-10.023,parliamentary,DES regime,False,runoff (absolute majority),10
+SVN_2011,Slovenia,2011,SVN,True,11.000,90,IMD5027,990.000,1.000,4.730,3.157,1.573,,42.223,,parliamentary,DES regime,False,runoff (absolute majority),10
+SWE_1998,Sweden,1998,SWE,True,10.600,349,IMD5027,3699.400,1.000,4.290,3.933,0.357,38.600,35.808,2.792,parliamentary,DES regime,,,10
+SWE_2002,Sweden,2002,SWE,True,10.700,349,IMD5027,3734.300,1.000,4.230,3.939,0.291,41.260,35.766,5.494,parliamentary,DES regime,,,10
+SWE_2006,Sweden,2006,SWE,True,10.690,349,IMD5027,3730.810,1.000,4.160,3.938,0.222,37.200,35.770,1.430,parliamentary,DES regime,,,10
+SWE_2014,Sweden,2014,SWE,True,10.690,349,IMD5027,3730.810,1.000,4.990,3.938,1.052,32.380,35.770,-3.390,parliamentary,DES regime,,,10
+SWE_2018,Sweden,2018,SWE,True,10.690,349,IMD5027,3730.810,1.000,5.630,3.938,1.692,28.650,35.770,-7.120,parliamentary,DES regime,,,10
+TUN_2019,Tunisia,2019,TUN,True,6.580,217,IMD5027,1427.860,,7.850,3.356,4.494,23.960,40.333,-16.373,semi-presidential,DES regime,False,runoff (absolute majority),12
+URY_2009,Uruguay,2009,URY,True,5.210,99,IMD5027,515.790,0.000,2.650,2.832,-0.182,50.510,45.808,4.702,presidential,DES regime,True,runoff (absolute majority),12
+URY_2019,Uruguay,2019,URY,True,5.210,99,IMD5027,515.790,0.000,3.320,2.832,0.488,42.420,45.808,-3.388,presidential,DES regime,True,runoff (absolute majority),12
+ZAF_2009,South Africa,2009,ZAF,False,22.220,400,IMD5027,8888.000,1.000,2.120,4.551,-2.431,66.000,32.092,33.908,parliamentary,DES regime,,,10
+ZAF_2014,South Africa,2014,ZAF,False,22.200,400,IMD5027,8880.000,1.000,2.260,4.551,-2.291,62.250,32.096,30.154,parliamentary,DES regime,,,10
