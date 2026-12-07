@@ -3,3 +3,5 @@ RESULTS.md
 cross_national/data/
 outputs/*per_draw*.csv
 mass_null/RESULTS.md
+equal_prior/README.md
+label_switch/RESULTS.md
