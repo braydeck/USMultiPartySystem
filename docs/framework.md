@@ -137,8 +137,10 @@ parties they did not vote for better than size-weighted membership (rank correla
 better, and party size adds nothing to ratings beyond distance (`analysis/theory_checks/ballot_test/`).
 Party positions hold under the distance rule: reassigning every respondent to the nearest center once
 moves 20% of respondents and no center more than 0.53 (Mahalanobis). Slates vote as blocks (strong
-party discipline). A party's slate in a district is sized by the Droop rule from its average
-membership probability there: a party expecting k quotas runs k+1 candidates. Solidarity wins every
+party discipline). A party's slate is sized by the Droop rule from its expected vote, its average
+membership probability among the voters who turn out at the selected turnout stop: a party expecting
+k quotas runs k+1 candidates. The Senate's first round, which narrows the field to five finalists,
+uses the same rule with five seats. Solidarity wins every
 presidential head-to-head; the national IRV count eliminates it in round 2 (21.1% against
 Conservative's 22.3%) because Civic Union's transfers follow distance.
 

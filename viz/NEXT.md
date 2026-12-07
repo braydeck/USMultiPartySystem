@@ -25,7 +25,7 @@
 5a. Consolidation: OAO's fold on the double map is marginal (seat return 0.470, cutoff 0.5). Run the fold rule on the bootstrap fits to report how often it folds before showing it in the app.
 5b. Fusion view: lead with the count claim (two competitive lines; right forms in one merge, center and left in five), with `TwoPartyCard` as the composition evidence.
 6. Validation backlog (`docs/framework.md`): cross-wave rerun on 2018/2020 with the nine-party typology (2022 stays held back); NZ retrodiction; European Social Survey check on whether opinion is one continuous mass in PR countries.
-4a. Hybrid ballots (ruled 2026-12-07, `viz/DECISIONS.md`): carry them into the pipeline (House, Senate, presidency, Legislation, dissolve store, bootstrap), rebuild payloads and summaries, re-measure the Senate Condorcet-failure count and split cutoff. Prototype: `analysis/theory_checks/equal_prior/run_hybrid_ballots.py` (use slates on p). Pending first: the EES rerun on the official party mapping (`ZA7581_cp.csv`); update the framework's figures if they move.
+4a. Hybrid ballots (ruled 2026-12-07, `viz/DECISIONS.md`): carry them into the pipeline (House, Senate, presidency, Legislation, dissolve store, bootstrap), rebuild payloads and summaries, re-measure the Senate Condorcet-failure count and split cutoff. Slates on turnout-weighted shares per stop, Senate winnow on the Droop rule with 5 seats (ruled 2026-12-07). Prototypes: `analysis/theory_checks/equal_prior/run_hybrid_ballots.py`, `run_slate_rules.py`. Update CLAUDE.md's ballot section and trap 1 when it lands.
 7. Bring `docs/METHODOLOGY.md` to nine parties, four factors, 41 items, 49,431 respondents.
 
 ## Handed off in parallel

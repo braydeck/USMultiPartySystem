@@ -159,9 +159,13 @@ Reading a script in `pipeline/` is not evidence the app uses it. Use
    *trust* items are a different category and stay in (`docs/EFA_ITEM_SELECTION_ROBUSTNESS.md` Stage A).
 
 1. **Ballot depth counts CANDIDATES, not parties.** Every party fields at least one candidate
-   per district and strong parties field 2 to 4, so a depth-7 ballot reaches roughly **3
-   parties**, never 7. Sizing is `n_candidates_for_district()` in
-   `run_pure_multi_house_stv.py`; the Senate uses share thresholds (≥12% → 3, ≥5% → 2, ≥1% → 1).
+   per district and strong parties field 2 to 4 (about 11.8 candidates across 9 parties per
+   district), so a depth-7 House ballot reaches about **5 parties** at the defaults (5.04 on the
+   double map, 4.78 triple; measured 2026-12-07), never 7. Sizing is `n_candidates_for_district()`
+   in `pipeline/pure_only/run_pure_multi_house_stv.py` (a party expecting k Droop quotas runs k+1).
+   Ruled 2026-12-07, pending rollout (`viz/NEXT.md` 4a): slates size on turnout-weighted shares at
+   each turnout stop, and the Senate winnow uses the same rule with 5 seats in place of its
+   12/5/1% thresholds.
 
 2. **`pipeline/party_stv.py` is dead code**, but `party_ballots.csv` is NOT. Only
    `run_party_*.py` import the module and nothing displayed reads its output. The ballots file

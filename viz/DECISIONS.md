@@ -18,6 +18,16 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   behind it); rebuilding the parties by nearest center (no stable solution). The 2026 "posterior beats proximity"
   ruling rested on agreement with each respondent's own party, which the posterior wins by construction; that test
   is dropped.
+- **Slates size on expected votes, one rule across chambers.** A party's slate follows the Droop rule (k expected
+  quotas, k+1 candidates) on its turnout-weighted average membership probability, recomputed at every turnout stop,
+  since parties nominate for the electorate they expect. The Senate winnow uses the same rule with 5 seats.
+  Rejected: population-weighted shares (sizes slates for voters who do not turn out); the Senate's 12/5/1%
+  thresholds (no stated basis; a 12% party ran three candidates). Under the hybrid, 11 House seats move (double),
+  21 (triple); the Senate drops from 977 to 571 candidates and 4 winners change; the presidency does not move.
+- **The turnout slider stays.** It is the framework's mobilization range, and the House and Senate depend on it
+  while the presidency does not (memory `turnout-participation-model`).
+- **Ballot test uses the official EES party mapping with Slovakia corrected.** The GESIS appendix swaps Smer and
+  SaS; vote labels, ratings and both left-right measures put code 2505 on Smer.
 - **House seat ranges keep all 1,000 re-clustered draws.** The widest swings are STY and CUP merging in a refit,
   real border uncertainty; only 6 outlier draws are naming artefacts and dropping them moves no bound over 8 seats.
 - **Framework adopted** (`docs/framework.md`). The claim is where parties could form and how counting rules
