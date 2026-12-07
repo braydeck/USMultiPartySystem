@@ -131,9 +131,9 @@ member that best fits the coalition's voters.
 party whose voters the respondent most resembles, the membership probability that also assigns
 respondents to parties. Lower preferences follow the distance from the voter to each party's center,
 measured with one covariance shared by every party, so no party gains from being large or broad.
-Across 19 electorates in the 2019 European Election Study, distance predicts voters' ratings of the
-parties they did not vote for better than size-weighted membership (rank correlation 0.213 against
-0.176, 12,337 respondents, strong signal), membership predicts the party rated highest slightly
+Across 18 electorates in the 2019 European Election Study, distance predicts voters' ratings of the
+parties they did not vote for better than size-weighted membership (rank correlation 0.220 against
+0.175, 12,512 respondents, strong signal), membership predicts the party rated highest slightly
 better, and party size adds nothing to ratings beyond distance (`analysis/theory_checks/ballot_test/`).
 Party positions hold under the distance rule: reassigning every respondent to the nearest center once
 moves 20% of respondents and no center more than 0.53 (Mahalanobis). Slates vote as blocks (strong

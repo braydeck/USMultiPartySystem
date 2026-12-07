@@ -1,1334 +1,1623 @@
-elec,q9,slot,n_voters_complete,config
-1040,101,1,184,primary
-1040,102,2,192,primary
-1040,103,3,39,primary
-1040,104,4,54,primary
-1040,105,5,196,primary
-1040,106,6,39,primary
-1056FL,204,3,47,primary
-1056FL,206,4,41,primary
-1056FL,203,5,113,primary
-1056FL,202,6,33,primary
-1056FL,205,7,74,primary
-1056FR,208,1,46,primary
-1056FR,209,2,50,primary
-1056FR,211,4,51,primary
-1056FR,213,6,44,primary
-1110,301,1,230,primary
-1110,302,2,75,primary
-1110,304,4,31,primary
-1191,408,1,226,primary
-1191,402,2,129,primary
-1191,409,3,97,primary
-1191,407,5,70,primary
-1196,501,1,72,primary
-1196,502,2,101,primary
-1196,503,3,33,primary
-1203,601,1,34,primary
-1203,603,2,47,primary
-1203,604,3,62,primary
-1203,605,4,49,primary
-1203,606,5,225,primary
-1203,607,6,92,primary
-1203,608,7,56,primary
-1203,602,8,30,primary
-1208,701,1,113,primary
-1208,702,2,105,primary
-1208,703,3,121,primary
-1208,705,5,57,primary
-1208,706,6,67,primary
-1233,901,1,194,primary
-1233,902,2,145,primary
-1233,903,3,127,primary
-1233,904,4,78,primary
-1233,905,5,73,primary
-1233,906,6,37,primary
-1246,1001,1,119,primary
-1246,1002,2,167,primary
-1246,1003,3,85,primary
-1246,1004,4,40,primary
-1246,1005,5,78,primary
-1246,1006,6,63,primary
-1250,1111,1,93,primary
-1250,1104,2,59,primary
-1250,1113,3,116,primary
-1250,1107,4,39,primary
-1250,1103,5,61,primary
-1250,1108,7,155,primary
-1276,801,1,217,primary
-1276,802,2,126,primary
-1276,803,3,52,primary
-1276,804,4,83,primary
-1276,805,5,74,primary
-1276,806,6,103,primary
-1300,1201,1,290,primary
-1300,1202,2,134,primary
-1300,1203,3,36,primary
-1300,1205,5,30,primary
-1348,1301,1,99,primary
-1348,1303,2,236,primary
-1348,1304,3,153,primary
-1348,1305,4,34,primary
-1348,1307,5,69,primary
-1372,1401,1,170,primary
-1372,1402,2,39,primary
-1372,1403,3,100,primary
-1372,1404,4,39,primary
-1372,1405,5,90,primary
-1380,1501,1,154,primary
-1380,1506,2,68,primary
-1380,1507,3,158,primary
-1380,1508,4,224,primary
-1428,1604,1,80,primary
-1428,1602,2,78,primary
-1428,1610,3,68,primary
-1428,1615,4,53,primary
-1428,1609,5,129,primary
-1428,1616,6,63,primary
-1428,1613,7,57,primary
-1440,1701,1,147,primary
-1440,1703,2,124,primary
-1440,1704,3,61,primary
-1440,1708,4,33,primary
-1440,1702,7,148,primary
-1442,1801,1,85,primary
-1442,1802,2,44,primary
-1442,1803,3,81,primary
-1442,1804,4,69,primary
-1470,1901,1,135,primary
-1470,1902,2,69,primary
-1528,2001,1,102,primary
-1528,2002,2,88,primary
-1528,2003,3,48,primary
-1528,2004,4,56,primary
-1528,2005,5,61,primary
-1528,2006,6,52,primary
-1528,2007,7,59,primary
-1528,2013,9,54,primary
-1616,2101,1,251,primary
-1616,2103,3,53,primary
-1616,2104,4,236,primary
-1616,2105,5,80,primary
-1620,2201,1,157,primary
-1620,2202,3,227,primary
-1620,2204,4,40,primary
-1620,2203,5,95,primary
-1620,2205,6,45,primary
-1642,2301,1,158,primary
-1642,2303,2,107,primary
-1642,2305,3,56,primary
-1642,2302,5,238,primary
-1642,2306,7,41,primary
-1703,2507,2,79,primary
-1703,2502,3,71,primary
-1703,2505,4,161,primary
-1703,2509,5,91,primary
-1703,2501,6,95,primary
-1703,2504,8,54,primary
-1703,2503,9,39,primary
-1705,2401,1,121,primary
-1705,2402,2,166,primary
-1705,2403,3,62,primary
-1705,2405,5,63,primary
-1705,2409,6,49,primary
-1724,2601,1,261,primary
-1724,2602,2,117,primary
-1724,2604,3,116,primary
-1724,2603,4,120,primary
-1724,2605,5,61,primary
-1752,2702,1,190,primary
-1752,2705,2,108,primary
-1752,2707,3,37,primary
-1752,2704,4,32,primary
-1752,2703,5,32,primary
-1752,2708,6,151,primary
-1752,2706,7,40,primary
-1752,2701,8,59,primary
-1826,2801,1,272,primary
-1826,2802,2,212,primary
-1826,2803,3,58,primary
-1826,2806,7,39,primary
-1040,101,1,180,plus_Q11
-1040,102,2,188,plus_Q11
-1040,103,3,39,plus_Q11
-1040,104,4,51,plus_Q11
-1040,105,5,191,plus_Q11
-1040,106,6,38,plus_Q11
-1056FL,204,3,42,plus_Q11
-1056FL,206,4,40,plus_Q11
-1056FL,203,5,110,plus_Q11
-1056FL,202,6,33,plus_Q11
-1056FL,205,7,71,plus_Q11
-1056FR,208,1,45,plus_Q11
-1056FR,209,2,47,plus_Q11
-1056FR,211,4,50,plus_Q11
-1056FR,213,6,39,plus_Q11
-1110,301,1,212,plus_Q11
-1110,302,2,74,plus_Q11
-1191,408,1,216,plus_Q11
-1191,402,2,123,plus_Q11
-1191,409,3,87,plus_Q11
-1191,407,5,64,plus_Q11
-1196,501,1,68,plus_Q11
-1196,502,2,99,plus_Q11
-1196,503,3,33,plus_Q11
-1203,601,1,33,plus_Q11
-1203,603,2,46,plus_Q11
-1203,604,3,61,plus_Q11
-1203,605,4,45,plus_Q11
-1203,606,5,212,plus_Q11
-1203,607,6,83,plus_Q11
-1203,608,7,49,plus_Q11
-1208,701,1,109,plus_Q11
-1208,702,2,104,plus_Q11
-1208,703,3,118,plus_Q11
-1208,705,5,56,plus_Q11
-1208,706,6,67,plus_Q11
-1233,901,1,166,plus_Q11
-1233,902,2,117,plus_Q11
-1233,903,3,110,plus_Q11
-1233,904,4,72,plus_Q11
-1233,905,5,60,plus_Q11
-1233,906,6,37,plus_Q11
-1246,1001,1,116,plus_Q11
-1246,1002,2,152,plus_Q11
-1246,1003,3,83,plus_Q11
-1246,1004,4,40,plus_Q11
-1246,1005,5,74,plus_Q11
-1246,1006,6,62,plus_Q11
-1250,1111,1,92,plus_Q11
-1250,1104,2,57,plus_Q11
-1250,1113,3,102,plus_Q11
-1250,1107,4,37,plus_Q11
-1250,1103,5,61,plus_Q11
-1250,1108,7,149,plus_Q11
-1276,801,1,212,plus_Q11
-1276,802,2,124,plus_Q11
-1276,803,3,51,plus_Q11
-1276,804,4,83,plus_Q11
-1276,805,5,73,plus_Q11
-1276,806,6,103,plus_Q11
-1300,1201,1,283,plus_Q11
-1300,1202,2,134,plus_Q11
-1300,1203,3,35,plus_Q11
-1348,1301,1,95,plus_Q11
-1348,1303,2,223,plus_Q11
-1348,1304,3,147,plus_Q11
-1348,1305,4,32,plus_Q11
-1348,1307,5,68,plus_Q11
-1372,1401,1,156,plus_Q11
-1372,1402,2,38,plus_Q11
-1372,1403,3,94,plus_Q11
-1372,1404,4,39,plus_Q11
-1372,1405,5,85,plus_Q11
-1380,1501,1,151,plus_Q11
-1380,1506,2,68,plus_Q11
-1380,1507,3,156,plus_Q11
-1380,1508,4,201,plus_Q11
-1428,1604,1,75,plus_Q11
-1428,1602,2,72,plus_Q11
-1428,1610,3,59,plus_Q11
-1428,1615,4,46,plus_Q11
-1428,1609,5,102,plus_Q11
-1428,1616,6,54,plus_Q11
-1428,1613,7,51,plus_Q11
-1440,1701,1,138,plus_Q11
-1440,1703,2,111,plus_Q11
-1440,1704,3,59,plus_Q11
-1440,1702,7,127,plus_Q11
-1442,1801,1,81,plus_Q11
-1442,1802,2,43,plus_Q11
-1442,1803,3,80,plus_Q11
-1442,1804,4,67,plus_Q11
-1470,1901,1,97,plus_Q11
-1470,1902,2,59,plus_Q11
-1528,2001,1,100,plus_Q11
-1528,2002,2,84,plus_Q11
-1528,2003,3,48,plus_Q11
-1528,2004,4,55,plus_Q11
-1528,2005,5,59,plus_Q11
-1528,2006,6,50,plus_Q11
-1528,2007,7,59,plus_Q11
-1528,2013,9,51,plus_Q11
-1616,2101,1,241,plus_Q11
-1616,2103,3,52,plus_Q11
-1616,2104,4,232,plus_Q11
-1616,2105,5,76,plus_Q11
-1620,2201,1,152,plus_Q11
-1620,2202,3,223,plus_Q11
-1620,2204,4,40,plus_Q11
-1620,2203,5,93,plus_Q11
-1620,2205,6,42,plus_Q11
-1642,2301,1,146,plus_Q11
-1642,2303,2,99,plus_Q11
-1642,2305,3,54,plus_Q11
-1642,2302,5,220,plus_Q11
-1642,2306,7,38,plus_Q11
-1703,2507,2,71,plus_Q11
-1703,2502,3,64,plus_Q11
-1703,2505,4,150,plus_Q11
-1703,2509,5,88,plus_Q11
-1703,2501,6,84,plus_Q11
-1703,2504,8,53,plus_Q11
-1703,2503,9,38,plus_Q11
-1705,2401,1,117,plus_Q11
-1705,2402,2,146,plus_Q11
-1705,2403,3,59,plus_Q11
-1705,2405,5,60,plus_Q11
-1705,2409,6,43,plus_Q11
-1724,2601,1,260,plus_Q11
-1724,2602,2,115,plus_Q11
-1724,2604,3,116,plus_Q11
-1724,2603,4,118,plus_Q11
-1724,2605,5,60,plus_Q11
-1752,2702,1,187,plus_Q11
-1752,2705,2,106,plus_Q11
-1752,2707,3,36,plus_Q11
-1752,2704,4,31,plus_Q11
-1752,2703,5,30,plus_Q11
-1752,2708,6,150,plus_Q11
-1752,2706,7,39,plus_Q11
-1752,2701,8,59,plus_Q11
-1826,2801,1,259,plus_Q11
-1826,2802,2,201,plus_Q11
-1826,2803,3,56,plus_Q11
-1826,2806,7,35,plus_Q11
-1040,101,1,184,strict_mapping
-1040,102,2,192,strict_mapping
-1040,103,3,39,strict_mapping
-1040,104,4,54,strict_mapping
-1040,105,5,196,strict_mapping
-1056FL,204,3,47,strict_mapping
-1056FL,206,4,41,strict_mapping
-1056FL,203,5,113,strict_mapping
-1056FL,202,6,33,strict_mapping
-1056FL,205,7,74,strict_mapping
-1056FR,208,1,46,strict_mapping
-1056FR,209,2,50,strict_mapping
-1056FR,211,4,51,strict_mapping
-1056FR,213,6,44,strict_mapping
-1110,301,1,230,strict_mapping
-1110,302,2,75,strict_mapping
-1110,304,4,31,strict_mapping
-1191,408,1,226,strict_mapping
-1191,402,2,129,strict_mapping
-1191,409,3,97,strict_mapping
-1191,407,5,70,strict_mapping
-1196,501,1,72,strict_mapping
-1196,502,2,101,strict_mapping
-1196,503,3,33,strict_mapping
-1203,601,1,34,strict_mapping
-1203,603,2,47,strict_mapping
-1203,604,3,62,strict_mapping
-1203,605,4,49,strict_mapping
-1203,606,5,225,strict_mapping
-1203,607,6,92,strict_mapping
-1203,608,7,56,strict_mapping
-1203,602,8,30,strict_mapping
-1208,701,1,113,strict_mapping
-1208,702,2,105,strict_mapping
-1208,703,3,121,strict_mapping
-1208,705,5,57,strict_mapping
-1208,706,6,67,strict_mapping
-1233,901,1,194,strict_mapping
-1233,902,2,145,strict_mapping
-1233,903,3,127,strict_mapping
-1233,904,4,78,strict_mapping
-1233,905,5,73,strict_mapping
-1233,906,6,37,strict_mapping
-1246,1001,1,119,strict_mapping
-1246,1002,2,167,strict_mapping
-1246,1003,3,85,strict_mapping
-1246,1004,4,40,strict_mapping
-1246,1005,5,78,strict_mapping
-1246,1006,6,63,strict_mapping
-1250,1111,1,93,strict_mapping
-1250,1104,2,59,strict_mapping
-1250,1113,3,116,strict_mapping
-1250,1107,4,39,strict_mapping
-1250,1103,5,61,strict_mapping
-1250,1108,7,155,strict_mapping
-1276,801,1,217,strict_mapping
-1276,802,2,126,strict_mapping
-1276,803,3,52,strict_mapping
-1276,804,4,83,strict_mapping
-1276,805,5,74,strict_mapping
-1276,806,6,103,strict_mapping
-1300,1201,1,290,strict_mapping
-1300,1202,2,134,strict_mapping
-1300,1203,3,36,strict_mapping
-1300,1205,5,30,strict_mapping
-1348,1301,1,99,strict_mapping
-1348,1303,2,236,strict_mapping
-1348,1304,3,153,strict_mapping
-1372,1401,1,170,strict_mapping
-1372,1402,2,39,strict_mapping
-1372,1403,3,100,strict_mapping
-1372,1404,4,39,strict_mapping
-1372,1405,5,90,strict_mapping
-1380,1501,1,154,strict_mapping
-1380,1506,2,68,strict_mapping
-1380,1507,3,158,strict_mapping
-1380,1508,4,224,strict_mapping
-1428,1604,1,80,strict_mapping
-1428,1602,2,78,strict_mapping
-1428,1610,3,68,strict_mapping
-1428,1615,4,53,strict_mapping
-1428,1609,5,129,strict_mapping
-1428,1616,6,63,strict_mapping
-1428,1613,7,57,strict_mapping
-1440,1701,1,147,strict_mapping
-1440,1703,2,124,strict_mapping
-1440,1704,3,61,strict_mapping
-1440,1708,4,33,strict_mapping
-1440,1702,7,148,strict_mapping
-1442,1801,1,85,strict_mapping
-1442,1802,2,44,strict_mapping
-1442,1803,3,81,strict_mapping
-1442,1804,4,69,strict_mapping
-1470,1901,1,135,strict_mapping
-1470,1902,2,69,strict_mapping
-1528,2001,1,102,strict_mapping
-1528,2002,2,88,strict_mapping
-1528,2003,3,48,strict_mapping
-1528,2004,4,56,strict_mapping
-1528,2005,5,61,strict_mapping
-1528,2006,6,52,strict_mapping
-1528,2007,7,59,strict_mapping
-1528,2013,9,54,strict_mapping
-1616,2101,1,251,strict_mapping
-1616,2103,3,53,strict_mapping
-1616,2104,4,236,strict_mapping
-1616,2105,5,80,strict_mapping
-1620,2201,1,157,strict_mapping
-1620,2202,3,227,strict_mapping
-1620,2204,4,40,strict_mapping
-1620,2203,5,95,strict_mapping
-1620,2205,6,45,strict_mapping
-1642,2301,1,158,strict_mapping
-1642,2303,2,107,strict_mapping
-1642,2305,3,56,strict_mapping
-1642,2302,5,238,strict_mapping
-1642,2306,7,41,strict_mapping
-1703,2507,2,79,strict_mapping
-1703,2502,3,71,strict_mapping
-1703,2505,4,161,strict_mapping
-1703,2509,5,91,strict_mapping
-1703,2501,6,95,strict_mapping
-1703,2504,8,54,strict_mapping
-1705,2401,1,121,strict_mapping
-1705,2402,2,166,strict_mapping
-1705,2403,3,62,strict_mapping
-1705,2405,5,63,strict_mapping
-1705,2409,6,49,strict_mapping
-1724,2601,1,261,strict_mapping
-1724,2602,2,117,strict_mapping
-1724,2604,3,116,strict_mapping
-1724,2603,4,120,strict_mapping
-1724,2605,5,61,strict_mapping
-1752,2702,1,190,strict_mapping
-1752,2705,2,108,strict_mapping
-1752,2707,3,37,strict_mapping
-1752,2704,4,32,strict_mapping
-1752,2703,5,32,strict_mapping
-1752,2708,6,151,strict_mapping
-1752,2706,7,40,strict_mapping
-1752,2701,8,59,strict_mapping
-1826,2801,1,272,strict_mapping
-1826,2802,2,212,strict_mapping
-1826,2803,3,58,strict_mapping
-1826,2806,7,39,strict_mapping
-1040,101,1,184,nu30
-1040,102,2,192,nu30
-1040,103,3,39,nu30
-1040,104,4,54,nu30
-1040,105,5,196,nu30
-1040,106,6,39,nu30
-1056FL,204,3,47,nu30
-1056FL,206,4,41,nu30
-1056FL,203,5,113,nu30
-1056FL,202,6,33,nu30
-1056FL,205,7,74,nu30
-1056FR,208,1,46,nu30
-1056FR,209,2,50,nu30
-1056FR,211,4,51,nu30
-1056FR,213,6,44,nu30
-1110,301,1,230,nu30
-1110,302,2,75,nu30
-1110,304,4,31,nu30
-1191,408,1,226,nu30
-1191,402,2,129,nu30
-1191,409,3,97,nu30
-1191,407,5,70,nu30
-1196,501,1,72,nu30
-1196,502,2,101,nu30
-1196,503,3,33,nu30
-1203,601,1,34,nu30
-1203,603,2,47,nu30
-1203,604,3,62,nu30
-1203,605,4,49,nu30
-1203,606,5,225,nu30
-1203,607,6,92,nu30
-1203,608,7,56,nu30
-1203,602,8,30,nu30
-1208,701,1,113,nu30
-1208,702,2,105,nu30
-1208,703,3,121,nu30
-1208,705,5,57,nu30
-1208,706,6,67,nu30
-1233,901,1,194,nu30
-1233,902,2,145,nu30
-1233,903,3,127,nu30
-1233,904,4,78,nu30
-1233,905,5,73,nu30
-1233,906,6,37,nu30
-1246,1001,1,119,nu30
-1246,1002,2,167,nu30
-1246,1003,3,85,nu30
-1246,1004,4,40,nu30
-1246,1005,5,78,nu30
-1246,1006,6,63,nu30
-1250,1111,1,93,nu30
-1250,1104,2,59,nu30
-1250,1113,3,116,nu30
-1250,1107,4,39,nu30
-1250,1103,5,61,nu30
-1250,1108,7,155,nu30
-1276,801,1,217,nu30
-1276,802,2,126,nu30
-1276,803,3,52,nu30
-1276,804,4,83,nu30
-1276,805,5,74,nu30
-1276,806,6,103,nu30
-1300,1201,1,290,nu30
-1300,1202,2,134,nu30
-1300,1203,3,36,nu30
-1300,1205,5,30,nu30
-1348,1301,1,99,nu30
-1348,1303,2,236,nu30
-1348,1304,3,153,nu30
-1348,1305,4,34,nu30
-1348,1307,5,69,nu30
-1372,1401,1,170,nu30
-1372,1402,2,39,nu30
-1372,1403,3,100,nu30
-1372,1404,4,39,nu30
-1372,1405,5,90,nu30
-1380,1501,1,154,nu30
-1380,1506,2,68,nu30
-1380,1507,3,158,nu30
-1380,1508,4,224,nu30
-1428,1604,1,80,nu30
-1428,1602,2,78,nu30
-1428,1610,3,68,nu30
-1428,1615,4,53,nu30
-1428,1609,5,129,nu30
-1428,1616,6,63,nu30
-1428,1613,7,57,nu30
-1440,1701,1,147,nu30
-1440,1703,2,124,nu30
-1440,1704,3,61,nu30
-1440,1708,4,33,nu30
-1440,1702,7,148,nu30
-1442,1801,1,85,nu30
-1442,1802,2,44,nu30
-1442,1803,3,81,nu30
-1442,1804,4,69,nu30
-1470,1901,1,135,nu30
-1470,1902,2,69,nu30
-1528,2001,1,102,nu30
-1528,2002,2,88,nu30
-1528,2003,3,48,nu30
-1528,2004,4,56,nu30
-1528,2005,5,61,nu30
-1528,2006,6,52,nu30
-1528,2007,7,59,nu30
-1528,2013,9,54,nu30
-1616,2101,1,251,nu30
-1616,2103,3,53,nu30
-1616,2104,4,236,nu30
-1616,2105,5,80,nu30
-1620,2201,1,157,nu30
-1620,2202,3,227,nu30
-1620,2204,4,40,nu30
-1620,2203,5,95,nu30
-1620,2205,6,45,nu30
-1642,2301,1,158,nu30
-1642,2303,2,107,nu30
-1642,2305,3,56,nu30
-1642,2302,5,238,nu30
-1642,2306,7,41,nu30
-1703,2507,2,79,nu30
-1703,2502,3,71,nu30
-1703,2505,4,161,nu30
-1703,2509,5,91,nu30
-1703,2501,6,95,nu30
-1703,2504,8,54,nu30
-1703,2503,9,39,nu30
-1705,2401,1,121,nu30
-1705,2402,2,166,nu30
-1705,2403,3,62,nu30
-1705,2405,5,63,nu30
-1705,2409,6,49,nu30
-1724,2601,1,261,nu30
-1724,2602,2,117,nu30
-1724,2604,3,116,nu30
-1724,2603,4,120,nu30
-1724,2605,5,61,nu30
-1752,2702,1,190,nu30
-1752,2705,2,108,nu30
-1752,2707,3,37,nu30
-1752,2704,4,32,nu30
-1752,2703,5,32,nu30
-1752,2708,6,151,nu30
-1752,2706,7,40,nu30
-1752,2701,8,59,nu30
-1826,2801,1,272,nu30
-1826,2802,2,212,nu30
-1826,2803,3,58,nu30
-1826,2806,7,39,nu30
-1040,101,1,184,unweighted
-1040,102,2,192,unweighted
-1040,103,3,39,unweighted
-1040,104,4,54,unweighted
-1040,105,5,196,unweighted
-1040,106,6,39,unweighted
-1056FL,204,3,47,unweighted
-1056FL,206,4,41,unweighted
-1056FL,203,5,113,unweighted
-1056FL,202,6,33,unweighted
-1056FL,205,7,74,unweighted
-1056FR,208,1,46,unweighted
-1056FR,209,2,50,unweighted
-1056FR,211,4,51,unweighted
-1056FR,213,6,44,unweighted
-1110,301,1,230,unweighted
-1110,302,2,75,unweighted
-1110,304,4,31,unweighted
-1191,408,1,226,unweighted
-1191,402,2,129,unweighted
-1191,409,3,97,unweighted
-1191,407,5,70,unweighted
-1196,501,1,72,unweighted
-1196,502,2,101,unweighted
-1196,503,3,33,unweighted
-1203,601,1,34,unweighted
-1203,603,2,47,unweighted
-1203,604,3,62,unweighted
-1203,605,4,49,unweighted
-1203,606,5,225,unweighted
-1203,607,6,92,unweighted
-1203,608,7,56,unweighted
-1203,602,8,30,unweighted
-1208,701,1,113,unweighted
-1208,702,2,105,unweighted
-1208,703,3,121,unweighted
-1208,705,5,57,unweighted
-1208,706,6,67,unweighted
-1233,901,1,194,unweighted
-1233,902,2,145,unweighted
-1233,903,3,127,unweighted
-1233,904,4,78,unweighted
-1233,905,5,73,unweighted
-1233,906,6,37,unweighted
-1246,1001,1,119,unweighted
-1246,1002,2,167,unweighted
-1246,1003,3,85,unweighted
-1246,1004,4,40,unweighted
-1246,1005,5,78,unweighted
-1246,1006,6,63,unweighted
-1250,1111,1,93,unweighted
-1250,1104,2,59,unweighted
-1250,1113,3,116,unweighted
-1250,1107,4,39,unweighted
-1250,1103,5,61,unweighted
-1250,1108,7,155,unweighted
-1276,801,1,217,unweighted
-1276,802,2,126,unweighted
-1276,803,3,52,unweighted
-1276,804,4,83,unweighted
-1276,805,5,74,unweighted
-1276,806,6,103,unweighted
-1300,1201,1,290,unweighted
-1300,1202,2,134,unweighted
-1300,1203,3,36,unweighted
-1300,1205,5,30,unweighted
-1348,1301,1,99,unweighted
-1348,1303,2,236,unweighted
-1348,1304,3,153,unweighted
-1348,1305,4,34,unweighted
-1348,1307,5,69,unweighted
-1372,1401,1,170,unweighted
-1372,1402,2,39,unweighted
-1372,1403,3,100,unweighted
-1372,1404,4,39,unweighted
-1372,1405,5,90,unweighted
-1380,1501,1,154,unweighted
-1380,1506,2,68,unweighted
-1380,1507,3,158,unweighted
-1380,1508,4,224,unweighted
-1428,1604,1,80,unweighted
-1428,1602,2,78,unweighted
-1428,1610,3,68,unweighted
-1428,1615,4,53,unweighted
-1428,1609,5,129,unweighted
-1428,1616,6,63,unweighted
-1428,1613,7,57,unweighted
-1440,1701,1,147,unweighted
-1440,1703,2,124,unweighted
-1440,1704,3,61,unweighted
-1440,1708,4,33,unweighted
-1440,1702,7,148,unweighted
-1442,1801,1,85,unweighted
-1442,1802,2,44,unweighted
-1442,1803,3,81,unweighted
-1442,1804,4,69,unweighted
-1470,1901,1,135,unweighted
-1470,1902,2,69,unweighted
-1528,2001,1,102,unweighted
-1528,2002,2,88,unweighted
-1528,2003,3,48,unweighted
-1528,2004,4,56,unweighted
-1528,2005,5,61,unweighted
-1528,2006,6,52,unweighted
-1528,2007,7,59,unweighted
-1528,2013,9,54,unweighted
-1616,2101,1,251,unweighted
-1616,2103,3,53,unweighted
-1616,2104,4,236,unweighted
-1616,2105,5,80,unweighted
-1620,2201,1,157,unweighted
-1620,2202,3,227,unweighted
-1620,2204,4,40,unweighted
-1620,2203,5,95,unweighted
-1620,2205,6,45,unweighted
-1642,2301,1,158,unweighted
-1642,2303,2,107,unweighted
-1642,2305,3,56,unweighted
-1642,2302,5,238,unweighted
-1642,2306,7,41,unweighted
-1703,2507,2,79,unweighted
-1703,2502,3,71,unweighted
-1703,2505,4,161,unweighted
-1703,2509,5,91,unweighted
-1703,2501,6,95,unweighted
-1703,2504,8,54,unweighted
-1703,2503,9,39,unweighted
-1705,2401,1,121,unweighted
-1705,2402,2,166,unweighted
-1705,2403,3,62,unweighted
-1705,2405,5,63,unweighted
-1705,2409,6,49,unweighted
-1724,2601,1,261,unweighted
-1724,2602,2,117,unweighted
-1724,2604,3,116,unweighted
-1724,2603,4,120,unweighted
-1724,2605,5,61,unweighted
-1752,2702,1,190,unweighted
-1752,2705,2,108,unweighted
-1752,2707,3,37,unweighted
-1752,2704,4,32,unweighted
-1752,2703,5,32,unweighted
-1752,2708,6,151,unweighted
-1752,2706,7,40,unweighted
-1752,2701,8,59,unweighted
-1826,2801,1,272,unweighted
-1826,2802,2,212,unweighted
-1826,2803,3,58,unweighted
-1826,2806,7,39,unweighted
-1040,101,1,184,fold_seed_43
-1040,102,2,192,fold_seed_43
-1040,103,3,39,fold_seed_43
-1040,104,4,54,fold_seed_43
-1040,105,5,196,fold_seed_43
-1040,106,6,39,fold_seed_43
-1056FL,204,3,47,fold_seed_43
-1056FL,206,4,41,fold_seed_43
-1056FL,203,5,113,fold_seed_43
-1056FL,202,6,33,fold_seed_43
-1056FL,205,7,74,fold_seed_43
-1056FR,208,1,46,fold_seed_43
-1056FR,209,2,50,fold_seed_43
-1056FR,211,4,51,fold_seed_43
-1056FR,213,6,44,fold_seed_43
-1110,301,1,230,fold_seed_43
-1110,302,2,75,fold_seed_43
-1110,304,4,31,fold_seed_43
-1191,408,1,226,fold_seed_43
-1191,402,2,129,fold_seed_43
-1191,409,3,97,fold_seed_43
-1191,407,5,70,fold_seed_43
-1196,501,1,72,fold_seed_43
-1196,502,2,101,fold_seed_43
-1196,503,3,33,fold_seed_43
-1203,601,1,34,fold_seed_43
-1203,603,2,47,fold_seed_43
-1203,604,3,62,fold_seed_43
-1203,605,4,49,fold_seed_43
-1203,606,5,225,fold_seed_43
-1203,607,6,92,fold_seed_43
-1203,608,7,56,fold_seed_43
-1203,602,8,30,fold_seed_43
-1208,701,1,113,fold_seed_43
-1208,702,2,105,fold_seed_43
-1208,703,3,121,fold_seed_43
-1208,705,5,57,fold_seed_43
-1208,706,6,67,fold_seed_43
-1233,901,1,194,fold_seed_43
-1233,902,2,145,fold_seed_43
-1233,903,3,127,fold_seed_43
-1233,904,4,78,fold_seed_43
-1233,905,5,73,fold_seed_43
-1233,906,6,37,fold_seed_43
-1246,1001,1,119,fold_seed_43
-1246,1002,2,167,fold_seed_43
-1246,1003,3,85,fold_seed_43
-1246,1004,4,40,fold_seed_43
-1246,1005,5,78,fold_seed_43
-1246,1006,6,63,fold_seed_43
-1250,1111,1,93,fold_seed_43
-1250,1104,2,59,fold_seed_43
-1250,1113,3,116,fold_seed_43
-1250,1107,4,39,fold_seed_43
-1250,1103,5,61,fold_seed_43
-1250,1108,7,155,fold_seed_43
-1276,801,1,217,fold_seed_43
-1276,802,2,126,fold_seed_43
-1276,803,3,52,fold_seed_43
-1276,804,4,83,fold_seed_43
-1276,805,5,74,fold_seed_43
-1276,806,6,103,fold_seed_43
-1300,1201,1,290,fold_seed_43
-1300,1202,2,134,fold_seed_43
-1300,1203,3,36,fold_seed_43
-1300,1205,5,30,fold_seed_43
-1348,1301,1,99,fold_seed_43
-1348,1303,2,236,fold_seed_43
-1348,1304,3,153,fold_seed_43
-1348,1305,4,34,fold_seed_43
-1348,1307,5,69,fold_seed_43
-1372,1401,1,170,fold_seed_43
-1372,1402,2,39,fold_seed_43
-1372,1403,3,100,fold_seed_43
-1372,1404,4,39,fold_seed_43
-1372,1405,5,90,fold_seed_43
-1380,1501,1,154,fold_seed_43
-1380,1506,2,68,fold_seed_43
-1380,1507,3,158,fold_seed_43
-1380,1508,4,224,fold_seed_43
-1428,1604,1,80,fold_seed_43
-1428,1602,2,78,fold_seed_43
-1428,1610,3,68,fold_seed_43
-1428,1615,4,53,fold_seed_43
-1428,1609,5,129,fold_seed_43
-1428,1616,6,63,fold_seed_43
-1428,1613,7,57,fold_seed_43
-1440,1701,1,147,fold_seed_43
-1440,1703,2,124,fold_seed_43
-1440,1704,3,61,fold_seed_43
-1440,1708,4,33,fold_seed_43
-1440,1702,7,148,fold_seed_43
-1442,1801,1,85,fold_seed_43
-1442,1802,2,44,fold_seed_43
-1442,1803,3,81,fold_seed_43
-1442,1804,4,69,fold_seed_43
-1470,1901,1,135,fold_seed_43
-1470,1902,2,69,fold_seed_43
-1528,2001,1,102,fold_seed_43
-1528,2002,2,88,fold_seed_43
-1528,2003,3,48,fold_seed_43
-1528,2004,4,56,fold_seed_43
-1528,2005,5,61,fold_seed_43
-1528,2006,6,52,fold_seed_43
-1528,2007,7,59,fold_seed_43
-1528,2013,9,54,fold_seed_43
-1616,2101,1,251,fold_seed_43
-1616,2103,3,53,fold_seed_43
-1616,2104,4,236,fold_seed_43
-1616,2105,5,80,fold_seed_43
-1620,2201,1,157,fold_seed_43
-1620,2202,3,227,fold_seed_43
-1620,2204,4,40,fold_seed_43
-1620,2203,5,95,fold_seed_43
-1620,2205,6,45,fold_seed_43
-1642,2301,1,158,fold_seed_43
-1642,2303,2,107,fold_seed_43
-1642,2305,3,56,fold_seed_43
-1642,2302,5,238,fold_seed_43
-1642,2306,7,41,fold_seed_43
-1703,2507,2,79,fold_seed_43
-1703,2502,3,71,fold_seed_43
-1703,2505,4,161,fold_seed_43
-1703,2509,5,91,fold_seed_43
-1703,2501,6,95,fold_seed_43
-1703,2504,8,54,fold_seed_43
-1703,2503,9,39,fold_seed_43
-1705,2401,1,121,fold_seed_43
-1705,2402,2,166,fold_seed_43
-1705,2403,3,62,fold_seed_43
-1705,2405,5,63,fold_seed_43
-1705,2409,6,49,fold_seed_43
-1724,2601,1,261,fold_seed_43
-1724,2602,2,117,fold_seed_43
-1724,2604,3,116,fold_seed_43
-1724,2603,4,120,fold_seed_43
-1724,2605,5,61,fold_seed_43
-1752,2702,1,190,fold_seed_43
-1752,2705,2,108,fold_seed_43
-1752,2707,3,37,fold_seed_43
-1752,2704,4,32,fold_seed_43
-1752,2703,5,32,fold_seed_43
-1752,2708,6,151,fold_seed_43
-1752,2706,7,40,fold_seed_43
-1752,2701,8,59,fold_seed_43
-1826,2801,1,272,fold_seed_43
-1826,2802,2,212,fold_seed_43
-1826,2803,3,58,fold_seed_43
-1826,2806,7,39,fold_seed_43
-1040,101,1,184,fold_seed_44
-1040,102,2,192,fold_seed_44
-1040,103,3,39,fold_seed_44
-1040,104,4,54,fold_seed_44
-1040,105,5,196,fold_seed_44
-1040,106,6,39,fold_seed_44
-1056FL,204,3,47,fold_seed_44
-1056FL,206,4,41,fold_seed_44
-1056FL,203,5,113,fold_seed_44
-1056FL,202,6,33,fold_seed_44
-1056FL,205,7,74,fold_seed_44
-1056FR,208,1,46,fold_seed_44
-1056FR,209,2,50,fold_seed_44
-1056FR,211,4,51,fold_seed_44
-1056FR,213,6,44,fold_seed_44
-1110,301,1,230,fold_seed_44
-1110,302,2,75,fold_seed_44
-1110,304,4,31,fold_seed_44
-1191,408,1,226,fold_seed_44
-1191,402,2,129,fold_seed_44
-1191,409,3,97,fold_seed_44
-1191,407,5,70,fold_seed_44
-1196,501,1,72,fold_seed_44
-1196,502,2,101,fold_seed_44
-1196,503,3,33,fold_seed_44
-1203,601,1,34,fold_seed_44
-1203,603,2,47,fold_seed_44
-1203,604,3,62,fold_seed_44
-1203,605,4,49,fold_seed_44
-1203,606,5,225,fold_seed_44
-1203,607,6,92,fold_seed_44
-1203,608,7,56,fold_seed_44
-1203,602,8,30,fold_seed_44
-1208,701,1,113,fold_seed_44
-1208,702,2,105,fold_seed_44
-1208,703,3,121,fold_seed_44
-1208,705,5,57,fold_seed_44
-1208,706,6,67,fold_seed_44
-1233,901,1,194,fold_seed_44
-1233,902,2,145,fold_seed_44
-1233,903,3,127,fold_seed_44
-1233,904,4,78,fold_seed_44
-1233,905,5,73,fold_seed_44
-1233,906,6,37,fold_seed_44
-1246,1001,1,119,fold_seed_44
-1246,1002,2,167,fold_seed_44
-1246,1003,3,85,fold_seed_44
-1246,1004,4,40,fold_seed_44
-1246,1005,5,78,fold_seed_44
-1246,1006,6,63,fold_seed_44
-1250,1111,1,93,fold_seed_44
-1250,1104,2,59,fold_seed_44
-1250,1113,3,116,fold_seed_44
-1250,1107,4,39,fold_seed_44
-1250,1103,5,61,fold_seed_44
-1250,1108,7,155,fold_seed_44
-1276,801,1,217,fold_seed_44
-1276,802,2,126,fold_seed_44
-1276,803,3,52,fold_seed_44
-1276,804,4,83,fold_seed_44
-1276,805,5,74,fold_seed_44
-1276,806,6,103,fold_seed_44
-1300,1201,1,290,fold_seed_44
-1300,1202,2,134,fold_seed_44
-1300,1203,3,36,fold_seed_44
-1300,1205,5,30,fold_seed_44
-1348,1301,1,99,fold_seed_44
-1348,1303,2,236,fold_seed_44
-1348,1304,3,153,fold_seed_44
-1348,1305,4,34,fold_seed_44
-1348,1307,5,69,fold_seed_44
-1372,1401,1,170,fold_seed_44
-1372,1402,2,39,fold_seed_44
-1372,1403,3,100,fold_seed_44
-1372,1404,4,39,fold_seed_44
-1372,1405,5,90,fold_seed_44
-1380,1501,1,154,fold_seed_44
-1380,1506,2,68,fold_seed_44
-1380,1507,3,158,fold_seed_44
-1380,1508,4,224,fold_seed_44
-1428,1604,1,80,fold_seed_44
-1428,1602,2,78,fold_seed_44
-1428,1610,3,68,fold_seed_44
-1428,1615,4,53,fold_seed_44
-1428,1609,5,129,fold_seed_44
-1428,1616,6,63,fold_seed_44
-1428,1613,7,57,fold_seed_44
-1440,1701,1,147,fold_seed_44
-1440,1703,2,124,fold_seed_44
-1440,1704,3,61,fold_seed_44
-1440,1708,4,33,fold_seed_44
-1440,1702,7,148,fold_seed_44
-1442,1801,1,85,fold_seed_44
-1442,1802,2,44,fold_seed_44
-1442,1803,3,81,fold_seed_44
-1442,1804,4,69,fold_seed_44
-1470,1901,1,135,fold_seed_44
-1470,1902,2,69,fold_seed_44
-1528,2001,1,102,fold_seed_44
-1528,2002,2,88,fold_seed_44
-1528,2003,3,48,fold_seed_44
-1528,2004,4,56,fold_seed_44
-1528,2005,5,61,fold_seed_44
-1528,2006,6,52,fold_seed_44
-1528,2007,7,59,fold_seed_44
-1528,2013,9,54,fold_seed_44
-1616,2101,1,251,fold_seed_44
-1616,2103,3,53,fold_seed_44
-1616,2104,4,236,fold_seed_44
-1616,2105,5,80,fold_seed_44
-1620,2201,1,157,fold_seed_44
-1620,2202,3,227,fold_seed_44
-1620,2204,4,40,fold_seed_44
-1620,2203,5,95,fold_seed_44
-1620,2205,6,45,fold_seed_44
-1642,2301,1,158,fold_seed_44
-1642,2303,2,107,fold_seed_44
-1642,2305,3,56,fold_seed_44
-1642,2302,5,238,fold_seed_44
-1642,2306,7,41,fold_seed_44
-1703,2507,2,79,fold_seed_44
-1703,2502,3,71,fold_seed_44
-1703,2505,4,161,fold_seed_44
-1703,2509,5,91,fold_seed_44
-1703,2501,6,95,fold_seed_44
-1703,2504,8,54,fold_seed_44
-1703,2503,9,39,fold_seed_44
-1705,2401,1,121,fold_seed_44
-1705,2402,2,166,fold_seed_44
-1705,2403,3,62,fold_seed_44
-1705,2405,5,63,fold_seed_44
-1705,2409,6,49,fold_seed_44
-1724,2601,1,261,fold_seed_44
-1724,2602,2,117,fold_seed_44
-1724,2604,3,116,fold_seed_44
-1724,2603,4,120,fold_seed_44
-1724,2605,5,61,fold_seed_44
-1752,2702,1,190,fold_seed_44
-1752,2705,2,108,fold_seed_44
-1752,2707,3,37,fold_seed_44
-1752,2704,4,32,fold_seed_44
-1752,2703,5,32,fold_seed_44
-1752,2708,6,151,fold_seed_44
-1752,2706,7,40,fold_seed_44
-1752,2701,8,59,fold_seed_44
-1826,2801,1,272,fold_seed_44
-1826,2802,2,212,fold_seed_44
-1826,2803,3,58,fold_seed_44
-1826,2806,7,39,fold_seed_44
-1040,101,1,184,fold_seed_45
-1040,102,2,192,fold_seed_45
-1040,103,3,39,fold_seed_45
-1040,104,4,54,fold_seed_45
-1040,105,5,196,fold_seed_45
-1040,106,6,39,fold_seed_45
-1056FL,204,3,47,fold_seed_45
-1056FL,206,4,41,fold_seed_45
-1056FL,203,5,113,fold_seed_45
-1056FL,202,6,33,fold_seed_45
-1056FL,205,7,74,fold_seed_45
-1056FR,208,1,46,fold_seed_45
-1056FR,209,2,50,fold_seed_45
-1056FR,211,4,51,fold_seed_45
-1056FR,213,6,44,fold_seed_45
-1110,301,1,230,fold_seed_45
-1110,302,2,75,fold_seed_45
-1110,304,4,31,fold_seed_45
-1191,408,1,226,fold_seed_45
-1191,402,2,129,fold_seed_45
-1191,409,3,97,fold_seed_45
-1191,407,5,70,fold_seed_45
-1196,501,1,72,fold_seed_45
-1196,502,2,101,fold_seed_45
-1196,503,3,33,fold_seed_45
-1203,601,1,34,fold_seed_45
-1203,603,2,47,fold_seed_45
-1203,604,3,62,fold_seed_45
-1203,605,4,49,fold_seed_45
-1203,606,5,225,fold_seed_45
-1203,607,6,92,fold_seed_45
-1203,608,7,56,fold_seed_45
-1203,602,8,30,fold_seed_45
-1208,701,1,113,fold_seed_45
-1208,702,2,105,fold_seed_45
-1208,703,3,121,fold_seed_45
-1208,705,5,57,fold_seed_45
-1208,706,6,67,fold_seed_45
-1233,901,1,194,fold_seed_45
-1233,902,2,145,fold_seed_45
-1233,903,3,127,fold_seed_45
-1233,904,4,78,fold_seed_45
-1233,905,5,73,fold_seed_45
-1233,906,6,37,fold_seed_45
-1246,1001,1,119,fold_seed_45
-1246,1002,2,167,fold_seed_45
-1246,1003,3,85,fold_seed_45
-1246,1004,4,40,fold_seed_45
-1246,1005,5,78,fold_seed_45
-1246,1006,6,63,fold_seed_45
-1250,1111,1,93,fold_seed_45
-1250,1104,2,59,fold_seed_45
-1250,1113,3,116,fold_seed_45
-1250,1107,4,39,fold_seed_45
-1250,1103,5,61,fold_seed_45
-1250,1108,7,155,fold_seed_45
-1276,801,1,217,fold_seed_45
-1276,802,2,126,fold_seed_45
-1276,803,3,52,fold_seed_45
-1276,804,4,83,fold_seed_45
-1276,805,5,74,fold_seed_45
-1276,806,6,103,fold_seed_45
-1300,1201,1,290,fold_seed_45
-1300,1202,2,134,fold_seed_45
-1300,1203,3,36,fold_seed_45
-1300,1205,5,30,fold_seed_45
-1348,1301,1,99,fold_seed_45
-1348,1303,2,236,fold_seed_45
-1348,1304,3,153,fold_seed_45
-1348,1305,4,34,fold_seed_45
-1348,1307,5,69,fold_seed_45
-1372,1401,1,170,fold_seed_45
-1372,1402,2,39,fold_seed_45
-1372,1403,3,100,fold_seed_45
-1372,1404,4,39,fold_seed_45
-1372,1405,5,90,fold_seed_45
-1380,1501,1,154,fold_seed_45
-1380,1506,2,68,fold_seed_45
-1380,1507,3,158,fold_seed_45
-1380,1508,4,224,fold_seed_45
-1428,1604,1,80,fold_seed_45
-1428,1602,2,78,fold_seed_45
-1428,1610,3,68,fold_seed_45
-1428,1615,4,53,fold_seed_45
-1428,1609,5,129,fold_seed_45
-1428,1616,6,63,fold_seed_45
-1428,1613,7,57,fold_seed_45
-1440,1701,1,147,fold_seed_45
-1440,1703,2,124,fold_seed_45
-1440,1704,3,61,fold_seed_45
-1440,1708,4,33,fold_seed_45
-1440,1702,7,148,fold_seed_45
-1442,1801,1,85,fold_seed_45
-1442,1802,2,44,fold_seed_45
-1442,1803,3,81,fold_seed_45
-1442,1804,4,69,fold_seed_45
-1470,1901,1,135,fold_seed_45
-1470,1902,2,69,fold_seed_45
-1528,2001,1,102,fold_seed_45
-1528,2002,2,88,fold_seed_45
-1528,2003,3,48,fold_seed_45
-1528,2004,4,56,fold_seed_45
-1528,2005,5,61,fold_seed_45
-1528,2006,6,52,fold_seed_45
-1528,2007,7,59,fold_seed_45
-1528,2013,9,54,fold_seed_45
-1616,2101,1,251,fold_seed_45
-1616,2103,3,53,fold_seed_45
-1616,2104,4,236,fold_seed_45
-1616,2105,5,80,fold_seed_45
-1620,2201,1,157,fold_seed_45
-1620,2202,3,227,fold_seed_45
-1620,2204,4,40,fold_seed_45
-1620,2203,5,95,fold_seed_45
-1620,2205,6,45,fold_seed_45
-1642,2301,1,158,fold_seed_45
-1642,2303,2,107,fold_seed_45
-1642,2305,3,56,fold_seed_45
-1642,2302,5,238,fold_seed_45
-1642,2306,7,41,fold_seed_45
-1703,2507,2,79,fold_seed_45
-1703,2502,3,71,fold_seed_45
-1703,2505,4,161,fold_seed_45
-1703,2509,5,91,fold_seed_45
-1703,2501,6,95,fold_seed_45
-1703,2504,8,54,fold_seed_45
-1703,2503,9,39,fold_seed_45
-1705,2401,1,121,fold_seed_45
-1705,2402,2,166,fold_seed_45
-1705,2403,3,62,fold_seed_45
-1705,2405,5,63,fold_seed_45
-1705,2409,6,49,fold_seed_45
-1724,2601,1,261,fold_seed_45
-1724,2602,2,117,fold_seed_45
-1724,2604,3,116,fold_seed_45
-1724,2603,4,120,fold_seed_45
-1724,2605,5,61,fold_seed_45
-1752,2702,1,190,fold_seed_45
-1752,2705,2,108,fold_seed_45
-1752,2707,3,37,fold_seed_45
-1752,2704,4,32,fold_seed_45
-1752,2703,5,32,fold_seed_45
-1752,2708,6,151,fold_seed_45
-1752,2706,7,40,fold_seed_45
-1752,2701,8,59,fold_seed_45
-1826,2801,1,272,fold_seed_45
-1826,2802,2,212,fold_seed_45
-1826,2803,3,58,fold_seed_45
-1826,2806,7,39,fold_seed_45
-1040,101,1,184,fold_seed_46
-1040,102,2,192,fold_seed_46
-1040,103,3,39,fold_seed_46
-1040,104,4,54,fold_seed_46
-1040,105,5,196,fold_seed_46
-1040,106,6,39,fold_seed_46
-1056FL,204,3,47,fold_seed_46
-1056FL,206,4,41,fold_seed_46
-1056FL,203,5,113,fold_seed_46
-1056FL,202,6,33,fold_seed_46
-1056FL,205,7,74,fold_seed_46
-1056FR,208,1,46,fold_seed_46
-1056FR,209,2,50,fold_seed_46
-1056FR,211,4,51,fold_seed_46
-1056FR,213,6,44,fold_seed_46
-1110,301,1,230,fold_seed_46
-1110,302,2,75,fold_seed_46
-1110,304,4,31,fold_seed_46
-1191,408,1,226,fold_seed_46
-1191,402,2,129,fold_seed_46
-1191,409,3,97,fold_seed_46
-1191,407,5,70,fold_seed_46
-1196,501,1,72,fold_seed_46
-1196,502,2,101,fold_seed_46
-1196,503,3,33,fold_seed_46
-1203,601,1,34,fold_seed_46
-1203,603,2,47,fold_seed_46
-1203,604,3,62,fold_seed_46
-1203,605,4,49,fold_seed_46
-1203,606,5,225,fold_seed_46
-1203,607,6,92,fold_seed_46
-1203,608,7,56,fold_seed_46
-1203,602,8,30,fold_seed_46
-1208,701,1,113,fold_seed_46
-1208,702,2,105,fold_seed_46
-1208,703,3,121,fold_seed_46
-1208,705,5,57,fold_seed_46
-1208,706,6,67,fold_seed_46
-1233,901,1,194,fold_seed_46
-1233,902,2,145,fold_seed_46
-1233,903,3,127,fold_seed_46
-1233,904,4,78,fold_seed_46
-1233,905,5,73,fold_seed_46
-1233,906,6,37,fold_seed_46
-1246,1001,1,119,fold_seed_46
-1246,1002,2,167,fold_seed_46
-1246,1003,3,85,fold_seed_46
-1246,1004,4,40,fold_seed_46
-1246,1005,5,78,fold_seed_46
-1246,1006,6,63,fold_seed_46
-1250,1111,1,93,fold_seed_46
-1250,1104,2,59,fold_seed_46
-1250,1113,3,116,fold_seed_46
-1250,1107,4,39,fold_seed_46
-1250,1103,5,61,fold_seed_46
-1250,1108,7,155,fold_seed_46
-1276,801,1,217,fold_seed_46
-1276,802,2,126,fold_seed_46
-1276,803,3,52,fold_seed_46
-1276,804,4,83,fold_seed_46
-1276,805,5,74,fold_seed_46
-1276,806,6,103,fold_seed_46
-1300,1201,1,290,fold_seed_46
-1300,1202,2,134,fold_seed_46
-1300,1203,3,36,fold_seed_46
-1300,1205,5,30,fold_seed_46
-1348,1301,1,99,fold_seed_46
-1348,1303,2,236,fold_seed_46
-1348,1304,3,153,fold_seed_46
-1348,1305,4,34,fold_seed_46
-1348,1307,5,69,fold_seed_46
-1372,1401,1,170,fold_seed_46
-1372,1402,2,39,fold_seed_46
-1372,1403,3,100,fold_seed_46
-1372,1404,4,39,fold_seed_46
-1372,1405,5,90,fold_seed_46
-1380,1501,1,154,fold_seed_46
-1380,1506,2,68,fold_seed_46
-1380,1507,3,158,fold_seed_46
-1380,1508,4,224,fold_seed_46
-1428,1604,1,80,fold_seed_46
-1428,1602,2,78,fold_seed_46
-1428,1610,3,68,fold_seed_46
-1428,1615,4,53,fold_seed_46
-1428,1609,5,129,fold_seed_46
-1428,1616,6,63,fold_seed_46
-1428,1613,7,57,fold_seed_46
-1440,1701,1,147,fold_seed_46
-1440,1703,2,124,fold_seed_46
-1440,1704,3,61,fold_seed_46
-1440,1708,4,33,fold_seed_46
-1440,1702,7,148,fold_seed_46
-1442,1801,1,85,fold_seed_46
-1442,1802,2,44,fold_seed_46
-1442,1803,3,81,fold_seed_46
-1442,1804,4,69,fold_seed_46
-1470,1901,1,135,fold_seed_46
-1470,1902,2,69,fold_seed_46
-1528,2001,1,102,fold_seed_46
-1528,2002,2,88,fold_seed_46
-1528,2003,3,48,fold_seed_46
-1528,2004,4,56,fold_seed_46
-1528,2005,5,61,fold_seed_46
-1528,2006,6,52,fold_seed_46
-1528,2007,7,59,fold_seed_46
-1528,2013,9,54,fold_seed_46
-1616,2101,1,251,fold_seed_46
-1616,2103,3,53,fold_seed_46
-1616,2104,4,236,fold_seed_46
-1616,2105,5,80,fold_seed_46
-1620,2201,1,157,fold_seed_46
-1620,2202,3,227,fold_seed_46
-1620,2204,4,40,fold_seed_46
-1620,2203,5,95,fold_seed_46
-1620,2205,6,45,fold_seed_46
-1642,2301,1,158,fold_seed_46
-1642,2303,2,107,fold_seed_46
-1642,2305,3,56,fold_seed_46
-1642,2302,5,238,fold_seed_46
-1642,2306,7,41,fold_seed_46
-1703,2507,2,79,fold_seed_46
-1703,2502,3,71,fold_seed_46
-1703,2505,4,161,fold_seed_46
-1703,2509,5,91,fold_seed_46
-1703,2501,6,95,fold_seed_46
-1703,2504,8,54,fold_seed_46
-1703,2503,9,39,fold_seed_46
-1705,2401,1,121,fold_seed_46
-1705,2402,2,166,fold_seed_46
-1705,2403,3,62,fold_seed_46
-1705,2405,5,63,fold_seed_46
-1705,2409,6,49,fold_seed_46
-1724,2601,1,261,fold_seed_46
-1724,2602,2,117,fold_seed_46
-1724,2604,3,116,fold_seed_46
-1724,2603,4,120,fold_seed_46
-1724,2605,5,61,fold_seed_46
-1752,2702,1,190,fold_seed_46
-1752,2705,2,108,fold_seed_46
-1752,2707,3,37,fold_seed_46
-1752,2704,4,32,fold_seed_46
-1752,2703,5,32,fold_seed_46
-1752,2708,6,151,fold_seed_46
-1752,2706,7,40,fold_seed_46
-1752,2701,8,59,fold_seed_46
-1826,2801,1,272,fold_seed_46
-1826,2802,2,212,fold_seed_46
-1826,2803,3,58,fold_seed_46
-1826,2806,7,39,fold_seed_46
+elec,slot,n_voters_complete,official_name,config
+1040,1,184,Austrian People's Party,primary
+1040,2,192,Austrian Social Democratic Party,primary
+1040,3,39,NEOS - The New Austria and Liberal Forum,primary
+1040,4,54,The Greens,primary
+1040,5,196,Austrian Freedom Party,primary
+1040,6,39,Alliance for the Future of Austria,primary
+1056FL,3,47,Socialist Party Different,primary
+1056FL,4,41,Open Flemish Liberals and Democrats,primary
+1056FL,5,113,New Flemish Alliance,primary
+1056FL,6,33,Green,primary
+1056FL,7,74,Flemish Interest,primary
+1056FR,1,46,Francophone Socialist Party,primary
+1056FR,2,50,Reform Movement,primary
+1056FR,4,51,Ecologists,primary
+1056FR,6,44,Workers Party of Belgium,primary
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),primary
+1110,2,75,Coalition for Bulgaria (KB),primary
+1110,4,31,IMRO  Bulgarian National Movement,primary
+1191,1,226,Social Democratic Party of Croatia,primary
+1191,2,129,Croation Democratic Union,primary
+1191,3,97,Human Shield,primary
+1191,5,70,Bridge of Independent Lists,primary
+1196,1,72,Progressive Party of the Working People,primary
+1196,2,101,Democratic Rally,primary
+1196,3,33,Democratic Party,primary
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,primary
+1203,2,47,Czech Social Democratic Party,primary
+1203,3,62,Civic Democratic Party,primary
+1203,4,49,Communist Party of Bohemia and Moravia,primary
+1203,5,225,ANO 2011,primary
+1203,6,92,Czech Pirate Party,primary
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,primary
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",primary
+1208,1,113,Social Democratic Party,primary
+1208,2,105,Liberals,primary
+1208,3,121,Danish People's Party,primary
+1208,5,57,Socialist People's Party,primary
+1208,6,67,Red-Green Unity List,primary
+1233,1,194,Estonian Reform Party,primary
+1233,2,145,Estonian Center Party,primary
+1233,3,127,Conservative People's Party of Estonia,primary
+1233,4,78,Union for the Republic -- Res Publica,primary
+1233,5,73,Social Democratic Party,primary
+1233,6,37,Estonia 200,primary
+1246,1,119,Finnish Social Democrats,primary
+1246,2,167,True Finns,primary
+1246,3,85,National Coalition,primary
+1246,4,40,Finnish Centre,primary
+1246,5,78,Green Union,primary
+1246,6,63,Left Wing Alliance,primary
+1250,1,93,The Republicans,primary
+1250,2,59,Socialist Party,primary
+1250,3,116,National Rally,primary
+1250,4,39,Europe Ecology - The Greens,primary
+1250,5,61,Unbowed France,primary
+1250,7,155,The Republic Onwards!,primary
+1276,1,217,Christian Democratic Union / Christian Social Union,primary
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),primary
+1276,3,52,Free Democratic Party,primary
+1276,4,83,Alliance 90 / The Greens,primary
+1276,5,74,The Left,primary
+1276,6,103,Alternative for Germany,primary
+1300,1,290,Coalition of the Radical Left,primary
+1300,2,134,New Democracy,primary
+1300,3,36,Golden Dawn,primary
+1300,5,30,Communist Party of Greece,primary
+1348,1,99,Democratic Coalition,primary
+1348,2,236,FIDESZ-KDNP Alliance,primary
+1348,3,153,Jobbik,primary
+1348,4,34,Politics Can Be Different,primary
+1348,5,69,Hungarian Socialist Party,primary
+1372,1,170,Familiy of the Irish,primary
+1372,2,39,Labour Party,primary
+1372,3,100,Soldiers of Destiny,primary
+1372,4,39,Green Party,primary
+1372,5,90,Ourselves Alone,primary
+1380,1,154,Democratic Party,primary
+1380,2,68,Go Italy,primary
+1380,3,158,Northern League,primary
+1380,4,224,Five Star Movement,primary
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,primary
+1428,2,78,New Conservative Party,primary
+1428,3,68,Development/For!,primary
+1428,4,53,Who owns the state?,primary
+1428,5,129,"Social Democratic Party ""Harmony""",primary
+1428,6,63,Green and Farmers' Union,primary
+1428,7,57,Unity,primary
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,primary
+1440,2,124,Lithuanian Social Democratic Party,primary
+1440,3,61,Liberal Movement,primary
+1440,4,33,Labour Party,primary
+1440,7,148,Lithuanian Peasant and Greens Union,primary
+1442,1,85,Christian Social People's Party,primary
+1442,2,44,Socialist Workers' Party,primary
+1442,3,81,Democratic Party,primary
+1442,4,69,The Greens,primary
+1470,1,135,Labour Party,primary
+1470,2,69,Nationalist Party,primary
+1528,1,102,People's Party for Freedom and Democracy,primary
+1528,2,88,Party of Freedom,primary
+1528,3,48,Christian Democratic Appeal,primary
+1528,4,56,Democrats '66,primary
+1528,5,61,Green Left,primary
+1528,6,52,Socialist Party,primary
+1528,7,59,Labour Party,primary
+1528,9,54,Forum for Democracy,primary
+1616,1,251,Civic Platform,primary
+1616,3,53,Democratic Left Alliance,primary
+1616,4,236,Law and Justice,primary
+1616,5,80,Kukiz'15,primary
+1620,3,227,Socialist Party,primary
+1620,4,40,Unified Democratic Coalition,primary
+1620,5,95,Left Bloc,primary
+1620,6,45,Party for Animals and Nature,primary
+1642,1,158,Social Democratic Party,primary
+1642,2,107,Save Romania Union,primary
+1642,3,56,Alliance of Liberals and Democrats,primary
+1642,5,238,National Liberal Party,primary
+1642,7,41,People's Movement Party,primary
+1703,2,79,People's Party Our Slovakia,primary
+1703,3,71,We are family,primary
+1703,4,161,Direction - Social Democracy,primary
+1703,5,91,Freedom and Solidarity,primary
+1703,6,95,Ordinary People and Independent Personalities,primary
+1703,8,54,Slovak National Part,primary
+1703,9,39,Bridge,primary
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,primary
+1705,2,166,List of Marjan Sarec,primary
+1705,3,62,Social Democratic Party,primary
+1705,5,63,The Left,primary
+1705,6,49,Slovenian National Party,primary
+1724,1,261,Spanish Socialist Workers' Party,primary
+1724,2,117,Popular Party,primary
+1724,3,116,Podemos (We Can),primary
+1724,4,120,Citizens - Party of the Citizenry,primary
+1724,5,61,Voice,primary
+1752,1,190,Social Democratic Labour Party,primary
+1752,2,108,Moderate Coalition Party,primary
+1752,3,37,Green Ecology Party,primary
+1752,4,32,Liberal People's Party,primary
+1752,5,32,Centre Party,primary
+1752,6,151,Sweden Democrats,primary
+1752,7,40,Christian Democrats,primary
+1752,8,59,Left Party,primary
+1826,1,272,Conservative Party,primary
+1826,2,212,Labour Party,primary
+1826,3,58,Liberal Democrats,primary
+1826,6,39,United Kingdom Independence Party,primary
+1040,1,184,Austrian People's Party,official_as_given
+1040,2,192,Austrian Social Democratic Party,official_as_given
+1040,3,39,NEOS - The New Austria and Liberal Forum,official_as_given
+1040,4,54,The Greens,official_as_given
+1040,5,196,Austrian Freedom Party,official_as_given
+1040,6,39,Alliance for the Future of Austria,official_as_given
+1056FL,3,47,Socialist Party Different,official_as_given
+1056FL,4,41,Open Flemish Liberals and Democrats,official_as_given
+1056FL,5,113,New Flemish Alliance,official_as_given
+1056FL,6,33,Green,official_as_given
+1056FL,7,74,Flemish Interest,official_as_given
+1056FR,1,46,Francophone Socialist Party,official_as_given
+1056FR,2,50,Reform Movement,official_as_given
+1056FR,4,51,Ecologists,official_as_given
+1056FR,6,44,Workers Party of Belgium,official_as_given
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),official_as_given
+1110,2,75,Coalition for Bulgaria (KB),official_as_given
+1110,4,31,IMRO  Bulgarian National Movement,official_as_given
+1191,1,226,Social Democratic Party of Croatia,official_as_given
+1191,2,129,Croation Democratic Union,official_as_given
+1191,3,97,Human Shield,official_as_given
+1191,5,70,Bridge of Independent Lists,official_as_given
+1196,1,72,Progressive Party of the Working People,official_as_given
+1196,2,101,Democratic Rally,official_as_given
+1196,3,33,Democratic Party,official_as_given
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,official_as_given
+1203,2,47,Czech Social Democratic Party,official_as_given
+1203,3,62,Civic Democratic Party,official_as_given
+1203,4,49,Communist Party of Bohemia and Moravia,official_as_given
+1203,5,225,ANO 2011,official_as_given
+1203,6,92,Czech Pirate Party,official_as_given
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,official_as_given
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",official_as_given
+1208,1,113,Social Democratic Party,official_as_given
+1208,2,105,Liberals,official_as_given
+1208,3,121,Danish People's Party,official_as_given
+1208,5,57,Socialist People's Party,official_as_given
+1208,6,67,Red-Green Unity List,official_as_given
+1233,1,194,Estonian Reform Party,official_as_given
+1233,2,145,Estonian Center Party,official_as_given
+1233,3,127,Conservative People's Party of Estonia,official_as_given
+1233,4,78,Union for the Republic -- Res Publica,official_as_given
+1233,5,73,Social Democratic Party,official_as_given
+1233,6,37,Estonia 200,official_as_given
+1246,1,119,Finnish Social Democrats,official_as_given
+1246,2,167,True Finns,official_as_given
+1246,3,85,National Coalition,official_as_given
+1246,4,40,Finnish Centre,official_as_given
+1246,5,78,Green Union,official_as_given
+1246,6,63,Left Wing Alliance,official_as_given
+1250,1,93,The Republicans,official_as_given
+1250,2,59,Socialist Party,official_as_given
+1250,3,116,National Rally,official_as_given
+1250,4,39,Europe Ecology - The Greens,official_as_given
+1250,5,61,Unbowed France,official_as_given
+1250,7,155,The Republic Onwards!,official_as_given
+1276,1,217,Christian Democratic Union / Christian Social Union,official_as_given
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),official_as_given
+1276,3,52,Free Democratic Party,official_as_given
+1276,4,83,Alliance 90 / The Greens,official_as_given
+1276,5,74,The Left,official_as_given
+1276,6,103,Alternative for Germany,official_as_given
+1300,1,290,Coalition of the Radical Left,official_as_given
+1300,2,134,New Democracy,official_as_given
+1300,3,36,Golden Dawn,official_as_given
+1300,5,30,Communist Party of Greece,official_as_given
+1348,1,99,Democratic Coalition,official_as_given
+1348,2,236,FIDESZ-KDNP Alliance,official_as_given
+1348,3,153,Jobbik,official_as_given
+1348,4,34,Politics Can Be Different,official_as_given
+1348,5,69,Hungarian Socialist Party,official_as_given
+1372,1,170,Familiy of the Irish,official_as_given
+1372,2,39,Labour Party,official_as_given
+1372,3,100,Soldiers of Destiny,official_as_given
+1372,4,39,Green Party,official_as_given
+1372,5,90,Ourselves Alone,official_as_given
+1380,1,154,Democratic Party,official_as_given
+1380,2,68,Go Italy,official_as_given
+1380,3,158,Northern League,official_as_given
+1380,4,224,Five Star Movement,official_as_given
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,official_as_given
+1428,2,78,New Conservative Party,official_as_given
+1428,3,68,Development/For!,official_as_given
+1428,4,53,Who owns the state?,official_as_given
+1428,5,129,"Social Democratic Party ""Harmony""",official_as_given
+1428,6,63,Green and Farmers' Union,official_as_given
+1428,7,57,Unity,official_as_given
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,official_as_given
+1440,2,124,Lithuanian Social Democratic Party,official_as_given
+1440,3,61,Liberal Movement,official_as_given
+1440,4,33,Labour Party,official_as_given
+1440,7,148,Lithuanian Peasant and Greens Union,official_as_given
+1442,1,85,Christian Social People's Party,official_as_given
+1442,2,44,Socialist Workers' Party,official_as_given
+1442,3,81,Democratic Party,official_as_given
+1442,4,69,The Greens,official_as_given
+1470,1,135,Labour Party,official_as_given
+1470,2,69,Nationalist Party,official_as_given
+1528,1,102,People's Party for Freedom and Democracy,official_as_given
+1528,2,88,Party of Freedom,official_as_given
+1528,3,48,Christian Democratic Appeal,official_as_given
+1528,4,56,Democrats '66,official_as_given
+1528,5,61,Green Left,official_as_given
+1528,6,52,Socialist Party,official_as_given
+1528,7,59,Labour Party,official_as_given
+1528,9,54,Forum for Democracy,official_as_given
+1616,1,251,Civic Platform,official_as_given
+1616,3,53,Democratic Left Alliance,official_as_given
+1616,4,236,Law and Justice,official_as_given
+1616,5,80,Kukiz'15,official_as_given
+1620,3,227,Socialist Party,official_as_given
+1620,4,40,Unified Democratic Coalition,official_as_given
+1620,5,95,Left Bloc,official_as_given
+1620,6,45,Party for Animals and Nature,official_as_given
+1642,1,158,Social Democratic Party,official_as_given
+1642,2,107,Save Romania Union,official_as_given
+1642,3,56,Alliance of Liberals and Democrats,official_as_given
+1642,5,238,National Liberal Party,official_as_given
+1642,7,41,People's Movement Party,official_as_given
+1703,2,79,People's Party Our Slovakia,official_as_given
+1703,3,71,We are family,official_as_given
+1703,4,91,Direction - Social Democracy,official_as_given
+1703,5,161,Freedom and Solidarity,official_as_given
+1703,6,95,Ordinary People and Independent Personalities,official_as_given
+1703,8,54,Slovak National Part,official_as_given
+1703,9,39,Bridge,official_as_given
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,official_as_given
+1705,2,166,List of Marjan Sarec,official_as_given
+1705,3,62,Social Democratic Party,official_as_given
+1705,5,63,The Left,official_as_given
+1705,6,49,Slovenian National Party,official_as_given
+1724,1,261,Spanish Socialist Workers' Party,official_as_given
+1724,2,117,Popular Party,official_as_given
+1724,3,116,Podemos (We Can),official_as_given
+1724,4,120,Citizens - Party of the Citizenry,official_as_given
+1724,5,61,Voice,official_as_given
+1752,1,190,Social Democratic Labour Party,official_as_given
+1752,2,108,Moderate Coalition Party,official_as_given
+1752,3,37,Green Ecology Party,official_as_given
+1752,4,32,Liberal People's Party,official_as_given
+1752,5,32,Centre Party,official_as_given
+1752,6,151,Sweden Democrats,official_as_given
+1752,7,40,Christian Democrats,official_as_given
+1752,8,59,Left Party,official_as_given
+1826,1,272,Conservative Party,official_as_given
+1826,2,212,Labour Party,official_as_given
+1826,3,58,Liberal Democrats,official_as_given
+1826,6,39,United Kingdom Independence Party,official_as_given
+1040,1,184,Austrian People's Party,derived
+1040,2,192,Austrian Social Democratic Party,derived
+1040,3,39,NEOS - The New Austria and Liberal Forum,derived
+1040,4,54,The Greens,derived
+1040,5,196,Austrian Freedom Party,derived
+1040,6,39,Alliance for the Future of Austria,derived
+1056FL,3,47,Socialist Party Different,derived
+1056FL,4,41,Open Flemish Liberals and Democrats,derived
+1056FL,5,113,New Flemish Alliance,derived
+1056FL,6,33,Green,derived
+1056FL,7,74,Flemish Interest,derived
+1056FR,1,46,Francophone Socialist Party,derived
+1056FR,2,50,Reform Movement,derived
+1056FR,4,51,Ecologists,derived
+1056FR,6,44,Workers Party of Belgium,derived
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),derived
+1110,2,75,Coalition for Bulgaria (KB),derived
+1110,4,31,IMRO  Bulgarian National Movement,derived
+1191,1,226,Social Democratic Party of Croatia,derived
+1191,2,129,Croation Democratic Union,derived
+1191,3,97,Human Shield,derived
+1191,5,70,Bridge of Independent Lists,derived
+1196,1,72,Progressive Party of the Working People,derived
+1196,2,101,Democratic Rally,derived
+1196,3,33,Democratic Party,derived
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,derived
+1203,2,47,Czech Social Democratic Party,derived
+1203,3,62,Civic Democratic Party,derived
+1203,4,49,Communist Party of Bohemia and Moravia,derived
+1203,5,225,ANO 2011,derived
+1203,6,92,Czech Pirate Party,derived
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,derived
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",derived
+1208,1,113,Social Democratic Party,derived
+1208,2,105,Liberals,derived
+1208,3,121,Danish People's Party,derived
+1208,5,57,Socialist People's Party,derived
+1208,6,67,Red-Green Unity List,derived
+1233,1,194,Estonian Reform Party,derived
+1233,2,145,Estonian Center Party,derived
+1233,3,127,Conservative People's Party of Estonia,derived
+1233,4,78,Union for the Republic -- Res Publica,derived
+1233,5,73,Social Democratic Party,derived
+1233,6,37,Estonia 200,derived
+1246,1,119,Finnish Social Democrats,derived
+1246,2,167,True Finns,derived
+1246,3,85,National Coalition,derived
+1246,4,40,Finnish Centre,derived
+1246,5,78,Green Union,derived
+1246,6,63,Left Wing Alliance,derived
+1250,1,93,The Republicans,derived
+1250,2,59,Socialist Party,derived
+1250,3,116,National Rally,derived
+1250,4,39,Europe Ecology - The Greens,derived
+1250,5,61,Unbowed France,derived
+1250,7,155,The Republic Onwards!,derived
+1276,1,217,Christian Democratic Union / Christian Social Union,derived
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),derived
+1276,3,52,Free Democratic Party,derived
+1276,4,83,Alliance 90 / The Greens,derived
+1276,5,74,The Left,derived
+1276,6,103,Alternative for Germany,derived
+1300,1,290,Coalition of the Radical Left,derived
+1300,2,134,New Democracy,derived
+1300,3,36,Golden Dawn,derived
+1300,5,30,Communist Party of Greece,derived
+1348,1,99,Democratic Coalition,derived
+1348,2,236,FIDESZ-KDNP Alliance,derived
+1348,3,153,Jobbik,derived
+1348,4,34,Politics Can Be Different,derived
+1348,5,69,Hungarian Socialist Party,derived
+1372,1,170,Familiy of the Irish,derived
+1372,2,39,Labour Party,derived
+1372,3,100,Soldiers of Destiny,derived
+1372,4,39,Green Party,derived
+1372,5,90,Ourselves Alone,derived
+1380,1,154,Democratic Party,derived
+1380,2,68,Go Italy,derived
+1380,3,158,Northern League,derived
+1380,4,224,Five Star Movement,derived
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,derived
+1428,2,78,New Conservative Party,derived
+1428,3,68,Development/For!,derived
+1428,4,53,Who owns the state?,derived
+1428,5,129,"Social Democratic Party ""Harmony""",derived
+1428,6,63,Green and Farmers' Union,derived
+1428,7,57,Unity,derived
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,derived
+1440,2,124,Lithuanian Social Democratic Party,derived
+1440,3,61,Liberal Movement,derived
+1440,4,33,Labour Party,derived
+1440,7,148,Lithuanian Peasant and Greens Union,derived
+1442,1,85,Christian Social People's Party,derived
+1442,2,44,Socialist Workers' Party,derived
+1442,3,81,Democratic Party,derived
+1442,4,69,The Greens,derived
+1470,1,135,Labour Party,derived
+1470,2,69,Nationalist Party,derived
+1528,1,102,People's Party for Freedom and Democracy,derived
+1528,2,88,Party of Freedom,derived
+1528,3,48,Christian Democratic Appeal,derived
+1528,4,56,Democrats '66,derived
+1528,5,61,Green Left,derived
+1528,6,52,Socialist Party,derived
+1528,7,59,Labour Party,derived
+1528,9,54,Forum for Democracy,derived
+1616,1,251,Civic Platform,derived
+1616,3,53,Democratic Left Alliance,derived
+1616,4,236,Law and Justice,derived
+1616,5,80,Kukiz'15,derived
+1620,1,157,Social Democratic Party,derived
+1620,3,227,Socialist Party,derived
+1620,4,40,Unified Democratic Coalition,derived
+1620,5,95,Left Bloc,derived
+1620,6,45,Party for Animals and Nature,derived
+1642,1,158,Social Democratic Party,derived
+1642,2,107,Save Romania Union,derived
+1642,3,56,Alliance of Liberals and Democrats,derived
+1642,5,238,National Liberal Party,derived
+1642,7,41,People's Movement Party,derived
+1703,2,79,People's Party Our Slovakia,derived
+1703,3,71,We are family,derived
+1703,4,161,Direction - Social Democracy,derived
+1703,5,91,Freedom and Solidarity,derived
+1703,6,95,Ordinary People and Independent Personalities,derived
+1703,8,54,Slovak National Part,derived
+1703,9,39,Bridge,derived
+1705,1,121,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,derived
+1705,2,166,List of Marjan Sarec,derived
+1705,3,62,Social Democratic Party,derived
+1705,5,63,The Left,derived
+1705,6,49,Slovenian National Party,derived
+1724,1,261,Spanish Socialist Workers' Party,derived
+1724,2,117,Popular Party,derived
+1724,3,116,Podemos (We Can),derived
+1724,4,120,Citizens - Party of the Citizenry,derived
+1724,5,61,Voice,derived
+1752,1,190,Social Democratic Labour Party,derived
+1752,2,108,Moderate Coalition Party,derived
+1752,3,37,Green Ecology Party,derived
+1752,4,32,Liberal People's Party,derived
+1752,5,32,Centre Party,derived
+1752,6,151,Sweden Democrats,derived
+1752,7,40,Christian Democrats,derived
+1752,8,59,Left Party,derived
+1826,1,272,Conservative Party,derived
+1826,2,212,Labour Party,derived
+1826,3,58,Liberal Democrats,derived
+1826,7,39,The Brexit Party,derived
+1040,1,184,Austrian People's Party,derived_strict
+1040,2,192,Austrian Social Democratic Party,derived_strict
+1040,3,39,NEOS - The New Austria and Liberal Forum,derived_strict
+1040,4,54,The Greens,derived_strict
+1040,5,196,Austrian Freedom Party,derived_strict
+1056FL,3,47,Socialist Party Different,derived_strict
+1056FL,4,41,Open Flemish Liberals and Democrats,derived_strict
+1056FL,5,113,New Flemish Alliance,derived_strict
+1056FL,6,33,Green,derived_strict
+1056FL,7,74,Flemish Interest,derived_strict
+1056FR,1,46,Francophone Socialist Party,derived_strict
+1056FR,2,50,Reform Movement,derived_strict
+1056FR,4,51,Ecologists,derived_strict
+1056FR,6,44,Workers Party of Belgium,derived_strict
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),derived_strict
+1110,2,75,Coalition for Bulgaria (KB),derived_strict
+1110,4,31,IMRO  Bulgarian National Movement,derived_strict
+1191,1,226,Social Democratic Party of Croatia,derived_strict
+1191,2,129,Croation Democratic Union,derived_strict
+1191,3,97,Human Shield,derived_strict
+1191,5,70,Bridge of Independent Lists,derived_strict
+1196,1,72,Progressive Party of the Working People,derived_strict
+1196,2,101,Democratic Rally,derived_strict
+1196,3,33,Democratic Party,derived_strict
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,derived_strict
+1203,2,47,Czech Social Democratic Party,derived_strict
+1203,3,62,Civic Democratic Party,derived_strict
+1203,4,49,Communist Party of Bohemia and Moravia,derived_strict
+1203,5,225,ANO 2011,derived_strict
+1203,6,92,Czech Pirate Party,derived_strict
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,derived_strict
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",derived_strict
+1208,1,113,Social Democratic Party,derived_strict
+1208,2,105,Liberals,derived_strict
+1208,3,121,Danish People's Party,derived_strict
+1208,5,57,Socialist People's Party,derived_strict
+1208,6,67,Red-Green Unity List,derived_strict
+1233,1,194,Estonian Reform Party,derived_strict
+1233,2,145,Estonian Center Party,derived_strict
+1233,3,127,Conservative People's Party of Estonia,derived_strict
+1233,4,78,Union for the Republic -- Res Publica,derived_strict
+1233,5,73,Social Democratic Party,derived_strict
+1233,6,37,Estonia 200,derived_strict
+1246,1,119,Finnish Social Democrats,derived_strict
+1246,2,167,True Finns,derived_strict
+1246,3,85,National Coalition,derived_strict
+1246,4,40,Finnish Centre,derived_strict
+1246,5,78,Green Union,derived_strict
+1246,6,63,Left Wing Alliance,derived_strict
+1250,1,93,The Republicans,derived_strict
+1250,2,59,Socialist Party,derived_strict
+1250,3,116,National Rally,derived_strict
+1250,4,39,Europe Ecology - The Greens,derived_strict
+1250,5,61,Unbowed France,derived_strict
+1250,7,155,The Republic Onwards!,derived_strict
+1276,1,217,Christian Democratic Union / Christian Social Union,derived_strict
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),derived_strict
+1276,3,52,Free Democratic Party,derived_strict
+1276,4,83,Alliance 90 / The Greens,derived_strict
+1276,5,74,The Left,derived_strict
+1276,6,103,Alternative for Germany,derived_strict
+1300,1,290,Coalition of the Radical Left,derived_strict
+1300,2,134,New Democracy,derived_strict
+1300,3,36,Golden Dawn,derived_strict
+1300,5,30,Communist Party of Greece,derived_strict
+1348,1,99,Democratic Coalition,derived_strict
+1348,2,236,FIDESZ-KDNP Alliance,derived_strict
+1348,3,153,Jobbik,derived_strict
+1372,1,170,Familiy of the Irish,derived_strict
+1372,2,39,Labour Party,derived_strict
+1372,3,100,Soldiers of Destiny,derived_strict
+1372,4,39,Green Party,derived_strict
+1372,5,90,Ourselves Alone,derived_strict
+1380,1,154,Democratic Party,derived_strict
+1380,2,68,Go Italy,derived_strict
+1380,3,158,Northern League,derived_strict
+1380,4,224,Five Star Movement,derived_strict
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,derived_strict
+1428,2,78,New Conservative Party,derived_strict
+1428,3,68,Development/For!,derived_strict
+1428,4,53,Who owns the state?,derived_strict
+1428,5,129,"Social Democratic Party ""Harmony""",derived_strict
+1428,6,63,Green and Farmers' Union,derived_strict
+1428,7,57,Unity,derived_strict
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,derived_strict
+1440,2,124,Lithuanian Social Democratic Party,derived_strict
+1440,3,61,Liberal Movement,derived_strict
+1440,4,33,Labour Party,derived_strict
+1440,7,148,Lithuanian Peasant and Greens Union,derived_strict
+1442,1,85,Christian Social People's Party,derived_strict
+1442,2,44,Socialist Workers' Party,derived_strict
+1442,3,81,Democratic Party,derived_strict
+1442,4,69,The Greens,derived_strict
+1470,1,135,Labour Party,derived_strict
+1470,2,69,Nationalist Party,derived_strict
+1528,1,102,People's Party for Freedom and Democracy,derived_strict
+1528,2,88,Party of Freedom,derived_strict
+1528,3,48,Christian Democratic Appeal,derived_strict
+1528,4,56,Democrats '66,derived_strict
+1528,5,61,Green Left,derived_strict
+1528,6,52,Socialist Party,derived_strict
+1528,7,59,Labour Party,derived_strict
+1528,9,54,Forum for Democracy,derived_strict
+1616,1,251,Civic Platform,derived_strict
+1616,3,53,Democratic Left Alliance,derived_strict
+1616,4,236,Law and Justice,derived_strict
+1616,5,80,Kukiz'15,derived_strict
+1620,1,157,Social Democratic Party,derived_strict
+1620,3,227,Socialist Party,derived_strict
+1620,4,40,Unified Democratic Coalition,derived_strict
+1620,5,95,Left Bloc,derived_strict
+1620,6,45,Party for Animals and Nature,derived_strict
+1642,1,158,Social Democratic Party,derived_strict
+1642,2,107,Save Romania Union,derived_strict
+1642,3,56,Alliance of Liberals and Democrats,derived_strict
+1642,5,238,National Liberal Party,derived_strict
+1642,7,41,People's Movement Party,derived_strict
+1703,2,79,People's Party Our Slovakia,derived_strict
+1703,3,71,We are family,derived_strict
+1703,4,161,Direction - Social Democracy,derived_strict
+1703,5,91,Freedom and Solidarity,derived_strict
+1703,6,95,Ordinary People and Independent Personalities,derived_strict
+1703,8,54,Slovak National Part,derived_strict
+1705,1,121,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,derived_strict
+1705,2,166,List of Marjan Sarec,derived_strict
+1705,3,62,Social Democratic Party,derived_strict
+1705,5,63,The Left,derived_strict
+1705,6,49,Slovenian National Party,derived_strict
+1724,1,261,Spanish Socialist Workers' Party,derived_strict
+1724,2,117,Popular Party,derived_strict
+1724,3,116,Podemos (We Can),derived_strict
+1724,4,120,Citizens - Party of the Citizenry,derived_strict
+1724,5,61,Voice,derived_strict
+1752,1,190,Social Democratic Labour Party,derived_strict
+1752,2,108,Moderate Coalition Party,derived_strict
+1752,3,37,Green Ecology Party,derived_strict
+1752,4,32,Liberal People's Party,derived_strict
+1752,5,32,Centre Party,derived_strict
+1752,6,151,Sweden Democrats,derived_strict
+1752,7,40,Christian Democrats,derived_strict
+1752,8,59,Left Party,derived_strict
+1826,1,272,Conservative Party,derived_strict
+1826,2,212,Labour Party,derived_strict
+1826,3,58,Liberal Democrats,derived_strict
+1826,7,39,The Brexit Party,derived_strict
+1040,1,180,Austrian People's Party,plus_Q11
+1040,2,188,Austrian Social Democratic Party,plus_Q11
+1040,3,39,NEOS - The New Austria and Liberal Forum,plus_Q11
+1040,4,51,The Greens,plus_Q11
+1040,5,191,Austrian Freedom Party,plus_Q11
+1040,6,38,Alliance for the Future of Austria,plus_Q11
+1056FL,3,42,Socialist Party Different,plus_Q11
+1056FL,4,40,Open Flemish Liberals and Democrats,plus_Q11
+1056FL,5,110,New Flemish Alliance,plus_Q11
+1056FL,6,33,Green,plus_Q11
+1056FL,7,71,Flemish Interest,plus_Q11
+1056FR,1,45,Francophone Socialist Party,plus_Q11
+1056FR,2,47,Reform Movement,plus_Q11
+1056FR,4,50,Ecologists,plus_Q11
+1056FR,6,39,Workers Party of Belgium,plus_Q11
+1110,1,212,Citzizens for European Development of Bulgaria (GERB),plus_Q11
+1110,2,74,Coalition for Bulgaria (KB),plus_Q11
+1191,1,216,Social Democratic Party of Croatia,plus_Q11
+1191,2,123,Croation Democratic Union,plus_Q11
+1191,3,87,Human Shield,plus_Q11
+1191,5,64,Bridge of Independent Lists,plus_Q11
+1196,1,68,Progressive Party of the Working People,plus_Q11
+1196,2,99,Democratic Rally,plus_Q11
+1196,3,33,Democratic Party,plus_Q11
+1203,1,33,Christian and Democratic Union / Czechoslovak People's Party,plus_Q11
+1203,2,46,Czech Social Democratic Party,plus_Q11
+1203,3,61,Civic Democratic Party,plus_Q11
+1203,4,45,Communist Party of Bohemia and Moravia,plus_Q11
+1203,5,212,ANO 2011,plus_Q11
+1203,6,83,Czech Pirate Party,plus_Q11
+1203,7,49,Freedom and Direct Democracy Tomio Okamura,plus_Q11
+1208,1,109,Social Democratic Party,plus_Q11
+1208,2,104,Liberals,plus_Q11
+1208,3,118,Danish People's Party,plus_Q11
+1208,5,56,Socialist People's Party,plus_Q11
+1208,6,67,Red-Green Unity List,plus_Q11
+1233,1,166,Estonian Reform Party,plus_Q11
+1233,2,117,Estonian Center Party,plus_Q11
+1233,3,110,Conservative People's Party of Estonia,plus_Q11
+1233,4,72,Union for the Republic -- Res Publica,plus_Q11
+1233,5,60,Social Democratic Party,plus_Q11
+1233,6,37,Estonia 200,plus_Q11
+1246,1,116,Finnish Social Democrats,plus_Q11
+1246,2,152,True Finns,plus_Q11
+1246,3,83,National Coalition,plus_Q11
+1246,4,40,Finnish Centre,plus_Q11
+1246,5,74,Green Union,plus_Q11
+1246,6,62,Left Wing Alliance,plus_Q11
+1250,1,92,The Republicans,plus_Q11
+1250,2,57,Socialist Party,plus_Q11
+1250,3,102,National Rally,plus_Q11
+1250,4,37,Europe Ecology - The Greens,plus_Q11
+1250,5,61,Unbowed France,plus_Q11
+1250,7,149,The Republic Onwards!,plus_Q11
+1276,1,212,Christian Democratic Union / Christian Social Union,plus_Q11
+1276,2,124,Sozialdemokratische Partei Deutschlands (SPD),plus_Q11
+1276,3,51,Free Democratic Party,plus_Q11
+1276,4,83,Alliance 90 / The Greens,plus_Q11
+1276,5,73,The Left,plus_Q11
+1276,6,103,Alternative for Germany,plus_Q11
+1300,1,283,Coalition of the Radical Left,plus_Q11
+1300,2,134,New Democracy,plus_Q11
+1300,3,35,Golden Dawn,plus_Q11
+1348,1,95,Democratic Coalition,plus_Q11
+1348,2,223,FIDESZ-KDNP Alliance,plus_Q11
+1348,3,147,Jobbik,plus_Q11
+1348,4,32,Politics Can Be Different,plus_Q11
+1348,5,68,Hungarian Socialist Party,plus_Q11
+1372,1,156,Familiy of the Irish,plus_Q11
+1372,2,38,Labour Party,plus_Q11
+1372,3,94,Soldiers of Destiny,plus_Q11
+1372,4,39,Green Party,plus_Q11
+1372,5,85,Ourselves Alone,plus_Q11
+1380,1,151,Democratic Party,plus_Q11
+1380,2,68,Go Italy,plus_Q11
+1380,3,156,Northern League,plus_Q11
+1380,4,201,Five Star Movement,plus_Q11
+1428,1,75,For Fatherland and Freedom - National Independence Movement of Latvia,plus_Q11
+1428,2,72,New Conservative Party,plus_Q11
+1428,3,59,Development/For!,plus_Q11
+1428,4,46,Who owns the state?,plus_Q11
+1428,5,102,"Social Democratic Party ""Harmony""",plus_Q11
+1428,6,54,Green and Farmers' Union,plus_Q11
+1428,7,51,Unity,plus_Q11
+1440,1,138,Homeland Union - Lithuanian Christian Democrats,plus_Q11
+1440,2,111,Lithuanian Social Democratic Party,plus_Q11
+1440,3,59,Liberal Movement,plus_Q11
+1440,7,127,Lithuanian Peasant and Greens Union,plus_Q11
+1442,1,81,Christian Social People's Party,plus_Q11
+1442,2,43,Socialist Workers' Party,plus_Q11
+1442,3,80,Democratic Party,plus_Q11
+1442,4,67,The Greens,plus_Q11
+1470,1,97,Labour Party,plus_Q11
+1470,2,59,Nationalist Party,plus_Q11
+1528,1,100,People's Party for Freedom and Democracy,plus_Q11
+1528,2,84,Party of Freedom,plus_Q11
+1528,3,48,Christian Democratic Appeal,plus_Q11
+1528,4,55,Democrats '66,plus_Q11
+1528,5,59,Green Left,plus_Q11
+1528,6,50,Socialist Party,plus_Q11
+1528,7,59,Labour Party,plus_Q11
+1528,9,51,Forum for Democracy,plus_Q11
+1616,1,241,Civic Platform,plus_Q11
+1616,3,52,Democratic Left Alliance,plus_Q11
+1616,4,232,Law and Justice,plus_Q11
+1616,5,76,Kukiz'15,plus_Q11
+1620,3,223,Socialist Party,plus_Q11
+1620,4,40,Unified Democratic Coalition,plus_Q11
+1620,5,93,Left Bloc,plus_Q11
+1620,6,42,Party for Animals and Nature,plus_Q11
+1642,1,146,Social Democratic Party,plus_Q11
+1642,2,99,Save Romania Union,plus_Q11
+1642,3,54,Alliance of Liberals and Democrats,plus_Q11
+1642,5,220,National Liberal Party,plus_Q11
+1642,7,38,People's Movement Party,plus_Q11
+1703,2,71,People's Party Our Slovakia,plus_Q11
+1703,3,64,We are family,plus_Q11
+1703,4,150,Direction - Social Democracy,plus_Q11
+1703,5,88,Freedom and Solidarity,plus_Q11
+1703,6,84,Ordinary People and Independent Personalities,plus_Q11
+1703,8,53,Slovak National Part,plus_Q11
+1703,9,38,Bridge,plus_Q11
+1705,1,142,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,plus_Q11
+1705,2,146,List of Marjan Sarec,plus_Q11
+1705,3,59,Social Democratic Party,plus_Q11
+1705,5,60,The Left,plus_Q11
+1705,6,43,Slovenian National Party,plus_Q11
+1724,1,260,Spanish Socialist Workers' Party,plus_Q11
+1724,2,115,Popular Party,plus_Q11
+1724,3,116,Podemos (We Can),plus_Q11
+1724,4,118,Citizens - Party of the Citizenry,plus_Q11
+1724,5,60,Voice,plus_Q11
+1752,1,187,Social Democratic Labour Party,plus_Q11
+1752,2,106,Moderate Coalition Party,plus_Q11
+1752,3,36,Green Ecology Party,plus_Q11
+1752,4,31,Liberal People's Party,plus_Q11
+1752,5,30,Centre Party,plus_Q11
+1752,6,150,Sweden Democrats,plus_Q11
+1752,7,39,Christian Democrats,plus_Q11
+1752,8,59,Left Party,plus_Q11
+1826,1,259,Conservative Party,plus_Q11
+1826,2,201,Labour Party,plus_Q11
+1826,3,56,Liberal Democrats,plus_Q11
+1826,6,35,United Kingdom Independence Party,plus_Q11
+1040,1,184,Austrian People's Party,nu30
+1040,2,192,Austrian Social Democratic Party,nu30
+1040,3,39,NEOS - The New Austria and Liberal Forum,nu30
+1040,4,54,The Greens,nu30
+1040,5,196,Austrian Freedom Party,nu30
+1040,6,39,Alliance for the Future of Austria,nu30
+1056FL,3,47,Socialist Party Different,nu30
+1056FL,4,41,Open Flemish Liberals and Democrats,nu30
+1056FL,5,113,New Flemish Alliance,nu30
+1056FL,6,33,Green,nu30
+1056FL,7,74,Flemish Interest,nu30
+1056FR,1,46,Francophone Socialist Party,nu30
+1056FR,2,50,Reform Movement,nu30
+1056FR,4,51,Ecologists,nu30
+1056FR,6,44,Workers Party of Belgium,nu30
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),nu30
+1110,2,75,Coalition for Bulgaria (KB),nu30
+1110,4,31,IMRO  Bulgarian National Movement,nu30
+1191,1,226,Social Democratic Party of Croatia,nu30
+1191,2,129,Croation Democratic Union,nu30
+1191,3,97,Human Shield,nu30
+1191,5,70,Bridge of Independent Lists,nu30
+1196,1,72,Progressive Party of the Working People,nu30
+1196,2,101,Democratic Rally,nu30
+1196,3,33,Democratic Party,nu30
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,nu30
+1203,2,47,Czech Social Democratic Party,nu30
+1203,3,62,Civic Democratic Party,nu30
+1203,4,49,Communist Party of Bohemia and Moravia,nu30
+1203,5,225,ANO 2011,nu30
+1203,6,92,Czech Pirate Party,nu30
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,nu30
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",nu30
+1208,1,113,Social Democratic Party,nu30
+1208,2,105,Liberals,nu30
+1208,3,121,Danish People's Party,nu30
+1208,5,57,Socialist People's Party,nu30
+1208,6,67,Red-Green Unity List,nu30
+1233,1,194,Estonian Reform Party,nu30
+1233,2,145,Estonian Center Party,nu30
+1233,3,127,Conservative People's Party of Estonia,nu30
+1233,4,78,Union for the Republic -- Res Publica,nu30
+1233,5,73,Social Democratic Party,nu30
+1233,6,37,Estonia 200,nu30
+1246,1,119,Finnish Social Democrats,nu30
+1246,2,167,True Finns,nu30
+1246,3,85,National Coalition,nu30
+1246,4,40,Finnish Centre,nu30
+1246,5,78,Green Union,nu30
+1246,6,63,Left Wing Alliance,nu30
+1250,1,93,The Republicans,nu30
+1250,2,59,Socialist Party,nu30
+1250,3,116,National Rally,nu30
+1250,4,39,Europe Ecology - The Greens,nu30
+1250,5,61,Unbowed France,nu30
+1250,7,155,The Republic Onwards!,nu30
+1276,1,217,Christian Democratic Union / Christian Social Union,nu30
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),nu30
+1276,3,52,Free Democratic Party,nu30
+1276,4,83,Alliance 90 / The Greens,nu30
+1276,5,74,The Left,nu30
+1276,6,103,Alternative for Germany,nu30
+1300,1,290,Coalition of the Radical Left,nu30
+1300,2,134,New Democracy,nu30
+1300,3,36,Golden Dawn,nu30
+1300,5,30,Communist Party of Greece,nu30
+1348,1,99,Democratic Coalition,nu30
+1348,2,236,FIDESZ-KDNP Alliance,nu30
+1348,3,153,Jobbik,nu30
+1348,4,34,Politics Can Be Different,nu30
+1348,5,69,Hungarian Socialist Party,nu30
+1372,1,170,Familiy of the Irish,nu30
+1372,2,39,Labour Party,nu30
+1372,3,100,Soldiers of Destiny,nu30
+1372,4,39,Green Party,nu30
+1372,5,90,Ourselves Alone,nu30
+1380,1,154,Democratic Party,nu30
+1380,2,68,Go Italy,nu30
+1380,3,158,Northern League,nu30
+1380,4,224,Five Star Movement,nu30
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,nu30
+1428,2,78,New Conservative Party,nu30
+1428,3,68,Development/For!,nu30
+1428,4,53,Who owns the state?,nu30
+1428,5,129,"Social Democratic Party ""Harmony""",nu30
+1428,6,63,Green and Farmers' Union,nu30
+1428,7,57,Unity,nu30
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,nu30
+1440,2,124,Lithuanian Social Democratic Party,nu30
+1440,3,61,Liberal Movement,nu30
+1440,4,33,Labour Party,nu30
+1440,7,148,Lithuanian Peasant and Greens Union,nu30
+1442,1,85,Christian Social People's Party,nu30
+1442,2,44,Socialist Workers' Party,nu30
+1442,3,81,Democratic Party,nu30
+1442,4,69,The Greens,nu30
+1470,1,135,Labour Party,nu30
+1470,2,69,Nationalist Party,nu30
+1528,1,102,People's Party for Freedom and Democracy,nu30
+1528,2,88,Party of Freedom,nu30
+1528,3,48,Christian Democratic Appeal,nu30
+1528,4,56,Democrats '66,nu30
+1528,5,61,Green Left,nu30
+1528,6,52,Socialist Party,nu30
+1528,7,59,Labour Party,nu30
+1528,9,54,Forum for Democracy,nu30
+1616,1,251,Civic Platform,nu30
+1616,3,53,Democratic Left Alliance,nu30
+1616,4,236,Law and Justice,nu30
+1616,5,80,Kukiz'15,nu30
+1620,3,227,Socialist Party,nu30
+1620,4,40,Unified Democratic Coalition,nu30
+1620,5,95,Left Bloc,nu30
+1620,6,45,Party for Animals and Nature,nu30
+1642,1,158,Social Democratic Party,nu30
+1642,2,107,Save Romania Union,nu30
+1642,3,56,Alliance of Liberals and Democrats,nu30
+1642,5,238,National Liberal Party,nu30
+1642,7,41,People's Movement Party,nu30
+1703,2,79,People's Party Our Slovakia,nu30
+1703,3,71,We are family,nu30
+1703,4,161,Direction - Social Democracy,nu30
+1703,5,91,Freedom and Solidarity,nu30
+1703,6,95,Ordinary People and Independent Personalities,nu30
+1703,8,54,Slovak National Part,nu30
+1703,9,39,Bridge,nu30
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,nu30
+1705,2,166,List of Marjan Sarec,nu30
+1705,3,62,Social Democratic Party,nu30
+1705,5,63,The Left,nu30
+1705,6,49,Slovenian National Party,nu30
+1724,1,261,Spanish Socialist Workers' Party,nu30
+1724,2,117,Popular Party,nu30
+1724,3,116,Podemos (We Can),nu30
+1724,4,120,Citizens - Party of the Citizenry,nu30
+1724,5,61,Voice,nu30
+1752,1,190,Social Democratic Labour Party,nu30
+1752,2,108,Moderate Coalition Party,nu30
+1752,3,37,Green Ecology Party,nu30
+1752,4,32,Liberal People's Party,nu30
+1752,5,32,Centre Party,nu30
+1752,6,151,Sweden Democrats,nu30
+1752,7,40,Christian Democrats,nu30
+1752,8,59,Left Party,nu30
+1826,1,272,Conservative Party,nu30
+1826,2,212,Labour Party,nu30
+1826,3,58,Liberal Democrats,nu30
+1826,6,39,United Kingdom Independence Party,nu30
+1040,1,184,Austrian People's Party,unweighted
+1040,2,192,Austrian Social Democratic Party,unweighted
+1040,3,39,NEOS - The New Austria and Liberal Forum,unweighted
+1040,4,54,The Greens,unweighted
+1040,5,196,Austrian Freedom Party,unweighted
+1040,6,39,Alliance for the Future of Austria,unweighted
+1056FL,3,47,Socialist Party Different,unweighted
+1056FL,4,41,Open Flemish Liberals and Democrats,unweighted
+1056FL,5,113,New Flemish Alliance,unweighted
+1056FL,6,33,Green,unweighted
+1056FL,7,74,Flemish Interest,unweighted
+1056FR,1,46,Francophone Socialist Party,unweighted
+1056FR,2,50,Reform Movement,unweighted
+1056FR,4,51,Ecologists,unweighted
+1056FR,6,44,Workers Party of Belgium,unweighted
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),unweighted
+1110,2,75,Coalition for Bulgaria (KB),unweighted
+1110,4,31,IMRO  Bulgarian National Movement,unweighted
+1191,1,226,Social Democratic Party of Croatia,unweighted
+1191,2,129,Croation Democratic Union,unweighted
+1191,3,97,Human Shield,unweighted
+1191,5,70,Bridge of Independent Lists,unweighted
+1196,1,72,Progressive Party of the Working People,unweighted
+1196,2,101,Democratic Rally,unweighted
+1196,3,33,Democratic Party,unweighted
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,unweighted
+1203,2,47,Czech Social Democratic Party,unweighted
+1203,3,62,Civic Democratic Party,unweighted
+1203,4,49,Communist Party of Bohemia and Moravia,unweighted
+1203,5,225,ANO 2011,unweighted
+1203,6,92,Czech Pirate Party,unweighted
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,unweighted
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",unweighted
+1208,1,113,Social Democratic Party,unweighted
+1208,2,105,Liberals,unweighted
+1208,3,121,Danish People's Party,unweighted
+1208,5,57,Socialist People's Party,unweighted
+1208,6,67,Red-Green Unity List,unweighted
+1233,1,194,Estonian Reform Party,unweighted
+1233,2,145,Estonian Center Party,unweighted
+1233,3,127,Conservative People's Party of Estonia,unweighted
+1233,4,78,Union for the Republic -- Res Publica,unweighted
+1233,5,73,Social Democratic Party,unweighted
+1233,6,37,Estonia 200,unweighted
+1246,1,119,Finnish Social Democrats,unweighted
+1246,2,167,True Finns,unweighted
+1246,3,85,National Coalition,unweighted
+1246,4,40,Finnish Centre,unweighted
+1246,5,78,Green Union,unweighted
+1246,6,63,Left Wing Alliance,unweighted
+1250,1,93,The Republicans,unweighted
+1250,2,59,Socialist Party,unweighted
+1250,3,116,National Rally,unweighted
+1250,4,39,Europe Ecology - The Greens,unweighted
+1250,5,61,Unbowed France,unweighted
+1250,7,155,The Republic Onwards!,unweighted
+1276,1,217,Christian Democratic Union / Christian Social Union,unweighted
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),unweighted
+1276,3,52,Free Democratic Party,unweighted
+1276,4,83,Alliance 90 / The Greens,unweighted
+1276,5,74,The Left,unweighted
+1276,6,103,Alternative for Germany,unweighted
+1300,1,290,Coalition of the Radical Left,unweighted
+1300,2,134,New Democracy,unweighted
+1300,3,36,Golden Dawn,unweighted
+1300,5,30,Communist Party of Greece,unweighted
+1348,1,99,Democratic Coalition,unweighted
+1348,2,236,FIDESZ-KDNP Alliance,unweighted
+1348,3,153,Jobbik,unweighted
+1348,4,34,Politics Can Be Different,unweighted
+1348,5,69,Hungarian Socialist Party,unweighted
+1372,1,170,Familiy of the Irish,unweighted
+1372,2,39,Labour Party,unweighted
+1372,3,100,Soldiers of Destiny,unweighted
+1372,4,39,Green Party,unweighted
+1372,5,90,Ourselves Alone,unweighted
+1380,1,154,Democratic Party,unweighted
+1380,2,68,Go Italy,unweighted
+1380,3,158,Northern League,unweighted
+1380,4,224,Five Star Movement,unweighted
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,unweighted
+1428,2,78,New Conservative Party,unweighted
+1428,3,68,Development/For!,unweighted
+1428,4,53,Who owns the state?,unweighted
+1428,5,129,"Social Democratic Party ""Harmony""",unweighted
+1428,6,63,Green and Farmers' Union,unweighted
+1428,7,57,Unity,unweighted
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,unweighted
+1440,2,124,Lithuanian Social Democratic Party,unweighted
+1440,3,61,Liberal Movement,unweighted
+1440,4,33,Labour Party,unweighted
+1440,7,148,Lithuanian Peasant and Greens Union,unweighted
+1442,1,85,Christian Social People's Party,unweighted
+1442,2,44,Socialist Workers' Party,unweighted
+1442,3,81,Democratic Party,unweighted
+1442,4,69,The Greens,unweighted
+1470,1,135,Labour Party,unweighted
+1470,2,69,Nationalist Party,unweighted
+1528,1,102,People's Party for Freedom and Democracy,unweighted
+1528,2,88,Party of Freedom,unweighted
+1528,3,48,Christian Democratic Appeal,unweighted
+1528,4,56,Democrats '66,unweighted
+1528,5,61,Green Left,unweighted
+1528,6,52,Socialist Party,unweighted
+1528,7,59,Labour Party,unweighted
+1528,9,54,Forum for Democracy,unweighted
+1616,1,251,Civic Platform,unweighted
+1616,3,53,Democratic Left Alliance,unweighted
+1616,4,236,Law and Justice,unweighted
+1616,5,80,Kukiz'15,unweighted
+1620,3,227,Socialist Party,unweighted
+1620,4,40,Unified Democratic Coalition,unweighted
+1620,5,95,Left Bloc,unweighted
+1620,6,45,Party for Animals and Nature,unweighted
+1642,1,158,Social Democratic Party,unweighted
+1642,2,107,Save Romania Union,unweighted
+1642,3,56,Alliance of Liberals and Democrats,unweighted
+1642,5,238,National Liberal Party,unweighted
+1642,7,41,People's Movement Party,unweighted
+1703,2,79,People's Party Our Slovakia,unweighted
+1703,3,71,We are family,unweighted
+1703,4,161,Direction - Social Democracy,unweighted
+1703,5,91,Freedom and Solidarity,unweighted
+1703,6,95,Ordinary People and Independent Personalities,unweighted
+1703,8,54,Slovak National Part,unweighted
+1703,9,39,Bridge,unweighted
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,unweighted
+1705,2,166,List of Marjan Sarec,unweighted
+1705,3,62,Social Democratic Party,unweighted
+1705,5,63,The Left,unweighted
+1705,6,49,Slovenian National Party,unweighted
+1724,1,261,Spanish Socialist Workers' Party,unweighted
+1724,2,117,Popular Party,unweighted
+1724,3,116,Podemos (We Can),unweighted
+1724,4,120,Citizens - Party of the Citizenry,unweighted
+1724,5,61,Voice,unweighted
+1752,1,190,Social Democratic Labour Party,unweighted
+1752,2,108,Moderate Coalition Party,unweighted
+1752,3,37,Green Ecology Party,unweighted
+1752,4,32,Liberal People's Party,unweighted
+1752,5,32,Centre Party,unweighted
+1752,6,151,Sweden Democrats,unweighted
+1752,7,40,Christian Democrats,unweighted
+1752,8,59,Left Party,unweighted
+1826,1,272,Conservative Party,unweighted
+1826,2,212,Labour Party,unweighted
+1826,3,58,Liberal Democrats,unweighted
+1826,6,39,United Kingdom Independence Party,unweighted
+1040,1,184,Austrian People's Party,fold_seed_43
+1040,2,192,Austrian Social Democratic Party,fold_seed_43
+1040,3,39,NEOS - The New Austria and Liberal Forum,fold_seed_43
+1040,4,54,The Greens,fold_seed_43
+1040,5,196,Austrian Freedom Party,fold_seed_43
+1040,6,39,Alliance for the Future of Austria,fold_seed_43
+1056FL,3,47,Socialist Party Different,fold_seed_43
+1056FL,4,41,Open Flemish Liberals and Democrats,fold_seed_43
+1056FL,5,113,New Flemish Alliance,fold_seed_43
+1056FL,6,33,Green,fold_seed_43
+1056FL,7,74,Flemish Interest,fold_seed_43
+1056FR,1,46,Francophone Socialist Party,fold_seed_43
+1056FR,2,50,Reform Movement,fold_seed_43
+1056FR,4,51,Ecologists,fold_seed_43
+1056FR,6,44,Workers Party of Belgium,fold_seed_43
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),fold_seed_43
+1110,2,75,Coalition for Bulgaria (KB),fold_seed_43
+1110,4,31,IMRO  Bulgarian National Movement,fold_seed_43
+1191,1,226,Social Democratic Party of Croatia,fold_seed_43
+1191,2,129,Croation Democratic Union,fold_seed_43
+1191,3,97,Human Shield,fold_seed_43
+1191,5,70,Bridge of Independent Lists,fold_seed_43
+1196,1,72,Progressive Party of the Working People,fold_seed_43
+1196,2,101,Democratic Rally,fold_seed_43
+1196,3,33,Democratic Party,fold_seed_43
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,fold_seed_43
+1203,2,47,Czech Social Democratic Party,fold_seed_43
+1203,3,62,Civic Democratic Party,fold_seed_43
+1203,4,49,Communist Party of Bohemia and Moravia,fold_seed_43
+1203,5,225,ANO 2011,fold_seed_43
+1203,6,92,Czech Pirate Party,fold_seed_43
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,fold_seed_43
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",fold_seed_43
+1208,1,113,Social Democratic Party,fold_seed_43
+1208,2,105,Liberals,fold_seed_43
+1208,3,121,Danish People's Party,fold_seed_43
+1208,5,57,Socialist People's Party,fold_seed_43
+1208,6,67,Red-Green Unity List,fold_seed_43
+1233,1,194,Estonian Reform Party,fold_seed_43
+1233,2,145,Estonian Center Party,fold_seed_43
+1233,3,127,Conservative People's Party of Estonia,fold_seed_43
+1233,4,78,Union for the Republic -- Res Publica,fold_seed_43
+1233,5,73,Social Democratic Party,fold_seed_43
+1233,6,37,Estonia 200,fold_seed_43
+1246,1,119,Finnish Social Democrats,fold_seed_43
+1246,2,167,True Finns,fold_seed_43
+1246,3,85,National Coalition,fold_seed_43
+1246,4,40,Finnish Centre,fold_seed_43
+1246,5,78,Green Union,fold_seed_43
+1246,6,63,Left Wing Alliance,fold_seed_43
+1250,1,93,The Republicans,fold_seed_43
+1250,2,59,Socialist Party,fold_seed_43
+1250,3,116,National Rally,fold_seed_43
+1250,4,39,Europe Ecology - The Greens,fold_seed_43
+1250,5,61,Unbowed France,fold_seed_43
+1250,7,155,The Republic Onwards!,fold_seed_43
+1276,1,217,Christian Democratic Union / Christian Social Union,fold_seed_43
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),fold_seed_43
+1276,3,52,Free Democratic Party,fold_seed_43
+1276,4,83,Alliance 90 / The Greens,fold_seed_43
+1276,5,74,The Left,fold_seed_43
+1276,6,103,Alternative for Germany,fold_seed_43
+1300,1,290,Coalition of the Radical Left,fold_seed_43
+1300,2,134,New Democracy,fold_seed_43
+1300,3,36,Golden Dawn,fold_seed_43
+1300,5,30,Communist Party of Greece,fold_seed_43
+1348,1,99,Democratic Coalition,fold_seed_43
+1348,2,236,FIDESZ-KDNP Alliance,fold_seed_43
+1348,3,153,Jobbik,fold_seed_43
+1348,4,34,Politics Can Be Different,fold_seed_43
+1348,5,69,Hungarian Socialist Party,fold_seed_43
+1372,1,170,Familiy of the Irish,fold_seed_43
+1372,2,39,Labour Party,fold_seed_43
+1372,3,100,Soldiers of Destiny,fold_seed_43
+1372,4,39,Green Party,fold_seed_43
+1372,5,90,Ourselves Alone,fold_seed_43
+1380,1,154,Democratic Party,fold_seed_43
+1380,2,68,Go Italy,fold_seed_43
+1380,3,158,Northern League,fold_seed_43
+1380,4,224,Five Star Movement,fold_seed_43
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,fold_seed_43
+1428,2,78,New Conservative Party,fold_seed_43
+1428,3,68,Development/For!,fold_seed_43
+1428,4,53,Who owns the state?,fold_seed_43
+1428,5,129,"Social Democratic Party ""Harmony""",fold_seed_43
+1428,6,63,Green and Farmers' Union,fold_seed_43
+1428,7,57,Unity,fold_seed_43
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,fold_seed_43
+1440,2,124,Lithuanian Social Democratic Party,fold_seed_43
+1440,3,61,Liberal Movement,fold_seed_43
+1440,4,33,Labour Party,fold_seed_43
+1440,7,148,Lithuanian Peasant and Greens Union,fold_seed_43
+1442,1,85,Christian Social People's Party,fold_seed_43
+1442,2,44,Socialist Workers' Party,fold_seed_43
+1442,3,81,Democratic Party,fold_seed_43
+1442,4,69,The Greens,fold_seed_43
+1470,1,135,Labour Party,fold_seed_43
+1470,2,69,Nationalist Party,fold_seed_43
+1528,1,102,People's Party for Freedom and Democracy,fold_seed_43
+1528,2,88,Party of Freedom,fold_seed_43
+1528,3,48,Christian Democratic Appeal,fold_seed_43
+1528,4,56,Democrats '66,fold_seed_43
+1528,5,61,Green Left,fold_seed_43
+1528,6,52,Socialist Party,fold_seed_43
+1528,7,59,Labour Party,fold_seed_43
+1528,9,54,Forum for Democracy,fold_seed_43
+1616,1,251,Civic Platform,fold_seed_43
+1616,3,53,Democratic Left Alliance,fold_seed_43
+1616,4,236,Law and Justice,fold_seed_43
+1616,5,80,Kukiz'15,fold_seed_43
+1620,3,227,Socialist Party,fold_seed_43
+1620,4,40,Unified Democratic Coalition,fold_seed_43
+1620,5,95,Left Bloc,fold_seed_43
+1620,6,45,Party for Animals and Nature,fold_seed_43
+1642,1,158,Social Democratic Party,fold_seed_43
+1642,2,107,Save Romania Union,fold_seed_43
+1642,3,56,Alliance of Liberals and Democrats,fold_seed_43
+1642,5,238,National Liberal Party,fold_seed_43
+1642,7,41,People's Movement Party,fold_seed_43
+1703,2,79,People's Party Our Slovakia,fold_seed_43
+1703,3,71,We are family,fold_seed_43
+1703,4,161,Direction - Social Democracy,fold_seed_43
+1703,5,91,Freedom and Solidarity,fold_seed_43
+1703,6,95,Ordinary People and Independent Personalities,fold_seed_43
+1703,8,54,Slovak National Part,fold_seed_43
+1703,9,39,Bridge,fold_seed_43
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,fold_seed_43
+1705,2,166,List of Marjan Sarec,fold_seed_43
+1705,3,62,Social Democratic Party,fold_seed_43
+1705,5,63,The Left,fold_seed_43
+1705,6,49,Slovenian National Party,fold_seed_43
+1724,1,261,Spanish Socialist Workers' Party,fold_seed_43
+1724,2,117,Popular Party,fold_seed_43
+1724,3,116,Podemos (We Can),fold_seed_43
+1724,4,120,Citizens - Party of the Citizenry,fold_seed_43
+1724,5,61,Voice,fold_seed_43
+1752,1,190,Social Democratic Labour Party,fold_seed_43
+1752,2,108,Moderate Coalition Party,fold_seed_43
+1752,3,37,Green Ecology Party,fold_seed_43
+1752,4,32,Liberal People's Party,fold_seed_43
+1752,5,32,Centre Party,fold_seed_43
+1752,6,151,Sweden Democrats,fold_seed_43
+1752,7,40,Christian Democrats,fold_seed_43
+1752,8,59,Left Party,fold_seed_43
+1826,1,272,Conservative Party,fold_seed_43
+1826,2,212,Labour Party,fold_seed_43
+1826,3,58,Liberal Democrats,fold_seed_43
+1826,6,39,United Kingdom Independence Party,fold_seed_43
+1040,1,184,Austrian People's Party,fold_seed_44
+1040,2,192,Austrian Social Democratic Party,fold_seed_44
+1040,3,39,NEOS - The New Austria and Liberal Forum,fold_seed_44
+1040,4,54,The Greens,fold_seed_44
+1040,5,196,Austrian Freedom Party,fold_seed_44
+1040,6,39,Alliance for the Future of Austria,fold_seed_44
+1056FL,3,47,Socialist Party Different,fold_seed_44
+1056FL,4,41,Open Flemish Liberals and Democrats,fold_seed_44
+1056FL,5,113,New Flemish Alliance,fold_seed_44
+1056FL,6,33,Green,fold_seed_44
+1056FL,7,74,Flemish Interest,fold_seed_44
+1056FR,1,46,Francophone Socialist Party,fold_seed_44
+1056FR,2,50,Reform Movement,fold_seed_44
+1056FR,4,51,Ecologists,fold_seed_44
+1056FR,6,44,Workers Party of Belgium,fold_seed_44
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),fold_seed_44
+1110,2,75,Coalition for Bulgaria (KB),fold_seed_44
+1110,4,31,IMRO  Bulgarian National Movement,fold_seed_44
+1191,1,226,Social Democratic Party of Croatia,fold_seed_44
+1191,2,129,Croation Democratic Union,fold_seed_44
+1191,3,97,Human Shield,fold_seed_44
+1191,5,70,Bridge of Independent Lists,fold_seed_44
+1196,1,72,Progressive Party of the Working People,fold_seed_44
+1196,2,101,Democratic Rally,fold_seed_44
+1196,3,33,Democratic Party,fold_seed_44
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,fold_seed_44
+1203,2,47,Czech Social Democratic Party,fold_seed_44
+1203,3,62,Civic Democratic Party,fold_seed_44
+1203,4,49,Communist Party of Bohemia and Moravia,fold_seed_44
+1203,5,225,ANO 2011,fold_seed_44
+1203,6,92,Czech Pirate Party,fold_seed_44
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,fold_seed_44
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",fold_seed_44
+1208,1,113,Social Democratic Party,fold_seed_44
+1208,2,105,Liberals,fold_seed_44
+1208,3,121,Danish People's Party,fold_seed_44
+1208,5,57,Socialist People's Party,fold_seed_44
+1208,6,67,Red-Green Unity List,fold_seed_44
+1233,1,194,Estonian Reform Party,fold_seed_44
+1233,2,145,Estonian Center Party,fold_seed_44
+1233,3,127,Conservative People's Party of Estonia,fold_seed_44
+1233,4,78,Union for the Republic -- Res Publica,fold_seed_44
+1233,5,73,Social Democratic Party,fold_seed_44
+1233,6,37,Estonia 200,fold_seed_44
+1246,1,119,Finnish Social Democrats,fold_seed_44
+1246,2,167,True Finns,fold_seed_44
+1246,3,85,National Coalition,fold_seed_44
+1246,4,40,Finnish Centre,fold_seed_44
+1246,5,78,Green Union,fold_seed_44
+1246,6,63,Left Wing Alliance,fold_seed_44
+1250,1,93,The Republicans,fold_seed_44
+1250,2,59,Socialist Party,fold_seed_44
+1250,3,116,National Rally,fold_seed_44
+1250,4,39,Europe Ecology - The Greens,fold_seed_44
+1250,5,61,Unbowed France,fold_seed_44
+1250,7,155,The Republic Onwards!,fold_seed_44
+1276,1,217,Christian Democratic Union / Christian Social Union,fold_seed_44
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),fold_seed_44
+1276,3,52,Free Democratic Party,fold_seed_44
+1276,4,83,Alliance 90 / The Greens,fold_seed_44
+1276,5,74,The Left,fold_seed_44
+1276,6,103,Alternative for Germany,fold_seed_44
+1300,1,290,Coalition of the Radical Left,fold_seed_44
+1300,2,134,New Democracy,fold_seed_44
+1300,3,36,Golden Dawn,fold_seed_44
+1300,5,30,Communist Party of Greece,fold_seed_44
+1348,1,99,Democratic Coalition,fold_seed_44
+1348,2,236,FIDESZ-KDNP Alliance,fold_seed_44
+1348,3,153,Jobbik,fold_seed_44
+1348,4,34,Politics Can Be Different,fold_seed_44
+1348,5,69,Hungarian Socialist Party,fold_seed_44
+1372,1,170,Familiy of the Irish,fold_seed_44
+1372,2,39,Labour Party,fold_seed_44
+1372,3,100,Soldiers of Destiny,fold_seed_44
+1372,4,39,Green Party,fold_seed_44
+1372,5,90,Ourselves Alone,fold_seed_44
+1380,1,154,Democratic Party,fold_seed_44
+1380,2,68,Go Italy,fold_seed_44
+1380,3,158,Northern League,fold_seed_44
+1380,4,224,Five Star Movement,fold_seed_44
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,fold_seed_44
+1428,2,78,New Conservative Party,fold_seed_44
+1428,3,68,Development/For!,fold_seed_44
+1428,4,53,Who owns the state?,fold_seed_44
+1428,5,129,"Social Democratic Party ""Harmony""",fold_seed_44
+1428,6,63,Green and Farmers' Union,fold_seed_44
+1428,7,57,Unity,fold_seed_44
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,fold_seed_44
+1440,2,124,Lithuanian Social Democratic Party,fold_seed_44
+1440,3,61,Liberal Movement,fold_seed_44
+1440,4,33,Labour Party,fold_seed_44
+1440,7,148,Lithuanian Peasant and Greens Union,fold_seed_44
+1442,1,85,Christian Social People's Party,fold_seed_44
+1442,2,44,Socialist Workers' Party,fold_seed_44
+1442,3,81,Democratic Party,fold_seed_44
+1442,4,69,The Greens,fold_seed_44
+1470,1,135,Labour Party,fold_seed_44
+1470,2,69,Nationalist Party,fold_seed_44
+1528,1,102,People's Party for Freedom and Democracy,fold_seed_44
+1528,2,88,Party of Freedom,fold_seed_44
+1528,3,48,Christian Democratic Appeal,fold_seed_44
+1528,4,56,Democrats '66,fold_seed_44
+1528,5,61,Green Left,fold_seed_44
+1528,6,52,Socialist Party,fold_seed_44
+1528,7,59,Labour Party,fold_seed_44
+1528,9,54,Forum for Democracy,fold_seed_44
+1616,1,251,Civic Platform,fold_seed_44
+1616,3,53,Democratic Left Alliance,fold_seed_44
+1616,4,236,Law and Justice,fold_seed_44
+1616,5,80,Kukiz'15,fold_seed_44
+1620,3,227,Socialist Party,fold_seed_44
+1620,4,40,Unified Democratic Coalition,fold_seed_44
+1620,5,95,Left Bloc,fold_seed_44
+1620,6,45,Party for Animals and Nature,fold_seed_44
+1642,1,158,Social Democratic Party,fold_seed_44
+1642,2,107,Save Romania Union,fold_seed_44
+1642,3,56,Alliance of Liberals and Democrats,fold_seed_44
+1642,5,238,National Liberal Party,fold_seed_44
+1642,7,41,People's Movement Party,fold_seed_44
+1703,2,79,People's Party Our Slovakia,fold_seed_44
+1703,3,71,We are family,fold_seed_44
+1703,4,161,Direction - Social Democracy,fold_seed_44
+1703,5,91,Freedom and Solidarity,fold_seed_44
+1703,6,95,Ordinary People and Independent Personalities,fold_seed_44
+1703,8,54,Slovak National Part,fold_seed_44
+1703,9,39,Bridge,fold_seed_44
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,fold_seed_44
+1705,2,166,List of Marjan Sarec,fold_seed_44
+1705,3,62,Social Democratic Party,fold_seed_44
+1705,5,63,The Left,fold_seed_44
+1705,6,49,Slovenian National Party,fold_seed_44
+1724,1,261,Spanish Socialist Workers' Party,fold_seed_44
+1724,2,117,Popular Party,fold_seed_44
+1724,3,116,Podemos (We Can),fold_seed_44
+1724,4,120,Citizens - Party of the Citizenry,fold_seed_44
+1724,5,61,Voice,fold_seed_44
+1752,1,190,Social Democratic Labour Party,fold_seed_44
+1752,2,108,Moderate Coalition Party,fold_seed_44
+1752,3,37,Green Ecology Party,fold_seed_44
+1752,4,32,Liberal People's Party,fold_seed_44
+1752,5,32,Centre Party,fold_seed_44
+1752,6,151,Sweden Democrats,fold_seed_44
+1752,7,40,Christian Democrats,fold_seed_44
+1752,8,59,Left Party,fold_seed_44
+1826,1,272,Conservative Party,fold_seed_44
+1826,2,212,Labour Party,fold_seed_44
+1826,3,58,Liberal Democrats,fold_seed_44
+1826,6,39,United Kingdom Independence Party,fold_seed_44
+1040,1,184,Austrian People's Party,fold_seed_45
+1040,2,192,Austrian Social Democratic Party,fold_seed_45
+1040,3,39,NEOS - The New Austria and Liberal Forum,fold_seed_45
+1040,4,54,The Greens,fold_seed_45
+1040,5,196,Austrian Freedom Party,fold_seed_45
+1040,6,39,Alliance for the Future of Austria,fold_seed_45
+1056FL,3,47,Socialist Party Different,fold_seed_45
+1056FL,4,41,Open Flemish Liberals and Democrats,fold_seed_45
+1056FL,5,113,New Flemish Alliance,fold_seed_45
+1056FL,6,33,Green,fold_seed_45
+1056FL,7,74,Flemish Interest,fold_seed_45
+1056FR,1,46,Francophone Socialist Party,fold_seed_45
+1056FR,2,50,Reform Movement,fold_seed_45
+1056FR,4,51,Ecologists,fold_seed_45
+1056FR,6,44,Workers Party of Belgium,fold_seed_45
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),fold_seed_45
+1110,2,75,Coalition for Bulgaria (KB),fold_seed_45
+1110,4,31,IMRO  Bulgarian National Movement,fold_seed_45
+1191,1,226,Social Democratic Party of Croatia,fold_seed_45
+1191,2,129,Croation Democratic Union,fold_seed_45
+1191,3,97,Human Shield,fold_seed_45
+1191,5,70,Bridge of Independent Lists,fold_seed_45
+1196,1,72,Progressive Party of the Working People,fold_seed_45
+1196,2,101,Democratic Rally,fold_seed_45
+1196,3,33,Democratic Party,fold_seed_45
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,fold_seed_45
+1203,2,47,Czech Social Democratic Party,fold_seed_45
+1203,3,62,Civic Democratic Party,fold_seed_45
+1203,4,49,Communist Party of Bohemia and Moravia,fold_seed_45
+1203,5,225,ANO 2011,fold_seed_45
+1203,6,92,Czech Pirate Party,fold_seed_45
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,fold_seed_45
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",fold_seed_45
+1208,1,113,Social Democratic Party,fold_seed_45
+1208,2,105,Liberals,fold_seed_45
+1208,3,121,Danish People's Party,fold_seed_45
+1208,5,57,Socialist People's Party,fold_seed_45
+1208,6,67,Red-Green Unity List,fold_seed_45
+1233,1,194,Estonian Reform Party,fold_seed_45
+1233,2,145,Estonian Center Party,fold_seed_45
+1233,3,127,Conservative People's Party of Estonia,fold_seed_45
+1233,4,78,Union for the Republic -- Res Publica,fold_seed_45
+1233,5,73,Social Democratic Party,fold_seed_45
+1233,6,37,Estonia 200,fold_seed_45
+1246,1,119,Finnish Social Democrats,fold_seed_45
+1246,2,167,True Finns,fold_seed_45
+1246,3,85,National Coalition,fold_seed_45
+1246,4,40,Finnish Centre,fold_seed_45
+1246,5,78,Green Union,fold_seed_45
+1246,6,63,Left Wing Alliance,fold_seed_45
+1250,1,93,The Republicans,fold_seed_45
+1250,2,59,Socialist Party,fold_seed_45
+1250,3,116,National Rally,fold_seed_45
+1250,4,39,Europe Ecology - The Greens,fold_seed_45
+1250,5,61,Unbowed France,fold_seed_45
+1250,7,155,The Republic Onwards!,fold_seed_45
+1276,1,217,Christian Democratic Union / Christian Social Union,fold_seed_45
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),fold_seed_45
+1276,3,52,Free Democratic Party,fold_seed_45
+1276,4,83,Alliance 90 / The Greens,fold_seed_45
+1276,5,74,The Left,fold_seed_45
+1276,6,103,Alternative for Germany,fold_seed_45
+1300,1,290,Coalition of the Radical Left,fold_seed_45
+1300,2,134,New Democracy,fold_seed_45
+1300,3,36,Golden Dawn,fold_seed_45
+1300,5,30,Communist Party of Greece,fold_seed_45
+1348,1,99,Democratic Coalition,fold_seed_45
+1348,2,236,FIDESZ-KDNP Alliance,fold_seed_45
+1348,3,153,Jobbik,fold_seed_45
+1348,4,34,Politics Can Be Different,fold_seed_45
+1348,5,69,Hungarian Socialist Party,fold_seed_45
+1372,1,170,Familiy of the Irish,fold_seed_45
+1372,2,39,Labour Party,fold_seed_45
+1372,3,100,Soldiers of Destiny,fold_seed_45
+1372,4,39,Green Party,fold_seed_45
+1372,5,90,Ourselves Alone,fold_seed_45
+1380,1,154,Democratic Party,fold_seed_45
+1380,2,68,Go Italy,fold_seed_45
+1380,3,158,Northern League,fold_seed_45
+1380,4,224,Five Star Movement,fold_seed_45
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,fold_seed_45
+1428,2,78,New Conservative Party,fold_seed_45
+1428,3,68,Development/For!,fold_seed_45
+1428,4,53,Who owns the state?,fold_seed_45
+1428,5,129,"Social Democratic Party ""Harmony""",fold_seed_45
+1428,6,63,Green and Farmers' Union,fold_seed_45
+1428,7,57,Unity,fold_seed_45
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,fold_seed_45
+1440,2,124,Lithuanian Social Democratic Party,fold_seed_45
+1440,3,61,Liberal Movement,fold_seed_45
+1440,4,33,Labour Party,fold_seed_45
+1440,7,148,Lithuanian Peasant and Greens Union,fold_seed_45
+1442,1,85,Christian Social People's Party,fold_seed_45
+1442,2,44,Socialist Workers' Party,fold_seed_45
+1442,3,81,Democratic Party,fold_seed_45
+1442,4,69,The Greens,fold_seed_45
+1470,1,135,Labour Party,fold_seed_45
+1470,2,69,Nationalist Party,fold_seed_45
+1528,1,102,People's Party for Freedom and Democracy,fold_seed_45
+1528,2,88,Party of Freedom,fold_seed_45
+1528,3,48,Christian Democratic Appeal,fold_seed_45
+1528,4,56,Democrats '66,fold_seed_45
+1528,5,61,Green Left,fold_seed_45
+1528,6,52,Socialist Party,fold_seed_45
+1528,7,59,Labour Party,fold_seed_45
+1528,9,54,Forum for Democracy,fold_seed_45
+1616,1,251,Civic Platform,fold_seed_45
+1616,3,53,Democratic Left Alliance,fold_seed_45
+1616,4,236,Law and Justice,fold_seed_45
+1616,5,80,Kukiz'15,fold_seed_45
+1620,3,227,Socialist Party,fold_seed_45
+1620,4,40,Unified Democratic Coalition,fold_seed_45
+1620,5,95,Left Bloc,fold_seed_45
+1620,6,45,Party for Animals and Nature,fold_seed_45
+1642,1,158,Social Democratic Party,fold_seed_45
+1642,2,107,Save Romania Union,fold_seed_45
+1642,3,56,Alliance of Liberals and Democrats,fold_seed_45
+1642,5,238,National Liberal Party,fold_seed_45
+1642,7,41,People's Movement Party,fold_seed_45
+1703,2,79,People's Party Our Slovakia,fold_seed_45
+1703,3,71,We are family,fold_seed_45
+1703,4,161,Direction - Social Democracy,fold_seed_45
+1703,5,91,Freedom and Solidarity,fold_seed_45
+1703,6,95,Ordinary People and Independent Personalities,fold_seed_45
+1703,8,54,Slovak National Part,fold_seed_45
+1703,9,39,Bridge,fold_seed_45
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,fold_seed_45
+1705,2,166,List of Marjan Sarec,fold_seed_45
+1705,3,62,Social Democratic Party,fold_seed_45
+1705,5,63,The Left,fold_seed_45
+1705,6,49,Slovenian National Party,fold_seed_45
+1724,1,261,Spanish Socialist Workers' Party,fold_seed_45
+1724,2,117,Popular Party,fold_seed_45
+1724,3,116,Podemos (We Can),fold_seed_45
+1724,4,120,Citizens - Party of the Citizenry,fold_seed_45
+1724,5,61,Voice,fold_seed_45
+1752,1,190,Social Democratic Labour Party,fold_seed_45
+1752,2,108,Moderate Coalition Party,fold_seed_45
+1752,3,37,Green Ecology Party,fold_seed_45
+1752,4,32,Liberal People's Party,fold_seed_45
+1752,5,32,Centre Party,fold_seed_45
+1752,6,151,Sweden Democrats,fold_seed_45
+1752,7,40,Christian Democrats,fold_seed_45
+1752,8,59,Left Party,fold_seed_45
+1826,1,272,Conservative Party,fold_seed_45
+1826,2,212,Labour Party,fold_seed_45
+1826,3,58,Liberal Democrats,fold_seed_45
+1826,6,39,United Kingdom Independence Party,fold_seed_45
+1040,1,184,Austrian People's Party,fold_seed_46
+1040,2,192,Austrian Social Democratic Party,fold_seed_46
+1040,3,39,NEOS - The New Austria and Liberal Forum,fold_seed_46
+1040,4,54,The Greens,fold_seed_46
+1040,5,196,Austrian Freedom Party,fold_seed_46
+1040,6,39,Alliance for the Future of Austria,fold_seed_46
+1056FL,3,47,Socialist Party Different,fold_seed_46
+1056FL,4,41,Open Flemish Liberals and Democrats,fold_seed_46
+1056FL,5,113,New Flemish Alliance,fold_seed_46
+1056FL,6,33,Green,fold_seed_46
+1056FL,7,74,Flemish Interest,fold_seed_46
+1056FR,1,46,Francophone Socialist Party,fold_seed_46
+1056FR,2,50,Reform Movement,fold_seed_46
+1056FR,4,51,Ecologists,fold_seed_46
+1056FR,6,44,Workers Party of Belgium,fold_seed_46
+1110,1,230,Citzizens for European Development of Bulgaria (GERB),fold_seed_46
+1110,2,75,Coalition for Bulgaria (KB),fold_seed_46
+1110,4,31,IMRO  Bulgarian National Movement,fold_seed_46
+1191,1,226,Social Democratic Party of Croatia,fold_seed_46
+1191,2,129,Croation Democratic Union,fold_seed_46
+1191,3,97,Human Shield,fold_seed_46
+1191,5,70,Bridge of Independent Lists,fold_seed_46
+1196,1,72,Progressive Party of the Working People,fold_seed_46
+1196,2,101,Democratic Rally,fold_seed_46
+1196,3,33,Democratic Party,fold_seed_46
+1203,1,34,Christian and Democratic Union / Czechoslovak People's Party,fold_seed_46
+1203,2,47,Czech Social Democratic Party,fold_seed_46
+1203,3,62,Civic Democratic Party,fold_seed_46
+1203,4,49,Communist Party of Bohemia and Moravia,fold_seed_46
+1203,5,225,ANO 2011,fold_seed_46
+1203,6,92,Czech Pirate Party,fold_seed_46
+1203,7,56,Freedom and Direct Democracy Tomio Okamura,fold_seed_46
+1203,8,30,"Tradition, Responsibility, Prosperity 09 (TOP 09)",fold_seed_46
+1208,1,113,Social Democratic Party,fold_seed_46
+1208,2,105,Liberals,fold_seed_46
+1208,3,121,Danish People's Party,fold_seed_46
+1208,5,57,Socialist People's Party,fold_seed_46
+1208,6,67,Red-Green Unity List,fold_seed_46
+1233,1,194,Estonian Reform Party,fold_seed_46
+1233,2,145,Estonian Center Party,fold_seed_46
+1233,3,127,Conservative People's Party of Estonia,fold_seed_46
+1233,4,78,Union for the Republic -- Res Publica,fold_seed_46
+1233,5,73,Social Democratic Party,fold_seed_46
+1233,6,37,Estonia 200,fold_seed_46
+1246,1,119,Finnish Social Democrats,fold_seed_46
+1246,2,167,True Finns,fold_seed_46
+1246,3,85,National Coalition,fold_seed_46
+1246,4,40,Finnish Centre,fold_seed_46
+1246,5,78,Green Union,fold_seed_46
+1246,6,63,Left Wing Alliance,fold_seed_46
+1250,1,93,The Republicans,fold_seed_46
+1250,2,59,Socialist Party,fold_seed_46
+1250,3,116,National Rally,fold_seed_46
+1250,4,39,Europe Ecology - The Greens,fold_seed_46
+1250,5,61,Unbowed France,fold_seed_46
+1250,7,155,The Republic Onwards!,fold_seed_46
+1276,1,217,Christian Democratic Union / Christian Social Union,fold_seed_46
+1276,2,126,Sozialdemokratische Partei Deutschlands (SPD),fold_seed_46
+1276,3,52,Free Democratic Party,fold_seed_46
+1276,4,83,Alliance 90 / The Greens,fold_seed_46
+1276,5,74,The Left,fold_seed_46
+1276,6,103,Alternative for Germany,fold_seed_46
+1300,1,290,Coalition of the Radical Left,fold_seed_46
+1300,2,134,New Democracy,fold_seed_46
+1300,3,36,Golden Dawn,fold_seed_46
+1300,5,30,Communist Party of Greece,fold_seed_46
+1348,1,99,Democratic Coalition,fold_seed_46
+1348,2,236,FIDESZ-KDNP Alliance,fold_seed_46
+1348,3,153,Jobbik,fold_seed_46
+1348,4,34,Politics Can Be Different,fold_seed_46
+1348,5,69,Hungarian Socialist Party,fold_seed_46
+1372,1,170,Familiy of the Irish,fold_seed_46
+1372,2,39,Labour Party,fold_seed_46
+1372,3,100,Soldiers of Destiny,fold_seed_46
+1372,4,39,Green Party,fold_seed_46
+1372,5,90,Ourselves Alone,fold_seed_46
+1380,1,154,Democratic Party,fold_seed_46
+1380,2,68,Go Italy,fold_seed_46
+1380,3,158,Northern League,fold_seed_46
+1380,4,224,Five Star Movement,fold_seed_46
+1428,1,80,For Fatherland and Freedom - National Independence Movement of Latvia,fold_seed_46
+1428,2,78,New Conservative Party,fold_seed_46
+1428,3,68,Development/For!,fold_seed_46
+1428,4,53,Who owns the state?,fold_seed_46
+1428,5,129,"Social Democratic Party ""Harmony""",fold_seed_46
+1428,6,63,Green and Farmers' Union,fold_seed_46
+1428,7,57,Unity,fold_seed_46
+1440,1,147,Homeland Union - Lithuanian Christian Democrats,fold_seed_46
+1440,2,124,Lithuanian Social Democratic Party,fold_seed_46
+1440,3,61,Liberal Movement,fold_seed_46
+1440,4,33,Labour Party,fold_seed_46
+1440,7,148,Lithuanian Peasant and Greens Union,fold_seed_46
+1442,1,85,Christian Social People's Party,fold_seed_46
+1442,2,44,Socialist Workers' Party,fold_seed_46
+1442,3,81,Democratic Party,fold_seed_46
+1442,4,69,The Greens,fold_seed_46
+1470,1,135,Labour Party,fold_seed_46
+1470,2,69,Nationalist Party,fold_seed_46
+1528,1,102,People's Party for Freedom and Democracy,fold_seed_46
+1528,2,88,Party of Freedom,fold_seed_46
+1528,3,48,Christian Democratic Appeal,fold_seed_46
+1528,4,56,Democrats '66,fold_seed_46
+1528,5,61,Green Left,fold_seed_46
+1528,6,52,Socialist Party,fold_seed_46
+1528,7,59,Labour Party,fold_seed_46
+1528,9,54,Forum for Democracy,fold_seed_46
+1616,1,251,Civic Platform,fold_seed_46
+1616,3,53,Democratic Left Alliance,fold_seed_46
+1616,4,236,Law and Justice,fold_seed_46
+1616,5,80,Kukiz'15,fold_seed_46
+1620,3,227,Socialist Party,fold_seed_46
+1620,4,40,Unified Democratic Coalition,fold_seed_46
+1620,5,95,Left Bloc,fold_seed_46
+1620,6,45,Party for Animals and Nature,fold_seed_46
+1642,1,158,Social Democratic Party,fold_seed_46
+1642,2,107,Save Romania Union,fold_seed_46
+1642,3,56,Alliance of Liberals and Democrats,fold_seed_46
+1642,5,238,National Liberal Party,fold_seed_46
+1642,7,41,People's Movement Party,fold_seed_46
+1703,2,79,People's Party Our Slovakia,fold_seed_46
+1703,3,71,We are family,fold_seed_46
+1703,4,161,Direction - Social Democracy,fold_seed_46
+1703,5,91,Freedom and Solidarity,fold_seed_46
+1703,6,95,Ordinary People and Independent Personalities,fold_seed_46
+1703,8,54,Slovak National Part,fold_seed_46
+1703,9,39,Bridge,fold_seed_46
+1705,1,147,Electoral alliance with Slovenian Democratic Party and Slovenian People's Party,fold_seed_46
+1705,2,166,List of Marjan Sarec,fold_seed_46
+1705,3,62,Social Democratic Party,fold_seed_46
+1705,5,63,The Left,fold_seed_46
+1705,6,49,Slovenian National Party,fold_seed_46
+1724,1,261,Spanish Socialist Workers' Party,fold_seed_46
+1724,2,117,Popular Party,fold_seed_46
+1724,3,116,Podemos (We Can),fold_seed_46
+1724,4,120,Citizens - Party of the Citizenry,fold_seed_46
+1724,5,61,Voice,fold_seed_46
+1752,1,190,Social Democratic Labour Party,fold_seed_46
+1752,2,108,Moderate Coalition Party,fold_seed_46
+1752,3,37,Green Ecology Party,fold_seed_46
+1752,4,32,Liberal People's Party,fold_seed_46
+1752,5,32,Centre Party,fold_seed_46
+1752,6,151,Sweden Democrats,fold_seed_46
+1752,7,40,Christian Democrats,fold_seed_46
+1752,8,59,Left Party,fold_seed_46
+1826,1,272,Conservative Party,fold_seed_46
+1826,2,212,Labour Party,fold_seed_46
+1826,3,58,Liberal Democrats,fold_seed_46
+1826,6,39,United Kingdom Independence Party,fold_seed_46

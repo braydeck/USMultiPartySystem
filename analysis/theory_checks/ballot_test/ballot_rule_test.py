@@ -7,18 +7,28 @@ n      : 26,538 respondents, 28 EU member states (~1,000 each; Cyprus, Luxembour
 Dates  : fieldwork immediately after the 23-26 May 2019 European Parliament election.
 Outcome: q10_1..q10_10, propensity to vote (PTV, 0-10) for national parties in slots 1..10.
 
-Party-slot mapping
-------------------
-The GESIS codebook / party appendix could not be fetched (gesis.org blocks automated clients),
-and Q9 codes (country*100 + j) do NOT follow the PTV slot order in 21 of 29 electorates.
-The slot of each Q9 party is identified from the data: for every party with >= 10 national
-voters, lift[p, s] = mean PTV for slot s among p's voters minus among everyone else; a
-Hungarian assignment maximises total lift. A party is accepted when (a) its voters rate the
-assigned slot higher than any other party's voters do (column owner) and (b) lift >= 2.0 PTV
-points. The strict variant also requires the slot to be the voters' own highest-PTV slot.
-Cross-check (independent instrument): voters' mean Q11 self-placement vs the slot's mean q13
-party placement correlate r = 0.92 across parties. Belgium has two party systems sharing the
-same 7 slots, so Flemish- and French-language respondents (meta_lang_be) are separate electorates.
+Party-slot mapping (default: official with the Slovak Smer/SaS codes swapped back)
+---------------------------------------------------------------------------------
+Official: data/ZA7581_cp.csv (GESIS party appendix) gives, per country (and Belgian region),
+each party's Q10 PTV slot (= its Q13/Q24 slot) and its unified party code, which equals the PTV
+slot in every row. A respondent's national-vote party is therefore the slot named by their own
+Q9n (unified code) when that slot is a single-party Q10 slot in the appendix. The appendix's own
+Q9 column is NOT used as the join key: it disagrees with the released data's Q9 codes in Hungary
+(off by one) and has a typo in Bulgaria (Volya listed as 304). Two appendix slots are composites
+(Poland slot 8 = mean of slots 1-3, Romania slot 9 = mean of slots 2 and 8) and are skipped.
+The appendix lists Croatia as 1119; the data use 1191. Greek slots 6-7 are listed in the appendix
+but their PTV was never asked (every respondent coded 96), so they are dropped.
+Default "official_SK_fix" corrects one appendix/Q9n error: Slovak Q9 2505 goes to slot 4 (Smer)
+and 2509 to slot 5 (SaS). Q9n and the appendix have them the other way round, but the released Q9
+labels (2505 = SMER), the voters' PTVs (2505 voters: slot 4 6.96, slot 5 1.71; 2509 voters: 0.89,
+7.24), their Q11 self-placement (3.77 vs 6.24) and the slots' q13 placements (slot 4 3.39,
+slot 5 5.79) all put 2505 on Smer. Check run "official_as_given" uses Q9n unchanged.
+"derived": the earlier data-derived mapping. For every party with >= 10 national voters,
+lift[p, s] = mean PTV for slot s among p's voters minus among everyone else; a Hungarian
+assignment maximises total lift; accepted when p's voters rate that slot higher than any other
+party's voters do and lift >= 2.0 ("derived_strict" also requires it to be their top slot).
+Belgium has two party systems sharing the same 7 slots, so Flemish- and French-language
+respondents (meta_lang_be; appendix Region Flanders / Wallonia) are separate electorates.
 
 Rules (score per respondent x party; higher = ranked higher)
 -----------------------------------------------------------
@@ -49,6 +59,7 @@ from scipy.stats import norm, rankdata
 SEED = 42
 HERE = Path(__file__).resolve().parent
 DATA = HERE / "data" / "ZA7581_v2-0-1.dta"
+PARTY_APPENDIX = HERE / "data" / "ZA7581_cp.csv"
 OUT = HERE / "outputs"
 OUT.mkdir(exist_ok=True)
 
@@ -61,7 +72,7 @@ MIN_VOTERS = 30
 MIN_PARTIES = 5
 B_BOOT = 2000
 
-PRIMARY = dict(name="primary", dims=X7, nu=9.0, weight="WGT3", strict_map=False, fold_seed=SEED)
+PRIMARY = dict(name="primary", dims=X7, nu=9.0, weight="WGT3", mapping="official_SK_fix", fold_seed=SEED)
 
 
 # ---------------------------------------------------------------- data
@@ -131,6 +142,59 @@ def derive_mapping(df: pd.DataFrame, labels) -> pd.DataFrame:
     return m
 
 
+def load_official() -> pd.DataFrame:
+    cp = pd.read_csv(PARTY_APPENDIX, encoding="latin-1", dtype=str)
+    cp.columns = [c.strip() for c in cp.columns]
+    cp = cp[cp.countrycode.notna()].copy()
+    cp["countrycode"] = cp.countrycode.str.strip().replace({"1119": "1191"})  # Croatia typo in appendix
+    cp["elec"] = cp.countrycode
+    region = cp.Region.fillna("").str.strip()
+    cp.loc[region.eq("Flanders"), "elec"] = "1056FL"
+    cp.loc[region.eq("Wallonia"), "elec"] = "1056FR"
+    cp["slot"] = pd.to_numeric(cp.Q10_PTV.str.extract(r"^\s*Q10_(\d+)\s*$")[0], errors="coerce")
+    cp["composite"] = cp.Q10_PTV.fillna("").str.contains("mean")
+    off = cp[cp.slot.notna()].copy()
+    off["slot"] = off.slot.astype(int)
+    assert (off.Unifed_party_code.str.strip().astype(int) == off.slot).all()
+    for col in ("Q13_left_right", "Q24_EU"):
+        assert (off[col].str.extract(r"(\d+)\s*$")[0].astype(int) == off.slot).all()
+    return off[["elec", "slot", "Party_name_questionnaire", "English name", "Q9", "Q9n"]].rename(
+        columns={"Party_name_questionnaire": "name", "English name": "name_en", "Q9": "cp_q9", "Q9n": "cp_q9n"})
+
+
+def party_slot(df: pd.DataFrame, derived: pd.DataFrame, official: pd.DataFrame, how: str) -> pd.Series:
+    """Slot (1-10) of each respondent's national-vote party under the chosen mapping; NaN if none."""
+    voter = df.Q9 >= 100
+    if how.startswith("official"):
+        q9n = df.Q9n.where(voter)
+        if how == "official_SK_fix":
+            sk = df.countrycode == 1703
+            q9n = q9n.mask(sk & (df.Q9 == 2505), 4).mask(sk & (df.Q9 == 2509), 5)
+        ok = pd.Series(list(zip(df.elec, q9n)), index=df.index).isin(set(zip(official.elec, official.slot)))
+        return q9n.where(ok)
+    acc = derived[derived.accepted_strict if how == "derived_strict" else derived.accepted]
+    key = dict(zip(zip(acc.elec, acc.q9), acc.slot))
+    return pd.Series([key.get((e, q), np.nan) for e, q in zip(df.elec, df.Q9)], index=df.index, dtype=float)
+
+
+def compare_mappings(df, derived, official) -> pd.DataFrame:
+    """Derived slot vs official slot (via the data's Q9n) and vs the appendix's own Q9 column."""
+    q9n = df[df.Q9 >= 100].groupby("Q9").Q9n.agg(lambda s: s.mode().iloc[0])
+    offset = set(zip(official.elec, official.slot))
+    c = derived.copy()
+    c["data_q9n"] = c.q9.map(q9n)
+    c["official_slot"] = [s if (e, s) in offset else np.nan for e, s in zip(c.elec, c.data_q9n)]
+    cpq = official.assign(cp_q9=pd.to_numeric(official.cp_q9, errors="coerce")).dropna(subset=["cp_q9"])
+    cpq = cpq.drop_duplicates(["elec", "cp_q9"], keep=False)
+    j = dict(zip(zip(cpq.elec, cpq.cp_q9.astype(int)), cpq.slot))
+    c["appendix_q9_slot"] = [j.get((e, q), np.nan) for e, q in zip(c.elec, c.q9)]
+    names = dict(zip(zip(official.elec, official.slot), official.name.str.strip()))
+    c["official_slot_name"] = [names.get((e, s), "") for e, s in zip(c.elec, c.official_slot)]
+    c["derived_slot_name"] = [names.get((e, s), "") for e, s in zip(c.elec, c.slot)]
+    c["match"] = c.slot == c.official_slot
+    return c
+
+
 # ---------------------------------------------------------------- fitting helpers
 def wmean(X, w):
     return (w[:, None] * X).sum(0) / w.sum()
@@ -172,9 +236,8 @@ def top_hit(score, ptv):
     return (top in best) / len(best)
 
 
-def run(df: pd.DataFrame, mapping: pd.DataFrame, labels, cfg: dict):
+def run(df: pd.DataFrame, pslot: pd.Series, labels, cfg: dict):
     dims = cfg["dims"]
-    acc = mapping[mapping.accepted_strict if cfg["strict_map"] else mapping.accepted]
     rng = np.random.default_rng(cfg["fold_seed"])
     resp_rows, party_rows, stack_rows = [], [], []
 
@@ -190,19 +253,17 @@ def run(df: pd.DataFrame, mapping: pd.DataFrame, labels, cfg: dict):
         mu0, sd0 = wmean(Xr, w_all), np.sqrt(np.diag(wcov(Xr, w_all, wmean(Xr, w_all))))
         X = (Xr - mu0) / sd0  # standardised within electorate, weighted
 
-        am = acc[acc.elec == e]
-        counts = g.Q9.value_counts()
-        am = am[am.q9.map(counts).fillna(0) >= MIN_VOTERS].sort_values("slot")
-        if len(am) < 2:
+        vote = pslot.loc[g.index].to_numpy()
+        counts = pd.Series(vote).value_counts()
+        codes = np.sort(counts[counts >= MIN_VOTERS].index.to_numpy())
+        if len(codes) < 2:
             continue
-        codes = am.q9.to_numpy()
-        slots = am.slot.to_numpy() - 1
+        slots = codes.astype(int) - 1
         K = len(codes)
         ptv = g[[Q10[s] for s in slots]].apply(valid).to_numpy(float)
         lr_place = np.column_stack([valid(g[Q13[s]]) if s < 9 else np.full(len(g), np.nan) for s in slots])
         eu_place = np.column_stack([valid(g[Q24[s]]) if s < 9 else np.full(len(g), np.nan) for s in slots])
         self_lr, self_eu = valid(g.Q11).to_numpy(float), valid(g.Q23).to_numpy(float)
-        vote = g.Q9.to_numpy()
         voted_k = np.array([np.flatnonzero(codes == v)[0] if v in codes else -1 for v in vote])
 
         fold = rng.permutation(np.arange(len(g)) % 2)
@@ -241,7 +302,7 @@ def run(df: pd.DataFrame, mapping: pd.DataFrame, labels, cfg: dict):
                 logpi_mat[te, k] = np.log(pi[k])
                 dist_mat[te, k] = dk
                 if f == 0:
-                    party_rows.append(dict(elec=e, q9=codes[k], slot=slots[k] + 1,
+                    party_rows.append(dict(elec=e, slot=slots[k] + 1,
                                            n_voters_complete=int((vote == codes[k]).sum())))
 
         for i in range(len(g)):
@@ -415,12 +476,23 @@ def units_from(parties: pd.DataFrame, labels):
 
 def main(configs):
     df, labels = load()
-    mapping = derive_mapping(df, labels)
-    mapping.to_csv(OUT / "party_slot_mapping.csv", index=False)
+    derived = derive_mapping(df, labels)
+    derived.to_csv(OUT / "party_slot_mapping.csv", index=False)
+    official = load_official()
+    # the appendix lists Greek slots 6-7 (To Potami, ANEL) whose PTV was never asked (all coded 96)
+    official["asked_in_data"] = [(df.loc[df.elec == e, Q10[s - 1]] != 96).mean() > 0.5
+                                 for e, s in zip(official.elec, official.slot)]
+    official.to_csv(OUT / "official_slots.csv", index=False)
+    official = official[official.asked_in_data]
+    compare_mappings(df, derived, official).to_csv(OUT / "mapping_comparison.csv", index=False)
+    # English names: the latin-1 appendix cannot hold Greek or Cyrillic party names
+    names = dict(zip(zip(official.elec, official.slot), official.name_en.fillna("").str.strip()))
     all_sum, all_size, all_party = [], [], []
     for cfg in configs:
         rng = np.random.default_rng(SEED)
-        resp, parties, stack = run(df, mapping, labels, cfg)
+        pslot = party_slot(df, derived, official, cfg["mapping"])
+        resp, parties, stack = run(df, pslot, labels, cfg)
+        parties["official_name"] = [names.get((e, s), "") for e, s in zip(parties.elec, parties.slot)]
         units, kper = units_from(parties, labels)
         all_sum.append(summarise(resp, units, rng, cfg["name"]))
         all_size.append(size_test(stack, units, kper, cfg["name"]))
@@ -444,8 +516,10 @@ def main(configs):
 
 CONFIGS = [
     PRIMARY,
+    dict(PRIMARY, name="official_as_given", mapping="official"),
+    dict(PRIMARY, name="derived", mapping="derived"),
+    dict(PRIMARY, name="derived_strict", mapping="derived_strict"),
     dict(PRIMARY, name="plus_Q11", dims=X7 + ["Q11"]),
-    dict(PRIMARY, name="strict_mapping", strict_map=True),
     dict(PRIMARY, name="nu30", nu=30.0),
     dict(PRIMARY, name="unweighted", weight=None),
 ] + [dict(PRIMARY, name=f"fold_seed_{s}", fold_seed=s) for s in (43, 44, 45, 46)]

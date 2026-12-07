@@ -8,8 +8,8 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 - **Ballots are hybrid: own party first, the rest by distance** (framework, ballot assumption). Rank 1 is the
   membership-posterior party; ranks 2+ order the other parties by Mahalanobis distance to each party's center
   under the pooled within-party covariance. Slates keep the existing Droop rule on mean membership probability
-  (`n_candidates_for_district`, Senate share thresholds), unchanged. Why: on EES 2019 (19 electorates), distance
-  beats size-weighted membership at predicting ratings of non-voted parties (0.213 vs 0.176), membership predicts
+  (`n_candidates_for_district`, Senate share thresholds), unchanged. Why: on EES 2019 (18 electorates, official party
+  mapping), distance beats size-weighted membership at predicting ratings of non-voted parties (0.220 vs 0.175), membership predicts
   the top party slightly better, and party size adds nothing beyond distance. Accepted that the app's outcomes move:
   national IRV president STY to CON (STY stays the Condorcet winner), 18 Senate states change under IRV, 54 House
   STV seats on the double map. Rejected: the size-weighted posterior for every rank (lower preferences drift toward

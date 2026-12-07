@@ -1,7 +1,7 @@
 {
  "n_total": 26538,
  "n_complete_x": 21411,
- "n_in_units": 14915,
+ "n_in_units": 14045,
  "kish_neff_by_unit": {
   "Netherlands": 179.37331532493297,
   "Germany": 332.73338756569564,
@@ -16,7 +16,6 @@
   "Ireland": 682.9214212394203,
   "Latvia": 527.5015729753584,
   "Lithuania": 313.88725546118116,
-  "Portugal": 315.76769074311477,
   "Romania": 307.53757282269964,
   "Slovakia": 476.6245144337903,
   "Slovenia": 263.57087973377867,
@@ -37,7 +36,6 @@
   "Latvia": 7,
   "Lithuania": 5,
   "Netherlands": 8,
-  "Portugal": 5,
   "Romania": 5,
   "Slovakia": 7,
   "Slovenia": 5,

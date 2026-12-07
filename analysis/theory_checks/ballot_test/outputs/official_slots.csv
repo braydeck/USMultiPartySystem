@@ -1,0 +1,207 @@
+elec,slot,name,name_en,cp_q9,cp_q9n,asked_in_data
+1040,1,ÖVP ,Austrian People's Party,101,1,True
+1040,2,SPÖ,Austrian Social Democratic Party,102,2,True
+1040,3,NEOS,NEOS - The New Austria and Liberal Forum,103,3,True
+1040,4, Die Grünen,The Greens,104,4,True
+1040,5,FPÖ,Austrian Freedom Party,105,5,True
+1040,6,Jetzt  Liste Pilz/ Europa,Alliance for the Future of Austria,106,6,True
+1056FL,1,Partij van de Arbeid  Parti du Travail de Belgique(PVDA/PTB),Workers Party of Belgium,207,1,True
+1056FL,2,Christen-Democratisch en Vlaams (CD&V),Christian Democratic and Flemish Party,201,2,True
+1056FL,3,Socialistische Partij  Anders (sp.a),Socialist Party Different,204,3,True
+1056FL,4,Vlaamse Liberalen en Democraten(Open VLD),Open Flemish Liberals and Democrats,206,4,True
+1056FL,5,Nieuw-Vlaamse Alliantie  (N-VA),New Flemish Alliance,203,5,True
+1056FL,6,Groen,Green,202,6,True
+1056FL,7,Vlaams Belang (VB),Flemish Interest,205,7,True
+1056FR,1,Parti Socialiste (PS),Francophone Socialist Party,208,1,True
+1056FR,2,Mouvement Réformateur (MR),Reform Movement,209,2,True
+1056FR,3,Centre Démocrate Humaniste (cdH),Humanist Democratic Centre,210,3,True
+1056FR,4,Ecologistes Confédérés pour l'Organisation de Luttes Originales (ECOLO),Ecologists,211,4,True
+1056FR,5,Front National (FN),National Front (Belgium),212,5,True
+1056FR,6,Parti du Travail de Belgique (PTB),Workers Party of Belgium,213,6,True
+1056FR,7,Démocrate Fédéraliste Indépendant (DéFI),Francophone Democratic Federalists,,7,True
+1110,1,"????, ???????? ?? ?????????? ???????? ?? ???????? (????) ",Citzizens for European Development of Bulgaria (GERB),301,1,True
+1110,2, ???????? ?? ???????? (??),Coalition for Bulgaria (KB),302,2,True
+1110,3,???????? ?? ????? ? ??????? (???),Movements for Rights and Freedoms (DPS),303,3,True
+1110,4,????  ????????? ?????????? ???????? (????),IMRO  Bulgarian National Movement,304,4,True
+1110,5,???????????? ???????? (??),Democratic Bulgaria,305,5,True
+1110,6, ????,Will,304,6,True
+1110,7, ?????????? ???? ????? (?????),National Union Attack (ATAKA/ATA),307,7,True
+1191,1,Socijaldemokratska partija Hrvatske (SDP),Social Democratic Party of Croatia,408,1,True
+1191,2,Hrvatska demokratska zajednica (HDZ),Croation Democratic Union,402,2,True
+1191,3,ivi zid,Human Shield ,409,3,True
+1191,4,Amsterdamska koalicija ,Coaltion of  HSS (1191810) + GRA?ANSKO-LIBERALNI SAVEZ - GLAS +IDS (1191953),,4,True
+1191,5,MOST,Bridge of Independent Lists,407,5,True
+1191,6,START,"Party of Anti-corruption, Development and Transparency",,6,True
+1191,7,Bandi? Milan 365,Milan Bandic 365 -- The Party of Labour and Solidarity,401,7,True
+1196,1,"???? (?????????? ????? ??????????? ????  ????????, ???? ????????)",Progressive Party of the Working People,501,1,True
+1196,2,???? (???????????? ??????????),Democratic Rally,502,2,True
+1196,3,???? (??????????? ?????),Democratic Party,503,3,True
+1196,4,???? (?????? ???????????????? ????),United Democratic Union of Centre,504,4,True
+1196,5, ?????? ?????????,Ecological and Environmental Movement (Cyprus Green Party),507,5,True
+1196,6, ????,National Popular Front,505,6,True
+1203,1,K?es?anská a demokratická unie - ?eskoslovenská strana lidová  (KDU/CSL),Christian and Democratic Union / Czechoslovak People's Party,601,1,True
+1203,2,?eská strana sociáln? demokratická  (CSSD),Czech Social Democratic Party,603,2,True
+1203,3,Ob?anská demokratická strana  (ODS),Civic Democratic Party,604,3,True
+1203,4,Komunistická strana Cech a Moravy  (KSCM),Communist Party of Bohemia and Moravia,605,4,True
+1203,5,ANO2011 (ANO),ANO 2011,606,5,True
+1203,6,Pirátská strana (Piráti),Czech Pirate Party,607,6,True
+1203,7,Strana p?ímé demokracie Tomio Okamura (SPD),Freedom and Direct Democracy Tomio Okamura,608,7,True
+1203,8,Tradice Odpov?dnost Prosperita 09  (TOP 09),"Tradition, Responsibility, Prosperity 09 (TOP 09)",602,8,True
+1276,1,1 CDU/CSU ,Christian Democratic Union / Christian Social Union ,801,1,True
+1276,2,2 SPD,Sozialdemokratische Partei Deutschlands (SPD),802,2,True
+1276,3,3 FDP,Free Democratic Party,803,3,True
+1276,4,4 Die Grünen,Alliance 90 / The Greens,804,4,True
+1276,5,5 Die Linke,The Left,805,5,True
+1276,6,6 AFD,Alternative for Germany,806,6,True
+1276,7,7 Piraten,Pirates,807,7,True
+1208,1,Socialdemokraterne,Social Democratic Party,701,1,True
+1208,2,Venstre,Liberals,702,2,True
+1208,3,Dansk Folkeparti ,Danish People's Party,703,3,True
+1208,4,Radikale Venstre,Radical Party,704,4,True
+1208,5,Socialistisk Folkeparti ,Socialist People's Party,705,5,True
+1208,6,Enhedslisten,Red-Green Unity List,706,6,True
+1208,7,Det Konservative Folkeparti,Conservative People's Party,708,7,True
+1233,1,Eesti Reformierakond (Reform),Estonian Reform Party,901,1,True
+1233,2,Eesti Keskerakond (Kesk),Estonian Center Party,902,2,True
+1233,3,Eesti Konservatiivne Rahvaerakond (EKRE),Conservative People's Party of Estonia,903,3,True
+1233,4,Isamaa Erakond (Isamaa),Union for the Republic -- Res Publica,904,4,True
+1233,5,Sotsiaaldemokraatlik Erakond (SDE),Social Democratic Party,905,5,True
+1233,6,Erakond Eesti 200 (Eesti 200),Estonia 200,906,6,True
+1233,7,Erakond Eestimaa Rohelised (Rohelised),Estonian Greens,907,7,True
+1246,1,Suomen Sosialidemokraattinen Puolue (SDP),Finnish Social Democrats,1001,1,True
+1246,2,Perussuomalaiset (Perus/PS),True Finns,1002,2,True
+1246,3,Kansallinen Kokoomus (KOK),National Coalition,1003,3,True
+1246,4,Suomen Keskusta (KESK),Finnish Centre,1004,4,True
+1246,5,Vihreä Liitto (VIHR),Green Union,1005,5,True
+1246,6,Vasemmistoliitto (VAS),Left Wing Alliance,1006,6,True
+1246,7,Suomen ruotsalainen kansanpuolue (RKP),Swedish People's Party,1007,7,True
+1250,1,Les Républicains (LR),The Republicans,1111,1,True
+1250,2,Parti socialiste (PS),Socialist Party,1104,2,True
+1250,3,Rassemblement national (RN),National Rally ,1113,3,True
+1250,4,Europe Ecologie - Les Verts (EELV),Europe Ecology - The Greens,1107,4,True
+1250,5,France insoumise (LFI),Unbowed France,1103,5,True
+1250,6,Génération.s," Generation.s, the movement ",,6,True
+1250,7,La République en Marche (LRM),The Republic Onwards! ,1108,7,True
+1300,1,??????????? ????????????? ????????? (??????),Coalition of the Radical Left,1201,1,True
+1300,2,??? ?????????? (??),New Democracy,1202,2,True
+1300,3,????? ???? (??),Golden Dawn,1203,3,True
+1300,4,?????? ??????? (?????),Panhellenic Socialist Movement/ Movement for Change,1204,4,True
+1300,5,????????????? ????? ??????? (???),Communist Party of Greece,1205,5,True
+1300,6,?? ??????,The River (Greece),1206,6,False
+1300,7,??????????? ??????? (????),Independent Greeks,1207,7,False
+1348,1,Demokratikus Koalíció (DK),Democratic Coalition,1301,1,True
+1348,2,Fidesz -Magyar Polgári Szövetség - Kereszténydemokrata Néppárt (FIDESZ-KDNP),FIDESZ-KDNP Alliance,1302,2,True
+1348,3,Jobbik Magyarországért Mozgalom  (JOBBIK),Jobbik,1303,3,True
+1348,4,Lehet Más a Politika(LMP),Politics Can Be Different,1304,4,True
+1348,5,Magyar Szocialista Párt (MSZP),Hungarian Socialist Party,1306,5,True
+1348,6,Mi Hazánk Mozgalom (MH),Our Homeland Movement,1307,6,True
+1348,7,Momentum Mozgalom,Momentum Movement ,1308,7,True
+1372,1,Fine Gael,Familiy of the Irish,1401,1,True
+1372,2,Labour Party,Labour Party,1402,2,True
+1372,3,Fianna Fáil ,Soldiers of Destiny,1403,3,True
+1372,4,Green Party,Green Party,1404,4,True
+1372,5,Sinn Féin,Ourselves Alone,1405,5,True
+1372,6,Solidarity - People Before Profit/ ,Solidarity - People Before Profit/ ,1407,6,True
+1380,1,Partito Democratico (PD),Democratic Party,1501,1,True
+1380,2,Forza Italia (Fi),Go Italy,1506,2,True
+1380,3,Lega Salvini Premier ,Northern League,1507,3,True
+1380,4,Movimento 5 Stelle (MCS),Five Star Movement,1508,4,True
+1380,5,Sinistra,Italian Left,1502,5,True
+1380,6,"""+Europa""", More Europe (+Europa) ,1503,6,True
+1380,7,Fratelli d'Italia - Centrodestra Nazionale,Brothers of Italy - National Centre-right,1510,7,True
+1428,1,Nacion?l? apvien?ba Visu Latvijai!-T?vzemei un Br?v?bai/LNNK,For Fatherland and Freedom - National Independence Movement of Latvia,1604,1,True
+1428,2,Jaun? konservat?v? partija,New Conservative Party,1602,2,True
+1428,3,Att?st?bai/Par!,Development/For!,1610,3,True
+1428,4,Politisk? partija KPV LV,Who owns the state? ,1615,4,True
+1428,5,Saska?a soci?ldemokr?tisk? partija,"Social Democratic Party ""Harmony""",1609,5,True
+1428,6,Za?o un Zemnieku savien?ba,Green and Farmers' Union,1616,6,True
+1428,7,Jaun? Vienot?ba,Unity,1613,7,True
+1440,1,T?vyn?s s?junga  Lietuvos krik?ionys demokratai (TS-LKD),Homeland Union - Lithuanian Christian Democrats,1701,1,True
+1440,2,Lietuvos socialdemokrat? partija  (LSDP),Lithuanian Social Democratic Party,1703,2,True
+1440,3,Lietuvos Respublikos liberal? s?j?dis  (LS),Liberal Movement,1704,3,True
+1440,4,Darbo partija  (DP),Labour Party,1708,4,True
+1440,5,Partija Tvarka ir teisingumas  (TT),Order and Justice,1706,5,True
+1440,6,Lietuvos lenk? rinkim? akcija  - Krik?ionik? eim? s?junga (LLRA),Election Action of Lithuania's Poles,1705,6,True
+1440,7,Lietuvos valstie?i? ir ali?j? s?junga (LVS),Lithuanian Peasant and Greens Union,1702,7,True
+1442,1,Chrëschtlech Sozial Vollekspartei (CSV),Christian Social People's Party,1801,1,True
+1442,2,Lëtzebuerger Sozialistesch Aarbechterpartei (LSAP),Socialist Workers' Party,1802,2,True
+1442,3,Demokratesch Partei (DP),Democratic Party,1803,3,True
+1442,4,Déi Gréng,The Greens,1804,4,True
+1442,5,Déi Lénk (DL ),The Left,1807,5,True
+1442,6,Alternativ Demokratesch Reformpartei (ADR),Alternative Democratic Reform Party,1806,6,True
+1442,7,Piratepartei (PPL),Pirate Party of Luxembourg,1805,7,True
+1470,1,Partit Laburista,Labour Party,1901,1,True
+1470,2,Partit Nazzjonalista,Nationalist Party,1902,2,True
+1470,3,Alternattiva Demokratika,Democratic Alternative,1904,3,True
+1470,4,Partit Demokratiku,  Democratic Party,,,True
+1470,5,Imperu Ewropew,  Imperium Europa ,,,True
+1528,1,VVD,People's Party for Freedom and Democracy,2001,1,True
+1528,2,PVV,Party of Freedom,2002,2,True
+1528,3,CDA,Christian Democratic Appeal,2003,3,True
+1528,4,D66,Democrats '66,2004,4,True
+1528,5,GroenLinks,Green Left,2005,5,True
+1528,6,SP,Socialist Party,2006,6,True
+1528,7,PvdA,Labour Party,2007,7,True
+1528,8, Christen Unie-SGP,Christian Union,2008,8,True
+1528,9,Forum voor Democratie,Forum for Democracy,2013,9,True
+1616,1,Platforma Obywatelska (PO),Civic Platform,2101,1,True
+1616,2,Polskie Stronnictwo Ludowe (PSL),Polish People's Party,2102,2,True
+1616,3,Sojusz Lewicy Demokratycznej (SLD),Democratic Left Alliance,2103,3,True
+1616,4,Prawo i Sprawiedliwo?? (PIS),Law and Justice,2104,4,True
+1616,5,Kukiz'15,Kukiz'15,2105,5,True
+1616,6,Wiosna Roberta Biedronia,Spring,,,True
+1616,7,Razem,Poland Together,2107,7,True
+1620,1,Partido Social Democrata  (PSD) ,Social Democratic Party,,,True
+1620,2,Centro Democrático e Social - Partido Popular (CDS-PP),Social Democratic Center-Popular Party,,,True
+1620,3,Partido Socialista (PS),Socialist Party,2202,3,True
+1620,4,Coligação Democrática Unitária (CDU) ,Unified Democratic Coalition,2204,4,True
+1620,5,Bloco de Esquerda (BE),Left Bloc,2203,5,True
+1620,6,"Pessoas, Animais, Natureza (PAN)",Party for Animals and Nature,2205,6,True
+1642,1,Partidul Social Democrat (PSD),Social Democratic Party,2301,1,True
+1642,2,Uniunea Salva?i România  (USR) ,Save Romania Union,2303,2,True
+1642,3,Partidul Alian?a Liberalilor ?i Democra?ilor (ALDE),Alliance of Liberals and Democrats,2305,3,True
+1642,4,Partidul Pro România (PPR),PRO Romania,,,True
+1642,5,Partidul Na?ional Liberal (PNL),National Liberal Party,2302,5,True
+1642,6,Uniunea Democrat? Maghiar? din România (UDMR),Hungarian Democratic Alliance of Romania,2304,6,True
+1642,7,Partidul Mi?carea Popular? (PMP),People's Movement Party,2306,7,True
+1642,8, +PLUS,"PLUS+ Freedom, Unity and Solidarity Party",,,True
+1705,1,Slovenska demokratska stranka in Slovenska ljudska stranka (SDS in SLS),Electoral alliance with Slovenian Democratic Party and Slovenian People's Party ,,,True
+1705,2,Lista Marjana arca (LM),List of Marjan Sarec,2402,2,True
+1705,3,Socialni demokrati (SD),Social Democratic Party,2403,3,True
+1705,4,Nova Slovenija - kr?anski demokrati  (NSi),New Slovene Christian People's Party,2406,4,True
+1705,5,Levica,The Left ,2405,5,True
+1705,6,Slovenska nacionalna stranka (SNS),Slovenian National Party,2409,6,True
+1705,7,Stranka modernega centra (SMC),  Party of Miro Cerar ,2404,7,True
+1705,8,Stranka Alenke Bratuek (SAB),Alliance of Alenka Bratusek,2407,8,True
+1705,9,Demokrati?na stranka upokojencev Slovenije (DESUS),Democratic Party of Pensioners of Slovenia,2408,9,True
+1703,1,Kres?anskodemokratické hnutie  (KDH),Christian Democratic Movement,2506,1,True
+1703,2,?udová strana- Nae Slovensko (?SNS),People's Party Our Slovakia,2507,2,True
+1703,3,Sme rodina,We are family ,2502,3,True
+1703,4,Smersociálna demokracia  (Smer-SD),Direction - Social Democracy,2509,4,True
+1703,5,Sloboda a Solidarita (SaS),Freedom and Solidarity,2505,5,True
+1703,6,Oby?ajní ?udia a nezávislé osobnosti  (O?aNO),Ordinary People and Independent Personalities,2501,6,True
+1703,7,Progresívne Slovensko a SPOLU ,Electoral alliance Progressive Slovakia and TOGETHER  Civic Democracy ,,7,True
+1703,8,Slovenská národná strana (SNS),Slovak National Part,2504,8,True
+1703,9,MostHíd,Bridge,2503,9,True
+1724,1,Partido Socialista Obrero Español (PSOE),Spanish Socialist Workers' Party,2601,1,True
+1724,2,Partido Popular (PP),Popular Party,2602,2,True
+1724,3,Unidas Podemos (UP),Podemos (We Can),2604,3,True
+1724,4,Ciudadanos,Citizens - Party of the Citizenry,2603,4,True
+1724,5,VOX,Voice,2605,5,True
+1724,6,Ahora Repúblicas (Esquerra Republicana de Catalunya y otros),Republican Left of Catalonia ,2606,6,True
+1724,7,Compromís per Europa/Compromiso por Europa,Commitment to Europe ,2610,7,True
+1752,1,Socialdemokraterna (S),Social Democratic Labour Party,2702,1,True
+1752,2,Moderaterna (M),Moderate Coalition Party,2705,2,True
+1752,3,Miljöpartiet de gröna (MP),Green Ecology Party,2707,3,True
+1752,4,Liberalerna (L),Liberal People's Party,2704,4,True
+1752,5,Centerpartiet (C),Centre Party,2703,5,True
+1752,6,Sverigedemokraterna(SD),Sweden Democrats,2708,6,True
+1752,7,Kristdemokraterna (KD),Christian Democrats,2706,7,True
+1752,8,Vänsterpartiet (VP),Left Party,2701,8,True
+1826,1,Conservative  (Con),Conservative Party,2801,1,True
+1826,2,Labour Party (Lab),Labour Party,2802,2,True
+1826,3,Liberal Democrats (LD),Liberal Democrats,2803,3,True
+1826,4,Green Party (GP),Green Party,2804,4,True
+1826,5,Scottish National Party (SNP),Scottish National Party,2805,5,True
+1826,6,United Kingdom Independence Party (UKIP),United Kingdom Independence Party,2806,6,True
+1826,7,The Brexit Party,The Brexit Party,,,True
