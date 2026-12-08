@@ -4,7 +4,7 @@ Same voters, ballots and weights as the app's Senate and presidential general (t
 
 Every party starts on its own ballot line. Each line has a shape in factor space, the mean and covariance of its voters' four factor scores, recomputed from all its voters whenever a party joins. The two lines whose shapes overlap most merge, as long as they overlap by at least the floor setting (0 to 100); merging stops when no pair clears the floor, and the line with the most votes wins. A party no line clears the floor with runs its own candidate. The floor's three settings (21, 24.5, 28) are the midpoints of the overlap ranges that give one structure nationally: two blocs (18.3 to 23.7), three blocs (23.8 to 25.2), and the closest pairs only (25.3 to 31.1). An endorsing party moves to another line when fewer than half its voters would vote for its own line's nominee and more would vote for that line's. By default the coalitions form once, nationally, and apply to every race: each state's Senate race carries the national lines, with each line's nominee picked from that state's parties, and each state's plurality decides its presidential electors. With state-by-state coalitions, each Senate race forms its own; the presidency stays national, since a nominee is one national candidate.
 
-At the defaults (national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0%), the national ballot carries 3 lines: DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG (nominee ← endorsing parties). STY wins the Electoral College with 651 of 975 electors (share of 200 resamples, coalitions formed again in each: STY 95%, CON 5%); STY leads the popular vote with 47.7%. Senate seats: STY 47, CON 33, LBR 11, CUP 7, NAT 4; lines clearing 52 of 102: STY + CON (80); LBR + STY (58); CUP + STY (54).
+At the defaults (national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0%), the national ballot carries 6 lines: CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO (nominee ← endorsing parties). CON wins the Electoral College with 962 of 975 electors (share of 200 resamples, coalitions formed again in each: CON 99%, NAT 1%); CON leads the popular vote with 41.4%. Senate seats: CON 55, NAT 35, LBR 12; lines clearing 52 of 102: CON alone (55).
 
 Races that did not settle within 50 rounds, across all 3,744 races at this stop: 0.
 
@@ -14,10 +14,7 @@ National race at the defaults, in order (overlap of the two shapes, 0 to 100):
 
 1. NAT and CON merge (33.5)
 2. LBR and PRG merge (31.2)
-3. STY and CUP merge (25.2)
-4. OAO and CUP + STY merge (31.3)
-5. LP and CUP + STY + OAO merge (25.7)
-6. PRG + LBR and CUP + STY + OAO + LP merge (23.8)
+3. STY and OAO merge (24.9)
 
 ## Every setting
 
@@ -25,106 +22,106 @@ Overlap floor; nominee rule; how a voter whose party has no nominee votes (top-r
 
 | Setting | National lines | EC winner | EC, share of resamples | Senate seats | Lines clearing 52 |
 | --- | --- | --- | --- | --- | --- |
-| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 0% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100%, CON 0% | STY 42, CUP 23, LBR 16, NAT 13, CON 8 | CUP + STY (65); LBR + STY (58); STY + NAT (55); LBR + CUP + NAT (52) |
-| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10% | STY 36, CUP 26, LBR 19, NAT 14, CON 7 | CUP + STY (62); LBR + STY (55); LBR + CUP + NAT (59); STY + CON + NAT (57); LBR + CUP + CON (52) |
-| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10%, LBR 0% | STY 33, CUP 24, LBR 20, NAT 19, CON 6 | CUP + STY (57); LBR + STY (53); STY + NAT (52); LBR + CUP + NAT (63) |
-| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, LP, OAO | STY | STY 100%, CON 0% | STY 46, CUP 23, LBR 15, NAT 13, CON 5 | CUP + STY (69); LBR + STY (61); STY + NAT (59) |
-| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10% | STY 36, CUP 25, LBR 19, NAT 14, CON 8 | CUP + STY (61); LBR + STY (55); LBR + CUP + NAT (58); STY + CON + NAT (58); LBR + CUP + CON (52) |
-| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10%, LBR 0% | STY 34, CUP 23, LBR 20, NAT 19, CON 6 | CUP + STY (57); LBR + STY (54); STY + NAT (53); LBR + CUP + NAT (62) |
-| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 95%, CON 5% | STY 47, CON 33, LBR 11, CUP 7, NAT 4 | STY + CON (80); LBR + STY (58); CUP + STY (54) |
-| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 99%, CON 1% | STY 43, CON 28, LBR 12, CUP 12, NAT 7 | STY + CON (71); LBR + STY (55); CUP + STY (55); LBR + CUP + CON (52) |
-| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100% | STY 42, CON 25, LBR 14, CUP 11, NAT 10 | STY + CON (67); LBR + STY (56); CUP + STY (53); STY + NAT (52) |
+| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 0% | CUP; DSA; LP; NAT ← CON; LBR ← PRG; STY ← OAO | NAT | NAT 100% | NAT 70, CON 17, LBR 10, PRG 4, OAO 1 | NAT alone (70) |
+| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 55%, NAT 45% | NAT 45, LBR 35, CON 11, OAO 5, STY 4, CUP 2 | LBR + NAT (80); CON + NAT (56); STY + OAO + NAT (54); CUP + OAO + NAT (52) |
+| national coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 98%, NAT 2% | LBR 41, NAT 41, CON 8, OAO 6, STY 4, CUP 2 | LBR + NAT (82); LBR + OAO + CON (55); OAO + CON + NAT (55); LBR + STY + CON (53); STY + CON + NAT (53) |
+| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, OAO, LP | STY | STY 74%, NAT 20%, LBR 6%, CON 0% | STY 33, NAT 28, LBR 15, CON 13, CUP 11, PRG 1, OAO 1 | STY + NAT (61); LBR + STY + CON (61); LBR + CUP + STY (59); CUP + STY + CON (57); LBR + CON + NAT (56); LBR + CUP + NAT (54); CUP + CON + NAT (52) |
+| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 81%, NAT 19% | LBR 37, NAT 33, CON 13, CUP 7, STY 6, OAO 6 | LBR + NAT (70); LBR + CUP + CON (57); LBR + STY + CON (56); LBR + OAO + CON (56); CUP + CON + NAT (53); STY + CON + NAT (52); OAO + CON + NAT (52) |
+| national coalitions, overlap floor 21, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 99%, NAT 1% | LBR 42, NAT 34, CON 9, OAO 7, CUP 6, STY 4 | LBR + NAT (76); LBR + OAO + CON (58); LBR + CUP + CON (57); LBR + CUP + OAO (55); LBR + STY + CON (55); LBR + STY + OAO (53); LBR + CUP + STY (52) |
+| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0% | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO | CON | CON 99%, NAT 1% | CON 55, NAT 35, LBR 12 | CON alone (55) |
+| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 99%, NAT 1% | CON 52, NAT 32, LBR 13, STY 4, CUP 1 | CON alone (52) |
+| national coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | CON | CON 61%, STY 39% | STY 30, CON 30, NAT 21, LBR 14, CUP 7 | STY + CON (60); LBR + STY + NAT (65); LBR + CON + NAT (65); CUP + STY + NAT (58); CUP + CON + NAT (58) |
 | national coalitions, overlap floor 21, best fit nominee, split vote, pull 0% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 88%, CON 12% | STY 43, CON 36, LBR 11, CUP 8, NAT 4 | STY + CON (79); LBR + STY (54); LBR + CUP + CON (55); CUP + STY + NAT (55) |
 | national coalitions, overlap floor 21, best fit nominee, split vote, pull 25% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 96%, CON 4% | STY 44, CON 28, LBR 12, CUP 12, NAT 6 | STY + CON (72); LBR + STY (56); CUP + STY (56); LBR + CUP + CON (52) |
 | national coalitions, overlap floor 21, best fit nominee, split vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100% | STY 40, CON 25, LBR 14, CUP 12, NAT 11 | STY + CON (65); LBR + STY (54); CUP + STY (52) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 0% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 84%, none 10%, NAT 6% | NAT 39, STY 30, CON 15, LBR 11, CUP 4, PRG 3 | STY + NAT (69); CON + NAT (54); LBR + STY + CON (56); LBR + CUP + NAT (54); PRG + LBR + NAT (53) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 60%, none 28%, NAT 10%, CUP 2% | NAT 50, STY 21, CON 16, LBR 9, PRG 4, CUP 2 | STY + NAT (71); CON + NAT (66); LBR + NAT (59); PRG + NAT (54); CUP + NAT (52) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 67%, none 22%, STY 9%, CUP 2% | NAT 58, STY 17, CON 15, LBR 7, PRG 4, CUP 1 | NAT alone (58) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, LP, OAO | STY | STY 82%, none 11%, NAT 6% | NAT 39, STY 35, LBR 11, CON 11, PRG 3, CUP 3 | STY + NAT (74); LBR + CON + NAT (61); LBR + STY + CON (57); PRG + LBR + NAT (53); PRG + CON + NAT (53); LBR + CUP + NAT (53); CUP + CON + NAT (53) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 64%, none 24%, NAT 10%, CUP 2% | NAT 50, STY 21, CON 17, LBR 8, PRG 4, CUP 2 | STY + NAT (71); CON + NAT (67); LBR + NAT (58); PRG + NAT (54); CUP + NAT (52) |
-| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 64%, none 26%, STY 8%, CUP 2% | NAT 58, STY 17, CON 16, LBR 6, PRG 4, CUP 1 | NAT alone (58) |
-| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 0% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 94%, STY 6% | CON 53, NAT 24, LBR 15, STY 10 | CON alone (53) |
-| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8% | CON 51, NAT 28, LBR 14, STY 9 | CON + NAT (79); LBR + CON (65); STY + CON (60) |
-| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8%, NAT 1% | CON 47, NAT 31, LBR 12, STY 11, CUP 1 | CON + NAT (78); LBR + CON (59); STY + CON (58); LBR + STY + NAT (54) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 0% | CUP; DSA; LP; NAT ← CON; LBR ← PRG; STY ← OAO | NAT | NAT 100% | NAT 72, CON 17, LBR 9, PRG 4 | NAT alone (72) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | NAT | NAT 96%, LBR 4% | NAT 67, CON 15, LBR 10, PRG 4, STY 4, OAO 2 | NAT alone (67) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | NAT | NAT 92%, LBR 8% | NAT 67, CON 13, LBR 9, STY 6, PRG 4, OAO 3 | NAT alone (67) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, OAO, LP | STY | STY 82%, none 11%, NAT 7% | NAT 39, STY 30, CON 15, LBR 10, CUP 5, PRG 3 | STY + NAT (69); CON + NAT (54); LBR + STY + CON (55); LBR + CUP + NAT (54); PRG + LBR + NAT (52) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 59%, none 26%, NAT 10%, LBR 4% | NAT 52, CON 20, STY 16, LBR 7, PRG 4, CUP 2, OAO 1 | NAT alone (52) |
+| national coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 64%, none 26%, LBR 8%, STY 4% | NAT 59, CON 16, STY 13, LBR 7, PRG 4, OAO 3 | NAT alone (59) |
+| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 0% | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO | CON | CON 99%, NAT 1% | CON 55, NAT 35, LBR 12 | CON alone (55) |
+| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 99%, NAT 1% | CON 53, NAT 33, LBR 14, STY 2 | CON alone (53) |
+| national coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 97%, STY 2%, NAT 1% | CON 51, NAT 33, LBR 10, STY 7, CUP 1 | CON + NAT (84); LBR + CON (61); STY + CON (58); CUP + CON (52) |
 | national coalitions, overlap floor 24.5, best fit nominee, split vote, pull 0% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 94%, STY 6% | CON 53, NAT 25, LBR 13, STY 11 | CON alone (53) |
 | national coalitions, overlap floor 24.5, best fit nominee, split vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8% | CON 52, NAT 28, LBR 13, STY 9 | CON alone (52) |
 | national coalitions, overlap floor 24.5, best fit nominee, split vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8%, NAT 1% | CON 47, NAT 31, LBR 12, STY 11, CUP 1 | CON + NAT (78); LBR + CON (59); STY + CON (58); LBR + STY + NAT (54) |
-| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 70, CON 17, LBR 11, PRG 4 | NAT alone (70) |
-| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 73, CON 15, LBR 10, PRG 4 | NAT alone (73) |
-| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 75, CON 15, LBR 8, PRG 4 | NAT alone (75) |
+| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 76, CON 16, LBR 6, PRG 4 | NAT alone (76) |
+| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 77, CON 16, LBR 5, PRG 4 | NAT alone (77) |
+| national coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 78, CON 16, PRG 4, LBR 4 | NAT alone (78) |
 | national coalitions, overlap floor 28, most acceptable nominee, split vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 72, CON 17, LBR 9, PRG 4 | NAT alone (72) |
 | national coalitions, overlap floor 28, most acceptable nominee, split vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 74, CON 16, LBR 8, PRG 4 | NAT alone (74) |
 | national coalitions, overlap floor 28, most acceptable nominee, split vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 77, CON 15, LBR 6, PRG 4 | NAT alone (77) |
-| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 54, NAT 34, LBR 14 | CON alone (54) |
-| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 54, NAT 36, LBR 12 | CON alone (54) |
-| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 54, NAT 37, LBR 11 | CON alone (54) |
+| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 55, NAT 37, LBR 10 | CON alone (55) |
+| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 55, NAT 39, LBR 8 | CON alone (55) |
+| national coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 54, NAT 39, LBR 9 | CON alone (54) |
 | national coalitions, overlap floor 28, best fit nominee, split vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 55, NAT 36, LBR 11 | CON alone (55) |
 | national coalitions, overlap floor 28, best fit nominee, split vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 55, NAT 37, LBR 10 | CON alone (55) |
 | national coalitions, overlap floor 28, best fit nominee, split vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | CON 54, NAT 38, LBR 10 | CON alone (54) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 0% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100%, CON 0% | NAT 43, CON 25, STY 18, LBR 10, PRG 4, CUP 2 | CON + NAT (68); STY + NAT (61); LBR + NAT (53); LBR + STY + CON (53) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10% | NAT 42, CON 19, STY 18, CUP 13, LBR 7, PRG 3 | CON + NAT (61); STY + NAT (60); CUP + NAT (55); PRG + LBR + NAT (52) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10%, LBR 0% | NAT 42, STY 18, CON 17, CUP 12, LBR 10, PRG 3 | STY + NAT (60); CON + NAT (59); CUP + NAT (54); LBR + NAT (52) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, LP, OAO | STY | STY 100%, CON 0% | NAT 45, CON 22, STY 17, LBR 10, PRG 4, CUP 4 | CON + NAT (67); STY + NAT (62); LBR + NAT (55); PRG + CUP + NAT (53) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10% | NAT 42, CON 20, STY 19, CUP 13, LBR 5, PRG 3 | CON + NAT (62); STY + NAT (61); CUP + NAT (55); CUP + STY + CON (52) |
-| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 90%, CUP 10%, LBR 0% | NAT 40, STY 18, CON 18, CUP 12, LBR 11, PRG 3 | STY + NAT (58); CON + NAT (58); CUP + NAT (52); PRG + LBR + NAT (54) |
-| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 95%, CON 5% | CON 49, NAT 24, LBR 15, STY 14 | CON + NAT (73); LBR + CON (64); STY + CON (63); LBR + STY + NAT (53) |
-| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 99%, CON 1% | CON 44, NAT 25, STY 17, LBR 12, CUP 4 | CON + NAT (69); STY + CON (61); LBR + CON (56); LBR + STY + NAT (54) |
-| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100% | CON 37, NAT 24, STY 21, LBR 14, CUP 6 | CON + NAT (61); STY + CON (58); LBR + STY + NAT (59); LBR + CUP + CON (57) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 0% | CUP; DSA; LP; NAT ← CON; LBR ← PRG; STY ← OAO | NAT | NAT 100% | NAT 65, CON 20, LBR 12, PRG 5 | NAT alone (65) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 55%, NAT 45% | NAT 57, CON 21, LBR 18, PRG 5, OAO 1 | NAT alone (57) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 98%, NAT 2% | NAT 48, LBR 23, CON 19, PRG 4, CUP 3, STY 3, OAO 2 | LBR + NAT (71); CON + NAT (67); PRG + NAT (52); CUP + STY + NAT (54); CUP + OAO + NAT (53); STY + OAO + NAT (53) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, OAO, LP | STY | STY 74%, NAT 20%, LBR 6%, CON 0% | NAT 50, CON 23, LBR 12, STY 10, PRG 4, CUP 3 | CON + NAT (73); LBR + NAT (62); STY + NAT (60); PRG + NAT (54); CUP + NAT (53) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 81%, NAT 19% | NAT 47, CON 26, LBR 13, STY 7, CUP 6, PRG 3 | CON + NAT (73); LBR + NAT (60); STY + NAT (54); CUP + NAT (53) |
+| state-by-state coalitions, overlap floor 21, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← OAO, CUP, STY, PRG, LP | LBR | LBR 99%, NAT 1% | NAT 46, LBR 22, CON 22, STY 5, PRG 3, CUP 3, OAO 1 | LBR + NAT (68); CON + NAT (68); PRG + STY + NAT (54); CUP + STY + NAT (54); PRG + CUP + NAT (52); STY + OAO + NAT (52) |
+| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 0% | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO | CON | CON 99%, NAT 1% | CON 53, NAT 35, LBR 14 | CON alone (53) |
+| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 99%, NAT 1% | CON 53, NAT 31, LBR 16, STY 2 | CON alone (53) |
+| state-by-state coalitions, overlap floor 21, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | CON | CON 61%, STY 39% | CON 46, NAT 24, STY 15, LBR 14, CUP 3 | CON + NAT (70); STY + CON (61); LBR + CON (60); LBR + STY + NAT (53) |
 | state-by-state coalitions, overlap floor 21, best fit nominee, split vote, pull 0% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 88%, CON 12% | CON 49, NAT 25, LBR 14, STY 14 | CON + NAT (74); LBR + CON (63); STY + CON (63); LBR + STY + NAT (53) |
 | state-by-state coalitions, overlap floor 21, best fit nominee, split vote, pull 25% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 96%, CON 4% | CON 44, NAT 26, STY 17, LBR 10, CUP 4, PRG 1 | CON + NAT (70); STY + CON (61); LBR + CON (54); LBR + STY + NAT (53) |
 | state-by-state coalitions, overlap floor 21, best fit nominee, split vote, pull 50% | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG | STY | STY 100% | CON 40, NAT 24, STY 19, LBR 13, CUP 6 | CON + NAT (64); STY + CON (59); LBR + CON (53); LBR + STY + NAT (56) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 0% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 84%, none 10%, NAT 6% | NAT 57, CON 21, LBR 11, STY 7, PRG 5, OAO 1 | NAT alone (57) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 60%, none 28%, NAT 10%, CUP 2% | NAT 57, CON 16, STY 11, LBR 9, PRG 5, CUP 3, OAO 1 | NAT alone (57) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 67%, none 22%, STY 9%, CUP 2% | NAT 58, CON 15, STY 11, LBR 8, PRG 5, CUP 5 | NAT alone (58) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, LP, OAO | STY | STY 82%, none 11%, NAT 6% | NAT 58, CON 21, LBR 10, STY 7, PRG 5, OAO 1 | NAT alone (58) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 64%, none 24%, NAT 10%, CUP 2% | NAT 57, CON 20, STY 12, LBR 6, PRG 5, CUP 2 | NAT alone (57) |
-| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 64%, none 26%, STY 8%, CUP 2% | NAT 58, CON 15, STY 11, LBR 8, PRG 5, CUP 5 | NAT alone (58) |
-| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 0% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 94%, STY 6% | CON 50, NAT 33, LBR 13, STY 3, PRG 2, OAO 1 | CON + NAT (83); LBR + CON (63); STY + CON (53); PRG + CON (52) |
-| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8% | CON 46, NAT 33, LBR 13, STY 6, CUP 2, PRG 1, OAO 1 | CON + NAT (79); LBR + CON (59); STY + CON (52); LBR + STY + NAT (52) |
-| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8%, NAT 1% | CON 46, NAT 33, LBR 12, STY 7, CUP 3, PRG 1 | CON + NAT (79); LBR + CON (58); STY + CON (53); LBR + STY + NAT (52) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 0% | CUP; DSA; LP; NAT ← CON; LBR ← PRG; STY ← OAO | NAT | NAT 100% | NAT 70, CON 17, LBR 9, PRG 5, OAO 1 | NAT alone (70) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | NAT | NAT 96%, LBR 4% | NAT 68, CON 16, LBR 12, PRG 5, OAO 1 | NAT alone (68) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, top-ranked vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | NAT | NAT 92%, LBR 8% | NAT 62, CON 20, LBR 10, PRG 5, CUP 2, STY 2, OAO 1 | NAT alone (62) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 0% | DSA; NAT; LBR ← PRG; STY ← CUP, CON, OAO, LP | STY | STY 82%, none 11%, NAT 7% | NAT 59, CON 21, LBR 11, PRG 5, STY 5, OAO 1 | NAT alone (59) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 25% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | STY | STY 59%, none 26%, NAT 10%, LBR 4% | NAT 59, CON 22, STY 7, LBR 6, PRG 5, CUP 3 | NAT alone (59) |
+| state-by-state coalitions, overlap floor 24.5, most acceptable nominee, split vote, pull 50% | DSA; NAT ← CON; LBR ← PRG; STY ← CUP, OAO, LP | no majority | NAT 64%, none 26%, LBR 8%, STY 4% | NAT 59, CON 20, LBR 9, PRG 5, CUP 4, STY 4, OAO 1 | NAT alone (59) |
+| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 0% | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO | CON | CON 99%, NAT 1% | CON 47, NAT 40, LBR 12, PRG 2, OAO 1 | CON + NAT (87); LBR + CON (59); LBR + NAT (52) |
+| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 99%, NAT 1% | CON 48, NAT 37, LBR 14, PRG 2, OAO 1 | CON + NAT (85); LBR + CON (62); PRG + LBR + NAT (53); LBR + OAO + NAT (52) |
+| state-by-state coalitions, overlap floor 24.5, best fit nominee, top-ranked vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 97%, STY 2%, NAT 1% | CON 46, NAT 34, LBR 13, STY 5, CUP 3, PRG 1 | CON + NAT (80); LBR + CON (59); CUP + STY + CON (54); PRG + STY + CON (52); LBR + STY + NAT (52) |
 | state-by-state coalitions, overlap floor 24.5, best fit nominee, split vote, pull 0% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 94%, STY 6% | CON 49, NAT 36, LBR 14, PRG 1, STY 1, OAO 1 | CON + NAT (85); LBR + CON (63) |
 | state-by-state coalitions, overlap floor 24.5, best fit nominee, split vote, pull 25% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8% | CON 48, NAT 33, LBR 12, STY 5, CUP 3, PRG 1 | CON + NAT (81); LBR + CON (60); STY + CON (53); PRG + CUP + CON (52) |
 | state-by-state coalitions, overlap floor 24.5, best fit nominee, split vote, pull 50% | DSA; CON ← NAT; LBR ← PRG; STY ← CUP, OAO, LP | CON | CON 92%, STY 8%, NAT 1% | CON 46, NAT 33, LBR 12, STY 7, CUP 3, PRG 1 | CON + NAT (79); LBR + CON (58); STY + CON (53); LBR + STY + NAT (52) |
-| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 66, CON 17, LBR 13, PRG 4, STY 1, OAO 1 | NAT alone (66) |
-| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 66, CON 16, LBR 13, PRG 5, STY 1, OAO 1 | NAT alone (66) |
-| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 68, CON 15, LBR 12, PRG 5, STY 1, OAO 1 | NAT alone (68) |
-| state-by-state coalitions, overlap floor 28, most acceptable nominee, split vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 69, CON 16, LBR 11, PRG 4, STY 1, OAO 1 | NAT alone (69) |
+| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 72, CON 14, LBR 10, PRG 5, OAO 1 | NAT alone (72) |
+| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 72, CON 14, LBR 10, PRG 5, OAO 1 | NAT alone (72) |
+| state-by-state coalitions, overlap floor 28, most acceptable nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 70, CON 15, LBR 11, PRG 5, OAO 1 | NAT alone (70) |
+| state-by-state coalitions, overlap floor 28, most acceptable nominee, split vote, pull 0% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 68, CON 16, LBR 12, PRG 4, STY 1, OAO 1 | NAT alone (68) |
 | state-by-state coalitions, overlap floor 28, most acceptable nominee, split vote, pull 25% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 68, CON 15, LBR 12, PRG 5, STY 1, OAO 1 | NAT alone (68) |
 | state-by-state coalitions, overlap floor 28, most acceptable nominee, split vote, pull 50% | STY; CUP; OAO; DSA; LP; NAT ← CON; LBR ← PRG | NAT | NAT 100% | NAT 69, CON 14, LBR 11, PRG 5, CUP 1, STY 1, OAO 1 | NAT alone (69) |
-| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 43, CON 40, LBR 14, PRG 4, OAO 1 | CON + NAT (83); LBR + NAT (57); LBR + CON (54) |
-| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 44, CON 40, LBR 14, PRG 3, OAO 1 | CON + NAT (84); LBR + NAT (58); LBR + CON (54) |
-| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 40, LBR 13, PRG 3, OAO 1 | CON + NAT (85); LBR + NAT (58); LBR + CON (53) |
+| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 40, LBR 12, PRG 4, OAO 1 | CON + NAT (85); LBR + NAT (57); LBR + CON (52) |
+| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 40, LBR 13, PRG 3, OAO 1 | CON + NAT (85); LBR + NAT (58); LBR + CON (53) |
+| state-by-state coalitions, overlap floor 28, best fit nominee, top-ranked vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 41, LBR 12, PRG 3, OAO 1 | CON + NAT (86); LBR + NAT (57); LBR + CON (53) |
 | state-by-state coalitions, overlap floor 28, best fit nominee, split vote, pull 0% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 40, LBR 13, PRG 3, OAO 1 | CON + NAT (85); LBR + NAT (58); LBR + CON (53) |
 | state-by-state coalitions, overlap floor 28, best fit nominee, split vote, pull 25% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 44, CON 41, LBR 13, PRG 3, OAO 1 | CON + NAT (85); LBR + NAT (57); LBR + CON (54) |
 | state-by-state coalitions, overlap floor 28, best fit nominee, split vote, pull 50% | STY; CUP; OAO; DSA; LP; CON ← NAT; LBR ← PRG | CON | CON 99%, NAT 1% | NAT 45, CON 40, LBR 13, PRG 3, OAO 1 | CON + NAT (85); LBR + NAT (58); LBR + CON (53) |
 
 ## Senate lines
 
-Under national coalitions the lines are the same everywhere; the nominee heading each varies by state (23 different nominee line-ups). Most common:
+Under national coalitions the lines are the same everywhere; the nominee heading each varies by state (5 different nominee line-ups). Most common:
 
 | Lines (nominee: endorsers; lines separated by /) | States |
 | --- | ---: |
-| DSA / STY: LBR,CUP,OAO,PRG,LP / NAT: CON | 7 |
-| DSA / STY: CUP,LBR,OAO,LP,PRG / CON: NAT | 6 |
-| DSA / STY: CUP,LBR,OAO,PRG,LP / NAT: CON | 4 |
-| DSA / STY: LBR,CUP,OAO,PRG,LP / CON: NAT | 4 |
-| DSA / STY: LBR,CUP,OAO,LP,PRG / CON: NAT | 3 |
+| DSA / LBR: PRG / CUP / STY: OAO / CON: NAT / LP | 29 |
+| DSA / LBR: PRG / CUP / STY: OAO / LP / NAT: CON | 19 |
+| DSA / LBR: PRG / CUP / STY: OAO / CON: NAT | 1 |
+| DSA / PRG: LBR / CUP / STY: OAO / CON: NAT / LP | 1 |
+| LBR: PRG / CUP / STY: OAO / LP / NAT: CON | 1 |
 
-With state-by-state coalitions, 40 different sets of lines across the 51 races (Senate seats CON 49, NAT 24, LBR 15, STY 14). Most common:
+With state-by-state coalitions, 27 different sets of lines across the 51 races (Senate seats CON 53, NAT 35, LBR 14). Most common:
 
 | Lines (nominee: endorsers; lines separated by /) | States |
 | --- | ---: |
-| DSA / LBR: PRG / STY: CUP,OAO / CON: NAT / LP | 5 |
-| DSA / LBR: PRG / CUP / STY / OAO / LP / NAT: CON | 2 |
-| DSA / LBR: PRG / STY: CUP,OAO / LP / NAT: CON | 2 |
-| DSA / STY: CUP,LBR,OAO,LP,PRG / CON: NAT | 2 |
-| DSA / LBR: PRG / CUP / STY: LP,OAO / CON: NAT | 2 |
+| DSA / LBR: PRG / CUP / STY / OAO / CON: NAT / LP | 8 |
+| DSA / LBR: PRG / CUP / STY / OAO / LP / NAT: CON | 4 |
+| DSA / LBR: PRG / CUP / STY: OAO / CON: NAT / LP | 4 |
+| DSA / LBR: PRG / STY: CUP,OAO,LP / NAT: CON | 3 |
+| DSA / LBR: PRG / CUP / STY: OAO,LP / CON: NAT | 3 |
 
 ## Sensibility checks
 
-Mutually closest pairs by national shape overlap: PRG and LBR, CUP and STY, and CON and NAT. In state-by-state Senate races with three lines or fewer, how often each pair ends up on opposite lines: at the defaults PRG-LBR 2 of 11; across every setting CON-NAT 12, PRG-LBR 26 of 768.
+Mutually closest pairs by national shape overlap: PRG and LBR, CUP and STY, and CON and NAT. In state-by-state Senate races with three lines or fewer, how often each pair ends up on opposite lines: at the defaults never of 0; across every setting CON-NAT 7, PRG-LBR 20 of 576.
 
-State-by-state Senate lines that are an unbroken run of the bill-vote left-right order (DSA, PRG, LBR, CUP, STY, OAO, CON, LP, NAT): 7 of 51 races at the defaults. Formation never reads this order; it is an outside check.
+State-by-state Senate lines that are an unbroken run of the bill-vote left-right order (DSA, PRG, LBR, CUP, STY, OAO, CON, LP, NAT): 3 of 51 races at the defaults. Formation never reads this order; it is an outside check.
 
 ## The earlier rule
 
@@ -132,10 +129,10 @@ The first version took parties one at a time, strongest first, and had each endo
 
 |  | Earlier rule (overlap ≥ 20%) | Current defaults |
 | --- | --- | --- |
-| National lines | STY ← CUP, CON, OAO; LP ← NAT; LBR ← PRG, DSA | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG |
-| Electoral College | STY 781, LBR 146, LP 48 | STY 651, CON 324 |
-| Senate seats | CON 40, STY 33, LBR 16, CUP 12, LP 1 | STY 47, CON 33, LBR 11, CUP 7, NAT 4 |
-| Lines clearing 52 | STY + CON (73); LBR + CON (56); CUP + CON (52); LBR + CUP + STY (61) | STY + CON (80); LBR + STY (58); CUP + STY (54) |
+| National lines | STY ← CUP, CON, OAO; LP ← NAT; LBR ← PRG, DSA | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO |
+| Electoral College | LBR 420, LP 292, STY 263 | CON 962, LBR 13 |
+| Senate seats | CON 44, LBR 32, STY 11, LP 10, PRG 5 | CON 55, NAT 35, LBR 12 |
+| Lines clearing 52 | LBR + CON (76); STY + CON (55); CON + LP (54); LBR + STY + LP (53) | CON alone (55) |
 
 ## Validation
 
@@ -143,16 +140,16 @@ National head-to-heads on these ballots against `viz/public/data/generalDepth.js
 
 | Matchup | Payload % row party | Here |
 | --- | ---: | ---: |
-| CON vs CUP | 49.6 | 49.6 |
-| CON vs LBR | 60.6 | 60.6 |
-| CON vs NAT | 76.3 | 76.3 |
-| CON vs STY | 45.2 | 45.2 |
-| CUP vs LBR | 71.1 | 71.1 |
-| CUP vs NAT | 65.0 | 65.0 |
-| CUP vs STY | 45.2 | 45.2 |
-| LBR vs NAT | 51.8 | 51.8 |
-| LBR vs STY | 30.1 | 30.1 |
-| NAT vs STY | 33.3 | 33.3 |
+| CON vs CUP | 49.0 | 49.0 |
+| CON vs LBR | 56.9 | 56.9 |
+| CON vs NAT | 76.0 | 76.0 |
+| CON vs STY | 46.4 | 46.4 |
+| CUP vs LBR | 68.2 | 68.2 |
+| CUP vs NAT | 59.9 | 59.9 |
+| CUP vs STY | 40.9 | 40.9 |
+| LBR vs NAT | 51.2 | 51.2 |
+| LBR vs STY | 32.8 | 32.8 |
+| NAT vs STY | 37.9 | 37.9 |
 
 Party-level IRV and ranked pairs over each state's five Senate finalists reproduce the payload's state winners in 51 of 51 states (IRV) and 51 of 51 (ranked pairs). Every full-sample race is checked independently (`coalitions.violations`): each party on one line, each nominee the rule's pick, no endorser under half followed while another line's nominee draws more of its voters, and no two lines left apart that clear the floor and would hold together; the run stops on any breach.
 
@@ -163,27 +160,27 @@ Senate baselines use the same respondent resamples and the app's two-per-state r
 | Party | IRV (resample) | Ranked pairs (resample) | IRV (payload) | Ranked pairs (payload) | Plurality, most acceptable | Plurality, best fit |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
 | DSA | 0 | 0 | 0 | 0 | 0 | 0 |
-| PRG | 2 | 0 | 1 | 0 | 0 | 0 |
-| LBR | 8 | 4 | 8 | 4 | 11 | 11 |
-| CUP | 12 | 22 | 12 | 24 | 7 | 7 |
-| STY | 37 | 34 | 39 | 31 | 47 | 47 |
-| OAO | 0 | 0 | 0 | 0 | 0 | 0 |
-| CON | 41 | 42 | 40 | 43 | 33 | 33 |
+| PRG | 1 | 0 | 1 | 0 | 0 | 0 |
+| LBR | 24 | 4 | 23 | 4 | 12 | 12 |
+| CUP | 2 | 11 | 3 | 17 | 0 | 0 |
+| STY | 17 | 43 | 16 | 37 | 0 | 0 |
+| OAO | 1 | 0 | 1 | 0 | 0 | 0 |
+| CON | 48 | 44 | 48 | 44 | 55 | 55 |
 | LP | 0 | 0 | 0 | 0 | 0 | 0 |
-| NAT | 2 | 0 | 2 | 0 | 4 | 4 |
+| NAT | 9 | 0 | 10 | 0 | 35 | 35 |
 
-Ranked pairs cycles, Senate: 0 of 51 states on the full sample; 1.3% of state resamples.
+Ranked pairs cycles, Senate: 1 of 51 states on the full sample; 2.2% of state resamples.
 
 | Presidency | Winner | EC |
 | --- | --- | --- |
-| IRV (5 finalists) | STY | STY 484, CON 364, CUP 45, NAT 41, LBR 41 |
-| Ranked pairs (5 finalists) | STY | STY 442, CUP 283, CON 242, LBR 8 |
+| IRV (5 finalists) | CON | CON 389, STY 370, LBR 126, NAT 90 |
+| Ranked pairs (5 finalists) | STY | STY 639, CON 285, CUP 43, LBR 8 |
 
-Ranked pairs cycles, presidency: 0 national, 0 of 51 states. Finalists: LBR, CUP, STY, CON, NAT.
+Ranked pairs cycles, presidency: 0 national, 1 of 51 states. Finalists: LBR, CUP, STY, CON, NAT.
 
 ## Method
 
-- Ballots: each voter's party order from `data/outputs/pure_multi/presidential_ballots.csv` (posterior order). Weights: post-stratification weight × cluster turnout compressed 5% toward parity, as in `pipeline/pure_only/turnout_weights.py`.
+- Ballots: each voter's party order from `data/outputs/pure_multi/presidential_ballots.csv` (own party first, the other parties by distance to each party's center, so a voter whose party has no nominee votes for the nearest party that has one). Weights: post-stratification weight × cluster turnout compressed 5% toward parity, as in `pipeline/pure_only/turnout_weights.py`.
 - Closeness: the Bhattacharyya overlap (0 to 100) of two lines' Gaussian shapes in the four factors, each shape the weighted mean and covariance of the line's voters, so it counts the centers, the spreads and the tilts. Computed per state from that state's voters, each party's shape shrunk toward its national shape by 30 respondents; national for the presidency and for national coalitions.
 - Coalitions: every party starts alone. Then, until nothing changes: an endorsing party fewer than half of whose voters vote for its line's nominee moves, as an endorser, to the line whose nominee more of them vote for; and the two lines whose shapes overlap most merge, if they overlap by at least the floor and the ballot check would not undo the merger. No majority target. Capped at 50 rounds.
 - Rules tried and dropped: natural partners plus the smallest line joining its closest, with closeness the share of voters inside each other's 90% shapes (a broad shape holds many voters of a tight party far from its center); centers alone, ranked by the voter-weighted average move (Libertarian joined Nationalist first) or by the largest single move (the center joined the right, blocked from the left by DSA's distance); testing each party against the rest of its merged coalition (a broad coalition overlapped Progressive more than Labor did); merging until one line's parties were the favorites of a majority of voters (a line could stop at 51% of voters' favorites while its nominee won 37% of the vote, since an endorsement does not move its party's voters); merging until a nominee won a majority of votes (DSA's own candidate kept the center-left under 50%, so the right merged in, eight parties on one line); an overlap floor of 15 (the right and center merge at 18); a floor of 20 (under the split vote, Conservative moves to the center line, which then overlaps Nationalist by 20.2, so all but DSA share one line); per-state presidential coalitions (each side's electors split across nominees, so no one won the Electoral College).

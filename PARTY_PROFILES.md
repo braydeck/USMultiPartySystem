@@ -1,6 +1,6 @@
 # Party profiles: the nine parties
 
-Generated 2026-11-14 by `scripts/build_party_profiles.py`. Do not edit by hand. 49,431 CES 2024 respondents, 9 parties from a DPGMM on 4 EFA factors. Scenario: field rawMulti, depth top7, turnout gap 5%, double magnitude (873 House seats, 102 Senate seats). Parties run left to right by how often they vote together.
+Generated 2026-12-08 by `scripts/build_party_profiles.py`. Do not edit by hand. 49,431 CES 2024 respondents, 9 parties from a DPGMM on 4 EFA factors. Scenario: field rawMulti, depth top7, turnout gap 5%, double magnitude (873 House seats, 102 Senate seats). Parties run left to right by how often they vote together.
 
 Prose is the app's copy (`viz/src/constants/parties.ts`). Numbers: shares from `partyPopulation.json`, factors from `clusterProfiles.json` and `factorLoadings.json`, House from `houseDepthNational.json` and `houseMmpNational.json`, Senate from `uncertainty*.json` (two-per-state delegations), presidency from `generalDepth.json` and `primaryDepth.json`, agreement from `candidateVoteModel.json`, partial fit from `crossPartyAffinity.json`. For the full tables see `docs/AGENT_SUMMARY.md`.
 
@@ -8,15 +8,15 @@ Prose is the app's copy (`viz/src/constants/parties.ts`). Numbers: shares from `
 
 | Party | Pop % | Voter % | House STV | House list | House MMP | Senate Cond | Senate IRV | Pres. first choice % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| **DSA** Democratic Socialists | 3.3 | 3.8 | 3 | 13 | 31 | 0 | 0 | — |
-| **PRG** Progressive | 6.1 | 8.7 | 59 | 67 | 68 | 0 | 1 | — |
-| **LBR** Labor | 11.7 | 13.4 | 140 | 130 | 119 | 4 | 8 | 26.3 |
-| **CUP** Civic Union | 10.8 | 11.3 | 122 | 112 | 98 | 24 | 12 | 13.8 |
-| **STY** Solidarity | 22.1 | 11.7 | 149 | 127 | 112 | 31 | 39 | 17.1 |
-| **OAO** Order and Opportunity | 7.5 | 6.3 | 31 | 42 | 58 | 0 | 0 | — |
-| **CON** Conservative | 17.6 | 19.0 | 185 | 168 | 160 | 43 | 40 | 19.2 |
+| **DSA** Democratic Socialists | 3.3 | 3.8 | 7 | 13 | 31 | 0 | 0 | — |
+| **PRG** Progressive | 6.1 | 8.7 | 72 | 67 | 68 | 0 | 1 | — |
+| **LBR** Labor | 11.7 | 13.4 | 139 | 130 | 119 | 4 | 23 | 26.7 |
+| **CUP** Civic Union | 10.8 | 11.3 | 114 | 112 | 98 | 17 | 3 | 13.6 |
+| **STY** Solidarity | 22.1 | 11.7 | 140 | 127 | 112 | 37 | 16 | 16.7 |
+| **OAO** Order and Opportunity | 7.5 | 6.3 | 36 | 42 | 58 | 0 | 1 | — |
+| **CON** Conservative | 17.6 | 19.0 | 175 | 168 | 160 | 44 | 48 | 19.1 |
 | **LP** Libertarian | 2.9 | 1.7 | 1 | 1 | 8 | 0 | 0 | — |
-| **NAT** Nationalist | 18.0 | 24.0 | 183 | 213 | 219 | 0 | 2 | 23.7 |
+| **NAT** Nationalist | 18.0 | 24.0 | 189 | 213 | 219 | 0 | 10 | 23.9 |
 
 | Factor | η² | High pole | Low pole |
 | --- | ---: | --- | --- |
@@ -53,7 +53,7 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 3.3% / 3.8% |
-| House seats (double, 5% gap): STV / list / MMP | 3 / 13 / 31 of 873 |
+| House seats (double, 5% gap): STV / list / MMP | 7 / 13 / 31 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 0 of 102 |
 | Presidential primary | best candidate DSA_1 cut at Retail |
 | General: first choice %, head-to-head W–L | not a finalist |
@@ -88,7 +88,7 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 6.1% / 8.7% |
-| House seats (double, 5% gap): STV / list / MMP | 59 / 67 / 68 of 873 |
+| House seats (double, 5% gap): STV / list / MMP | 72 / 67 / 68 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 1 of 102 |
 | Presidential primary | best candidate PRG_1 cut at Pod BD |
 | General: first choice %, head-to-head W–L | not a finalist |
@@ -123,10 +123,10 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 11.7% / 13.4% |
-| House seats (double, 5% gap): STV / list / MMP | 140 / 130 / 119 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 4 / 8 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 139 / 130 / 119 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 4 / 23 of 102 |
 | Presidential primary | LBR_1 reaches the general |
-| General: first choice %, head-to-head W–L | 26.3%, 1–3 |
+| General: first choice %, head-to-head W–L | 26.7%, 1–3 |
 | Closest on bills (free vote / whipped) | PRG 93 / 97, DSA 88 / 92 |
 | Own-party share of members' posterior | 72% |
 | Members' partial fit goes mostly to | CUP, STY |
@@ -158,10 +158,10 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 10.8% / 11.3% |
-| House seats (double, 5% gap): STV / list / MMP | 122 / 112 / 98 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 24 / 12 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 114 / 112 / 98 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 17 / 3 of 102 |
 | Presidential primary | CUP_1 reaches the general |
-| General: first choice %, head-to-head W–L | 13.8%, 3–1 |
+| General: first choice %, head-to-head W–L | 13.6%, 3–1 |
 | Closest on bills (free vote / whipped) | OAO 88 / 78, STY 85 / 73 |
 | Own-party share of members' posterior | 68% |
 | Members' partial fit goes mostly to | STY, LBR |
@@ -193,10 +193,10 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 22.1% / 11.7% |
-| House seats (double, 5% gap): STV / list / MMP | 149 / 127 / 112 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 31 / 39 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 140 / 127 / 112 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 37 / 16 of 102 |
 | Presidential primary | STY_1 reaches the general |
-| General: first choice %, head-to-head W–L | 17.1%, 4–0 |
+| General: first choice %, head-to-head W–L | 16.7%, 4–0 |
 | Closest on bills (free vote / whipped) | OAO 88 / 89, CUP 85 / 73 |
 | Own-party share of members' posterior | 78% |
 | Members' partial fit goes mostly to | CON, CUP |
@@ -228,8 +228,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 7.5% / 6.3% |
-| House seats (double, 5% gap): STV / list / MMP | 31 / 42 / 58 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 0 / 0 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 36 / 42 / 58 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 0 / 1 of 102 |
 | Presidential primary | best candidate OAO_1 cut at Pod C |
 | General: first choice %, head-to-head W–L | not a finalist |
 | Closest on bills (free vote / whipped) | CUP 88 / 78, STY 88 / 89 |
@@ -263,10 +263,10 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 17.6% / 19.0% |
-| House seats (double, 5% gap): STV / list / MMP | 185 / 168 / 160 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 43 / 40 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 175 / 168 / 160 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 44 / 48 of 102 |
 | Presidential primary | CON_1 reaches the general |
-| General: first choice %, head-to-head W–L | 19.2%, 2–2 |
+| General: first choice %, head-to-head W–L | 19.1%, 2–2 |
 | Closest on bills (free vote / whipped) | NAT 83 / 89, LP 80 / 73 |
 | Own-party share of members' posterior | 71% |
 | Members' partial fit goes mostly to | NAT, STY |
@@ -333,10 +333,10 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Measure | Value |
 | --- | --- |
 | Population / 2024 voter share | 18.0% / 24.0% |
-| House seats (double, 5% gap): STV / list / MMP | 183 / 213 / 219 of 873 |
-| Senate seats (5% gap): Condorcet / IRV | 0 / 2 of 102 |
+| House seats (double, 5% gap): STV / list / MMP | 189 / 213 / 219 of 873 |
+| Senate seats (5% gap): Condorcet / IRV | 0 / 10 of 102 |
 | Presidential primary | NAT_1 reaches the general |
-| General: first choice %, head-to-head W–L | 23.7%, 0–4 |
+| General: first choice %, head-to-head W–L | 23.9%, 0–4 |
 | Closest on bills (free vote / whipped) | CON 83 / 89, LP 71 / 84 |
 | Own-party share of members' posterior | 80% |
 | Members' partial fit goes mostly to | CON, LP |

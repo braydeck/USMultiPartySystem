@@ -27,12 +27,14 @@ import type { StateUncertainty } from './uncertainty';
  *
  * Twenty-one is a judgement, but not a free one. It was set on the 1,000 nine-party
  * re-clustering draws at the default 5% stop, where each draw refits the parties on a voter
- * resample and then runs its election on that resample. Sorted, the IRV gaps climb to 15.7
- * across fifteen states, then 19.9, then jump to 21.6; the Ranked Pairs gaps climb to 20.0
- * across fifteen states and then jump to 23.6. Twenty-one sits inside the stretch both rules
- * leave empty (20.0 to 21.6), so the split set does not turn on where exactly the line falls.
- * The earlier cutoff of 18 sat between Ranked Pairs gaps of 17.8 and 18.2. Re-measure
- * whenever the parties change.
+ * resample and then runs its election on that resample. Re-measured 2026-12-08 on the hybrid
+ * ballots (own party first, the rest by distance): sorted, the IRV gaps climb to 18.5 across
+ * twenty-one states and then jump to 21.7; the Ranked Pairs gaps climb to 19.2 across eleven
+ * states and then jump to 24.5. Twenty-one sits inside the stretch both rules leave empty
+ * (19.2 to 21.7), so the split set does not turn on where exactly the line falls. (Set
+ * 2026-11-05 in the 20.0-21.6 stretch of the posterior ballots; the earlier cutoff of 18 sat
+ * between Ranked Pairs gaps of 17.8 and 18.2.) Re-measure whenever the parties or the ballots
+ * change.
  */
 export const SPLIT_THRESHOLD_PP = 21;
 

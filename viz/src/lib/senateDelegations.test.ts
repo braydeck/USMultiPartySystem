@@ -55,10 +55,10 @@ describe('senate delegations', () => {
   it('splits the states the Condorcet resampling actually leaves contested', () => {
     const states = u5.senate.cond.states as unknown as Record<string, StateUncertainty>;
     // The contested set under the 1,000-draw nine-party re-clustering bootstrap at the
-    // default 5% stop, with the 21-point cutoff.
+    // default 5% stop, hybrid ballots, with the 21-point cutoff.
     const FIPS_TO_ABBR: Record<string, string> = {
-      '05': 'AR', '08': 'CO', '09': 'CT', '10': 'DE', '15': 'HI', '17': 'IL', '24': 'MD',
-      '25': 'MA', '34': 'NJ', '36': 'NY', '39': 'OH', '44': 'RI', '45': 'SC', '53': 'WA', '55': 'WI',
+      '05': 'AR', '06': 'CA', '08': 'CO', '10': 'DE', '15': 'HI', '25': 'MA', '41': 'OR',
+      '42': 'PA', '44': 'RI', '45': 'SC', '55': 'WI',
     };
     const split = delegations(states).filter(d => d.split).map(d => FIPS_TO_ABBR[d.fips] ?? d.fips);
     expect(split.sort()).toEqual(Object.values(FIPS_TO_ABBR).sort());

@@ -1,10 +1,10 @@
 party,party_name,URBAN,SUBURBAN,RURAL,NATIONAL,pct_national
-2,Solidarity,198,115,32,345,19.99
-0,Conservative,167,127,48,342,19.81
-3,Nationalist,168,134,40,342,19.81
-1,Labor,164,79,18,261,15.12
-6,Civic Union Party,145,68,19,232,13.44
-9,Progressive,68,22,8,98,5.68
-7,Order and Opportunity Party,52,23,3,78,4.52
-8,DSA,15,1,0,16,0.93
-5,Libertarian,8,4,0,12,0.7
+3,Nationalist,167,140,41,348,20.16
+0,Conservative,164,118,48,330,19.12
+2,Solidarity,183,104,26,313,18.13
+1,Labor,171,76,19,266,15.41
+6,Civic Union Party,142,65,19,226,13.09
+9,Progressive,76,31,8,115,6.66
+7,Order and Opportunity Party,59,31,7,97,5.62
+8,DSA,16,2,0,18,1.04
+5,Libertarian,7,6,0,13,0.75
