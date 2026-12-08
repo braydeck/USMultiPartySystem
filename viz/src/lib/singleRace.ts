@@ -1,18 +1,21 @@
-// Single Race Simulator — in-browser evaluation of the app's canonical ballot model.
+// Single Race Simulator: in-browser plurality head-to-heads on the app's ballot rule.
 //
-// A voter ranks all candidates by the hybrid score from
-// generate_factor_deviation_ballots.compute_candidate_scores_hybrid (the scorer that
-// built ballots.csv, driving the House STV / Senate IRV / Presidency IRV sims):
+// Party against party follows the hybrid ballot (pipeline/hybrid_ballots.py; docs/framework.md,
+// "A ballot ranks the voter's own party first, then the rest by distance"). A voter whose
+// argmax-posterior party is one of the two votes for it. Any other voter votes for the party
+// nearer by Mahalanobis distance under the pooled within-party covariance (meta.geometry, built by
+// pipeline/build_single_race_data.py from hybrid_ballots.party_geometry). In a two-way race the
+// vote goes to whichever candidate ranks higher, as an IRV/STV vote transfers.
+//
+// Variant candidates belong to the crossover field and keep its posterior scoring
+// (generate_factor_deviation_ballots.compute_candidate_scores_hybrid), as do the generic DEM/IND/REP
+// candidates, which have no typology cluster:
 //
 //   base candidate:    score = prob_cluster_k                          (GMM posterior)
 //   variant candidate: score = prob_cluster_k * gauss(variant)/gauss(base)
 //
-// In a two-way FPTP race the vote goes to whichever candidate ranks higher — exactly
-// how a vote transfers to its next-preferred surviving candidate in IRV/STV.
-//
-// We compare in log space (underflow-proof, exact ranking). Each shipped voter row is
-// [w, f1..f5, lp0..lp9] where lp_k = log(prob_cluster_k). Validated to match ballots.csv
-// 100% across base, cross-party, and variant matchups.
+// compared in log space. Any race with a variant or generic candidate on either side uses that
+// scoring for both. Each shipped voter row is [w, f1..f4, lp0..lp9] where lp_k = log(prob_cluster_k).
 
 export interface SRCandidate {
   code: string;
@@ -30,8 +33,16 @@ export interface SRState {
   cds: string[];
 }
 
+/** Hybrid-ballot geometry on the app keys [F1, F2, F4, F5]: party means, inverse pooled covariance. */
+export interface SRGeometry {
+  metric: 'mahalanobis';
+  means: Record<string, number[]>;
+  precision: number[][];
+}
+
 export interface SRMeta {
   sigma: number;
+  geometry: SRGeometry;
   meNe: Record<string, { statewide: number; districts: string[] }>;
   totalEV: number;
   partyOrder: string[];
@@ -96,9 +107,11 @@ export const zeroShift = (): number[] => new Array(N_F).fill(0);
 
 /**
  * An electorate shift. Both are raw-factor vectors over [F1, F2, F4, F5], defaulting to none.
- *  - opinionDelta: minds change. A uniform issue shift adds a constant tilt
- *    δ·(posA−posB)/σ² to every voter's margin — matters only insofar as the shift
- *    aligns with what separates the two candidates; swing voters flip, partisans hold.
+ *  - opinionDelta: minds change. Party against party, every voter's scores move by δ and the
+ *    distance to each party is recomputed; a voter's own party (rank 1, the posterior argmax of the
+ *    unmoved scores) does not change, so only voters whose party is not running can switch.
+ *    Races with a variant or generic candidate add the crossover field's constant tilt
+ *    δ·(posA−posB)/σ² to every voter's margin instead.
  *  - turnoutBeta: who turns out. Exponential re-weighting w·exp(Σ βⱼ·fⱼ) toward a pole.
  * At zero it reproduces the validated baseline exactly.
  */
@@ -188,6 +201,38 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
     return s;
   }
 
+  const geo = meta.geometry;
+  const prec = geo.precision;
+
+  /** Squared pooled-Mahalanobis distance from a voter's (optionally moved) scores to a party mean. */
+  function mahalSq(row: number[], party: string, delta?: number[]): number {
+    const mu = geo.means[party];
+    const d: number[] = new Array(N_F);
+    for (let i = 0; i < N_F; i++) d[i] = row[F_IDX + i] + (delta ? delta[i] : 0) - mu[i];
+    let s = 0;
+    for (let i = 0; i < N_F; i++) {
+      let t = 0;
+      for (let j = 0; j < N_F; j++) t += prec[i][j] * d[j];
+      s += d[i] * t;
+    }
+    return s;
+  }
+
+  const isParty = (c: SRCandidate) => c.axis === 'base' && c.party in geo.means;
+
+  /** A voter's deciding margin, A minus B in log points; A takes the vote at >= 0. Party against
+   * party it is the pooled-Gaussian log-likelihood ratio (dB² − dA²)/2, or ±Infinity when the
+   * voter's own party is running. */
+  function voteMargin(row: number[], a: SRCandidate, b: SRCandidate, k: number, delta?: number[]): number {
+    if (isParty(a) && isParty(b)) {
+      const own = firstParty(row);
+      if (own === a.party) return Infinity;
+      if (own === b.party) return -Infinity;
+      return 0.5 * (mahalSq(row, b.party, delta) - mahalSq(row, a.party, delta));
+    }
+    return logScore(row, a) - logScore(row, b) + k;
+  }
+
   function logScore(row: number[], cand: SRCandidate): number {
     // Generic real-party candidates (DEM/REP/IND) aren't typology clusters, so they have no
     // posterior — score them by pure Gaussian proximity to their factor-space centroid.
@@ -216,7 +261,8 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
   }
 
   function headToHead(cdIds: string[], a: SRCandidate, b: SRCandidate, shift?: Shift): H2HResult {
-    const k = opinionK(a, b, shift?.opinionDelta);
+    const delta = shift?.opinionDelta;
+    const k = opinionK(a, b, delta);
     const beta = shift?.turnoutBeta;
     let wA = 0;
     let wB = 0;
@@ -226,7 +272,7 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
       if (!rows) continue;
       for (const row of rows) {
         const w = row[W_IDX] * turnoutMul(row, beta);
-        if (logScore(row, a) - logScore(row, b) + k >= 0) wA += w;
+        if (voteMargin(row, a, b, k, delta) >= 0) wA += w;
         else wB += w;
         n++;
       }
@@ -271,7 +317,8 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
   }
 
   function coalition(cdIds: string[], a: SRCandidate, b: SRCandidate, shift?: Shift): Coalition {
-    const k = opinionK(a, b, shift?.opinionDelta);
+    const delta = shift?.opinionDelta;
+    const k = opinionK(a, b, delta);
     const beta = shift?.turnoutBeta;
     const aAcc: Record<string, number> = {};
     const bAcc: Record<string, number> = {};
@@ -283,7 +330,7 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
       for (const row of rows) {
         const w = row[W_IDX] * turnoutMul(row, beta);
         const p = firstParty(row);
-        if (logScore(row, a) - logScore(row, b) + k >= 0) { aAcc[p] = (aAcc[p] ?? 0) + w; wA += w; }
+        if (voteMargin(row, a, b, k, delta) >= 0) { aAcc[p] = (aAcc[p] ?? 0) + w; wA += w; }
         else { bAcc[p] = (bAcc[p] ?? 0) + w; wB += w; }
       }
     }
@@ -295,12 +342,14 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
 
   // A voter is "contested" when the two candidates' deciding scores are within this many log points
   // (|margin| < CONTEST_BAND ≈ the two scores within ~1.8×, i.e. a two-way prob roughly 0.35–0.65).
-  // These are the swingable voters a modest opinion shift would flip.
+  // These are the swingable voters a modest opinion shift would flip. Party against party, a voter
+  // whose own party is running has an infinite margin and is never contested.
   const CONTEST_BAND = 0.6;
 
   /** Per first-choice cluster: weight in the electorate, A's share within it, and near-boundary mass. */
   function microtarget(cdIds: string[], a: SRCandidate, b: SRCandidate, shift?: Shift): MicrotargetGroup[] {
-    const k = opinionK(a, b, shift?.opinionDelta);
+    const delta = shift?.opinionDelta;
+    const k = opinionK(a, b, delta);
     const beta = shift?.turnoutBeta;
     const wTot: Record<string, number> = {};
     const wAwin: Record<string, number> = {};
@@ -315,7 +364,7 @@ export function createEngine(voters: SRVoters, meta: SRMeta): SingleRaceEngine {
         const p = firstParty(row);
         wTot[p] = (wTot[p] ?? 0) + w;
         total += w;
-        const margin = logScore(row, a) - logScore(row, b) + k;
+        const margin = voteMargin(row, a, b, k, delta);
         if (margin >= 0) {
           wAwin[p] = (wAwin[p] ?? 0) + w;
           if (margin < CONTEST_BAND) wCloseA[p] = (wCloseA[p] ?? 0) + w;

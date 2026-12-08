@@ -82,8 +82,11 @@ Slate order within a party is fixed and identical for every voter, so the model 
 slate voting at the strong-discipline limit. A slate's size never comes from the ranking: each
 party's expected vote (mean posterior under the turnout-scaled weights of the stop being built)
 goes through `n_candidates_for_district()`, in House districts and, with 5 seats, in the
-Senate's first round. So slates differ by turnout stop. The crossover field and the Single Race
-head-to-heads still rank lower preferences by the posterior.
+Senate's first round. So slates differ by turnout stop. Single Race party-vs-party races use
+the same rule in the browser (`viz/src/lib/singleRace.ts`, geometry shipped by
+`pipeline/build_single_race_data.py`); rank 1 is held at the unmoved posterior when the opinion
+slider moves scores. The crossover field still ranks lower preferences by the posterior, and so
+do Single Race races with a variant or generic DEM/IND/REP candidate.
 
 Two candidate fields exist. **`rawMulti` (pure_multi) is the only one displayed**: pure party
 candidates, 1 to 3 per party by local strength. The **crossover** (`factor_deviation`) field

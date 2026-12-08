@@ -4,40 +4,38 @@ build_single_race_data.py
 --------------------------
 Precompute voter-level data for the Single Race Simulator (viz app).
 
-Each CES respondent (post listwise deletion, N=45,707) is placed in their
+Each CES respondent in the typology (49,431, available-item scoring) is placed in their
 real current congressional district (cdid119) and emitted with:
   - commonpostweight
   - the 4 app factor keys (FS_F1, FS_F2, FS_F4, FS_F5; pipeline/factor_keys.py)
+  - the 10 log-posteriors log(prob_cluster_k)
 
-The head-to-head model is the app's canonical ballot model
-(generate_factor_deviation_ballots.compute_candidate_scores_hybrid — the scorer
-that produced ballots.csv, which drives the House STV, Senate IRV and Presidency
-IRV simulations). Each voter ranks all candidates by a hybrid score:
+Party-vs-party races follow the ruled hybrid ballot (pipeline/hybrid_ballots.py; docs/framework.md,
+"A ballot ranks the voter's own party first, then the rest by distance"). A voter whose
+argmax-posterior party is on the ballot votes for it; any other voter votes for whichever of the two
+parties is nearer by Mahalanobis distance under the pooled within-party covariance. The geometry is
+hybrid_ballots.party_geometry on the raw FS_RT/TR/SO/PC scores and the typology posteriors (the same
+call the House and Senate runners make), re-expressed on the app keys: F1 = -SO, F2 = TR, F4 = RT,
+F5 = -PC is a signed permutation, so every distance is unchanged. The meta ships each party's mean
+and the inverse pooled covariance in key order.
 
-    base candidate:    score = prob_cluster_k                          (GMM posterior)
+Variant candidates belong to the crossover field (generate_factor_deviation_ballots
+.compute_candidate_scores_hybrid) and keep its posterior scoring:
+
+    base candidate:    score = prob_cluster_k
     variant candidate: score = prob_cluster_k * gauss(variant)/gauss(base)
                        gauss(x) = exp(-||voter - pos_x||^2 / 2σ^2), gauss(base) floored at 1e-10
 
-In a two-way FPTP race the vote goes to whichever of the two candidates ranks
-higher — exactly how a vote transfers to its next-preferred surviving candidate
-in IRV/STV. No new ranking concept is invented.
+compared in log space in the browser (viz/src/lib/singleRace.ts).
 
-To evaluate this in the browser at full precision we ship, per voter, the 10
-log-posteriors and the 5 factor scores. The score comparison is done in log space
-(underflow-proof, preserves exact ranking):
+Candidate positions come from the canonical candidate_factor_centroids.csv.
 
-    logScore(base)    = logprob_k
-    logScore(variant) = logprob_k - d_var^2/2σ^2 + min(d_base^2/2σ^2, -log(1e-10))
-
-Candidate positions come from the canonical candidate_factor_centroids.csv (37
-candidates) — the same slate ballots.csv was built from.
-
-Row alignment: efa_factor_scores.csv, typology_cluster_assignments.csv and the
-listwise-deleted CES .dta share row order (see make_voter_counties.py).
+Row alignment: rows join the CES .dta by caseid in typology order (CLAUDE.md trap 4).
 
 Outputs (viz/src/data/):
   singleRaceVoters.json - { sigma, byCD: { "<fips2>-<dist2>": [[w, f1..f5, lp0..lp9], ...] } }
-  singleRaceMeta.json   - sigma, meNe, totalEV, partyClusters, states[], candidates[]
+  singleRaceMeta.json   - sigma, meNe, totalEV, partyClusters, states[], candidates[],
+                          geometry {means: {party: [F1,F2,F4,F5]}, precision: 4x4}
 """
 
 import sys
@@ -51,7 +49,8 @@ BASE_DIR = Path(__file__).parent.parent
 sys.path.insert(0, str(Path(__file__).parent))
 from stv_config import DTA_PATH  # noqa: E402
 from party_codes import LEFT_RIGHT, PARTY_TO_CLUSTER  # noqa: E402
-from factor_keys import CENTROID_COLS, SCORE_COLS  # noqa: E402
+from factor_keys import CENTROID_COLS, SCORE_COLS, SOURCE  # noqa: E402
+from hybrid_ballots import FACTOR_COLS as RAW_COLS, party_geometry  # noqa: E402
 
 EFA_PATH   = BASE_DIR / "data" / "processed" / "efa_factor_scores.csv"
 TYPO_PATH  = BASE_DIR / "data" / "processed" / "typology_cluster_assignments.csv"
@@ -133,6 +132,24 @@ def build_candidates() -> list:
     return cands
 
 
+def ballot_geometry(efa: pd.DataFrame, typ: pd.DataFrame) -> dict:
+    """Party means and inverse pooled covariance on the app keys, from hybrid_ballots.party_geometry.
+    T maps raw [RT, TR, SO, PC] to keyed [F1, F2, F4, F5]; it is a signed permutation, so
+    (Tx - Tmu)' (T S T')^-1 (Tx - Tmu) equals the raw Mahalanobis distance."""
+    g = party_geometry(efa[RAW_COLS].values, typ[PROB_COLS].values, metric="mahalanobis")
+    T = np.zeros((len(SOURCE), len(RAW_COLS)))
+    for i, (raw, sign) in enumerate(SOURCE.values()):
+        T[i, RAW_COLS.index(raw)] = sign
+    cluster_party = {k: p for p, k in PARTY_CLUSTER.items()}
+    assert set(g["live"]) == set(cluster_party), f"geometry slots {g['live']} != parties {sorted(cluster_party)}"
+    precision = np.linalg.inv(T @ g["pooled"] @ T.T)
+    return {
+        "metric": "mahalanobis",
+        "means": {cluster_party[k]: [float(x) for x in T @ g["means"][k]] for k in g["live"]},
+        "precision": [[float(x) for x in row] for row in precision],
+    }
+
+
 def main():
     assert sum(STATE_EV.values()) == 538, f"EV total is {sum(STATE_EV.values())}, expected 538"
 
@@ -199,6 +216,7 @@ def main():
         "partyClusters": PARTY_CLUSTER,
         "states": states,
         "candidates": build_candidates(),
+        "geometry": ballot_geometry(efa, typ),
     }
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
