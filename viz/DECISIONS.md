@@ -28,8 +28,9 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   Rejected: population-weighted shares (sizes slates for voters who do not turn out); the Senate's 12/5/1%
   thresholds (no stated basis; a 12% party ran three candidates). Under the hybrid, 11 House seats move (double),
   21 (triple); the Senate drops from 977 to 571 candidates and 4 winners change; the presidency does not move.
-- **The turnout slider stays.** It is the framework's mobilization range, and the House and Senate depend on it
-  while the presidency does not (memory `turnout-participation-model`).
+- **The turnout slider stays.** It is the framework's mobilization range, and the House and Senate depend on it.
+  Under hybrid ballots (rebuilt 2026-12-08) the observed IRV president depends on it too: CON at the 0-10% stops,
+  LBR at 15-20%, STY at 25-30%; Condorcet stays STY and the bootstrap modal IRV winner is CON at every stop.
 - **Ballot test uses the official EES party mapping with Slovakia corrected.** The GESIS appendix swaps Smer and
   SaS; vote labels, ratings and both left-right measures put code 2505 on Smer.
 - **House seat ranges keep all 1,000 re-clustered draws.** The widest swings are STY and CUP merging in a refit,
