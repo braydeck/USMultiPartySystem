@@ -48,6 +48,25 @@ function pill(code: string) {
   );
 }
 
+/** Each run of stops with the same winner, in words: 'Conservative at 0–10%, Labor at 15–20%'.
+ *  A winner is a party code, or codes joined by '=' for a tie. */
+function runs(winners: string[]): string {
+  if (winners.every(w => w === winners[0])) return `${names(winners[0])} at every stop`;
+  const out: string[] = [];
+  for (let a = 0; a < winners.length;) {
+    let b = a;
+    while (b + 1 < winners.length && winners[b + 1] === winners[a]) b++;
+    const range = a === b ? `${STOPS[a]}%` : `${STOPS[a]}–${STOPS[b]}%`;
+    out.push(`${names(winners[a])}${winners[a].includes('=') ? ' tied' : ''} at ${range}`);
+    a = b + 1;
+  }
+  return out.length > 1 ? `${out.slice(0, -1).join(', ')}, and ${out[out.length - 1]}` : out[0];
+}
+
+function names(w: string): string {
+  return w.split('=').map(p => PARTY_NAMES[p] ?? p).join(' and ');
+}
+
 /** First stop (as gap %) whose winner differs from the observed floor, or null if constant. */
 function flipGap(winners: string[]): number | null {
   for (let i = 1; i < winners.length; i++) if (winners[i] !== winners[0]) return STOPS[i];
@@ -71,9 +90,17 @@ export function TurnoutRobustnessCard() {
       presCondRaw: STOP_KEYS.map(s => gd.top7[s].condorcetWinner),
       presIrvRaw: STOP_KEYS.map(s => gd.top7[s].irvWinner),
       senPlur: STOPS.map((_, gi) => modalSenatePlurality(gi)),
-      senLBR: STOPS.map((_, gi) => modalSenateSeats(gi, 'LBR')),
+      senCON: STOPS.map((_, gi) => modalSenateSeats(gi, 'CON')),
       senSTY: STOPS.map((_, gi) => modalSenateSeats(gi, 'STY')),
       houseSTY: STOP_KEYS.map(s => (hpl.top7.double[s].national.stvSeats.STY ?? 0) - (dcHouse('stv', 'top7', 'double', s)?.seats.STY ?? 0)),
+      // Largest House delegation without DC, ties joined by '=' (codes sorted so the key is stable).
+      housePlur: STOP_KEYS.map(s => {
+        const st = hpl.top7.double[s].national.stvSeats;
+        const dc = dcHouse('stv', 'top7', 'double', s)?.seats ?? {};
+        const seats = Object.keys(st).map(p => [p, (st[p] ?? 0) - (dc[p] ?? 0)] as [string, number]);
+        const top = Math.max(...seats.map(([, n]) => n));
+        return { key: seats.filter(([, n]) => n === top).map(([p]) => p).sort().join('='), seats: top };
+      }),
     };
   }, [hpl, gd]);
 
@@ -100,8 +127,13 @@ export function TurnoutRobustnessCard() {
   const styLo = Math.min(...series.houseSTY), styHi = Math.max(...series.houseSTY);
   const houseSwing = styHi - styLo;
   // Senate endpoints for the paragraph below, read from the same modal series the table uses.
-  const senLbrLo = series.senLBR[0], senLbrHi = series.senLBR[series.senLBR.length - 1];
+  const senConLo = series.senCON[0], senConHi = series.senCON[series.senCON.length - 1];
   const senStyLo = series.senSTY[0], senStyHi = series.senSTY[series.senSTY.length - 1];
+  // A Senate majority of the 50 one-seat-per-state races without DC.
+  const SEN_MAJ = 26;
+  const senMajGi = series.senPlur.findIndex(([, n]) => n >= SEN_MAJ);
+  const plausibleFlips = winnerRows.filter(r => r.flip !== null && r.flip <= 15).length;
+  const hp = series.housePlur[i];
 
   return (
     <Card className="p-5">
@@ -109,7 +141,9 @@ export function TurnoutRobustnessCard() {
         Turnout Robustness
       </h4>
       <p className={`${BODY_PROSE} mb-4`}>
-        <span className="font-semibold text-foreground">Most outcomes hold across the plausible turnout band.</span> The
+        <span className="font-semibold text-foreground">{plausibleFlips === 0
+          ? 'Every winner holds across the plausible turnout band.'
+          : `${plausibleFlips} of ${winnerRows.length} winners flip inside the plausible turnout band.`}</span> The
         slider closes the turnout gap between forces (the suppressed voting more, PR&apos;s documented contraction
         effect) and marks where each office&apos;s winner flips. The app opens at 5% gap closed; 0% is pure observed
         2024 turnout, ≤15% is plausible in one cycle, 20–30% is a stress test.
@@ -156,7 +190,7 @@ export function TurnoutRobustnessCard() {
         <div className="contents">
           <div className="py-2 border-t border-border/50">
             <div className="text-foreground font-medium leading-tight">House · Solidarity delegation</div>
-            <div className="text-2xs text-muted-foreground">of 871 seats · plurality (CON) stable, composition is the story</div>
+            <div className="text-2xs text-muted-foreground">of 871 seats · largest: {names(hp.key)}{hp.key.includes('=') ? ' (tied)' : ''}, {hp.seats}</div>
           </div>
           <div className="py-2 border-t border-border/50">
             <span className="font-semibold" style={{ color: PARTY_COLORS.STY }}>{series.houseSTY[i]} seats</span>
@@ -169,16 +203,18 @@ export function TurnoutRobustnessCard() {
 
       <div className="mt-4 space-y-2.5 text-sm leading-relaxed">
         <p>
-          <span className="font-semibold text-amber-700">President: the Condorcet winner turns on turnout.</span>{' '}
-          <span className="text-foreground/90">At the 5% default it is Solidarity; at pure observed 2024 turnout (0%) it flips to Labor, which already wins IRV at every level. A Solidarity presidency needs even a small mobilization of suppressed voters; the Labor (IRV) result is robust.</span>
+          <span className="font-semibold text-amber-700">President: the IRV winner turns on turnout.</span>{' '}
+          <span className="text-foreground/90">The Condorcet winner is {runs(series.presCond)}. The IRV winner is {runs(series.presIrv)}.</span>
         </p>
         <p>
-          <span className="font-semibold text-emerald-700">House: the ranking holds; only margins move.</span>{' '}
-          <span className="text-foreground/90">No party has a majority. Conservative stays the largest delegation and Solidarity a smaller minority, below both Conservative and Labor, though its seats grow {styLo}→{styHi} as the gap closes.</span>
+          <span className="font-semibold text-emerald-700">House: no party comes near a majority.</span>{' '}
+          <span className="text-foreground/90">The largest delegation is {runs(series.housePlur.map(h => h.key))}. Solidarity&apos;s seats grow {styLo}→{styHi} as the gap closes.</span>
         </p>
         <p>
-          <span className="font-semibold text-emerald-700">Senate: Labor holds the plurality at every level of turnout.</span>{' '}
-          <span className="text-foreground/90">Labor leads at observed turnout and at every stop through the 30% stress ceiling, {senLbrLo} seats falling to {senLbrHi} as the gap closes. Solidarity takes most of what Labor and Conservative give up, {senStyLo}&rarr;{senStyHi} seats, and closes to within {senLbrHi - senStyHi} seat{senLbrHi - senStyHi === 1 ? '' : 's'} at the stress ceiling without ever taking the plurality. Turnout changes how large Labor&apos;s Senate plurality is, not who holds it. Two calibrations: no party&apos;s most likely delegation reaches the 26 needed for a majority, though Labor&apos;s resample range touches a bare one at the lower stops; and at the stress ceiling the lead is a single seat, where the observed sample hands the plurality to Solidarity instead.</span>
+          <span className="font-semibold text-amber-700">Senate: the plurality turns on mobilization.</span>{' '}
+          <span className="text-foreground/90">The most likely Condorcet plurality is {runs(series.senPlur.map(p => p[0]))}. Solidarity&apos;s seats grow {senStyLo}&rarr;{senStyHi} as the gap closes, and Conservative&apos;s fall {senConLo}&rarr;{senConHi}. {senMajGi < 0
+            ? `No party's most likely delegation reaches the ${SEN_MAJ} needed for a majority.`
+            : `${names(series.senPlur[senMajGi][0])}'s most likely delegation reaches the ${SEN_MAJ} needed for a majority from the ${STOPS[senMajGi]}% stop.`}</span>
         </p>
       </div>
       <p className="mt-3 text-2xs text-muted-foreground">

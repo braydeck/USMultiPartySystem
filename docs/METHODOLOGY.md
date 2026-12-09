@@ -52,20 +52,40 @@ and appears in no output.
 
 ## 3. Ballot generation
 
-Each respondent is turned into a ranked ballot from their DPGMM cluster posterior: the
-probability they belong to each of the nine parties is the score, and sorting those scores
-descending is the ballot. Co-partisans share their party's score exactly, so a party's
-candidates take consecutive ranks and a ballot reads as a sequence of party blocks.
+The rule lives in `pipeline/hybrid_ballots.py`, which every party-line ballot generator imports
+(House and Senate runners, presidential and party ballots, bootstrap draws, dissolve scenarios);
+the theory is `docs/framework.md`, "A ballot ranks the voter's own party first, then the rest by
+distance".
 
-Within a party the slate order is fixed and identical for every voter, which models slate
-voting at the strong-discipline limit. The `_1` candidate takes 100% of the party's first
-preferences. (A Gaussian proximity kernel and a 40/35/25 prominence prior exist in
-`compute_candidate_scores()`, but no pipeline calls it; the live scorers are
-`compute_candidate_scores_prob()` and, for the crossover field,
-`compute_candidate_scores_hybrid()`.)
+- **Rank 1** is the voter's own party: the highest DPGMM membership probability, the same one
+  that assigns respondents to parties.
+- **Ranks 2+** order the other parties by Mahalanobis distance from the voter's raw factor scores
+  (`FS_RT/TR/SO/PC`) to each party's mean, under the pooled within-party covariance, so no party
+  gains from being large or broad. Means and covariance come from one unweighted M-step on the
+  posteriors in use: the saved typology, a bootstrap draw's refit, or a dissolve scenario's
+  renormalized posteriors. `DISTANCE = "euclidean"` switches ranks 2+ to standardized Euclidean.
+
+`hybrid_scores()` returns scores whose descending order is the party ranking; the values only
+order parties and never size a slate. Within a party the slate order is fixed and identical for
+every voter, so a ballot reads as a sequence of party blocks and models slate voting at the
+strong-discipline limit.
+
+**Slate size** follows the Droop rule on each party's expected vote, its mean membership
+probability under the turnout weights of the stop being built (`n_candidates_for_district()` in
+`pipeline/pure_only/run_pure_multi_house_stv.py`): a party expecting *k* quotas runs *k*+1
+candidates, capped at half the seats plus one, and every party with voters runs at least one.
+House districts apply it with their own magnitude; the Senate's first round, which winnows each
+state's field to five finalists, applies it with five seats (one to three candidates per party,
+about 11 per state). Slates therefore differ by turnout stop.
+
+The crossover field and its variant candidates keep posterior scoring with factor-space proximity
+(`compute_candidate_scores_hybrid()` in `pipeline/generate_factor_deviation_ballots.py`). Single
+Race party-against-party races use the hybrid rule: a voter whose own party is running votes for
+it, and any other voter votes for the nearer party by the same pooled distance
+(`viz/src/lib/singleRace.ts`, geometry from `pipeline/build_single_race_data.py`).
 
 Two candidate fields are generated:
-- **Party-line** — 1 to 3 candidates per party by local strength (`STY_1`, `STY_2`, …).
+- **Party-line** — one or more candidates per party, sized by the rule above (`STY_1`, `STY_2`, …).
 - **Crossover** — 10 base candidates plus 28 variants, each shifted ±25% of the
   inter-party standard deviation on one axis (e.g. `STY_hi_so`, `CON_lo_pc`).
 
@@ -84,7 +104,7 @@ eliminated, the ballot goes dead and can no longer transfer. Depth has two disti
   well above the floor even at full ranking.
 - **Single-winner finalist selection (Senate, President):** a top-*N* winnow can eliminate the
   broad-appeal (Condorcet) candidate before the final round — a center-squeeze — changing which
-  five finalists advance. The Senate winnows its ~20-candidate field at rank-7; the presidential
+  five finalists advance. The Senate winnows its field (about 11 candidates per state) at rank-7; the presidential
   general takes the rank-7 primary finalists. Both then **full-rank the final five** (there is
   nothing to truncate past five). At top-3 the consensus party (STY) drops out of several
   contests and the concentrated-base party (LP) gains — e.g. three Senate seats shift, and the

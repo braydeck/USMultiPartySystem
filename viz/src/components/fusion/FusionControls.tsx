@@ -50,10 +50,12 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
         ends={['21', '28']} aria="Least overlap two coalitions' factor-space shapes need to merge"
         text={`Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
       <StepSlider label="Endorsement pull" value={setting.pull} options={FUSION_PULL} onChange={setPull}
-        ends={['0%', '100%']} aria="Share of a party's voters who follow its endorsement against their own ranking"
-        text={setting.pull === '0'
-          ? 'Voters follow their own rankings, not their party.'
-          : `${setting.pull}% of a party's voters who would not vote for its endorsed candidate do anyway.`} />
+        ends={['0%', '100%']} aria="Endorsement pull: share of a party's voters who vote its line even when they rank another nominee higher; 100% (the default) means every voter follows their party's line"
+        text={setting.pull === '100'
+          ? "Voters vote their own party's line, which counts for the nominee it endorses."
+          : setting.pull === '0'
+            ? 'Voters follow their own rankings, not their party.'
+            : `${setting.pull}% of a party's voters who would not vote for its endorsed candidate do anyway.`} />
     </>
   );
 }

@@ -105,7 +105,7 @@ function Merge({ c }: { c: string }) {
 /** A ballot with one mark among party lines. */
 function OneMark({ c }: { c: string }) {
   return (
-    <Svg label="Each voter marks one candidate">
+    <Svg label="Each voter marks their own party's line">
       <rect x="14" y="2" width="36" height="36" rx="3" fill="none" stroke="currentColor" strokeOpacity=".5" />
       {[0, 1, 2].map(i => (
         <g key={i}>
@@ -147,7 +147,7 @@ function steps(method: StepMethod, office: 'president' | 'senate', scope: 'natio
   return [
     [<Merge c={c} />, `Parties whose voters overlap most merge into shared ballot lines, until no two lines overlap enough. ${
       scope === 'national' ? 'The same lines run in every state.' : 'Each state forms its own lines.'}`],
-    [<OneMark c={c} />, 'Each line backs one nominee. Each voter marks one candidate.'],
+    [<OneMark c={c} />, "Each line backs one nominee. Each voter marks their own party's line, which counts for that nominee."],
     [<MostVotes c={c} />, office === 'president'
       ? 'The most votes wins the state and all its electors.'
       : 'The most votes wins the seat.'],

@@ -15,10 +15,7 @@ const DATA = quotaComposition as unknown as Bundle;
  * voters too. Distinct again from "seats won below quota" (a seat count) and from `wasted` in
  * housePartyList, which for STV is the analytic Droop floor totV/(S+1) rather than a measurement.
  *
- * Sits under votes-against-seats because it names one cause of that gap rather than restating
- * it: the partial correlation with disproportionality is -0.84 controlling for party size, and
- * Nationalist and Liberal make the case on their own — near-identical vote shares, opposite seat
- * outcomes, exhaustion 12.7% against 2.1%.
+ * Sits under votes-against-seats because it names one cause of that gap rather than restating it.
  */
 export function BallotExhaustionChart() {
   const { chamber, byParty } = DATA.exhaustion;

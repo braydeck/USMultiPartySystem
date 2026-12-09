@@ -52,12 +52,12 @@ export const RELIANCE_ORDER: readonly string[] =
  *
  * NOT a count of destinations reached. It is the number of EQUAL-sized destinations that would
  * produce the same concentration, so a dominant destination pulls it down however many small
- * ones sit behind it. Labor reaches 8 parties and scores 3.5, because 48% of its transfers go
- * to Solidarity alone; Solidarity reaches 9, the most of any party, and scores 4.2, below Civic
- * Union's 5.7 from 8, because its largest destination is 38% against Civic Union's 24%.
+ * ones sit behind it. At the default configuration (quotaFlows.json 'top7|double|5'), Progressive
+ * reaches 5 parties and scores 2.1, because 68% of its transfers go to Labor alone; Labor reaches
+ * 6 and scores 3.7, with 43% to Progressive.
  *
- * That concentration reading is the one the chart wants: tight coalition partner (Progressive
- * 2.1) against diffuse one (Civic Union 5.7). Preferred over Shannon entropy because the source
+ * That concentration reading is the one the chart wants: tight coalition partner (DSA 1.8)
+ * against diffuse one (Libertarian 4.8, from 8 destinations). Preferred over Shannon entropy because the source
  * data is clipped at 0.5% per destination and entropy is the more tail-sensitive of the two.
  */
 export function spread(segments: { share: number }[]): number {

@@ -7,19 +7,7 @@ import factorLoadingsData from '../data/factorLoadings.json';
 import { CaveatsSection } from '../components/about/CaveatsSection';
 import { TurnoutRobustnessCard } from '../components/shared/TurnoutRobustnessCard';
 import { TurnoutVerificationCard } from '../components/shared/TurnoutVerificationCard';
-import affinityData from '../data/crossPartyAffinity.json';
 import { PAGE_TITLE, MINOR_HEADING, BODY_PROSE, CARD_HINT, FOOTNOTE, TABLE_HEADER } from '../constants/typography';
-
-// Own-party share of the membership probability, from pipeline/build_cross_party_affinity.py.
-// The remainder is what orders the ranks below rank 1, so it is what transfers.
-const OWN_PARTY_SHARE = (() => {
-  const d = affinityData as unknown as {
-    order: string[];
-    parties: Record<string, { retained: number; hardShare: number }>;
-  };
-  const pct = d.order.map(p => (d.parties[p].retained / d.parties[p].hardShare) * 100);
-  return { lo: Math.round(Math.min(...pct)), hi: Math.round(Math.max(...pct)) };
-})();
 
 interface FactorDef {
   short: string; label: string; color: string; eta: number; bw: number;
@@ -108,14 +96,14 @@ const STEPS = [
   {
     n: 3, color: '#16a34a',
     title: 'Voter Typology: 9 Clusters',
-    body: 'A Dirichlet Process Gaussian Mixture Model (DPGMM) groups respondents into 9 voter types by their 5 factor scores, and gives each respondent a probability of belonging to every type. Those probabilities become the ranked ballots. The number of types is set for stability: at 9, fits on resampled respondents keep recovering the same parties, and at 10 the tenth party dissolves. Each type becomes a party.',
+    body: 'A Dirichlet Process Gaussian Mixture Model (DPGMM) groups respondents into 9 voter types by their 4 factor scores, and gives each respondent a probability of belonging to every type. The highest probability sets each voter\'s own party. The number of types is set for stability: at 9, fits on resampled respondents keep recovering the same parties, and at 10 the tenth party dissolves. Each type becomes a party.',
   },
   {
     n: 4, color: '#ea580c',
     title: 'Ballot Generation',
     body: SHOW_CROSSOVER
-      ? 'Each voter gets a ranked preference list. Party-Line ballots rank parties by the voter\'s cluster-membership probability (the same GMM posterior that defined the typology). Crossover ballots start from that and use factor-space proximity to place the shifted variant candidates. Within a party, candidates take consecutive ranks in a fixed slate order.'
-      : 'Each voter gets a ranked preference list, ordered by the voter\'s cluster-membership probability — the same GMM posterior that defined the typology. Within a party, candidates take consecutive ranks in a fixed slate order.',
+      ? 'Each voter gets a ranked preference list. Party-Line ballots rank the voter\'s own party first, then the other parties by distance from the voter to each party\'s center, with one covariance shared by all parties. Crossover ballots rank parties by membership probability and use factor-space proximity to place the shifted variant candidates. Within a party, candidates take consecutive ranks in a fixed slate order.'
+      : 'Each voter ranks their own party first. The other parties follow by distance from the voter to each party\'s center, measured with one covariance shared by all parties, so no party gains from being large or broad. Within a party, candidates take consecutive ranks in a fixed slate order.',
   },
   {
     n: 5, color: '#a16207',
@@ -142,13 +130,15 @@ const BALLOT_SPLIT = [
   { label: 'still live for later choices', value: 0.03, color: '#94a3b8' },
 ];
 
-// Illustrative slate sizes for the worked ballot: a district where three parties clear the
-// 12% threshold and one clears 5%, so the rank-7 cutoff falls inside the third slate.
+// Illustrative slates for the worked ballot, sized by the Droop rule in a 9-seat district (quota
+// 10%): a party expecting k quotas runs k+1. Solidarity expects 25% of the vote (3 candidates),
+// Labor 22% (3), Order and Opportunity 12% (2) and Progressive 6% (1), so the rank-7 cutoff falls
+// inside the third slate.
 const EXAMPLE_SLATES = [
   { code: 'STY', n: 3 },
   { code: 'LBR', n: 3 },
-  { code: 'OAO', n: 3 },
-  { code: 'PRG', n: 2 },
+  { code: 'OAO', n: 2 },
+  { code: 'PRG', n: 1 },
 ] as const;
 
 /** One ballot drawn as contiguous party blocks, with the ranking instruction's cutoff in place. */
@@ -414,16 +404,15 @@ export function AboutTab() {
           <Card className="p-5">
             <div className="font-semibold text-foreground mb-1">How a voter becomes a ranked ballot</div>
             <p className={`${BODY_PROSE} mb-4`}>
-              A voter ranks parties by how strongly the model thinks they belong to each one, and ranks a
-              party&apos;s candidates as a slate. Nothing is hand-assigned. {OWN_PARTY_SHARE.lo}% to{' '}
-              {OWN_PARTY_SHARE.hi}% of a voter&apos;s membership sits on their own party, and the remainder
-              orders every rank below the first. That order is what transfers when a candidate is eliminated.
+              A voter ranks their own party first, then every other party by how near its center sits to
+              them, and ranks a party&apos;s candidates as a slate. Nothing is hand-assigned. That order is
+              what transfers when a candidate is eliminated.
             </p>
 
             <div className="grid sm:grid-cols-3 gap-3 mb-4">
               {[
-                { n: '1', h: 'Score every party', b: 'The DPGMM gives each respondent a membership probability in each of the nine clusters. That posterior is the ranking key.' },
-                { n: '2', h: 'Rank parties by it', b: 'Highest posterior first. Co-partisans share their party\'s score, so a party\'s candidates take consecutive ranks.' },
+                { n: '1', h: 'Own party first', b: 'The DPGMM gives each respondent a membership probability in each of the nine clusters. The highest is the voter\'s own party, and it takes rank 1.' },
+                { n: '2', h: 'The rest by distance', b: 'The other parties follow by distance from the voter to each party\'s center, with one covariance shared by all parties, so no party gains from being large or broad.' },
                 { n: '3', h: 'Keep the slate in order', b: 'Inside a party block every voter lists the slate in the same order, so transfers exhaust the party before leaving it.' },
               ].map(s => (
                 <div key={s.n} className="bg-muted rounded-lg p-4">
@@ -466,9 +455,11 @@ export function AboutTab() {
                 Each further quota adds another candidate, capped at half the district&apos;s seats plus one.
                 So nominating badly is possible in both directions: too many candidates splits the vote, too
                 few leaves surplus unharvested. It also means a party polling under one local quota runs a
-                single candidate no matter how large the district. The Senate pool is built differently,
-                from fixed shares of the state rather than from a quota: 12% for three candidates, 5% for
-                two, 1% for one, and below that the party sits the race out.
+                single candidate no matter how large the district. The Senate&apos;s first round, which cuts
+                each state&apos;s field to five finalists, uses the same rule with five seats: one to three
+                candidates per party, about 11 per state (9 to 13).
+                {/* Senate field at the 5% stop: n_candidates_in_race in
+                    data/outputs/pure_multi_turnout_l5_top7/senate/senate_composition.csv, mean 11.1, range 9-13. */}
               </p>
             </div>
 
@@ -477,7 +468,7 @@ export function AboutTab() {
                 <div className="text-xs font-semibold text-foreground mb-1">
                   {SHOW_CROSSOVER ? 'Party-line field' : 'What sets the order'}
                 </div>
-                <p className={`${CARD_HINT} leading-relaxed`}>The DPGMM posterior that defined the typology sets the order between parties; a fixed slate order sets it within them.</p>
+                <p className={`${CARD_HINT} leading-relaxed`}>Membership sets rank 1, distance to each party&apos;s center sets the ranks below it, and a fixed slate order sets the order within a party.</p>
               </div>
               {SHOW_CROSSOVER && (
                 <div className="bg-muted rounded-lg p-3">
@@ -497,8 +488,9 @@ export function AboutTab() {
               exhausts and stops transferring, so late seats fill below the quota that is supposed to earn
               them. Share of House seats filled below quota, by instructed depth (double-Wyoming, 5% relative increased turnout):
             </p>
+            {/* viz/public/data/housePartyList.json [depth].double['5'].national.belowQuota.stv (873 seats, DC included). */}
             <div className="grid grid-cols-5 gap-2 text-center mb-3">
-              {([['3', '34%'], ['5', '18%'], ['7', '13%'], ['10', '9%'], ['All', '8%']] as const).map(([r, v]) => (
+              {([['3', '24.4%'], ['5', '8.5%'], ['7', '3.7%'], ['10', '2.1%'], ['All', '1.8%']] as const).map(([r, v]) => (
                 <div key={r} className={`rounded-lg border p-2 ${r === '7' ? 'border-indigo-300 bg-indigo-50' : 'border-border bg-muted/40'}`}>
                   <div className="text-2xs text-muted-foreground">Rank {r}</div>
                   <div className="text-lg font-bold tabular-nums text-foreground">{v}</div>
@@ -506,7 +498,8 @@ export function AboutTab() {
               ))}
             </div>
             <p className={`${CARD_HINT} leading-relaxed mb-4`}>
-             Highest gains are seen from 3→5 (34%→18%, -16%) and 5→7 (18%→13%, -5%) with a drop off in utility beyond 7. 
+             The largest drops come from 3 to 5 ranks (24.4% to 8.5%, 15.9 points) and from 5 to 7 (8.5% to 3.7%,
+             4.8 points); past 7 the share falls by under 2 points.
              These rankings match the heuristic that a voter should rank at least as many candidates as the
               district has seats: here, the largest districts elect 7 reps.
             </p>
@@ -886,11 +879,16 @@ export function AboutTab() {
 
           <Card className="p-5">
             <div className="font-semibold text-foreground mb-3">How to read it: each claim against its hostile end</div>
+            {/* President: viz/public/data/generalDepth.json (top3-top10) and src/data/rawMultiPresidentialElectionTurnout*.json
+                (full ranking), irvWinner and condorcetWinner, 5 depths x 7 stops; resample modal from
+                src/data/uncertaintyTurnout*.json president.irv.modal. House: viz/public/data/housePartyList.json
+                top7.double[stop].national.stvSeats (DC's seats are Labor and Progressive). Senate:
+                src/data/uncertaintyTurnout*.json senate.{cond,irv} modal seats, DC removed. */}
             <div className="space-y-2.5 text-sm">
               {[
-                { q: 'President: robust to turnout, sensitive to ballot depth', a: 'Labour wins the instant runoff in all 35 combinations of turnout and ballot depth — nothing there hinges on the turnout assumption. The Condorcet winner is Solidarity in 26 of the 35, and Labour in the other nine: every case where voters rank only three candidates, plus full and seven-deep ranking at observed turnout. Three preferences exhaust before they reach Solidarity, so its head-to-head win depends on voters ranking deeper than three.' },
-                { q: 'House: scales, doesn’t flip', a: 'Conservative stays the plurality throughout; Solidarity’s delegation grows monotonically as the gap closes. Weakest at 0%, so it’s quoted as a range, not a point.' },
-                { q: 'Senate: conditional on mobilization', a: 'The one result observed data does not support: Labour leads at observed turnout, across the plausible band (≤15%), and through 20%; Solidarity only reaches the plurality at 25%, inside the stress band, beyond what one cycle plausibly delivers. So at observed turnout the Senate is Labour’s, and Solidarity’s Senate is contingent, reported that way.' },
+                { q: 'President: the Condorcet winner holds; the instant runoff turns on turnout', a: 'Solidarity is the Condorcet winner in all 35 combinations of turnout and ballot depth. The instant-runoff winner depends on turnout alone, the same at every depth: Conservative from observed turnout through 10%, Labor at 15% and 20%, and Solidarity at 25% and 30%. Across resamples, Conservative is the most likely instant-runoff winner at every stop.' },
+                { q: 'House: the plurality holds until a tie at 30%', a: 'Nationalist holds the largest delegation from observed turnout through 25%, and ties Conservative at 170 seats at 30%. Solidarity’s delegation grows at every stop as the gap closes, from 127 seats to 164.' },
+                { q: 'Senate: the Condorcet plurality turns on mobilization', a: 'Under Condorcet, the default count, Conservative holds the most likely plurality at observed turnout and at 5%, and Solidarity from 10% on, inside the plausible band. Under instant runoff, Conservative holds it at every stop.' },
               ].map(r => (
                 <div key={r.q} className="flex gap-3">
                   <div className="text-muted-foreground shrink-0 mt-0.5">→</div>

@@ -1019,10 +1019,11 @@ def write_md(d: dict) -> None:
     w("Senate baselines use the same respondent resamples and the app's two-per-state rule; the payload columns "
       "are the app's own delegations, built on re-clustering draws.")
     w("")
+    dacc = find(rule="acceptable")["senate"]["seats"]
     dfit = find(rule="fit")["senate"]["seats"]
     py = base["senate"]["payload"]
     rows = [[q, hb["irv"].get(q, 0), hb["rankedPairs"].get(q, 0), py["irv"].get(q, 0), py["rankedPairs"].get(q, 0),
-             ds["seats"][q], dfit[q]] for q in O]
+             dacc[q], dfit[q]] for q in O]
     w(_table(["Party", "IRV (resample)", "Ranked pairs (resample)", "IRV (payload)", "Ranked pairs (payload)",
               "Plurality, most acceptable", "Plurality, best fit"], rows, "lrrrrrr"))
     w("")
@@ -1077,8 +1078,8 @@ def write_md(d: dict) -> None:
       "(most acceptable), or the member whose shape overlaps the line's shape most (best fit). Dropped: the largest "
       "party (a party the ballot check moved onto another line became its nominee by size) and the head-to-head "
       "winner over all voters. Best fit is the default: average ballot position mostly rewards a line's largest "
-      "member, whose own voters rank it first, and at floor 21 it nominates Nationalist, whom only half of "
-      "Conservative's voters would vote for; under best fit Conservative leads and Nationalist's voters all follow.")
+      "member, whose own voters rank it first, and at floor 21 it makes Nationalist the right line's nominee, with "
+      "Conservative endorsing; under best fit Conservative is the nominee and Nationalist endorses.")
     w("- Voting: plurality. By default every voter votes their own party's line, which counts for the nominee it "
       "endorses; a voter whose party runs its own candidate votes for that candidate. Below 100% pull, a voter whose "
       "favorite party has a nominee votes for it, and an endorsing party's voters vote for the nominee they rank "
