@@ -883,12 +883,12 @@ export function AboutTab() {
                 (full ranking), irvWinner and condorcetWinner, 5 depths x 7 stops; resample modal from
                 src/data/uncertaintyTurnout*.json president.irv.modal. House: viz/public/data/housePartyList.json
                 top7.double[stop].national.stvSeats (DC's seats are Labor and Progressive). Senate:
-                src/data/uncertaintyTurnout*.json senate.{cond,irv} modal seats, DC removed. */}
+                delegationSeats over src/data/uncertaintyTurnout*.json senate.{cond,irv}.states, DC removed (100 seats). */}
             <div className="space-y-2.5 text-sm">
               {[
                 { q: 'President: the Condorcet winner holds; the instant runoff turns on turnout', a: 'Solidarity is the Condorcet winner in all 35 combinations of turnout and ballot depth. The instant-runoff winner changes with turnout and is the same at every ballot depth. That winner is Conservative from observed turnout through 10%, Labor at 15% and 20%, and Solidarity at 25% and 30%. When the survey is resampled, Conservative is the most likely instant-runoff winner at every stop.' },
                 { q: 'House: the largest delegation holds until a tie at 30%', a: 'Nationalist holds the largest delegation from observed turnout through 25%, and ties Conservative at 170 seats at 30%. Solidarity’s delegation grows at every stop as the gap closes, from 127 seats to 164.' },
-                { q: 'Senate: under Condorcet, the largest delegation turns on turnout', a: 'Under Condorcet, the default count, Conservative most likely holds the largest delegation at observed turnout and at 5%. Solidarity most likely holds it from 10% on, inside the plausible band. Under instant runoff, Conservative most likely holds the largest delegation at every stop.' },
+                { q: 'Senate: under Condorcet, the largest delegation turns on turnout', a: 'Under Condorcet, the default count, Conservative most likely holds the largest delegation from observed turnout through 10%. Solidarity most likely holds it from 15% on, the top of the plausible band. Solidarity’s delegation reaches the 51 seats a majority needs from 25% on. Under instant runoff, Conservative most likely holds the largest delegation at every stop.' },
               ].map(r => (
                 <div key={r.q} className="flex gap-3">
                   <div className="text-muted-foreground shrink-0 mt-0.5">→</div>
