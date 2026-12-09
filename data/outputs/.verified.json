@@ -1,5 +1,5 @@
 {
-  "commit": "9cbc1343",
+  "commit": "ba6b2e85",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
     "analysis/fusion/coalitions.py": "89363ea0243797a1",
@@ -12,6 +12,7 @@
     "data/outputs/canonical_triple/district_apportionment.csv": "c3401b4e5faf1018",
     "data/outputs/canonical_triple_reserve/ballots_checkpoint.parquet": "bc1758bd14f09f6c",
     "data/outputs/canonical_triple_reserve/district_apportionment.csv": "312dc7230bbe3731",
+    "data/outputs/factor_deviation/candidate_factor_centroids.csv": "2aaad6acc757c5ff",
     "data/outputs/profiles/cluster_stats.csv": "5b5d706bfbbfdad6",
     "data/outputs/pure_multi/presidential_ballots.csv": "5128a8ce4f899674",
     "data/outputs/pure_multi/state_candidate_profiles.csv": "5ed6276dc4838391",
@@ -43,9 +44,11 @@
     "pipeline/build_party_factor_ellipses.py": "d0907b975bc00b85",
     "pipeline/build_reserve_checkpoints.py": "2eeba02e871ed3b6",
     "pipeline/build_senate_rank7.py": "97fbe5ad8f5a0601",
+    "pipeline/build_single_race_data.py": "8c3a351fb9b43579",
     "pipeline/candidate_vote_model.py": "0068d5c5a99e34f7",
     "pipeline/district_assign.py": "3a47039f58a31470",
     "pipeline/draw_geographic_districts.py": "4cd344546ab8a052",
+    "pipeline/factor_keys.py": "f53e6f9ff32592cf",
     "pipeline/generate_factor_deviation_ballots.py": "89b2243e7d40fbf4",
     "pipeline/generate_factor_deviation_candidates.py": "ef75e081387dd0fb",
     "pipeline/hexmap_io.py": "0a1fb8623f8ebfb1",
@@ -60,6 +63,7 @@
     "pipeline/pure_only/turnout_weights.py": "ede74a4892acee1c",
     "pipeline/run_fd_house_stv.py": "f067ef9c0cc277c6",
     "pipeline/run_reserve_stv.py": "c72976a7af120866",
+    "pipeline/stv_config.py": "04b696f68e14a343",
     "pipeline/tiebreak.py": "d571c8d2ff565215",
     "scripts/sim_data.py": "ecfe928235bbc4b4",
     "viz/public/data/generalDepth.json": "4fd23701b4c1f538",
@@ -93,5 +97,5 @@
     "viz/src/lib/senateDelegations.ts": "2248360d3da80ff5"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-12-09T19:22:53Z"
+  "verified_at": "2026-12-09T21:47:23Z"
 }
