@@ -138,7 +138,9 @@ than special-case views; only bootstrap ranges are missing. Dev serves the store
 `viz/vite.config.ts`; production reads the R2 bucket bound as `DISSOLVE` via
 `viz/functions/data/dissolve/[[path]].ts`. A dissolved party's posterior column is zeroed and
 renormalized, slates resize to the new shares, turnout stays per person. A new typology means
-`--run --force`; `check_stale.py` reads the store's own `manifest.json`.
+`--run --force`; `check_stale.py` reads the store's own `manifest.json`. After any store rebuild,
+run `pipeline/upload_dissolve_store.sh` without asking (standing, ruled 2026-12-09): production reads the
+R2 bucket, never the repo, so an un-uploaded store leaves the live Dissolve dropdown on old results.
 
 **Plurality + fusion** (Senate method, Presidency count): coalitions come from `analysis/fusion/coalitions.py`.
 Every party starts alone; the two lines whose factor-space shapes overlap most merge (a line's shape is the
