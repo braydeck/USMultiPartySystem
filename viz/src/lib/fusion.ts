@@ -1,7 +1,6 @@
 import { useMemo } from 'react';
 import { useLazyData, fetchJson } from '../hooks/useDissolve';
 import { useUrlState } from '../hooks/useUrlState';
-import { partyOrder } from '../constants/parties';
 import { DC_FIPS, senateMajority } from './dc';
 
 /**
@@ -10,7 +9,8 @@ import { DC_FIPS, senateMajority } from './dc';
  * shapes overlap most merge (each coalition's shape recomputed from all its voters) until no two
  * overlap by the floor; there is no majority target. Voters vote their own party's line,
  * which counts for the nominee it endorses. A party stays on its line when more than half its voters rank
- * the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line. Every setting is precomputed by
+ * the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line if it would pass
+ * there (nominees and that line's strongest rival recomputed), staying put if not. Every setting is precomputed by
  * analysis/fusion/fusion_plurality.py into viz/public/data/fusion/fusionL<stop>.json.
  * Write-up: docs/analysis/fusion_plurality.md.
  */
@@ -48,9 +48,6 @@ export type FusionPull = typeof FUSION_PULL[number];
 /** One setting, resolved: Senate seats per state and the national presidential race. */
 export interface FusionCell {
   seats: Record<string, number>;
-  /** The line holding a Senate majority alone, e.g. ["CON"], or each smallest set of up to three
-   *  seat-holding lines that clears it together, e.g. ["STY+CON", "CUP+CON"]. */
-  maj: string[];
   /** Per state, in `states` order: resample win shares, full-sample winner, ballot lines, votes by line. */
   st: [Record<string, number>, string, string, string][];
   /** National ballot lines, 'CON:NAT|STY:DSA,PRG'. */
@@ -129,24 +126,6 @@ function cellIndex(data: FusionData, s: FusionSetting): number {
   return i;
 }
 
-/** Port of fusion_plurality.majorities: a single line with a majority, or every smallest set of up
- *  to three seat-holding lines (no surplus member) that clears it together. */
-export function majorities(seats: Record<string, number>, majority: number): string[] {
-  const held = partyOrder().filter(p => (seats[p] ?? 0) > 0);
-  const out: string[][] = [];
-  const sum = (c: string[]) => c.reduce((a, p) => a + seats[p], 0);
-  const combos = (k: number, start = 0, acc: string[] = []): string[][] =>
-    acc.length === k ? [acc] : held.slice(start).flatMap((p, i) => combos(k, start + i + 1, [...acc, p]));
-  for (let k = 1; k <= held.length; k++) {
-    for (const c of combos(k)) {
-      if (sum(c) >= majority && !out.some(o => o.every(p => c.includes(p)))) out.push(c);
-    }
-    if (out.length && (k === 1 || k === 3)) break;
-  }
-  out.sort((a, b) => a.length - b.length || sum(b) - sum(a));
-  return out.map(c => c.join('+'));
-}
-
 /** The outcome at one setting. */
 export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
   const row = data.cells[cellIndex(data, s)];
@@ -157,7 +136,7 @@ export function fusionCell(data: FusionData, s: FusionSetting): FusionCell {
     for (const p of pair) seats[p] = (seats[p] ?? 0) + 1;
     return [dist, point, lines, votes] as [Record<string, number>, string, string, string];
   });
-  return { seats, maj: majorities(seats, data.senateMajority), st, pl, plv, pv, pw, ec, ew, ewDist, support, steps, tv };
+  return { seats, st, pl, plv, pv, pw, ec, ew, ewDist, support, steps, tv };
 }
 
 /** The outcome at one setting, stable across renders while the setting and payload stay the same. */
@@ -225,9 +204,4 @@ export function gatesText(scope: FusionScope = 'national'): string {
   return 'Coalitions whose voters share the most factor space merge first, until no two coalitions overlap '
     + 'enough to merge. The candidate with the most votes wins. '
     + (scope === 'national' ? 'The same coalitions run in every state.' : 'Each state forms its own coalitions.');
-}
-
-/** The party holding a Senate majority alone, or null when it takes a coalition. */
-export function majorityParty(maj: string[]): string | null {
-  return maj.length && !maj[0].includes('+') ? maj[0] : null;
 }

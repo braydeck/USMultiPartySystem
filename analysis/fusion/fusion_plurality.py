@@ -7,7 +7,7 @@ Which parties share a ballot line comes from analysis/fusion/coalitions.py: ever
 the two lines whose factor-space shapes overlap most merge, until no pair overlaps by the floor setting;
 an endorsing party passes the ballot check when more than half of its voters rank its line's nominee above
 the strongest rival line's nominee (the other line with the most votes), and otherwise moves to that rival's
-line. Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%,
+line if it would pass there (nominees and the new line's strongest rival recomputed), staying put if not. Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%,
 the default). The Senate forms coalitions state by
 state; the presidency forms them nationally (a nominee is one national candidate) and each state's
 plurality decides its electors. Coalitions are formed again in every resample. Settings: overlap floor, nominee
@@ -277,10 +277,24 @@ def delegation(dist: dict[str, float], thr: float) -> list[str]:
     return [ranked[0][0]] * 2
 
 
+def line_seats(seats: dict[str, int], lines: dict[int, list[int]] | None = None) -> dict[str, int]:
+    """Senate seats per ballot line, each line named by its nominee. With national coalitions (`lines`, the
+    national lines) a seat counts for the national line of the party that won it, whichever member was that
+    state's nominee; with state-by-state coalitions each seat counts for the line whose nominee won it, which
+    that nominee's party names."""
+    line_of = {ORDER[m]: ORDER[n] for n, ms in (lines or {}).items() for m in ms}
+    out: Counter = Counter()
+    for p, n in seats.items():
+        if n:
+            out[line_of.get(p, p)] += n
+    return {p: out[p] for p in ORDER if out[p]}
+
+
 def majorities(seats: dict[str, int], majority: int) -> list[str]:
-    """The coalitions that clear the majority line, from the lines that actually won seats: a single
-    line if one holds a majority, otherwise every minimal set of up to three lines (no member is
-    surplus) that together do, smallest and largest first. Members in left-right order, joined with '+'."""
+    """The coalitions that clear the majority, from the lines that actually won seats (`seats` per line,
+    from `line_seats`): a single line if one holds a majority, otherwise every minimal set of up to three
+    lines (no member is surplus) that together do, smallest and largest first. Lines named by their
+    nominee, in left-right order, joined with '+'."""
     held = [p for p in ORDER if seats.get(p, 0) > 0]
     out: list[tuple[str, ...]] = []
     for k in range(1, len(held) + 1):
@@ -603,13 +617,14 @@ def compute(stop: str, ballots, extras, partisan: dict[str, np.ndarray]) -> dict
             nat_rows.append(nat)
         cells.append([nat_at[key]] + row_idx)
         seats_full = {p: seats.get(p, 0) for p in ORDER}
+        by_line = line_seats(seats_full, plines if st["scope"] == "national" else None)
         sens["pairSplits"] = dict(sens["pairSplits"])
         scenarios.append({
             **st,
             "president": {"lines": {ORDER[n]: [ORDER[m] for m in ms] for n, ms in plines.items()}, "steps": psteps,
                           "popularVote": pv_r, "popularWinner": next(iter(pv_r)), "ec": ec["byParty"],
                           "ecWinner": ec["winner"], "ecWinShare": ew_dist},
-            "senate": {"seats": seats_full, "majorities": majorities(seats_full, SENATE_MAJORITY),
+            "senate": {"seats": seats_full, "lineSeats": by_line, "majorities": majorities(by_line, SENATE_MAJORITY),
                        "splitStates": splits},
             "lines": {"distinct": len(structures), "common": dict(structures.most_common(5))},
             "sensibility": sens,
@@ -762,7 +777,8 @@ def legacy_defaults(rank, w, states, sidx, nat_fp, first_pref, senate_dist, thr,
                                   for c, l in nat_by_cut.items()},
         "president": {"popularVote": {ORDER[n]: round(nat[n] / nat.sum() * 100, 2) for n in sorted(lines)},
                       "ec": ec["byParty"], "ecWinner": ec["winner"]},
-        "senate": {"seats": seats_full, "majorities": majorities(seats_full, SENATE_MAJORITY)},
+        "senate": {"seats": seats_full, "lineSeats": line_seats(seats_full),
+                   "majorities": majorities(line_seats(seats_full), SENATE_MAJORITY)},
     }
 
 
@@ -811,8 +827,8 @@ def _solo(maj: list[str]) -> str:
 
 
 def _shares(cells: list[dict]) -> dict:
-    """Per party, % of cells in which it holds a Senate majority alone, wins the popular vote, and wins
-    the Electoral College; 'none' where nobody does."""
+    """Per party, % of cells in which its line holds a Senate majority alone (the line named by its
+    nominee), it wins the popular vote, and it wins the Electoral College; 'none' where nobody does."""
     n = len(cells)
     sen = Counter(_solo(c["senate"]["majorities"]) for c in cells)
     pv = Counter(c["president"]["popularWinner"] for c in cells)
@@ -841,11 +857,13 @@ def _join(xs: list[str], conj: str = "and") -> str:
 
 
 def _coalitions(maj: list[str], seats: dict[str, int]) -> str:
+    """Majorities as text, `seats` per line: "STY's line alone (66)" or "STY's line + CON's line (57); ..."."""
     if not maj:
         return "none"
     if "+" not in maj[0]:
-        return f"{maj[0]} alone ({seats[maj[0]]})"
-    return "; ".join(f"{m.replace('+', ' + ')} ({sum(seats[p] for p in m.split('+'))})" for m in maj)
+        return f"{maj[0]}'s line alone ({seats[maj[0]]})"
+    return "; ".join(" + ".join(f"{p}'s line" for p in m.split("+")) + f" ({sum(seats[p] for p in m.split('+'))})"
+                     for m in maj)
 
 
 def _share_cols(x: dict, key: str) -> str:
@@ -899,7 +917,9 @@ def write_md(d: dict) -> None:
       "that give one structure nationally: two blocs (18.3 to 23.7), three blocs (23.8 to 25.2), and the closest pairs "
       "only (25.3 to 31.1). Voters vote their own party's line, which counts for the nominee it endorses. An endorsing "
       "party stays on its line when more than half its voters rank the line's nominee above the nominee of the strongest "
-      "rival line (the other line with the most votes); otherwise it moves to that rival's line. By default the coalitions form once, nationally, and apply to every race: "
+      "rival line (the other line with the most votes); otherwise it moves to that rival's line, if it would pass the check there "
+      "once that line's nominee and strongest rival are recomputed, and stays where it is if not. By default the "
+      "coalitions form once, nationally, and apply to every race: "
       "each state's Senate race carries the national lines, with each line's nominee picked from that state's "
       "parties, and each state's plurality decides its presidential electors. With state-by-state coalitions, each "
       "Senate race forms its own; the presidency stays national, since a nominee is one national candidate.")
@@ -910,7 +930,7 @@ def write_md(d: dict) -> None:
          if dp["ecWinner"] else "No nominee reaches an Electoral College majority")
       + f" (share of {m['bootstrapDraws']} resamples, coalitions formed again in each: {_ewshare(dp['ecWinShare'])}); "
       f"{dp['popularWinner']} leads the popular vote with {dp['popularVote'][dp['popularWinner']]:.1f}%. "
-      f"Senate seats: {seats_txt(ds['seats'])}; lines clearing {maj} of 102: {_coalitions(ds['majorities'], ds['seats'])}.")
+      f"Senate seats: {seats_txt(ds['seats'])}; lines clearing {maj} of 102: {_coalitions(ds['majorities'], ds['lineSeats'])}.")
     w("")
     w(f"Races that did not settle within {m['maxRounds']} rounds, across all {sm['races']:,} races at this stop: "
       f"{sm['unsettledRaces']}.")
@@ -934,7 +954,7 @@ def write_md(d: dict) -> None:
     for c in sc:
         se, pr = c["senate"], c["president"]
         rows.append([_setting(c), _lines_text(pr["lines"]), pr["ecWinner"] or "no majority", _ewshare(pr["ecWinShare"]),
-                     seats_txt(se["seats"]), _coalitions(se["majorities"], se["seats"])])
+                     seats_txt(se["seats"]), _coalitions(se["majorities"], se["lineSeats"])])
     w(_table(["Setting", "National lines", "EC winner", "EC, share of resamples", "Senate seats", "Lines clearing 52"],
              rows, "llllll"))
     w("")
@@ -977,7 +997,7 @@ def write_md(d: dict) -> None:
         ["National lines", _lines_text(lg["nationalLinesByCutoff"][str(lg["cutoff"])]), _lines_text(dp["lines"])],
         ["Electoral College", _ec(lg["president"]["ec"]), _ec(dp["ec"])],
         ["Senate seats", seats_txt(ol["seats"]), seats_txt(ds["seats"])],
-        ["Lines clearing 52", _coalitions(ol["majorities"], ol["seats"]), _coalitions(ds["majorities"], ds["seats"])],
+        ["Lines clearing 52", _coalitions(ol["majorities"], ol["lineSeats"]), _coalitions(ds["majorities"], ds["lineSeats"])],
     ], "lll"))
     w("")
     w("## Validation")
@@ -1031,7 +1051,9 @@ def write_md(d: dict) -> None:
     w("- Coalitions: every party starts alone. Then, until nothing changes: an endorsing party half or fewer of whose "
       "voters rank its line's nominee above the strongest rival line's nominee (the other line with the most votes "
       "under the vote model at that point) moves, as an endorser, to that rival's line, so a candidate who cannot win "
-      "does not count against an endorsement; "
+      "does not count against an endorsement; it moves only if it would pass the check there, with that line's "
+      "nominee and strongest rival recomputed after the move, and otherwise stays (a party whose arrival changed the "
+      "nominee would otherwise flip between two lines every round); "
       "and the two lines whose shapes overlap most merge, if they overlap by at least the floor and the ballot check "
       f"would not undo the merger. No majority target. Capped at {m['maxRounds']} rounds.")
     w("- Rules tried and dropped: natural partners plus the smallest line joining its closest, with closeness the "
@@ -1071,7 +1093,9 @@ def write_md(d: dict) -> None:
       f"unless the runner-up is within {m['splitThresholdPp']:g} points, `SPLIT_THRESHOLD_PP`); the presidency reports "
       "the share of national resamples each nominee wins the Electoral College.")
     w("- Coalitions reported are the seat-holding lines that clear the majority, alone or as a smallest set of up to "
-      "three; no fixed left / center / right grouping is used.")
+      "three, each line named by its nominee. Under national coalitions a seat counts for the national line of the "
+      "party that won it; under state-by-state coalitions, for the line whose nominee won it. No fixed left / center / "
+      "right grouping is used.")
     w("- Electoral College: each state's plurality winner takes its electors (`sim_data.allocate_ec`, fptp).")
     w("")
     OUT_MD.write_text("\n".join(L))

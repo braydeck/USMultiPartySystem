@@ -487,7 +487,8 @@ def main() -> None:
       "covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the "
       "floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for "
       "the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank "
-      "the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line. Each line nominates the "
+      "the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line if it would "
+      "pass there (nominees and that line's strongest rival recomputed), staying put if not. Each line nominates the "
       "member most acceptable to its own voters (best average ballot position, or best shape fit). By default "
       "coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form "
       f"again in every resample. Defaults: {dft['scope']} coalitions, overlap floor {dft['floor']}, {dft['rule']} "
@@ -502,9 +503,12 @@ def main() -> None:
         ["Electoral College at the defaults", seats(d0["president"]["ec"])],
         ["EC winner across resamples at the defaults", ", ".join(f"{k} {v * 100:.0f}%" for k, v in ew.items())],
         ["Senate seats at the defaults", seats(d0["senate"]["seats"])],
-        ["Lines clearing 52 at the defaults", "; ".join(m.replace("+", " + ") for m in d0["senate"]["majorities"]) or "none"],
+        ["Lines clearing 52 at the defaults (each named by its nominee)", "; ".join(
+            " + ".join(f"{p}'s line" for p in m.split("+")) + (" alone" if "+" not in m else "") + f" ({sum(d0['senate']['lineSeats'][p] for p in m.split('+'))})"
+            for m in d0["senate"]["majorities"]) or "none"],
         [f"All {sm['all']['cells']} settings by Electoral College winner", shares(sm["all"]["electoralCollege"])],
-        [f"All {sm['all']['cells']} settings by party holding a Senate majority alone", shares(sm["all"]["senateMajority"])],
+        [f"All {sm['all']['cells']} settings by line holding a Senate majority alone (named by its nominee)",
+         shares(sm["all"]["senateMajority"])],
         ["Races that did not settle", f"{sm['unsettledRaces']} of {sm['races']:,}"],
         ["Senate seats, IRV on the same resamples", seats(fb["senate"]["harness"]["irv"])],
         ["Senate seats, ranked pairs on the same resamples", seats(fb["senate"]["harness"]["rankedPairs"])],

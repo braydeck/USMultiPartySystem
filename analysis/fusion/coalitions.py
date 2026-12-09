@@ -16,7 +16,10 @@ reports races that do not settle):
      nominee above the nominee of the strongest rival line: the line, other than its own, with the
      most votes under the current vote model at that point in formation. Other nominees on the ballot
      do not count, so a candidate who cannot win does not veto an endorsement. A party that fails
-     moves to the strongest rival's line. One move per round, weakest follower first.
+     moves to the strongest rival's line if it would pass the check there, with that line's nominee and
+     its strongest rival recomputed after the move; otherwise it stays where it is, as a merger the ballot
+     check would undo at once does not happen (step 2). One move per round, weakest follower first among
+     the parties that can move.
 
   2. The two lines whose shapes overlap most merge, provided they overlap by at least the floor
      (`Rules.floor`) and the ballot check would not undo the merger at once. Merging stops when no
@@ -310,14 +313,30 @@ def ballot_failures(race: Race, r: Rules, lines: list, noms: list, only: int | N
     return out
 
 
+def after_move(race: Race, r: Rules, lines: list, p: int, i: int, j: int):
+    """Lines and nominees after party p moves from line i to line j, and the index of p's new line."""
+    new = [L - {p} if k == i else (L | {p} if k == j else L) for k, L in enumerate(lines)]
+    keep = [k for k, L in enumerate(new) if L]
+    moved = [new[k] for k in keep]
+    return moved, nominees(race, r, moved), keep.index(j)
+
+
+def passes_after_move(race: Race, r: Rules, lines: list, p: int, i: int, j: int) -> bool:
+    """Whether party p, moved from line i to line j, passes the ballot check there: against the
+    strongest rival of its new line, with every nominee recomputed. A party that becomes its new
+    line's nominee endorses no one, so no check applies to it."""
+    moved, mn, d = after_move(race, r, lines, p, i, j)
+    return not any(f[1] == p for f in ballot_failures(race, r, moved, mn, only=d))
+
+
 def ballot_move(race: Race, r: Rules, lines: list, noms: list):
-    """The weakest follower that fails the ballot check, moving to its strongest rival's line:
-    (party, from, to) or None."""
-    fails = ballot_failures(race, r, lines, noms)
-    if not fails:
-        return None
-    _, p, i, j = min(fails, key=lambda f: (f[0], race.pos[f[1]]))
-    return p, i, j
+    """The weakest follower that fails the ballot check and would pass it on its strongest rival's
+    line, moving there: (party, from, to) or None."""
+    fails = sorted(ballot_failures(race, r, lines, noms), key=lambda f: (f[0], race.pos[f[1]]))
+    for _, p, i, j in fails:
+        if passes_after_move(race, r, lines, p, i, j):
+            return p, i, j
+    return None
 
 
 def best_merge(race: Race, r: Rules, lines: list, noms: list):
@@ -350,10 +369,7 @@ def form(race: Race, r: Rules, max_rounds: int = MAX_ROUNDS, steps: list | None 
             p, i, j = mv
             if steps is not None:
                 steps.append(("move", p, lines[i], lines[j]))
-            new = [L - {p} if k == i else (L | {p} if k == j else L) for k, L in enumerate(lines)]
-            keep = [k for k, L in enumerate(new) if L]
-            lines = [new[k] for k in keep]
-            noms = nominees(race, r, lines)
+            lines, noms, _ = after_move(race, r, lines, p, i, j)
             continue
         mg = best_merge(race, r, lines, noms)
         if mg is not None:
@@ -381,18 +397,35 @@ def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:
             bad.append(f"line {X}: nominee not listed first")
         if X != nominee(race, r, ms):
             bad.append(f"line {X}: nominee is not the line's {r.rule} pick")
-    noms = list(lines)
-    tot = totals(race, r, lines)
+    def strongest_rival(ls: dict[int, list[int]], X: int):
+        tot = totals(race, r, ls)
+        others = [Y for Y in ls if Y != X]
+        return max(others, key=lambda Y: (round(tot[Y], 9), -race.pos[Y])) if others else None
+
+    def share_above(m: int, X: int, R: int) -> float:
+        v = race.voters.first == m
+        return float(100 * race.w[v] @ (race.voters.rank[v, X] < race.voters.rank[v, R]) / race.w[v].sum())
+
     for X, ms in lines.items():
-        others = [Y for Y in noms if Y != X]
-        if not others:
+        R = strongest_rival(lines, X)
+        if R is None:
             continue
-        R = max(others, key=lambda Y: (round(tot[Y], 9), -race.pos[Y]))
         for m in ms[1:]:
-            v = race.voters.first == m
-            share = 100 * race.w[v] @ (race.voters.rank[v, X] < race.voters.rank[v, R]) / race.w[v].sum()
-            if not follows(share):
-                bad.append(f"ballot check: {share:.1f}% of {m}'s voters rank {X} above {R}, the strongest rival")
+            share = share_above(m, X, R)
+            if follows(share):
+                continue
+            # A failing endorser stays unless it would pass on R's line, both lines' nominees and the
+            # new line's strongest rival recomputed after the move.
+            rest, dest = [p for p in ms if p != m], lines[R] + [m]
+            moved = {k: v for k, v in lines.items() if k not in (X, R)}
+            for L in (rest, dest):
+                n = nominee(race, r, frozenset(L))
+                moved[n] = [n] + [q for q in L if q != n]
+            N = nominee(race, r, frozenset(dest))
+            R2 = strongest_rival(moved, N)
+            if N == m or R2 is None or follows(share_above(m, N, R2)):
+                bad.append(f"ballot check: {share:.1f}% of {m}'s voters rank {X} above {R}, the strongest rival, "
+                           f"and it would pass on {R}'s line")
     ls = [frozenset(ms) for ms in lines.values()]
     if best_merge(race, r, ls, [ms[0] for ms in lines.values()]) is not None:
         bad.append("two lines clear the floor and the ballot check would keep them together: they should have merged")

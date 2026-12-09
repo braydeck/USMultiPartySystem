@@ -2,8 +2,9 @@
 """
 Tests for fusion coalition formation (analysis/fusion/coalitions.py): coalition shapes pool their
 parties' voters, the lines whose shapes overlap most merge until no pair clears the overlap floor, the
-ballot check against the strongest rival line (a failing endorser moves to that line; a lone candidate
-who cannot win does not veto a merger), both nominee rules (average ballot position, shape fit), the
+ballot check against the strongest rival line (a failing endorser moves to that line only if it would pass
+there, so a party whose move changes the nominee does not flip between lines; a lone candidate who cannot
+win does not veto a merger), both nominee rules (average ballot position, shape fit), the
 split vote and endorsement pull (100% = voters follow their party's line), `violations`, and settling on
 the survey ballots.
 
@@ -113,6 +114,25 @@ def test_failing_endorser_moves_to_strongest_rival():
         r = C.Rules("acceptable", "rank", pull)
         lines = [frozenset([0, 1]), frozenset([2]), frozenset([3])]
         assert C.ballot_move(race, r, lines, C.nominees(race, r, lines)) == (1, 0, 1)
+
+
+def test_endorser_stays_when_it_would_fail_on_the_rival_line():
+    # 0 and 1 merge, then 2 and 3 (nominee 2). Party 1's voters rank 2 > 0 > 3, so on 0's line they fail
+    # against 2. Joining 2's line pulls its shape toward 1 and makes 3 the nominee, whom they rank below 0,
+    # the new strongest rival. Moving every round never settled; under the move rule 1 stays with 0.
+    centers = [[-1, 2], [-2, 3], [2, -2], [-1, -2]]
+    race = race_from([(20, [0, 1, 2, 3]), (15, [1, 2, 0, 3]), (20, [2, 3, 1, 0]), (25, [3, 2, 0, 1])], 4,
+                     centers, [1.1, 0.9, 1.2, 1.0])
+    r = C.Rules("fit", "rank", 1, floor=20)
+    lines = [frozenset([0, 1]), frozenset([2, 3])]
+    noms = C.nominees(race, r, lines)
+    assert [f[1] for f in C.ballot_failures(race, r, lines, noms)] == [1]
+    assert C.nominee(race, r, frozenset([1, 2, 3])) == 3
+    assert not C.passes_after_move(race, r, lines, 1, 0, 1)
+    assert C.ballot_move(race, r, lines, noms) is None
+    got, ok, _ = C.form(race, r)
+    assert ok and not C.violations(race, r, got), (got, C.violations(race, r, got))
+    assert sorted(map(sorted, got.values())) == [[0, 1], [2, 3]], got
 
 
 def test_lone_flank_candidate_does_not_veto_a_merger():

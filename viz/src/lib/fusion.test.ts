@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { fusionCell, majorities, type FusionData, type FusionSetting } from './fusion';
+import { fusionCell, type FusionData, type FusionSetting } from './fusion';
 import analysis from '../data/fusionPlurality.json';
 import l5 from '../../public/data/fusion/fusionL5.json';
 import { overlap, partitions, pooled } from './coalitionShapes';
@@ -15,14 +15,13 @@ const str = (s: Record<string, unknown>): FusionSetting => ({
 describe('fusion payload lookup', () => {
   it('reproduces the analysis payload at every setting', () => {
     const scen = analysis.scenarios as unknown as Array<Record<string, unknown> & {
-      senate: { seats: Record<string, number>; majorities: string[] }; president: { ecWinner: string | null };
+      senate: { seats: Record<string, number> }; president: { ecWinner: string | null };
     }>;
     expect(scen.length).toBe(96);
     for (const s of scen) {
       const c = fusionCell(app, str(s));
       const seats = Object.fromEntries(Object.entries(s.senate.seats).filter(([, n]) => n > 0));
       expect(c.seats).toEqual(seats);
-      expect(c.maj).toEqual(s.senate.majorities);
       expect(c.ew).toEqual(s.president.ecWinner);
     }
   });
@@ -32,15 +31,6 @@ describe('fusion payload lookup', () => {
       const n = row.slice(1).reduce((a, i, j) => a + app.st[j][i][4].length, 0);
       expect(n).toBe(102);
     }
-  });
-});
-
-describe('majorities', () => {
-  it('names a single line that clears the bar', () => {
-    expect(majorities({ CON: 60, LBR: 42 }, 52)).toEqual(['CON']);
-  });
-  it('lists only minimal coalitions', () => {
-    expect(majorities({ LBR: 30, STY: 30, CON: 42 }, 52)).toEqual(['LBR+CON', 'STY+CON', 'LBR+STY']);
   });
 });
 

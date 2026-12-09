@@ -1,6 +1,6 @@
 # Agent summary: the nine-party simulation
 
-Generated 2026-12-08 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
+Generated 2026-12-09 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
 
 | Setting | Value | Source |
 | --- | --- | --- |
@@ -590,7 +590,7 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 100%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line if it would pass there (nominees and that line's strongest rival recomputed), staying put if not. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 100%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
@@ -599,9 +599,9 @@ Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/
 | Electoral College at the defaults | STY 747, CON 228 |
 | EC winner across resamples at the defaults | STY 100% |
 | Senate seats at the defaults | STY 40, NAT 19, CON 17, LBR 15, CUP 11 |
-| Lines clearing 52 at the defaults | STY + NAT; STY + CON; LBR + STY |
+| Lines clearing 52 at the defaults (each named by its nominee) | STY's line alone (66) |
 | All 96 settings by Electoral College winner | CON 39.6%, NAT 37.5%, STY 18.8%, none 4.2% |
-| All 96 settings by party holding a Senate majority alone | NAT 40.6%, CON 13.5%, none 45.8% |
+| All 96 settings by line holding a Senate majority alone (named by its nominee) | NAT 43.8%, CON 20.8%, STY 5.2%, none 30.2% |
 | Races that did not settle | 0 of 4,992 |
 | Senate seats, IRV on the same resamples | CON 48, LBR 24, STY 17, NAT 9, CUP 2, OAO 1, PRG 1 |
 | Senate seats, ranked pairs on the same resamples | CON 44, STY 43, CUP 11, LBR 4 |
