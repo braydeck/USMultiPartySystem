@@ -190,9 +190,9 @@ const ASSUMPTIONS: {
   },
   {
     label: 'Static ideological space',
-    lede: 'The five-factor space is fit to 2024 and held fixed. Platforms and alignments never move.',
+    lede: 'The four-factor space is fit to 2024 and held fixed. Platforms and alignments never move.',
     bias: 'unknown', tag: 'Direction unknown',
-    body: 'The 5D factor space is fit to CES 2024 data and held fixed. In reality, the emergence of new parties would shift voter alignments, party platforms would evolve, and the factor structure itself might change.',
+    body: 'The four-factor space is fit to CES 2024 data and held fixed. In reality, the emergence of new parties would shift voter alignments, party platforms would evolve, and the factor structure itself might change.',
   },
   {
     label: 'Slate discipline is total',

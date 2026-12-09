@@ -1,5 +1,6 @@
 import { useMemo, useState, useEffect } from 'react';
-import { DC_FIPS } from '../../lib/dc';
+import { senateMajority, senateSeats, uncertaintyWithoutDC } from '../../lib/dc';
+import { delegationSeats } from '../../lib/senateDelegations';
 import { dcHouse } from '../../lib/dcHouse';
 import { Card } from '@/components/ui/card';
 import { PARTY_COLORS, PARTY_NAMES } from '../../constants/parties';
@@ -18,23 +19,21 @@ const party = (code: string) => String(code).split('_')[0];
 const STOPS = [0, 5, 10, 15, 20, 25, 30];
 const STOP_KEYS = ['0', '5', '10', '15', '20', '25', '30'];
 
-/** Largest party in the MODAL Condorcet senate, one seat per state, without DC (uncertainty seats
- *  are on 102 and include DC, so DC's modal winner comes back out). This has to be the modal chamber: the Senate composition card on this same tab reports
- *  the modal headline, and a plurality tallied from the observed per-state JSONs contradicts it.
- *  Ties break on party code so the answer never depends on key insertion order. */
-function modalSenatePlurality(gi: number): [string, number] {
-  const seats = uncertaintyAt(gi)?.senate.cond.seats ?? {};
-  const ranked = Object.keys(seats)
-    .map(p => [p, modalSenateSeats(gi, p)] as [string, number])
+/** Seats per party in the most likely Condorcet chamber at one stop, without DC: the Senate tab's
+ *  delegations, where a state whose winner changes across resamples sends one senator from each of
+ *  its two closest parties and every other state sends two from its winner. */
+function senateChamber(gi: number): Record<string, number> {
+  const u = uncertaintyWithoutDC(uncertaintyAt(gi), false);
+  return u ? delegationSeats(u.senate.cond.states) : {};
+}
+
+/** Largest delegation in that chamber. Ties break on party code so the answer never depends on
+ *  key insertion order. */
+function senatePlurality(seats: Record<string, number>): [string, number] {
+  const ranked = Object.entries(seats)
     .filter(([, n]) => n > 0)
     .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
   return ranked[0] ?? ['—', 0];
-}
-
-/** One party's modal Condorcet senate seats, one seat per state, without DC. */
-function modalSenateSeats(gi: number, p: string): number {
-  const u = uncertaintyAt(gi)?.senate.cond;
-  return (u?.seats[p]?.modal ?? 0) / 2 - (u?.states[DC_FIPS]?.modal === p ? 1 : 0);
 }
 
 function pill(code: string) {
@@ -84,14 +83,15 @@ export function TurnoutRobustnessCard() {
 
   const series = useMemo(() => {
     if (!hpl || !gd) return null;
+    const senate = STOPS.map((_, gi) => senateChamber(gi));
     return {
       presCond: STOP_KEYS.map(s => party(gd.top7[s].condorcetWinner)),
       presIrv: STOP_KEYS.map(s => party(gd.top7[s].irvWinner)),
       presCondRaw: STOP_KEYS.map(s => gd.top7[s].condorcetWinner),
       presIrvRaw: STOP_KEYS.map(s => gd.top7[s].irvWinner),
-      senPlur: STOPS.map((_, gi) => modalSenatePlurality(gi)),
-      senCON: STOPS.map((_, gi) => modalSenateSeats(gi, 'CON')),
-      senSTY: STOPS.map((_, gi) => modalSenateSeats(gi, 'STY')),
+      senPlur: senate.map(senatePlurality),
+      senCON: senate.map(c => c.CON ?? 0),
+      senSTY: senate.map(c => c.STY ?? 0),
       houseSTY: STOP_KEYS.map(s => (hpl.top7.double[s].national.stvSeats.STY ?? 0) - (dcHouse('stv', 'top7', 'double', s)?.seats.STY ?? 0)),
       // Largest House delegation without DC, ties joined by '=' (codes sorted so the key is stable).
       housePlur: STOP_KEYS.map(s => {
@@ -119,7 +119,7 @@ export function TurnoutRobustnessCard() {
     { office: 'President · IRV', winners: series.presIrv, cur: series.presIrvRaw[i],
       note: 'strongest first-choice base' },
     { office: 'Senate · Condorcet', winners: series.senPlur.map(p => p[0]), cur: series.senPlur[i][0],
-      note: `most likely plurality of 50 · ${series.senPlur[i][0]} ${series.senPlur[i][1]} seats` },
+      note: `most likely plurality of ${senateSeats(false)} · ${series.senPlur[i][0]} ${series.senPlur[i][1]} seats` },
   ].map(r => ({ ...r, flip: flipGap(r.winners) }));
 
   // House is a proportional chamber — plurality is uninformative. Track Solidarity's
@@ -129,8 +129,7 @@ export function TurnoutRobustnessCard() {
   // Senate endpoints for the paragraph below, read from the same modal series the table uses.
   const senConLo = series.senCON[0], senConHi = series.senCON[series.senCON.length - 1];
   const senStyLo = series.senSTY[0], senStyHi = series.senSTY[series.senSTY.length - 1];
-  // A Senate majority of the 50 one-seat-per-state races without DC.
-  const SEN_MAJ = 26;
+  const SEN_MAJ = senateMajority(false);
   const senMajGi = series.senPlur.findIndex(([, n]) => n >= SEN_MAJ);
   const plausibleFlips = winnerRows.filter(r => r.flip !== null && r.flip <= 15).length;
   const hp = series.housePlur[i];

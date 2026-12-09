@@ -148,6 +148,11 @@ GROUPS = [
         "viz/src/data/pureMultiSenateIRVTurnoutL5.json",
         "viz/src/data/pureMultiSenateCondorcetTurnoutL5.json",
         "viz/src/data/houseStateMap.json", "viz/src/lib/senateDelegations.ts"]),
+    # Writes viz/src/data/singleRaceMeta.json and viz/public/data/singleRaceVoters.json. The CES
+    # .dta it reads for cdid119 is raw survey data, left unhashed like every other group's.
+    ("single race", SURVEY + [
+        "pipeline/build_single_race_data.py", "pipeline/factor_keys.py", "pipeline/stv_config.py",
+        "data/outputs/factor_deviation/candidate_factor_centroids.csv"]),
 ]
 
 # Full rebuild in dependency order. resync stage 3 covers the 74 house trees; the rest are the
@@ -174,6 +179,7 @@ REGEN = [
     ("house enpp", ["python3", "analysis/enpp/house_enpp.py"]),
     ("dc house seats", ["python3", "pipeline/build_dc_seats.py"]),
     ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
+    ("single race", ["python3", "pipeline/build_single_race_data.py"]),
 ]
 
 

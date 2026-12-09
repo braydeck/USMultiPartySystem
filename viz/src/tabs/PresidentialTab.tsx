@@ -506,7 +506,10 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
       <div className="space-y-3">
         <div>
           <h3 className={`${SECTION_HEADING} mb-1`}>Election Results w/o Ranked Ballots</h3>
-          <p className={CARD_HINT}>Each voter marks one candidate, and the most votes wins.</p>
+          <p className={CARD_HINT}>
+            Under plurality, each voter marks one candidate, and the most votes wins.
+            {fusionAvailable && " Under plurality + fusion, each voter marks their own party's line, which counts for the nominee it endorses, and the most votes wins."}
+          </p>
         </div>
         <div className="grid gap-4 md:grid-cols-2 items-start">
           <NationalFPTPProjection shares={nationalFirstChoice(data.irvRounds)} label={rmLabel} />
