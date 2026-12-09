@@ -5,13 +5,15 @@ existing IRV / ranked-pairs simulations.
 
 Which parties share a ballot line comes from analysis/fusion/coalitions.py: every party starts alone;
 the two lines whose factor-space shapes overlap most merge, until no pair overlaps by the floor setting;
-an endorsing party fewer than half of whose voters would vote for its line's nominee moves to the line
-more of them would. The Senate forms coalitions state by
+an endorsing party passes the ballot check when more than half of its voters rank its line's nominee above
+the strongest rival line's nominee (the other line with the most votes), and otherwise moves to that rival's
+line. Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%,
+the default). The Senate forms coalitions state by
 state; the presidency forms them nationally (a nominee is one national candidate) and each state's
 plurality decides its electors. Coalitions are formed again in every resample. Settings: overlap floor, nominee
-rule, how a voter whose party has no nominee votes (top-ranked nominee, or split by membership
-probability), and endorsement pull (an assumption: the share of an endorsing party's non-following
-voters who follow anyway).
+rule, how a voter whose party has no nominee votes when pull is below 100% (top-ranked nominee, or split by
+membership probability), and endorsement pull (100% line-following by default; 0, 25 and 50% are sensitivity
+stops: the share of an endorsing party's voters who would not vote for its nominee but follow anyway).
 
 Inputs
   data/outputs/pure_multi/presidential_ballots.csv   ranked ballots (hybrid order: own party first, the rest
@@ -69,9 +71,9 @@ GRID = {
     "floor": [21, 24.5, 28],           # least overlap (0-100) of two lines' factor-space shapes for them to merge
     "rule": ["acceptable", "fit"],     # nominee: best average ballot position among the line's voters, or best shape fit
     "model": ["rank", "split"],        # vote of a voter whose favorite has no nominee: top-ranked, or split
-    "pull": [0, 25, 50],               # % of non-following endorser voters who follow the endorsement anyway
+    "pull": [0, 25, 50, 100],          # % of non-following endorser voters who follow the endorsement anyway (100 = line-following)
 }
-DEFAULT = {"scope": "national", "floor": 21, "rule": "fit", "model": "rank", "pull": 0}
+DEFAULT = {"scope": "national", "floor": 21, "rule": "fit", "model": "rank", "pull": 100}
 SHRINK_K = 30                       # respondents: state party shapes shrink toward national by this many
 FACTOR_COLS = ["FS_F1", "FS_F2", "FS_F4", "FS_F5"]
 # The earlier rule (one pass, strongest first, factor-space overlap cutoff), kept for the comparison.
@@ -895,8 +897,9 @@ def write_md(d: dict) -> None:
       "when no pair clears the floor, and the line with the most votes wins. A party no line clears the floor with "
       "runs its own candidate. The floor's three settings (21, 24.5, 28) are the midpoints of the overlap ranges "
       "that give one structure nationally: two blocs (18.3 to 23.7), three blocs (23.8 to 25.2), and the closest pairs "
-      "only (25.3 to 31.1). An endorsing party moves to another line when fewer than half its voters would vote for its own line's nominee "
-      "and more would vote for that line's. By default the coalitions form once, nationally, and apply to every race: "
+      "only (25.3 to 31.1). Voters vote their own party's line, which counts for the nominee it endorses. An endorsing "
+      "party stays on its line when more than half its voters rank the line's nominee above the nominee of the strongest "
+      "rival line (the other line with the most votes); otherwise it moves to that rival's line. By default the coalitions form once, nationally, and apply to every race: "
       "each state's Senate race carries the national lines, with each line's nominee picked from that state's "
       "parties, and each state's plurality decides its presidential electors. With state-by-state coalitions, each "
       "Senate race forms its own; the presidency stays national, since a nominee is one national candidate.")
@@ -923,8 +926,9 @@ def write_md(d: dict) -> None:
     w("## Every setting")
     w("")
     w("Overlap floor; nominee rule; how a voter whose party has no nominee votes (top-ranked nominee, or split across nominees by "
-      "membership probability); endorsement pull (the share of an endorsing party's voters who would not vote for its "
-      "nominee but do anyway, an assumption). EC resample shares re-form the national coalitions in each resample.")
+      "membership probability), which matters only below 100% pull; endorsement pull (the share of an endorsing party's "
+      "voters who would not vote for its nominee but do anyway; 100% is the default, voters following their party's "
+      "line, and 0, 25 and 50% are sensitivity stops). EC resample shares re-form the national coalitions in each resample.")
     w("")
     rows = []
     for c in sc:
@@ -987,7 +991,7 @@ def write_md(d: dict) -> None:
     w(f"Party-level IRV and ranked pairs over each state's five Senate finalists reproduce the payload's state "
       f"winners in {hm['irv']} of 51 states (IRV) and {hm['rankedPairs']} of 51 (ranked pairs). Every full-sample race "
       "is checked independently (`coalitions.violations`): each party on one line, each nominee the rule's pick, no "
-      "endorser under half followed while another line's nominee draws more of its voters, and no two lines left "
+      "endorser with half or fewer of its voters ranking its nominee above the strongest rival's, and no two lines left "
       "apart that clear the floor and would hold together; the run stops on any breach.")
     w("")
     w("## Against IRV and ranked pairs")
@@ -1024,8 +1028,10 @@ def write_md(d: dict) -> None:
       "shape the weighted mean and covariance of the line's voters, so it counts the centers, the spreads and the "
       "tilts. Computed per state from that state's voters, each party's shape shrunk toward its national shape by "
       f"{m['shrinkK']} respondents; national for the presidency and for national coalitions.")
-    w("- Coalitions: every party starts alone. Then, until nothing changes: an endorsing party fewer than half of "
-      "whose voters vote for its line's nominee moves, as an endorser, to the line whose nominee more of them vote for; "
+    w("- Coalitions: every party starts alone. Then, until nothing changes: an endorsing party half or fewer of whose "
+      "voters rank its line's nominee above the strongest rival line's nominee (the other line with the most votes "
+      "under the vote model at that point) moves, as an endorser, to that rival's line, so a candidate who cannot win "
+      "does not count against an endorsement; "
       "and the two lines whose shapes overlap most merge, if they overlap by at least the floor and the ballot check "
       f"would not undo the merger. No majority target. Capped at {m['maxRounds']} rounds.")
     w("- Rules tried and dropped: natural partners plus the smallest line joining its closest, with closeness the "
@@ -1040,7 +1046,10 @@ def write_md(d: dict) -> None:
       "a floor of 20 (under the split vote, Conservative moves to the center line, which then overlaps Nationalist by "
       "20.2, so all but DSA share one line); "
       "per-state presidential coalitions (each side's electors split "
-      "across nominees, so no one won the Electoral College).")
+      "across nominees, so no one won the Electoral College); a ballot check against every nominee on the ballot, "
+      "under which a party left its line when fewer than half its voters would vote for the line's nominee and more "
+      "would vote for another (dropped 2026-12-08: a candidate who cannot win vetoed mergers, as 68% of Labor voters "
+      "are nearer DSA's lone candidate than Solidarity's).")
     w("- Nominee: the member most acceptable to the line's own voters (favorite party on the line): the best "
       "average ballot position, each voter's ranking of the line's parties scored 1 for first down to 0 for last "
       "(most acceptable), or the member whose shape overlaps the line's shape most (best fit). Dropped: the largest "
@@ -1048,10 +1057,12 @@ def write_md(d: dict) -> None:
       "winner over all voters. Best fit is the default: average ballot position mostly rewards a line's largest "
       "member, whose own voters rank it first, and at floor 21 it nominates Nationalist, whom only half of "
       "Conservative's voters would vote for; under best fit Conservative leads and Nationalist's voters all follow.")
-    w("- Voting: plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes for the "
-      "nominee they rank highest, or, with the split vote, splits their vote across the nominees in proportion to "
-      "their membership probabilities (the default is the top-ranked nominee, a whole vote per voter). Endorsement pull moves that share of an endorsing party's non-following "
-      "voters to its endorsed nominee. A vote counts on the voter's own party's line when that party endorsed the "
+    w("- Voting: plurality. By default every voter votes their own party's line, which counts for the nominee it "
+      "endorses; a voter whose party runs its own candidate votes for that candidate. Below 100% pull, a voter whose "
+      "favorite party has a nominee votes for it, and an endorsing party's voters vote for the nominee they rank "
+      "highest, or, with the split vote, split their vote across the nominees in proportion to their membership "
+      "probabilities; pull then moves that share of an endorsing party's non-following voters to its endorsed "
+      "nominee. A vote counts on the voter's own party's line when that party endorsed the "
       "nominee.")
     w(f"- Uncertainty: {m['bootstrapDraws']} respondent resamples (seed {m['seed']}, parties held fixed). Each resample "
       "re-estimates the shapes and the head-to-head order and forms the coalitions again: national resamples for the "

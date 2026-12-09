@@ -590,19 +590,19 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). A party fewer than half of whose voters would vote for its line's nominee moves to the line more of them would. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 0%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 100%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
-| National lines at the defaults (nominee ← endorsers) | CUP; DSA; LP; CON ← NAT; LBR ← PRG; STY ← OAO |
-| National formation at the defaults | NAT + CON (33.5); LBR + PRG (31.2); STY + OAO (24.9) |
-| Electoral College at the defaults | CON 962, LBR 13 |
-| EC winner across resamples at the defaults | CON 99%, NAT 1% |
-| Senate seats at the defaults | CON 55, NAT 35, LBR 12 |
-| Lines clearing 52 at the defaults | CON |
-| All 72 settings by Electoral College winner | CON 41.7%, NAT 27.8%, STY 16.7%, LBR 11.1%, none 2.8% |
-| All 72 settings by party holding a Senate majority alone | NAT 36.1%, CON 19.4%, none 44.4% |
-| Races that did not settle | 0 of 3,744 |
+| National lines at the defaults (nominee ← endorsers) | DSA; CON ← NAT; STY ← CUP, LBR, OAO, LP, PRG |
+| National formation at the defaults | NAT + CON (33.5); LBR + PRG (31.2); STY + CUP (25.2); OAO + CUP,STY (31.3); LP + CUP,STY,OAO (25.7); PRG,LBR + CUP,STY,OAO,LP (23.8) |
+| Electoral College at the defaults | STY 747, CON 228 |
+| EC winner across resamples at the defaults | STY 100% |
+| Senate seats at the defaults | STY 40, NAT 19, CON 17, LBR 15, CUP 11 |
+| Lines clearing 52 at the defaults | STY + NAT; STY + CON; LBR + STY |
+| All 96 settings by Electoral College winner | CON 39.6%, NAT 37.5%, STY 18.8%, none 4.2% |
+| All 96 settings by party holding a Senate majority alone | NAT 40.6%, CON 13.5%, none 45.8% |
+| Races that did not settle | 0 of 4,992 |
 | Senate seats, IRV on the same resamples | CON 48, LBR 24, STY 17, NAT 9, CUP 2, OAO 1, PRG 1 |
 | Senate seats, ranked pairs on the same resamples | CON 44, STY 43, CUP 11, LBR 4 |
 | Presidency, IRV / ranked pairs | CON / STY |

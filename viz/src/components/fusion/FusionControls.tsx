@@ -50,7 +50,7 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
         ends={['21', '28']} aria="Least overlap two coalitions' factor-space shapes need to merge"
         text={`Coalitions merge only if their shapes overlap by at least ${setting.floor} of 100.`} />
       <StepSlider label="Endorsement pull" value={setting.pull} options={FUSION_PULL} onChange={setPull}
-        ends={['0%', '50%']} aria="Share of a party's voters who follow its endorsement against their own ranking"
+        ends={['0%', '100%']} aria="Share of a party's voters who follow its endorsement against their own ranking"
         text={setting.pull === '0'
           ? 'Voters follow their own rankings, not their party.'
           : `${setting.pull}% of a party's voters who would not vote for its endorsed candidate do anyway.`} />

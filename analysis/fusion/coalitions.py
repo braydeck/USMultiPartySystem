@@ -12,9 +12,11 @@ centers, the spreads and the tilts, so a tightly grouped party overlaps a broad 
 centers alone suggest. Then, repeated until nothing changes (capped at MAX_ROUNDS; the caller
 reports races that do not settle):
 
-  1. Ballot check. An endorsing party fewer than half of whose voters vote for its line's nominee
-     moves to the line whose nominee more of them vote for. One move per round, weakest follower
-     first.
+  1. Ballot check. An endorsing party passes when more than half of its voters rank its line's
+     nominee above the nominee of the strongest rival line: the line, other than its own, with the
+     most votes under the current vote model at that point in formation. Other nominees on the ballot
+     do not count, so a candidate who cannot win does not veto an endorsement. A party that fails
+     moves to the strongest rival's line. One move per round, weakest follower first.
 
   2. The two lines whose shapes overlap most merge, provided they overlap by at least the floor
      (`Rules.floor`) and the ballot check would not undo the merger at once. Merging stops when no
@@ -32,7 +34,11 @@ reports races that do not settle):
   of voters (replaced 2026-12-02: a line could stop at 51% of voters' favorites while its nominee won
   37% of the vote, because an endorsement does not move its party's voters); merging until a
   nominee won a majority of the vote (DSA's own candidate kept the center-left under 50%, so the right
-  merged into it: eight parties on one line).
+  merged into it: eight parties on one line); a ballot check against every nominee on the ballot,
+  under which a party left a line when fewer than half its voters would vote for the line's nominee
+  and more would vote for another (dropped 2026-12-08: a candidate who cannot win vetoed mergers;
+  68% of Labor voters are nearer DSA's lone candidate than Solidarity's, so DSA blocked the
+  center-left merger).
 
 Nominee: the member most acceptable to the line's own voters (voters whose favorite party is on the
 line), by one of two measures. `acceptable`: average ballot position, each voter's ranking of the
@@ -45,11 +51,14 @@ onto another line became that line's nominee by size); the head-to-head winner o
 a party at least half the largest's size (replaced by acceptability to the coalition's own voters);
 barring a moved party from taking the nomination (a patch, made unnecessary by acceptability).
 
-Voting is plurality. A voter whose favorite party has a nominee votes for it. Everyone else votes,
-under the `rank` model, for the nominee they rank highest; under the `split` model, their vote is
-split across the nominees in proportion to their membership probabilities (falling back to rank when
-those are all zero). With endorsement pull > 0, that share of an endorsing party's voters who would
-not vote for its nominee do so anyway (a party cue). Pull is an assumption, not measured.
+Voting is plurality, and voters follow their own party's line: each voter votes the line of their
+favorite (rank-1) party, which counts for the nominee that line endorses (endorsement pull 1.0, the
+default since 2026-12-08). A voter whose party runs its own candidate votes for that candidate. Pull
+below 1 is a sensitivity setting: a voter whose favorite party has a nominee still votes for it, and
+an endorsing party's voters vote sincerely among the nominees, under the `rank` model for the one
+they rank highest, under the `split` model split in proportion to their membership probabilities
+(falling back to rank when those are all zero); then that share of them who would not vote for
+their line's nominee do so anyway.
 
 `violations` checks a result independently of `form`'s bookkeeping.
 """
@@ -61,14 +70,14 @@ from itertools import combinations
 import numpy as np
 
 MAX_ROUNDS = 50
-FOLLOW = 50.0  # ballot check: % of an endorser's voters who must vote for its nominee
+FOLLOW = 50.0  # ballot check: an endorser passes when more than this % of its voters rank its nominee above the strongest rival's
 
 
 @dataclass(frozen=True)
 class Rules:
     rule: str     # "acceptable" | "fit"
     model: str    # "rank" | "split"
-    pull: float   # 0..1, share of non-following endorser voters who follow the endorsement anyway
+    pull: float   # 0..1, share of non-following endorser voters who follow the endorsement anyway (1 = line-following)
     floor: float = 0.0  # 0..100, least shape overlap two lines need to merge
 
 
@@ -260,27 +269,61 @@ def nominees(race: Race, r: Rules, lines: list, noms: list | None = None) -> lis
     return [nominee(race, r, L) for L in lines]
 
 
-def ballot_move(race: Race, r: Rules, lines: list, noms: list):
-    """The weakest follower below FOLLOW with a line its voters prefer: (party, from, to) or None."""
-    M = matrix(race, r, as_dict(lines, noms))
-    move = None
+def prefer(race: Race, a: int, b: int) -> np.ndarray:
+    """% of each first-choice party's voters (race weights) ranking party a above party b."""
+    key = ("prefer", a, b)
+    if key not in race._memo:
+        above = race.voters.rank[:, a] < race.voters.rank[:, b]
+        race._memo[key] = race.voters.F.T @ (above * race.w) / race._denom * 100
+    return race._memo[key]
+
+
+def rival(race: Race, r: Rules, lines: list, noms: list, i: int, tot: dict | None = None):
+    """Index of the strongest rival of line i: the other line with the most votes under the current vote
+    model (ties to the larger nominee party), or None when line i is the only line."""
+    others = [j for j in range(len(lines)) if j != i]
+    if not others:
+        return None
+    if tot is None:
+        tot = totals(race, r, as_dict(lines, noms))
+    return max(others, key=lambda j: (round(tot[noms[j]], 9), -race.pos[noms[j]]))
+
+
+def follows(share: float) -> bool:
+    """Ballot check: more than half of a party's voters rank its nominee above the strongest rival's."""
+    return share > FOLLOW + 1e-9
+
+
+def ballot_failures(race: Race, r: Rules, lines: list, noms: list, only: int | None = None):
+    """Endorsers that fail the ballot check: (share, party, its line, strongest rival line), over every line or
+    only line `only`."""
+    tot = totals(race, r, as_dict(lines, noms))
+    out = []
     for i, (L, n) in enumerate(zip(lines, noms)):
-        for p in L - {n}:
-            if M[p, n] >= FOLLOW - 1e-9:
-                continue
-            opts = [(M[p, m], j) for j, m in enumerate(noms) if j != i]
-            if not opts:
-                continue
-            s, j = max(opts)
-            if s > M[p, n] + 1e-9 and (move is None or (M[p, n], race.pos[p]) < move[0]):
-                move = ((M[p, n], race.pos[p]), p, i, j)
-    return None if move is None else move[1:]
+        if only is not None and i != only:
+            continue
+        j = rival(race, r, lines, noms, i, tot)
+        if j is None:
+            continue
+        pref = prefer(race, n, noms[j])
+        out += [(float(pref[p]), p, i, j) for p in L - {n} if not follows(pref[p])]
+    return out
+
+
+def ballot_move(race: Race, r: Rules, lines: list, noms: list):
+    """The weakest follower that fails the ballot check, moving to its strongest rival's line:
+    (party, from, to) or None."""
+    fails = ballot_failures(race, r, lines, noms)
+    if not fails:
+        return None
+    _, p, i, j = min(fails, key=lambda f: (f[0], race.pos[f[1]]))
+    return p, i, j
 
 
 def best_merge(race: Race, r: Rules, lines: list, noms: list):
     """The pair of lines whose shapes overlap most, at least `r.floor`, that the ballot check would
-    not undo at once (no member party has under half its voters on the merged nominee and more on
-    another): (i, j, overlap), or None."""
+    not undo at once (every member party of the merged line passes against the merged line's strongest
+    rival): (i, j, overlap), or None."""
     pairs = sorted(((line_overlap(race, lines[i], lines[j]), i, j) for i, j in combinations(range(len(lines)), 2)),
                    key=lambda t: (-t[0], t[1], t[2]))
     for ov, i, j in pairs:
@@ -290,9 +333,7 @@ def best_merge(race: Race, r: Rules, lines: list, noms: list):
         X = nominee(race, r, merged)
         trial = [L for k, L in enumerate(lines) if k not in (i, j)] + [merged]
         tn = [n for k, n in enumerate(noms) if k not in (i, j)] + [X]
-        Mt = matrix(race, r, as_dict(trial, tn))
-        if not any(Mt[p, X] < FOLLOW - 1e-9 and any(Mt[p, n] > Mt[p, X] + 1e-9 for n in tn[:-1])
-                   for p in merged if p != X):
+        if not ballot_failures(race, r, trial, tn, only=len(trial) - 1):
             return i, j, ov
     return None
 
@@ -340,11 +381,18 @@ def violations(race: Race, r: Rules, lines: dict[int, list[int]]) -> list[str]:
             bad.append(f"line {X}: nominee not listed first")
         if X != nominee(race, r, ms):
             bad.append(f"line {X}: nominee is not the line's {r.rule} pick")
-    M = matrix(race, r, lines)
+    noms = list(lines)
+    tot = totals(race, r, lines)
     for X, ms in lines.items():
+        others = [Y for Y in noms if Y != X]
+        if not others:
+            continue
+        R = max(others, key=lambda Y: (round(tot[Y], 9), -race.pos[Y]))
         for m in ms[1:]:
-            if M[m, X] < FOLLOW - 1e-9 and max(M[m, n] for n in lines) > M[m, X] + 1e-9:
-                bad.append(f"ballot check: {M[m, X]:.1f}% of {m}'s voters vote {X}, and more vote for another line")
+            v = race.voters.first == m
+            share = 100 * race.w[v] @ (race.voters.rank[v, X] < race.voters.rank[v, R]) / race.w[v].sum()
+            if not follows(share):
+                bad.append(f"ballot check: {share:.1f}% of {m}'s voters rank {X} above {R}, the strongest rival")
     ls = [frozenset(ms) for ms in lines.values()]
     if best_merge(race, r, ls, [ms[0] for ms in lines.values()]) is not None:
         bad.append("two lines clear the floor and the ballot check would keep them together: they should have merged")

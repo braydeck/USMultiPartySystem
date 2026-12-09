@@ -145,16 +145,20 @@ Every party starts alone; the two lines whose factor-space shapes overlap most m
 weighted mean and covariance of all its voters, recomputed as parties join; overlap is the Bhattacharyya
 coefficient, 0-100), until no two lines overlap by the floor setting; there is no majority target (ruled 2026-12-02:
 a support target let a line stop at 51% of voters' favorites with 37% of the vote, a vote target built grand
-coalitions). A party fewer than half of whose voters would vote for its line's nominee moves to the line more
-would. Each line nominates the member whose shape best fits the coalition's (default, ruled 2026-12-03: average
+coalitions). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%,
+ruled 2026-12-08). A party stays on its line when more than half its voters rank the line's nominee above the
+strongest rival line's nominee (the other line with the most votes at that point in formation), and otherwise moves
+to that rival's line; the same check decides whether a merger holds. Other nominees do not count (ruled 2026-12-08:
+checked against every nominee, DSA's lone candidate vetoed the center-left merger). Each line nominates the member whose shape best fits the coalition's (default, ruled 2026-12-03: average
 ballot position, the other rule, mostly rewards the largest member and nominated Nationalist, whom half of
-Conservative's voters would not vote for). A party no coalition takes in (DSA, at every setting) runs its own candidate. Coalitions form once,
+Conservative's voters would not vote for). A party no coalition takes in runs its own candidate (DSA nationally at
+every setting; under state-by-state coalitions DSA endorses a Progressive or Labor nominee in 7 states at the defaults). Coalitions form once,
 nationally, and run in every race by default (each state picks its Senate nominee within each national line); a
 toggle lets each state's Senate race form its own. Both form again in every resample. Settings: coalition scope,
-overlap floor (21/24.5/28, default 21: midpoints of the overlap ranges that give two blocs, three blocs, and the closest pairs only), endorsement pull (an assumption, default 0). The nominee rule (best fit) and how a voter
+overlap floor (21/24.5/28, default 21: midpoints of the overlap ranges that give two blocs, three blocs, and the closest pairs only), endorsement pull (default 100; 0/25/50 are sensitivity stops). The nominee rule (best fit) and how a voter
 whose party has no nominee votes (next choice; the split model divided one vote into fractions) have no control on
 the page since 2026-12-03, but stay in the payload and reach the page through `frule`/`fmodel` in the URL. Every setting at every turnout stop is precomputed by
-`analysis/fusion/fusion_plurality.py` (~11 min) into `viz/public/data/fusion/fusionL<stop>.json`;
+`analysis/fusion/fusion_plurality.py` (~29 min) into `viz/public/data/fusion/fusionL<stop>.json`;
 `viz/src/lib/fusion.ts` looks settings up, `viz/src/lib/coalitionShapes.ts` redoes the shape math for the
 formation chart. The payload also carries each party's makeup by pid3 and 2024/2020 vote, Democratic and
 Republican shapes, and how Harris and Trump voters vote at each setting, for `TwoPartyCard.tsx` and the formation

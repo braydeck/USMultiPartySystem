@@ -17,7 +17,7 @@ describe('fusion payload lookup', () => {
     const scen = analysis.scenarios as unknown as Array<Record<string, unknown> & {
       senate: { seats: Record<string, number>; majorities: string[] }; president: { ecWinner: string | null };
     }>;
-    expect(scen.length).toBe(72);
+    expect(scen.length).toBe(96);
     for (const s of scen) {
       const c = fusionCell(app, str(s));
       const seats = Object.fromEntries(Object.entries(s.senate.seats).filter(([, n]) => n > 0));

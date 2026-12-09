@@ -8,8 +8,9 @@ import { DC_FIPS, senateMajority } from './dc';
  * Plurality with fusion endorsements, for the Senate and Presidency views. Coalitions come from
  * analysis/fusion/coalitions.py: every party starts alone, and the two coalitions whose factor-space
  * shapes overlap most merge (each coalition's shape recomputed from all its voters) until no two
- * overlap by the floor; there is no majority target. A party whose voters would not
- * vote for its line's nominee moves to the line they would. Every setting is precomputed by
+ * overlap by the floor; there is no majority target. Voters vote their own party's line,
+ * which counts for the nominee it endorses. A party stays on its line when more than half its voters rank
+ * the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line. Every setting is precomputed by
  * analysis/fusion/fusion_plurality.py into viz/public/data/fusion/fusionL<stop>.json.
  * Write-up: docs/analysis/fusion_plurality.md.
  */
@@ -39,8 +40,9 @@ export const FUSION_MODELS = ['rank', 'split'] as const;
 export type FusionModel = typeof FUSION_MODELS[number];
 export const FUSION_MODEL_LABELS: Record<FusionModel, string> = { rank: 'Next choice', split: 'Split by fit' };
 
-/** Endorsement pull: % of an endorsing party's voters who would not vote for its nominee but do anyway. */
-export const FUSION_PULL = ['0', '25', '50'] as const;
+/** Endorsement pull: % of an endorsing party's voters who would not vote for its nominee but do anyway.
+ *  100 (the default) is line-following: every voter votes their own party's line; 0-50 are sensitivity stops. */
+export const FUSION_PULL = ['0', '25', '50', '100'] as const;
 export type FusionPull = typeof FUSION_PULL[number];
 
 /** One setting, resolved: Senate seats per state and the national presidential race. */
@@ -166,15 +168,15 @@ export function useFusionCell(data: FusionData | null, s: FusionSetting): Fusion
 }
 
 /** Shared URL state, so a setting chosen on the Senate tab carries to the Presidency and back.
- *  Defaults: national coalitions, overlap floor 21, best-fit nominee, next-choice vote, no endorsement
- *  pull. The nominee rule and the vote model have no control on the page; `frule` and `fmodel` in the
+ *  Defaults: national coalitions, overlap floor 21, best-fit nominee, next-choice vote, 100% endorsement
+ *  pull (voters follow their party's line). The nominee rule and the vote model have no control on the page; `frule` and `fmodel` in the
  *  URL still reach every precomputed setting. */
 export function useFusionSetting() {
   const [scope, setScope] = useUrlState<FusionScope>('fscope', 'national', { allowed: [...FUSION_SCOPES] });
   const [floor, setFloor] = useUrlState<FusionFloor>('ffloor', '21', { allowed: [...FUSION_FLOORS] });
   const [rule, setRule] = useUrlState<FusionRule>('frule', 'fit', { allowed: [...FUSION_RULES] });
   const [model, setModel] = useUrlState<FusionModel>('fmodel', 'rank', { allowed: [...FUSION_MODELS] });
-  const [pull, setPull] = useUrlState<FusionPull>('fpull', '0', { allowed: [...FUSION_PULL] });
+  const [pull, setPull] = useUrlState<FusionPull>('fpull', '100', { allowed: [...FUSION_PULL] });
   const setting: FusionSetting = { scope, floor, rule, model, pull };
   return { setting, setScope, setFloor, setRule, setModel, setPull };
 }

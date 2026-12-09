@@ -1,7 +1,10 @@
 #!/usr/bin/env python3
 """
 Tests for fusion coalition formation (analysis/fusion/coalitions.py): coalition shapes pool their
-parties' voters, the lines whose shapes overlap most merge until no pair clears the overlap floor, an endorser its voters won't follow moves, both nominee rules (average ballot position, shape fit), the split vote and endorsement pull, `violations`, and settling on
+parties' voters, the lines whose shapes overlap most merge until no pair clears the overlap floor, the
+ballot check against the strongest rival line (a failing endorser moves to that line; a lone candidate
+who cannot win does not veto a merger), both nominee rules (average ballot position, shape fit), the
+split vote and endorsement pull (100% = voters follow their party's line), `violations`, and settling on
 the survey ballots.
 
     python3 analysis/fusion/test_coalitions.py     (pytest also collects it, if installed)
@@ -90,14 +93,43 @@ def test_closest_shapes_merge_until_the_floor():
 
 
 def test_unfollowed_endorser_moves():
-    # On a line with 0, party 1's voters rank 2 above 0 and 0 is the nominee, so 1 moves to 2's line.
+    # On a line with 0, party 1's voters rank 2 (the strongest rival) above 0, the nominee, so 1 moves to 2's line.
     race = race_from([(45, [0, 1, 2]), (10, [1, 2, 0]), (48, [2, 1, 0])], 3, [[0, 0], [0.3, 0], [3, 0]])
-    r = C.Rules("acceptable", "rank", 0)
-    lines = [frozenset([0, 1]), frozenset([2])]
-    assert C.ballot_move(race, r, lines, C.nominees(race, r, lines)) == (1, 0, 1)
-    # Nor will formation put 1 with 0: their 99 overlap is the highest, but the merger would not hold.
-    lines, ok, _ = C.form(race, C.Rules("acceptable", "rank", 0, floor=60))
-    assert ok and sorted(map(sorted, lines.values())) == [[0], [1], [2]], lines
+    for pull in (0, 1):
+        r = C.Rules("acceptable", "rank", pull)
+        lines = [frozenset([0, 1]), frozenset([2])]
+        assert C.ballot_move(race, r, lines, C.nominees(race, r, lines)) == (1, 0, 1)
+        # Nor will formation put 1 with 0: their 99 overlap is the highest, but the merger would not hold.
+        lines, ok, _ = C.form(race, C.Rules("acceptable", "rank", pull, floor=60))
+        assert ok and sorted(map(sorted, lines.values())) == [[0], [1], [2]], lines
+
+
+def test_failing_endorser_moves_to_strongest_rival():
+    # Party 1 ranks its own line's nominee 0 below 2, the strongest rival, so it fails the check. Its voters
+    # like small party 3 best, but it moves to 2's line, the rival plurality makes decisive.
+    race = race_from([(40, [0, 2, 1, 3]), (10, [1, 3, 2, 0]), (45, [2, 0, 1, 3]), (5, [3, 1, 2, 0])], 4,
+                     [[0, 0], [0.3, 0], [3, 0], [-3, 0]])
+    for pull in (0, 1):
+        r = C.Rules("acceptable", "rank", pull)
+        lines = [frozenset([0, 1]), frozenset([2]), frozenset([3])]
+        assert C.ballot_move(race, r, lines, C.nominees(race, r, lines)) == (1, 0, 1)
+
+
+def test_lone_flank_candidate_does_not_veto_a_merger():
+    # Far-flank party 0 runs alone. Party 1's voters rank 0 second and 2 third, so under a sincere vote they
+    # vote for 0's candidate, not 2, once 1 joins 2's line: the check against every nominee on the ballot
+    # blocked this merger. Against the strongest rival, 3, all of 1's voters rank 2 higher, so 1 and 2 merge.
+    centers = [[-5, 0], [-1, 0], [0, 0], [4, 0]]
+    race = race_from([(5, [0, 1, 2, 3]), (20, [1, 0, 2, 3]), (35, [2, 1, 3, 0]), (40, [3, 2, 1, 0])], 4, centers)
+    for pull in (0, 1):
+        r = C.Rules("fit", "rank", pull, floor=50)
+        lines, ok, _ = C.form(race, r)
+        assert ok and not C.violations(race, r, lines), lines
+        assert sorted(map(sorted, lines.values())) == [[0], [1, 2], [3]], lines
+        assert lines[2] == [2, 1], lines
+    # The old check's condition holds on this ballot: none of 1's voters vote for 2 sincerely, all vote for 0.
+    M = C.matrix(race, RANK0, {0: [0], 2: [2, 1], 3: [3]})
+    assert M[1, 2] == 0 and M[1, 0] == 100
 
 
 def test_nominee_rules():
@@ -126,6 +158,9 @@ def test_split_vote_and_pull():
     assert abs(C.totals(race, C.Rules("size", "split", 0), lines)[0] - 55) < 1e-4   # 20 x 0.3/0.4
     # Pull 50%: half of 2's voters who would not vote 1 (its endorsement) do so anyway.
     assert abs(C.totals(race, C.Rules("size", "rank", 0.5), lines)[1] - 50) < 1e-6
+    # Pull 100%: every voter votes their own party's line, whatever the vote model.
+    for model in ("rank", "split"):
+        assert abs(C.totals(race, C.Rules("size", model, 1), lines)[1] - 60) < 1e-6
 
 
 def test_violations_catch_each_failure():
