@@ -248,7 +248,7 @@ Reading a script in `pipeline/` is not evidence the app uses it. Use
 9. **Committed outputs drift silently when an input changes and nothing re-runs.** Run
    `python3 pipeline/check_stale.py` (1s) — it hashes every declared input against
    `data/outputs/.verified.json` and names the groups that need rebuilding. `--regenerate`
-   (~3 min) rebuilds everything, diffs, and rewrites the stamp; commit the stamp with the
+   (~30 min, mostly fusion) rebuilds everything, diffs, and rewrites the stamp; commit the stamp with the
    outputs. This is what caught nothing in July, when a county-split file changed and
    73 of 74 house trees sat stale for six weeks.
 

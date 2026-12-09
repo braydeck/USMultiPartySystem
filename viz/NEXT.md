@@ -1,32 +1,34 @@
-# NEXT: STV app, main line   (written 2026-12-07 by the session that added the rule cards, method steps, Condorcet-failure card with its Scottish benchmark, party-card labels and issue-area bill grouping)
+# NEXT: STV app, main line   (written 2026-12-09 by the session that rolled hybrid ballots through the pipeline, put Single Race on the hybrid rule, ruled fusion line-following and dissolve centers, and moved the turnout card to the 100-seat Senate)
 
 ## Where it stands
-- Presidency and Senate open with rule cards and a three-step method card (`src/components/shared/RuleCards.tsx`, `MethodSteps.tsx`; 019d0fc3). Rulings: `viz/DECISIONS.md` 2026-12-04.
-- Senate composition chart shows Today, Condorcet, IRV and Plurality + fusion in every view (`src/components/senate/SenateCompositionCard.tsx`, f968770a).
-- Presidency: FPTP and a fusion winner card under "Election Results w/o Ranked Ballots" (`src/tabs/PresidentialTab.tsx`, `FusionPresidencySummary` in `src/components/fusion/FusionPresidencyView.tsx`).
-- Senate Condorcet-failure card: 23 of 50 states at the defaults, with the Scottish rate (about 1 in 5 wards at 4+ competitive parties) in the hint and footnote (`src/components/senate/CondorcetFailureCard.tsx`, c0c5f7eb, cb85c020).
-- Analysis behind the card: `analysis/irv_condorcet/condorcet_failure_swing.py` (factor-space size of each failure, dissolved fields) and `scotland_benchmark.py` (1,070 Scottish wards; raw data in `data/raw/irv_real/scot/`, gitignored); outputs in `data/outputs/condorcet_failures/`.
-- Party cards: endpoints and directional descriptors (`src/components/shared/PartyProfileCard.tsx`, 63b97891).
-- Legislation: bill passage grouped by issue area, areas ordered by share likely to pass both chambers (`src/components/legislation/UnifiedBillTable.tsx`, 212fe5e3, 43c51256). At the defaults Immigration (5 of 5) leads and Abortion (1 of 3) is last.
-- Verified: `npx tsc -b`, 108 tests, headless Playwright at 390/820/1400 px with 0 console errors. Unverified: dark mode.
+- Hybrid ballots (own party first, the rest by pooled Mahalanobis distance) and turnout-weighted Droop slates run in every ballot generator through `pipeline/hybrid_ballots.py`: House, Senate (about 11 candidates per state, 9 to 13), presidency, bootstrap, and dissolve store (95755d35, b6005261, c04278ba, 12d7235d). Payloads, `docs/AGENT_SUMMARY.md`, and `PARTY_PROFILES.md` are rebuilt.
+- At the defaults: Senate Condorcet failures are 29 of 49 races, `SPLIT_THRESHOLD_PP` stays 21 (re-measured), the president is CON under IRV and STY under Condorcet.
+- Single Race party-vs-party races use the hybrid rule in the browser (`src/lib/singleRace.ts`, `pipeline/build_single_race_data.py`, 5931e469). Variant and generic DEM/IND/REP races keep the posterior.
+- Fusion: voters vote their party's line, and an endorser passes against the strongest rival line's nominee. A failing endorser moves only to a line where it would pass, and majorities count by line (c921f523, 3a297724). Defaults give three lines: DSA alone, STY with CUP, LBR, OAO, LP, and PRG, and CON with NAT. STY wins the presidency in 100% of resamples, and every race settles.
+- Dissolve store: centers are recomputed from absorbed voters, all 510 combinations are rebuilt, and the store is uploaded to R2.
+- Copy and prose pass over the hybrid and fusion strings (5dca2a51, 9cbc1343). The turnout card counts the 100-seat Senate (72a0e33b), and the About-tab Senate turnout sentence matches it (ba6b2e85).
+- `python3 pipeline/check_stale.py` reports all groups current, including the new Single Race group (stamp c367e29c). Verified: 109 tests, `tsc -b`, and the build. Unverified: dark mode.
+- Rulings for this stage are in `viz/DECISIONS.md` (2026-12-07 section, entries dated 12-08 and 12-09) and `docs/framework.md` (fusion paragraph).
 
 ## Waiting on the researcher
-- Add "most seats outside the two largest parties" to Condorcet's Senate advantages? 26 vs 21 for IRV at the default, holds at every stop (`SENATE_RULES` in `src/tabs/SenateTab.tsx`).
-- Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `PartyProfileCard.tsx`).
+- Add "most seats outside the two largest parties" to Condorcet's Senate advantages (`SENATE_RULES` in `src/tabs/SenateTab.tsx`)? The old 26-vs-21 count predates hybrid ballots, so re-measure it before deciding.
+- Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `src/components/shared/PartyProfileCard.tsx`).
 - About tab questions: `docs/about_refresh/NEXT.md`.
 
-
 ## Next steps
-1. House tab: rule cards and method steps for STV, Party List, MMP and the reserve tier. Reuse `RuleCards`/`MethodSteps` (add `StepMethod` keys); House still uses `MechanismStrip`. Measure every advantage and tradeoff from the payloads before writing it.
-2. Senate winner files disagree at non-default stops: `senateIrvRoundsTurnoutL*` vs `pureMultiSenateIRVTurnoutL*` (AZ L20-30, WI L25-30); `senateCondorcetTurnout*` vs `pureMultiSenateCondorcetTurnout*` (CO L0, WA L10-15, OR L20-30). Trace each file to its writer (`grep -rln senateIrvRounds pipeline/ viz/scripts/`) before fixing.
-3. Optional: the same failure card for the presidency's states (22 of 51 differ at the default) under "w/o Instructive Ballot".
-4. Deferred: bootstrap seat ranges still include DC (memory `dc-statehood-toggle`).
-5. Dissolve indicator (ruled 2026-12-07): mark parties whose seat return is under 0.5 on the selected map and offer them as a preset. Consolidation prototype in `analysis/consolidation/` (rules in `docs/framework.md`).
-5a. Consolidation: OAO's fold on the double map is marginal (seat return 0.470, cutoff 0.5). Run the fold rule on the bootstrap fits to report how often it folds before showing it in the app.
-5b. Fusion view: lead with the count claim (two competitive lines; right forms in one merge, center and left in five), with `TwoPartyCard` as the composition evidence.
-6. Validation backlog (`docs/framework.md`): cross-wave rerun on 2018/2020 with the nine-party typology (2022 stays held back); NZ retrodiction; European Social Survey check on whether opinion is one continuous mass in PR countries.
-4a. Hybrid ballots (ruled 2026-12-07, `viz/DECISIONS.md`): carry them into the pipeline (House, Senate, presidency, Legislation, dissolve store, bootstrap), rebuild payloads and summaries, re-measure the Senate Condorcet-failure count and split cutoff. Slates on turnout-weighted shares per stop, Senate winnow on the Droop rule with 5 seats (ruled 2026-12-07). Prototypes: `analysis/theory_checks/equal_prior/run_hybrid_ballots.py`, `run_slate_rules.py`. Update CLAUDE.md's ballot section and trap 1 when it lands.
-7. Bring `docs/METHODOLOGY.md` to nine parties, four factors, 41 items, 49,431 respondents.
+1. House tab: add rule cards and method steps for STV, Party List, MMP, and the reserve tier, reusing `RuleCards`/`MethodSteps`. Measure each advantage and tradeoff from the payloads first.
+2. Re-check whether the Senate winner files still disagree at non-default stops after the rebuild. Two pairs to compare: `senateIrvRoundsTurnoutL*` vs `pureMultiSenateIRVTurnoutL*`, and `senateCondorcetTurnout*` vs `pureMultiSenateCondorcetTurnout*`. Trace each file to its writer before fixing it.
+3. `--fixed-parties` in the three bootstrap scripts: check it still runs, and that it uses the hybrid ballots consistently.
+4. Compute the turnout card's fixed headings from the data (`src/components/shared/TurnoutRobustnessCard.tsx`).
+5. Leftovers from the About refresh: copy still built on `SLATE_THRESHOLDS` 7..3 and "largest districts elect 7". Route them through `docs/about_refresh/`.
+6. `docs/METHODOLOGY.md`: update the stale counts, including the §3b depth-flip claim, to nine parties, four factors, 41 items, and 49,431 respondents.
+7. Crossover field (`?lab=crossover`) and Single Race variant candidates still rank lower preferences by the posterior. Decide whether to move them to the hybrid rule.
+8. Optional: ship 5 decimals in the Single Race file to cut its size.
+9. Dissolve indicator (ruled 2026-12-07): mark parties whose seat return is under 0.5 on the selected map, as a preset. Before showing OAO's fold (seat return 0.470 on the double map), count how often it folds on the bootstrap fits.
+10. Fusion view: lead with the count claim (two competitive lines plus DSA), with `TwoPartyCard` as the composition evidence.
+11. Optional: a failure card for the presidency's states.
+12. Deferred: bootstrap seat ranges still include DC.
+13. Validation backlog (`docs/framework.md`): rerun 2018 and 2020 on the nine-party typology (2022 stays held back), NZ retrodiction, and the ESS check.
 
 ## Handed off in parallel
 - `docs/about_refresh/`: About tab refresh, open (CLAUDE.md Parallel work).
@@ -35,11 +37,12 @@
 - `cd viz && npx vite --port 5173 --strictPort`
 
 ## Don't redo
-- Condorcet's card never claims third-party seats; FPTP stays out of the presidency headline and rule cards.
-- The fusion negotiation caveat lives in the fusion card's tradeoffs; the separate caveat block was removed on purpose.
-- Fusion's accent is indigo `#4338ca` (`SYSTEM_COLORS.Fusion`); teal read as IRV green.
-- The failure card reads the full-sample `senateCondorcet` + `senateIrvRounds` files, not the bootstrap modal winners (18/50); deliberate.
-- The failure benchmark is Scottish multi-party STV. Don't reach for US, Alaskan or Australian single-member data (too few competitive parties), and don't rerun model ballots truncated at rank 3 (rank 5 is the design).
-- Every Senate final is five finalists from a per-state rank-7 STV winnow; measure field size by finalists' distinct parties, not parties on the national ballot.
-- Party-card percentile bars run from the centre (the old left-edge fill was a bug).
+- Never hand-edit `data/outputs/.verified.json`; `check_stale.py --regenerate` (about 30 min with fusion) is the only way to write it.
+- After any dissolve-store rebuild, run `pipeline/upload_dissolve_store.sh` without asking.
+- Fusion majorities count by line, not by party. Neighbors are factor-space overlap, not left-right adjacency. There is no left-right connectedness filter.
+- Fusion endorsements compare only against the strongest rival line's nominee. Checking against every nominee let DSA's lone candidate veto the center-left merger.
+- Condorcet ties break by Ranked Pairs. Cycle states leave the failure denominator (49, not 50).
+- The turnout card shows Condorcet only. IRV's largest delegation is CON at every stop (51 at 0%, 42 at 20-30%).
+- Condorcet's card never claims third-party seats, and FPTP stays out of the presidency headline.
+- The failure benchmark is Scottish multi-party STV, not US or Australian single-member data.
 - `viz/package.json` and `viz/package-lock.json` are the researcher's uncommitted edits: never commit them.

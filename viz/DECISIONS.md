@@ -28,6 +28,10 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   Rejected: population-weighted shares (sizes slates for voters who do not turn out); the Senate's 12/5/1%
   thresholds (no stated basis; a 12% party ran three candidates). Under the hybrid, 11 House seats move (double),
   21 (triple); the Senate drops from 977 to 571 candidates and 4 winners change; the presidency does not move.
+- **The turnout card counts the Senate the Senate tab shows** (ruled 2026-12-09): split delegations over the
+  100-seat chamber with DC off, 51 for a majority, Condorcet count (`TurnoutRobustnessCard.tsx`, 72a0e33b). Under
+  Condorcet Conservative holds the largest delegation through the 10% stop, Solidarity from 15%, and Solidarity
+  reaches 51 from 25%. Rejected: one modal winner per state out of 50, which disagreed with the Senate tab.
 - **Dissolve scenarios recompute party centers from the absorbed voters** (ruled 2026-12-09). A dissolved
   party's posterior is zeroed and renormalized, and each remaining party's center and the pooled covariance
   come from those posteriors, as in the bootstrap. Rejected: keeping the published centers, which models
