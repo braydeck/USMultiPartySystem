@@ -54,8 +54,8 @@ export function FusionMainControls({ ctl, scope = false }: { ctl: Ctl; scope?: b
         text={setting.pull === '100'
           ? "Voters vote their own party's line, which counts for the nominee it endorses."
           : setting.pull === '0'
-            ? 'Voters follow their own rankings, not their party.'
-            : `${setting.pull}% of a party's voters who would not vote for its endorsed candidate do anyway.`} />
+            ? 'Each voter votes for the nominee they rank highest, whatever their party endorses.'
+            : `${setting.pull}% of a party's voters who would not vote for its endorsed nominee vote its line anyway.`} />
     </>
   );
 }

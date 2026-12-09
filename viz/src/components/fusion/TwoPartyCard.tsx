@@ -116,8 +116,8 @@ export function TwoPartyCard({ data, cell }: { data: FusionData; cell: FusionCel
         })}
         <p className={CARD_HINT}>
           Segments are each nominee's share of the group's votes. At the default endorsement pull, each voter votes their
-          own party's line, which counts for the nominee that line endorses; self-identified party and past vote play no
-          part. Shape overlap uses the same 0 to 100 measure coalitions
+          own party's line, which counts for the nominee that line endorses. Self-identified party and past vote play no
+          part in it. Shape overlap uses the same 0 to 100 measure coalitions
           merge on; Democrats and Republicans overlap each other by {Math.round(dr)}.
         </p>
       </div>

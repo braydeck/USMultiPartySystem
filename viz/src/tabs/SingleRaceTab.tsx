@@ -194,9 +194,9 @@ function SingleRace({ meta: rawMeta, voters }: { meta: SRMeta; voters: SRVoters 
         <h2 className={PAGE_TITLE}>Single Race Simulator</h2>
         <p className="mt-1 text-sm text-muted-foreground max-w-3xl">
           Pick two candidates and run them head-to-head under current first-past-the-post rules.
-          A voter's ballot goes to whichever candidate ranks higher under the same four-factor ballot
-          rule that drives the STV and IRV simulations, so a race is decided by which candidate the
-          electorate prefers, not by renormalizing a multi-party field. Add a second
+          Each voter's ballot goes to whichever of the two candidates that voter ranks higher, under the
+          same four-factor ballot rule that drives the STV and IRV simulations. The race goes to the
+          candidate more voters prefer head to head, with no rescaling of a multi-party field. Add a second
           scenario to compare matchups in the same race.
         </p>
       </div>

@@ -211,10 +211,10 @@ export function TurnoutRobustnessCard() {
           <span className="text-foreground/90">The largest delegation is {runs(series.housePlur.map(h => h.key))}. Solidarity&apos;s seats grow {styLo}→{styHi} as the gap closes.</span>
         </p>
         <p>
-          <span className="font-semibold text-amber-700">Senate: the plurality turns on mobilization.</span>{' '}
-          <span className="text-foreground/90">The most likely Condorcet plurality is {runs(series.senPlur.map(p => p[0]))}. Solidarity&apos;s seats grow {senStyLo}&rarr;{senStyHi} as the gap closes, and Conservative&apos;s fall {senConLo}&rarr;{senConHi}. {senMajGi < 0
+          <span className="font-semibold text-amber-700">Senate: the largest delegation turns on turnout.</span>{' '}
+          <span className="text-foreground/90">Under Condorcet, the most likely largest delegation is {runs(series.senPlur.map(p => p[0]))}. Solidarity&apos;s seats grow {senStyLo}&rarr;{senStyHi} as the gap closes. Conservative&apos;s seats fall {senConLo}&rarr;{senConHi}. {senMajGi < 0
             ? `No party's most likely delegation reaches the ${SEN_MAJ} needed for a majority.`
-            : `${names(series.senPlur[senMajGi][0])}'s most likely delegation reaches the ${SEN_MAJ} needed for a majority from the ${STOPS[senMajGi]}% stop.`}</span>
+            : `${names(series.senPlur[senMajGi][0])}'s most likely delegation reaches the ${SEN_MAJ} needed for a majority at the ${STOPS[senMajGi]}% stop and above.`}</span>
         </p>
       </div>
       <p className="mt-3 text-2xs text-muted-foreground">

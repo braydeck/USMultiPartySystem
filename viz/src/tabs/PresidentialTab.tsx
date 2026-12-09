@@ -104,7 +104,7 @@ const PRESIDENCY_RULES: Rule[] = [
     cons: [
       'Works only if parties agree on shared nominees before the election. The fusion counts here assume they do.',
       // Default lines at every stop: DSA | STY:CUP,LBR,OAO,LP,PRG | CON:NAT (viz/public/data/fusion/fusionL*.json).
-      'Folds most parties into a few broad lines: at the default setting, two coalitions plus DSA running alone.',
+      'Folds most parties into a few broad lines. At the default setting there are two coalitions, and Democratic Socialists run alone.',
     ],
     cost: 3,
   },

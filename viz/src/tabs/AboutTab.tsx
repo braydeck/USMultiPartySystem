@@ -102,8 +102,8 @@ const STEPS = [
     n: 4, color: '#ea580c',
     title: 'Ballot Generation',
     body: SHOW_CROSSOVER
-      ? 'Each voter gets a ranked preference list. Party-Line ballots rank the voter\'s own party first, then the other parties by distance from the voter to each party\'s center, with one covariance shared by all parties. Crossover ballots rank parties by membership probability and use factor-space proximity to place the shifted variant candidates. Within a party, candidates take consecutive ranks in a fixed slate order.'
-      : 'Each voter ranks their own party first. The other parties follow by distance from the voter to each party\'s center, measured with one covariance shared by all parties, so no party gains from being large or broad. Within a party, candidates take consecutive ranks in a fixed slate order.',
+      ? 'Each voter gets a ranked preference list. Party-Line ballots rank the voter\'s own party first, then the other parties in order of distance from the voter to each party\'s center, measured the same way for every party. Crossover ballots rank parties by membership probability and use factor-space proximity to place the shifted variant candidates. Within a party, candidates take consecutive ranks in a fixed slate order.'
+      : 'Each voter ranks their own party first. The other parties follow in order of distance from the voter to each party\'s center. Distance is measured the same way for every party, so no party gains from being large or broad. Within a party, candidates take consecutive ranks in a fixed slate order.',
   },
   {
     n: 5, color: '#a16207',
@@ -405,14 +405,14 @@ export function AboutTab() {
             <div className="font-semibold text-foreground mb-1">How a voter becomes a ranked ballot</div>
             <p className={`${BODY_PROSE} mb-4`}>
               A voter ranks their own party first, then every other party by how near its center sits to
-              them, and ranks a party&apos;s candidates as a slate. Nothing is hand-assigned. That order is
-              what transfers when a candidate is eliminated.
+              them. A party&apos;s candidates take consecutive ranks as a slate. Nothing is hand-assigned.
+              When a candidate is eliminated, each of their ballots moves to the next candidate on it.
             </p>
 
             <div className="grid sm:grid-cols-3 gap-3 mb-4">
               {[
-                { n: '1', h: 'Own party first', b: 'The DPGMM gives each respondent a membership probability in each of the nine clusters. The highest is the voter\'s own party, and it takes rank 1.' },
-                { n: '2', h: 'The rest by distance', b: 'The other parties follow by distance from the voter to each party\'s center, with one covariance shared by all parties, so no party gains from being large or broad.' },
+                { n: '1', h: 'Own party first', b: 'The DPGMM gives each respondent a membership probability in each of the nine clusters. The party with the highest probability is the voter\'s own party, and it takes rank 1.' },
+                { n: '2', h: 'The rest by distance', b: 'The other parties follow in order of distance from the voter to each party\'s center. Distance is measured the same way for every party, so no party gains from being large or broad.' },
                 { n: '3', h: 'Keep the slate in order', b: 'Inside a party block every voter lists the slate in the same order, so transfers exhaust the party before leaving it.' },
               ].map(s => (
                 <div key={s.n} className="bg-muted rounded-lg p-4">
@@ -455,9 +455,9 @@ export function AboutTab() {
                 Each further quota adds another candidate, capped at half the district&apos;s seats plus one.
                 So nominating badly is possible in both directions: too many candidates splits the vote, too
                 few leaves surplus unharvested. It also means a party polling under one local quota runs a
-                single candidate no matter how large the district. The Senate&apos;s first round, which cuts
-                each state&apos;s field to five finalists, uses the same rule with five seats: one to three
-                candidates per party, about 11 per state (9 to 13).
+                single candidate no matter how large the district. The Senate&apos;s first round cuts each
+                state&apos;s field to five finalists and sizes slates by the same rule with five seats. Parties
+                run one to three candidates each, about 11 per state (9 to 13).
                 {/* Senate field at the 5% stop: n_candidates_in_race in
                     data/outputs/pure_multi_turnout_l5_top7/senate/senate_composition.csv, mean 11.1, range 9-13. */}
               </p>
@@ -468,7 +468,7 @@ export function AboutTab() {
                 <div className="text-xs font-semibold text-foreground mb-1">
                   {SHOW_CROSSOVER ? 'Party-line field' : 'What sets the order'}
                 </div>
-                <p className={`${CARD_HINT} leading-relaxed`}>Membership sets rank 1, distance to each party&apos;s center sets the ranks below it, and a fixed slate order sets the order within a party.</p>
+                <p className={`${CARD_HINT} leading-relaxed`}>Membership probability sets rank 1, distance to each party&apos;s center sets the ranks below it, and a fixed slate order sets the order within a party.</p>
               </div>
               {SHOW_CROSSOVER && (
                 <div className="bg-muted rounded-lg p-3">
@@ -498,8 +498,8 @@ export function AboutTab() {
               ))}
             </div>
             <p className={`${CARD_HINT} leading-relaxed mb-4`}>
-             The largest drops come from 3 to 5 ranks (24.4% to 8.5%, 15.9 points) and from 5 to 7 (8.5% to 3.7%,
-             4.8 points); past 7 the share falls by under 2 points.
+             The below-quota share falls most from 3 to 5 ranks (24.4% to 8.5%, 15.9 points) and from 5 to 7 (8.5% to
+             3.7%, 4.8 points). Past 7 ranks it falls by under 2 points.
              These rankings match the heuristic that a voter should rank at least as many candidates as the
               district has seats: here, the largest districts elect 7 reps.
             </p>
@@ -886,9 +886,9 @@ export function AboutTab() {
                 src/data/uncertaintyTurnout*.json senate.{cond,irv} modal seats, DC removed. */}
             <div className="space-y-2.5 text-sm">
               {[
-                { q: 'President: the Condorcet winner holds; the instant runoff turns on turnout', a: 'Solidarity is the Condorcet winner in all 35 combinations of turnout and ballot depth. The instant-runoff winner depends on turnout alone, the same at every depth: Conservative from observed turnout through 10%, Labor at 15% and 20%, and Solidarity at 25% and 30%. Across resamples, Conservative is the most likely instant-runoff winner at every stop.' },
-                { q: 'House: the plurality holds until a tie at 30%', a: 'Nationalist holds the largest delegation from observed turnout through 25%, and ties Conservative at 170 seats at 30%. Solidarity’s delegation grows at every stop as the gap closes, from 127 seats to 164.' },
-                { q: 'Senate: the Condorcet plurality turns on mobilization', a: 'Under Condorcet, the default count, Conservative holds the most likely plurality at observed turnout and at 5%, and Solidarity from 10% on, inside the plausible band. Under instant runoff, Conservative holds it at every stop.' },
+                { q: 'President: the Condorcet winner holds; the instant runoff turns on turnout', a: 'Solidarity is the Condorcet winner in all 35 combinations of turnout and ballot depth. The instant-runoff winner changes with turnout and is the same at every ballot depth. That winner is Conservative from observed turnout through 10%, Labor at 15% and 20%, and Solidarity at 25% and 30%. When the survey is resampled, Conservative is the most likely instant-runoff winner at every stop.' },
+                { q: 'House: the largest delegation holds until a tie at 30%', a: 'Nationalist holds the largest delegation from observed turnout through 25%, and ties Conservative at 170 seats at 30%. Solidarity’s delegation grows at every stop as the gap closes, from 127 seats to 164.' },
+                { q: 'Senate: under Condorcet, the largest delegation turns on turnout', a: 'Under Condorcet, the default count, Conservative most likely holds the largest delegation at observed turnout and at 5%. Solidarity most likely holds it from 10% on, inside the plausible band. Under instant runoff, Conservative most likely holds the largest delegation at every stop.' },
               ].map(r => (
                 <div key={r.q} className="flex gap-3">
                   <div className="text-muted-foreground shrink-0 mt-0.5">→</div>
