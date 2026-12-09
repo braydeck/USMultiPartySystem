@@ -47,6 +47,11 @@ psychological effect (an inference, not a measurement):
 Fusion under plurality is the one place parties respond to the rule: they form coalitions before the
 election. The proportional systems' counterpart is pre-electoral coalitions and mergers (Golder,
 *The Logic of Pre-Electoral Coalition Formation*, 2006), which the dissolve scenarios stand in for.
+Under fusion each party keeps its own ballot line, and voters vote their own party's line, which
+counts for the nominee it endorses (Argersinger, "A Place on the Ballot," 1980). A party endorses a
+coalition's nominee when most of its voters prefer that nominee to the strongest rival line's
+nominee, the comparison plurality makes decisive (Cox, *Making Votes Count*, 1997); a candidate who
+cannot win does not count against the endorsement.
 
 ## Where the simulated House sits among real systems
 

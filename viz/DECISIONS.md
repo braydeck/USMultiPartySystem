@@ -28,6 +28,14 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   Rejected: population-weighted shares (sizes slates for voters who do not turn out); the Senate's 12/5/1%
   thresholds (no stated basis; a 12% party ran three candidates). Under the hybrid, 11 House seats move (double),
   21 (triple); the Senate drops from 977 to 571 candidates and 4 winners change; the presidency does not move.
+- **Fusion voters follow their party's line; endorsements compare against the strongest rival** (ruled 2026-12-08).
+  A voter votes their own party's line, which counts for the nominee it endorses (endorsement pull 100%, the new
+  default; 0/25/50 stay as sensitivity stops). The ballot check asks whether more than half of a party's voters
+  prefer the line's nominee to the strongest rival line's nominee, not to every nominee on the ballot. Why: on
+  hybrid ballots 68% of Labor voters are nearer DSA's lone candidate than Solidarity's, so the old check let a
+  candidate who cannot win veto the center-left merger (fusion default went to six lines and a Conservative
+  presidency with 962 of 975 electors); 100% of Labor voters prefer Solidarity to Conservative. Rejected: keeping
+  sincere nominee voting with pull 0, which ignores the voter's own party on a ballot that lists it.
 - **The turnout slider stays.** It is the framework's mobilization range, and the House and Senate depend on it.
   Under hybrid ballots (rebuilt 2026-12-08) the observed IRV president depends on it too: CON at the 0-10% stops,
   LBR at 15-20%, STY at 25-30%; Condorcet stays STY and the bootstrap modal IRV winner is CON at every stop.
