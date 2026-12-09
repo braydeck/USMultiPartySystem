@@ -28,6 +28,11 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
   Rejected: population-weighted shares (sizes slates for voters who do not turn out); the Senate's 12/5/1%
   thresholds (no stated basis; a 12% party ran three candidates). Under the hybrid, 11 House seats move (double),
   21 (triple); the Senate drops from 977 to 571 candidates and 4 winners change; the presidency does not move.
+- **A failing fusion endorser moves only to a line where it would pass** (ruled 2026-12-08). Under the
+  strongest-rival check a move can change which line is the rival, and 3 of 10,200 state resamples flip-flopped
+  forever. The rule mirrors the merge step's "the ballot check would not undo the merger at once." Majority
+  coalitions under fusion count lines, not parties, per the 2026-11-29 ruling; the party-arithmetic list (STY + NAT)
+  reached only the generated docs, never the app.
 - **Fusion voters follow their party's line; endorsements compare against the strongest rival** (ruled 2026-12-08).
   A voter votes their own party's line, which counts for the nominee it endorses (endorsement pull 100%, the new
   default; 0/25/50 stay as sensitivity stops). The ballot check asks whether more than half of a party's voters
