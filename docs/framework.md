@@ -38,14 +38,28 @@ effect) from how voters and parties change their behavior in anticipation (the p
 Blais and Carty 1991). Ballots here are sincere and the parties are fixed, so the proportional
 systems show the mechanical effect alone. Two measured excesses are consistent with the missing
 psychological effect (an inference, not a measurement):
-- The default House seats 5.91 effective parties against 4.13 from the Seat Product Model
+- The default House seats 6.10 effective parties against 4.13 from the Seat Product Model
   (Taagepera, *Predicting Party Sizes*, 2007), which predicts party counts from assembly size and
   average district size alone.
-- IRV and Condorcet disagree in 23 of 50 Senate races against about 1 in 5 Scottish council wards
+- IRV and Condorcet disagree in 29 of the 49 Senate races with a Condorcet winner against about 1 in 5 Scottish council wards
   with four or more competitive parties. In real races, candidates who would split a bloc often do not run.
 
-Fusion under plurality is the one place parties respond to the rule: they form coalitions before the
-election. The proportional systems' counterpart is pre-electoral coalitions and mergers (Golder,
+Senate representation is measured by voters, not by party seat shares: a single-winner seat credits a
+compromise or coalition-elected senator to one party. Each senator's fit is the average place voters give the
+senator's party among all nine parties on their ballot order, read over the senator's own state and over the
+country (many-to-one and many-to-many congruence: Golder and Stramski, "Ideological Congruence and Electoral
+Institutions," 2010; the ranked analogue of Achen's 1978 distance measures).
+
+Plurality is where the app models a response to the rule, because a plurality race with nine sincere
+parties shows a result no one would see. Under fusion, parties form coalitions before the election. Under
+single-vote MMP, voters whose party finishes third or lower in their district can vote for one of the top
+two; the same vote sets the statewide top-off, so it leaves their party's statewide total (contamination
+between tiers: Ferrara, Herron and Nishikawa, *Mixed Electoral Systems*, 2005). Two-vote MMP would keep that
+pressure inside the district race. The app shows this as a range of how many such voters switch, not a
+forecast, and measures disproportionality across that range against voters' sincere first choices: a switched
+vote counts for the party it went to, so a measure on counted votes reads the switch as agreement. Multi-member districts stay sincere: Cox's M+1 rule (*Making Votes Count*, 1997) bounds strategic
+desertion at M+1 viable parties, which in districts of four to nine seats leaves room for every party that
+wins seats now. The proportional systems' counterpart is pre-electoral coalitions and mergers (Golder,
 *The Logic of Pre-Electoral Coalition Formation*, 2006), which the dissolve scenarios stand in for.
 In a dissolve scenario the remaining parties absorb the dissolved party's voters, and each party's
 center is recomputed from the voters it now holds, so ballots rank by distance to the parties that
@@ -80,7 +94,7 @@ the largest party usually sits about 1.7 points from the mean voter on a 0-10 sc
 **Presidential systems seat more parties, not fewer.** Presidential systems at these district sizes sit
 1.41 effective parties above the Seat Product Model [0.58, 2.33] (14 elections, 6 countries; fragile to
 how Switzerland is coded), against 0.71 for parliamentary systems. Adjusted for presidentialism, the
-reference for the double map is about 5.5 [4.7, 6.5], and the simulated House's 5.91 falls inside it.
+reference for the double map is about 5.5 [4.7, 6.5], and the simulated House's 6.10 falls inside it.
 Same-day elections pull the number down: across the electoral-systems dataset, presidential systems
 voting the same day sit 0.28 above the model and those voting on other days 1.08 above (difference 0.79,
 24 countries). For this design that suggests about 4.4 for House elections in presidential years and
@@ -145,7 +159,10 @@ parties they did not vote for better than size-weighted membership (rank correla
 better, and party size adds nothing to ratings beyond distance (`analysis/theory_checks/ballot_test/`).
 Party positions hold under the distance rule: reassigning every respondent to the nearest center once
 moves 20% of respondents and no center more than 0.53 (Mahalanobis). Slates vote as blocks (strong
-party discipline). A party's slate is sized by the Droop rule from its expected vote, its average
+party discipline). Every STV count uses the exact Droop quota, votes ÷ (seats + 1), plus a negligible margin
+so no more candidates than seats can reach it; the whole-ballot +1 of real counts is dropped because the
+model's votes are survey weights (about 197 per House district), where it would raise the quota 4 to 7%.
+A party's slate is sized by the Droop rule from its expected vote, its average
 membership probability among the voters who turn out at the selected turnout stop: a party expecting
 k quotas runs k+1 candidates. The Senate's first round, which narrows the field to five finalists,
 uses the same rule with five seats. Solidarity wins every
@@ -219,7 +236,7 @@ larger line). DSA is small but engaged and ideologically distant, the profile of
 party where districts are large. PRG and OAO win seats; under-seated is not the same as unviable.
 
 STV already consolidates mechanically: a small party's votes transfer to its neighbors when it is
-eliminated. DSA wins 3 seats under STV, 13 under Party List, and 31 under MMP on the double map.
+eliminated. DSA wins 7 seats under STV, 13 under Party List, and 31 under MMP on the double map.
 
 ## Fusion's argument
 

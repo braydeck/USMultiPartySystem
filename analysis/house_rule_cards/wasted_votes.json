@@ -1,0 +1,765 @@
+{
+ "checks": {
+  "double list excess": [
+   4.34,
+   4.34
+  ],
+  "double list unrepresented": [
+   16.65,
+   16.65
+  ],
+  "double list wasted = A + B": [
+   20.98,
+   20.98
+  ],
+  "double mmp excess": [
+   4.18,
+   4.18
+  ],
+  "double mmp unrepresented (payload def)": [
+   10.46,
+   10.46
+  ],
+  "double list+reserve unrepresented": [
+   6.86,
+   6.86
+  ],
+  "double stv+reserve first-choice unrepresented": [
+   7.1,
+   7.1
+  ],
+  "triple list excess": [
+   4.19,
+   4.19
+  ],
+  "triple list unrepresented": [
+   14.77,
+   14.77
+  ],
+  "triple list wasted = A + B": [
+   18.96,
+   18.96
+  ],
+  "triple mmp excess": [
+   2.73,
+   2.73
+  ],
+  "triple mmp unrepresented (payload def)": [
+   1.52,
+   1.52
+  ],
+  "triple list+reserve unrepresented": [
+   3.41,
+   3.41
+  ],
+  "triple stv+reserve first-choice unrepresented": [
+   3.77,
+   3.77
+  ],
+  "double stv unrepresented (top-K)": [
+   0.76,
+   0.76
+  ],
+  "double stv+reserve ballotPathUnrep": [
+   0.69,
+   0.69
+  ],
+  "triple stv unrepresented (top-K)": [
+   0.21,
+   0.21
+  ],
+  "triple stv+reserve ballotPathUnrep": [
+   0.13,
+   0.13
+  ]
+ },
+ "point": {
+  "double|stv": {
+   "A": 3.845176851599118,
+   "B": 0.686449788880818,
+   "total": 4.531626640479936,
+   "A_all": 3.858344647123979
+  },
+  "double|list": {
+   "A": 4.347182254474141,
+   "B": 16.552481097780262,
+   "total": 20.899663352254404
+  },
+  "double|mmp": {
+   "A": 4.187282596645431,
+   "B": 4.529961054286861,
+   "total": 8.717243650932293
+  },
+  "double|stvReserve": {
+   "A": 3.7478424253837135,
+   "B": 0.6152210674948422,
+   "total": 4.363063492878556,
+   "A_all": 3.7620149134565497
+  },
+  "double|listReserve": {
+   "A": 3.722228758052922,
+   "B": 6.738580005936673,
+   "total": 10.460808763989595
+  },
+  "triple|stv": {
+   "A": 3.436993322321574,
+   "B": 0.21098444800752023,
+   "total": 3.6479777703290943,
+   "A_all": 3.446274840881361
+  },
+  "triple|list": {
+   "A": 4.191902251084294,
+   "B": 14.735715996070256,
+   "total": 18.927618247154548
+  },
+  "triple|mmp": {
+   "A": 2.7311582395107488,
+   "B": 1.344461889722362,
+   "total": 4.07562012923311
+  },
+  "triple|stvReserve": {
+   "A": 3.813360313064942,
+   "B": 0.12588601396968624,
+   "total": 3.939246327034628,
+   "A_all": 3.813441385864627
+  },
+  "triple|listReserve": {
+   "A": 3.114046031947013,
+   "B": 3.3386949763293385,
+   "total": 6.452741008276352
+  }
+ },
+ "pr_off": {
+  "double|list": {
+   "A": 4.347182254474141,
+   "B": 16.552481097780262,
+   "total": 20.899663352254404
+  },
+  "double|mmp": {
+   "A": 4.187282596645431,
+   "B": 4.529961054286861,
+   "B_payloadDef": 10.35027237624526,
+   "doubleCountBound": 0.8049170075840341,
+   "seats": 871,
+   "gapByParty": {
+    "CON": 0.8414413392354507,
+    "LBR": 0.7870644512297089,
+    "STY": 0.3092280693593001,
+    "NAT": 2.8862047023271504,
+    "CUP": 0.24761805708815804,
+    "OAO": 0.4740661417191207,
+    "DSA": 0.059063754047793474,
+    "PRG": 0.21562480695171332
+   },
+   "total": 8.717243650932293
+  },
+  "double|listReserve": {
+   "A": 3.722228758052922,
+   "A_allStateLevel": 3.722228758052922,
+   "B": 6.738580005936673,
+   "B_noSeatInState": 4.175097458387036,
+   "doubleCountBound": 0.8847159712026437,
+   "seats": 871,
+   "multiDistrictNoReserveStates": 0,
+   "total": 10.460808763989595
+  },
+  "double|stvReserveStateSurplus": {
+   "A": 4.326478467567266,
+   "A_allStateLevel": 4.326478467567266,
+   "B": 6.983484384895523,
+   "B_noSeatInState": 4.280471541803479,
+   "doubleCountBound": 0.8066316524591973,
+   "seats": 871,
+   "multiDistrictNoReserveStates": 0,
+   "total": 11.309962852462789
+  },
+  "triple|list": {
+   "A": 4.191902251084294,
+   "B": 14.735715996070256,
+   "total": 18.927618247154548
+  },
+  "triple|mmp": {
+   "A": 2.7311582395107488,
+   "B": 1.344461889722362,
+   "B_payloadDef": 1.4495220154654418,
+   "doubleCountBound": 0.040741020986540956,
+   "seats": 1722,
+   "gapByParty": {
+    "CON": 0.020829258966909302,
+    "NAT": 0.05453318859684283,
+    "CUP": 0.029697678179327346
+   },
+   "total": 4.07562012923311
+  },
+  "triple|listReserve": {
+   "A": 3.114046031947013,
+   "A_allStateLevel": 3.114046031947013,
+   "B": 3.3386949763293385,
+   "B_noSeatInState": 1.3595779620653832,
+   "doubleCountBound": 0.7959154711872892,
+   "seats": 1722,
+   "multiDistrictNoReserveStates": 0,
+   "total": 6.452741008276352
+  },
+  "triple|stvReserveStateSurplus": {
+   "A": 3.192432579572831,
+   "A_allStateLevel": 3.192432579572831,
+   "B": 3.6967219926530808,
+   "B_noSeatInState": 1.3790031392329765,
+   "doubleCountBound": 0.9070351006601064,
+   "seats": 1722,
+   "multiDistrictNoReserveStates": 0,
+   "total": 6.889154572225912
+  }
+ },
+ "pr_in": {
+  "double|list": {
+   "A": 4.335921381640798,
+   "B": 16.64757140076936,
+   "total": 20.983492782410156
+  },
+  "double|mmp": {
+   "A": 4.176435925381634,
+   "B": 4.656194304919056,
+   "B_payloadDef": 10.461428783577501,
+   "doubleCountBound": 0.8028319631729169,
+   "seats": 873,
+   "gapByParty": {
+    "CON": 0.8392616827676098,
+    "LBR": 0.7850256518009938,
+    "STY": 0.30842704981106944,
+    "NAT": 2.878728322865385,
+    "CUP": 0.24697663115087662,
+    "OAO": 0.47283812820968063,
+    "DSA": 0.05891075622427055,
+    "PRG": 0.21506625582855804
+   },
+   "total": 8.83263023030069
+  },
+  "double|listReserve": {
+   "A": 3.7125867549696823,
+   "A_allStateLevel": 3.7125867549696823,
+   "B": 6.859092084624388,
+   "B_noSeatInState": 4.30224994212074,
+   "doubleCountBound": 0.8824242168058534,
+   "seats": 873,
+   "multiDistrictNoReserveStates": 0,
+   "total": 10.571678839594071
+  },
+  "double|stvReserveStateSurplus": {
+   "A": 4.315271225499297,
+   "A_allStateLevel": 4.315271225499297,
+   "B": 7.103362067115284,
+   "B_noSeatInState": 4.407351066161701,
+   "doubleCountBound": 0.8045421664588477,
+   "seats": 873,
+   "multiDistrictNoReserveStates": 0,
+   "total": 11.41863329261458
+  },
+  "triple|list": {
+   "A": 4.187353346455522,
+   "B": 14.774697004183402,
+   "total": 18.962050350638926
+  },
+  "triple|mmp": {
+   "A": 2.730393223293709,
+   "B": 1.4181313927600903,
+   "B_payloadDef": 1.522919372398729,
+   "doubleCountBound": 0.040635486083798425,
+   "seats": 1726,
+   "gapByParty": {
+    "CON": 0.020775303180676108,
+    "NAT": 0.05439192667911354,
+    "CUP": 0.02962074977884937
+   },
+   "total": 4.148524616053799
+  },
+  "triple|listReserve": {
+   "A": 3.1122891891886257,
+   "A_allStateLevel": 3.1122891891886257,
+   "B": 3.407198649210024,
+   "B_noSeatInState": 1.4332083086660377,
+   "doubleCountBound": 0.7938537442150865,
+   "seats": 1726,
+   "multiDistrictNoReserveStates": 0,
+   "total": 6.51948783839865
+  },
+  "triple|stvReserveStateSurplus": {
+   "A": 3.1904726855290395,
+   "A_allStateLevel": 3.1904726855290395,
+   "B": 3.7673519084958196,
+   "B_noSeatInState": 1.4556368376971924,
+   "doubleCountBound": 0.9046855311398961,
+   "seats": 1726,
+   "multiDistrictNoReserveStates": 0,
+   "total": 6.957824594024859
+  }
+ },
+ "stv": {
+  "double": {
+   "in": {
+    "A": 3.859676144477971,
+    "A_parts": {
+     "exh_s": 1.58810713782471,
+     "last_s": 0.835382549565201,
+     "end_x": 1.4361864570880596
+    },
+    "A_nonB": 3.845283854977841,
+    "A_onB": 0.014392289500129133,
+    "B": 0.7649694545824932,
+    "exhElim": 1.1436239671889814,
+    "nVoters": 49431,
+    "weight": 30221.699801241113,
+    "total": 4.610253309560335,
+    "ledger": {
+     "quotaHeld": 81.97495161133041,
+     "collapseHeld": 4.409403265710149,
+     "exhausted": 2.731731105013692,
+     "heldUnelected": 10.883914017945765,
+     "collapseRescuable": 0.003922568263706563,
+     "droopFloor": 15.030559223625598
+    },
+    "A_ifCollapseExcessToppedUp": 3.8557535762142643,
+    "meanDistrictV": 196.24480390416304,
+    "quotaPlusOneShare": 3.589675262406887,
+    "nDistricts": 154,
+    "nSeats": 873,
+    "districtsWithAnyA": 154
+   },
+   "off": {
+    "A": 3.858344647123979,
+    "A_parts": {
+     "exh_s": 1.5922316297032966,
+     "last_s": 0.8261966234553729,
+     "end_x": 1.4399163939653095
+    },
+    "A_nonB": 3.845176851599118,
+    "A_onB": 0.013167795524862021,
+    "B": 0.686449788880818,
+    "exhElim": 1.1465940865546616,
+    "nVoters": 49303,
+    "weight": 30143.413983360122,
+    "total": 4.531626640479936,
+    "ledger": {
+     "quotaHeld": 82.01470893304285,
+     "collapseHeld": 4.4208549792159175,
+     "exhausted": 2.738825716257958,
+     "heldUnelected": 10.825610371483272,
+     "collapseRescuable": 0.003932755612255994,
+     "droopFloor": 14.983024871960573
+    },
+    "A_ifCollapseExcessToppedUp": 3.854411891511723,
+    "meanDistrictV": 197.01577766902042,
+    "quotaPlusOneShare": 3.588090710414133,
+    "nDistricts": 153,
+    "nSeats": 871,
+    "districtsWithAnyA": 153
+   },
+   "districtMismatchVsCheckpoint": 0,
+   "fallbackDistricts": 0
+  },
+  "triple": {
+   "in": {
+    "A": 3.4447032594356357,
+    "A_parts": {
+     "exh_s": 1.417363137983401,
+     "last_s": 0.6613566492260087,
+     "end_x": 1.3659834722262252
+    },
+    "A_nonB": 3.435445783576173,
+    "A_onB": 0.009257475859461916,
+    "B": 0.21043791719750404,
+    "exhElim": 1.8760762456500737,
+    "nVoters": 49431,
+    "weight": 30221.699801241113,
+    "total": 3.645883700773677,
+    "ledger": {
+     "quotaHeld": 82.42332766691108,
+     "collapseHeld": 4.979945519315551,
+     "exhausted": 3.293439383633475,
+     "heldUnelected": 9.303287430139893,
+     "collapseRescuable": 0.027774247015155004,
+     "droopFloor": 13.887941805908403
+    },
+    "A_ifCollapseExcessToppedUp": 3.4169290124204807,
+    "meanDistrictV": 108.71115036417666,
+    "quotaPlusOneShare": 7.149024499160701,
+    "nDistricts": 278,
+    "nSeats": 1726,
+    "districtsWithAnyA": 276
+   },
+   "off": {
+    "A": 3.446274840881361,
+    "A_parts": {
+     "exh_s": 1.414615572253345,
+     "last_s": 0.6621281845289559,
+     "end_x": 1.36953108409906
+    },
+    "A_nonB": 3.436993322321574,
+    "A_onB": 0.009281518559786822,
+    "B": 0.21098444800752023,
+    "exhElim": 1.8809486255131804,
+    "nVoters": 49303,
+    "weight": 30143.413983360122,
+    "total": 3.6479777703290943,
+    "ledger": {
+     "quotaHeld": 82.42962130665948,
+     "collapseHeld": 4.992878994873351,
+     "exhausted": 3.2955641977665255,
+     "heldUnelected": 9.281935500700657,
+     "collapseRescuable": 0.027846379841410536,
+     "droopFloor": 13.872068107098947
+    },
+    "A_ifCollapseExcessToppedUp": 3.4184284610399502,
+    "meanDistrictV": 108.82098910960333,
+    "quotaPlusOneShare": 7.151776021315927,
+    "nDistricts": 277,
+    "nSeats": 1722,
+    "districtsWithAnyA": 275
+   },
+   "districtMismatchVsCheckpoint": 0,
+   "fallbackDistricts": 0
+  },
+  "double_reserve": {
+   "in": {
+    "A": 3.7635959418440708,
+    "A_parts": {
+     "exh_s": 1.5554462899342179,
+     "last_s": 0.6282032841979741,
+     "end_x": 1.5799463677118784
+    },
+    "A_nonB": 3.7482015623358094,
+    "A_onB": 0.01539437950826191,
+    "B": 0.6939252429609247,
+    "exhElim": 1.0266468814468286,
+    "nVoters": 49431,
+    "weight": 30221.699801241113,
+    "total": 4.442126805296734,
+    "ledger": {
+     "quotaHeld": 82.32521624833275,
+     "collapseHeld": 4.545062311667194,
+     "exhausted": 2.5820931713810467,
+     "heldUnelected": 10.547628268619004,
+     "collapseRescuable": 0.010271796215522835,
+     "droopFloor": 14.691669999436268
+    },
+    "A_ifCollapseExcessToppedUp": 3.753324145628548,
+    "meanDistrictV": 241.77359840992887,
+    "quotaPlusOneShare": 2.9784962227734284,
+    "nDistricts": 125,
+    "nSeats": 720,
+    "districtsWithAnyA": 125
+   },
+   "off": {
+    "A": 3.7620149134565497,
+    "A_parts": {
+     "exh_s": 1.5594859579374731,
+     "last_s": 0.6184792903614378,
+     "end_x": 1.584049665157639
+    },
+    "A_nonB": 3.7478424253837135,
+    "A_onB": 0.014172488072837178,
+    "B": 0.6152210674948422,
+    "exhElim": 1.0293131982360748,
+    "nVoters": 49303,
+    "weight": 30143.413983360122,
+    "total": 4.363063492878556,
+    "ledger": {
+     "quotaHeld": 82.3658832464872,
+     "collapseHeld": 4.556866346889791,
+     "exhausted": 2.5887991561735473,
+     "heldUnelected": 10.488451250449437,
+     "collapseRescuable": 0.010298473219271744,
+     "droopFloor": 14.643255514548734
+    },
+    "A_ifCollapseExcessToppedUp": 3.751716440237278,
+    "meanDistrictV": 243.09204825290425,
+    "quotaPlusOneShare": 2.971612226849841,
+    "nDistricts": 124,
+    "nSeats": 718,
+    "districtsWithAnyA": 124
+   },
+   "districtMismatchVsCheckpoint": 0,
+   "fallbackDistricts": 0
+  },
+  "triple_reserve": {
+   "in": {
+    "A": 3.8109187019507544,
+    "A_parts": {
+     "exh_s": 1.5006212764361975,
+     "last_s": 0.5927029135272216,
+     "end_x": 1.7175945119873348
+    },
+    "A_nonB": 3.8108378391607802,
+    "A_onB": 8.086278997434866e-05,
+    "B": 0.12555992081052547,
+    "exhElim": 1.8154788023569735,
+    "nVoters": 49431,
+    "weight": 30221.699801241113,
+    "total": 3.936397759971306,
+    "ledger": {
+     "quotaHeld": 81.8630928092562,
+     "collapseHeld": 6.128815850498401,
+     "exhausted": 3.3161000787931716,
+     "heldUnelected": 8.691991261452221,
+     "collapseRescuable": 0.018568550618318212,
+     "droopFloor": 13.652501756737923
+    },
+    "A_ifCollapseExcessToppedUp": 3.7923501513324362,
+    "meanDistrictV": 136.1337828884735,
+    "quotaPlusOneShare": 5.753674524162735,
+    "nDistricts": 222,
+    "nSeats": 1400,
+    "districtsWithAnyA": 221
+   },
+   "off": {
+    "A": 3.813441385864627,
+    "A_parts": {
+     "exh_s": 1.4980899414047488,
+     "last_s": 0.5932961473991255,
+     "end_x": 1.7220552970607532
+    },
+    "A_nonB": 3.813360313064942,
+    "A_onB": 8.107279968501962e-05,
+    "B": 0.12588601396968624,
+    "exhElim": 1.8201938038815713,
+    "nVoters": 49303,
+    "weight": 30143.413983360122,
+    "total": 3.939246327034628,
+    "ledger": {
+     "quotaHeld": 81.86793145641282,
+     "collapseHeld": 6.1447330708160175,
+     "exhausted": 3.3182837452863203,
+     "heldUnelected": 8.669051727484861,
+     "collapseRescuable": 0.018616775221305188,
+     "droopFloor": 13.636016593785042
+    },
+    "A_ifCollapseExcessToppedUp": 3.794824610643322,
+    "meanDistrictV": 136.3955383862449,
+    "quotaPlusOneShare": 5.750809463809787,
+    "nDistricts": 221,
+    "nSeats": 1396,
+    "districtsWithAnyA": 220
+   },
+   "districtMismatchVsCheckpoint": 0,
+   "fallbackDistricts": 0
+  }
+ },
+ "ci": {
+  "double|stv|A": [
+   3.1714095365281825,
+   4.453824864061247
+  ],
+  "double|stv|B": [
+   0.5545998912142379,
+   0.9793385904546671
+  ],
+  "double|stv|total": [
+   3.918579768892834,
+   5.230429451238021
+  ],
+  "double|list|A": [
+   3.5473650092526534,
+   4.542437954806411
+  ],
+  "double|list|B": [
+   15.76333759460075,
+   16.961111758282534
+  ],
+  "double|list|total": [
+   19.90538833210799,
+   20.89051959113206
+  ],
+  "double|mmp|A": [
+   3.1403988941808665,
+   4.089399597308193
+  ],
+  "double|mmp|B": [
+   3.9196367401933645,
+   4.7292544833308465
+  ],
+  "double|mmp|total": [
+   7.500673035095216,
+   8.442491006293535
+  ],
+  "double|stvReserve|A": [
+   3.060926176427639,
+   4.447799482696635
+  ],
+  "double|stvReserve|B": [
+   0.5185228081645403,
+   0.9164147651541467
+  ],
+  "double|stvReserve|total": [
+   3.7356130857804226,
+   5.2122812464852855
+  ],
+  "double|listReserve|A": [
+   3.078229936231831,
+   3.925411751356832
+  ],
+  "double|listReserve|B": [
+   5.992721542624689,
+   7.278223940668673
+  ],
+  "double|listReserve|total": [
+   9.461341497269162,
+   10.79425761517977
+  ],
+  "triple|stv|A": [
+   3.3436380933501133,
+   4.289772991997759
+  ],
+  "triple|stv|B": [
+   0.18029779127814724,
+   0.4290963011563113
+  ],
+  "triple|stv|total": [
+   3.5966140042237504,
+   4.596210831788878
+  ],
+  "triple|list|A": [
+   3.7134227428492763,
+   4.526417413011033
+  ],
+  "triple|list|B": [
+   13.594014411637138,
+   14.583632052664148
+  ],
+  "triple|list|total": [
+   17.904402524206205,
+   18.60225127294554
+  ],
+  "triple|mmp|A": [
+   2.1730629915086195,
+   2.6155376172484797
+  ],
+  "triple|mmp|B": [
+   1.2342108520768893,
+   1.6216528137143262
+  ],
+  "triple|mmp|total": [
+   3.6347510134584535,
+   4.014913675128016
+  ],
+  "triple|stvReserve|A": [
+   3.265997092873404,
+   4.323799551403136
+  ],
+  "triple|stvReserve|B": [
+   0.09847983237487214,
+   0.2985411018916482
+  ],
+  "triple|stvReserve|total": [
+   3.4482578791623792,
+   4.53444611034295
+  ],
+  "triple|listReserve|A": [
+   2.3511917351097167,
+   2.8943785718010986
+  ],
+  "triple|listReserve|B": [
+   2.85486785926191,
+   3.677201753152286
+  ],
+  "triple|listReserve|total": [
+   5.476484594030075,
+   6.303184187035374
+  ]
+ },
+ "nBoot": 500,
+ "stvSensitivity": {
+  "quotaPlusOne": {
+   "double": {
+    "A": 5.07903728843343,
+    "B": 0.686449788880818,
+    "total": 5.765487077314248,
+    "districtsChanged": 17,
+    "seatsMoved": 19
+   },
+   "triple": {
+    "A": 5.783974192124897,
+    "B": 0.1581068497968244,
+    "total": 5.942081041921721,
+    "districtsChanged": 57,
+    "seatsMoved": 59
+   },
+   "double_reserve": {
+    "A": 5.2868147005698125,
+    "B": 0.6042963670546779,
+    "total": 5.89111106762449,
+    "districtsChanged": 12,
+    "seatsMoved": 13
+   },
+   "triple_reserve": {
+    "A": 5.835701064537313,
+    "B": 0.12124198430529519,
+    "total": 5.956943048842608,
+    "districtsChanged": 53,
+    "seatsMoved": 54
+   }
+  },
+  "weightsDoubled": {
+   "double": {
+    "A": 3.8451777872685486,
+    "B": 0.686449788880818,
+    "total": 4.531627576149367,
+    "districtsChanged": 0,
+    "seatsMoved": 0
+   },
+   "triple": {
+    "A": 3.4369951021493304,
+    "B": 0.21098444800752023,
+    "total": 3.6479795501568506,
+    "districtsChanged": 0,
+    "seatsMoved": 0
+   },
+   "double_reserve": {
+    "A": 3.747843200811506,
+    "B": 0.6152210674948422,
+    "total": 4.363064268306348,
+    "districtsChanged": 0,
+    "seatsMoved": 0
+   },
+   "triple_reserve": {
+    "A": 3.8133617190021436,
+    "B": 0.12588601396968624,
+    "total": 3.93924773297183,
+    "districtsChanged": 0,
+    "seatsMoved": 0
+   }
+  }
+ },
+ "bootMean": {
+  "double|stv|A": 3.808596491688914,
+  "double|stv|B": 0.7600418416194462,
+  "double|stv|total": 4.5686383333083604,
+  "double|list|A": 4.040084301897285,
+  "double|list|B": 16.37319289939169,
+  "double|list|total": 20.41327720128897,
+  "double|mmp|A": 3.5943060714467636,
+  "double|mmp|B": 4.3387191181622535,
+  "double|mmp|total": 7.933025189609018,
+  "double|stvReserve|A": 3.7528524381536332,
+  "double|stvReserve|B": 0.705692288516537,
+  "double|stvReserve|total": 4.45854472667017,
+  "double|listReserve|A": 3.488559343443297,
+  "double|listReserve|B": 6.631015218376251,
+  "double|listReserve|total": 10.119574561819547,
+  "triple|stv|A": 3.7921600691430513,
+  "triple|stv|B": 0.29665318645980804,
+  "triple|stv|total": 4.08881325560286,
+  "triple|list|A": 4.111876575059073,
+  "triple|list|B": 14.129736053092266,
+  "triple|list|total": 18.241612628151344,
+  "triple|mmp|A": 2.415020139361443,
+  "triple|mmp|B": 1.4240355063067822,
+  "triple|mmp|total": 3.839055645668225,
+  "triple|stvReserve|A": 3.8052097286202207,
+  "triple|stvReserve|B": 0.18982522684364567,
+  "triple|stvReserve|total": 3.995034955463866,
+  "triple|listReserve|A": 2.618976157348788,
+  "triple|listReserve|B": 3.2675864506656724,
+  "triple|listReserve|total": 5.8865626080144615
+ }
+}

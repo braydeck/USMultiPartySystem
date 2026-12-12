@@ -1,6 +1,6 @@
 # Agent summary: the nine-party simulation
 
-Generated 2026-12-09 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
+Generated 2026-12-11 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
 
 | Setting | Value | Source |
 | --- | --- | --- |
@@ -70,20 +70,20 @@ Sources: STV and party list from `viz/src/data/houseDepthNational.json` [top7][m
 
 | Party | Vote % | STV seats | STV % | List seats | List % | MMP seats | MMP % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DSA | 3.8 | 7 | 0.8 | 13 | 1.5 | 31 | 3.6 |
+| DSA | 3.8 | 3 | 0.3 | 13 | 1.5 | 31 | 3.6 |
 | PRG | 8.5 | 72 | 8.2 | 67 | 7.7 | 68 | 7.8 |
-| LBR | 13.2 | 139 | 15.9 | 130 | 14.9 | 119 | 13.6 |
-| CUP | 11.3 | 114 | 13.1 | 112 | 12.8 | 98 | 11.2 |
-| STY | 12.6 | 140 | 16.0 | 127 | 14.5 | 112 | 12.8 |
-| OAO | 6.4 | 36 | 4.1 | 42 | 4.8 | 58 | 6.6 |
-| CON | 18.9 | 175 | 20.0 | 168 | 19.2 | 160 | 18.3 |
+| LBR | 13.2 | 143 | 16.4 | 130 | 14.9 | 119 | 13.6 |
+| CUP | 11.3 | 115 | 13.2 | 112 | 12.8 | 98 | 11.2 |
+| STY | 12.6 | 137 | 15.7 | 127 | 14.5 | 112 | 12.8 |
+| OAO | 6.4 | 40 | 4.6 | 42 | 4.8 | 58 | 6.6 |
+| CON | 18.9 | 177 | 20.3 | 168 | 19.2 | 160 | 18.3 |
 | LP | 1.8 | 1 | 0.1 | 1 | 0.1 | 8 | 0.9 |
-| NAT | 23.5 | 189 | 21.6 | 213 | 24.4 | 219 | 25.1 |
+| NAT | 23.5 | 185 | 21.2 | 213 | 24.4 | 219 | 25.1 |
 | **Total** |  | 873 |  | 873 |  | 873 |  |
 
 | Metric | STV | Party list | MMP |
 | --- | ---: | ---: | ---: |
-| Gallagher index | 4.7 | 3.27 | 1.5 |
+| Gallagher index | 4.92 | 3.27 | 1.5 |
 | Unrepresented voters % | 0.76 | 16.65 | 10.46 |
 | Wasted votes % | 15.03 | 20.98 |  |
 | MMP district / top-off / overhang seats |  |  | 436 / 437 / 23 |
@@ -92,21 +92,21 @@ Sources: STV and party list from `viz/src/data/houseDepthNational.json` [top7][m
 
 | Party | Vote % | STV seats | STV % | List seats | List % | MMP seats | MMP % |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DSA | 3.8 | 24 | 1.4 | 29 | 1.7 | 61 | 3.5 |
-| PRG | 8.5 | 133 | 7.7 | 134 | 7.8 | 144 | 8.3 |
-| LBR | 13.2 | 274 | 15.9 | 240 | 13.9 | 231 | 13.4 |
+| DSA | 3.8 | 18 | 1.0 | 29 | 1.7 | 61 | 3.5 |
+| PRG | 8.5 | 128 | 7.4 | 134 | 7.8 | 144 | 8.3 |
+| LBR | 13.2 | 277 | 16.0 | 240 | 13.9 | 231 | 13.4 |
 | CUP | 11.3 | 223 | 12.9 | 210 | 12.2 | 195 | 11.3 |
-| STY | 12.6 | 257 | 14.9 | 253 | 14.7 | 223 | 12.9 |
-| OAO | 6.4 | 86 | 5.0 | 87 | 5.0 | 114 | 6.6 |
-| CON | 18.9 | 334 | 19.4 | 339 | 19.6 | 323 | 18.7 |
-| LP | 1.8 | 6 | 0.3 | 11 | 0.6 | 34 | 2.0 |
-| NAT | 23.5 | 389 | 22.5 | 423 | 24.5 | 401 | 23.2 |
+| STY | 12.6 | 265 | 15.4 | 253 | 14.7 | 223 | 12.9 |
+| OAO | 6.4 | 85 | 4.9 | 87 | 5.0 | 114 | 6.6 |
+| CON | 18.9 | 338 | 19.6 | 339 | 19.6 | 323 | 18.7 |
+| LP | 1.8 | 5 | 0.3 | 11 | 0.6 | 34 | 2.0 |
+| NAT | 23.5 | 387 | 22.4 | 423 | 24.5 | 401 | 23.2 |
 | **Total** |  | 1726 |  | 1726 |  | 1726 |  |
 
 | Metric | STV | Party list | MMP |
 | --- | ---: | ---: | ---: |
-| Gallagher index | 3.65 | 2.78 | 0.43 |
-| Unrepresented voters % | 0.16 | 14.77 | 1.52 |
+| Gallagher index | 4.07 | 2.78 | 0.43 |
+| Unrepresented voters % | 0.21 | 14.77 | 1.52 |
 | Wasted votes % | 13.89 | 18.96 |  |
 | MMP district / top-off / overhang seats |  |  | 436 / 1290 / 1 |
 
@@ -114,15 +114,15 @@ STV seats by turnout stop (double, top7):
 
 | Party | 0% | 5% | 10% | 15% | 20% | 25% | 30% |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| DSA | 6 | 7 | 7 | 7 | 6 | 7 | 6 |
-| PRG | 76 | 72 | 70 | 68 | 64 | 59 | 59 |
-| LBR | 139 | 139 | 136 | 137 | 139 | 140 | 140 |
-| CUP | 113 | 114 | 121 | 117 | 114 | 116 | 112 |
-| STY | 127 | 140 | 141 | 148 | 153 | 155 | 164 |
-| OAO | 39 | 36 | 41 | 43 | 43 | 47 | 50 |
-| CON | 175 | 175 | 174 | 171 | 172 | 169 | 170 |
-| LP | 0 | 1 | 1 | 1 | 1 | 1 | 2 |
-| NAT | 198 | 189 | 182 | 181 | 181 | 179 | 170 |
+| DSA | 6 | 3 | 3 | 5 | 5 | 5 | 5 |
+| PRG | 75 | 72 | 67 | 64 | 63 | 59 | 58 |
+| LBR | 143 | 143 | 140 | 139 | 139 | 140 | 141 |
+| CUP | 113 | 115 | 117 | 117 | 113 | 111 | 109 |
+| STY | 125 | 137 | 144 | 153 | 160 | 163 | 170 |
+| OAO | 43 | 40 | 41 | 39 | 42 | 47 | 49 |
+| CON | 179 | 177 | 178 | 176 | 173 | 171 | 171 |
+| LP | 0 | 1 | 1 | 0 | 0 | 1 | 1 |
+| NAT | 189 | 185 | 182 | 180 | 178 | 176 | 169 |
 
 ### Effective number of parties
 
@@ -132,18 +132,18 @@ Laakso–Taagepera on seats, STV double top7 at 5%, from the per-district winner
 | --- | ---: |
 | National ENPP | 6.11 |
 | National effective parties on first-choice votes | 6.67 |
-| Mean / median district ENPP | 4.59 / 4.50 |
-| Mean / median distinct parties per district | 4.90 / 5 |
+| Mean / median district ENPP | 4.54 / 4.50 |
+| Mean / median distinct parties per district | 4.86 / 5 |
 | Mean magnitude M̄ | 5.67 |
 | SPM ENPP (M̄·S)^(1/6) | 4.13 |
-| SPM largest seat share (M̄·S)^(−1/8) / observed | 34.5% / 21.6% |
-| National ÷ mean-district ENPP | 1.33 |
+| SPM largest seat share (M̄·S)^(−1/8) / observed | 34.5% / 21.2% |
+| National ÷ mean-district ENPP | 1.34 |
 
 | Tier | Districts | Seats | Mean M | Mean district ENPP | Median district ENPP | Mean distinct parties | Pooled tier ENPP |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Urban | 91 | 538 | 5.91 | 4.92 | 5.00 | 5.20 | 6.51 |
-| Suburban | 45 | 261 | 5.80 | 4.46 | 4.45 | 4.84 | 5.40 |
-| Rural | 18 | 74 | 4.11 | 3.30 | 3.57 | 3.50 | 4.56 |
+| Urban | 91 | 538 | 5.91 | 4.84 | 5.00 | 5.13 | 6.47 |
+| Suburban | 45 | 261 | 5.80 | 4.48 | 4.50 | 4.87 | 5.46 |
+| Rural | 18 | 74 | 4.11 | 3.22 | 3.57 | 3.44 | 4.44 |
 
 ## Presidency
 
@@ -296,10 +296,10 @@ Chamber seats by turnout stop (split states in the last column):
 | 10% | IRV |  | 1 | 20 | 5 | 20 | 2 | 47 |  | 7 | 102 | 20 |
 | 15% | Condorcet |  |  | 4 | 13 | 45 |  | 40 |  |  | 102 | 13 |
 | 15% | IRV |  | 1 | 19 | 5 | 24 | 2 | 44 |  | 7 | 102 | 20 |
-| 20% | Condorcet |  |  | 4 | 10 | 50 |  | 38 |  |  | 102 | 10 |
-| 20% | IRV |  | 2 | 17 | 5 | 28 | 1 | 42 |  | 7 | 102 | 22 |
+| 20% | Condorcet |  |  | 4 | 9 | 51 |  | 38 |  |  | 102 | 9 |
+| 20% | IRV |  | 2 | 18 | 4 | 28 | 1 | 42 |  | 7 | 102 | 22 |
 | 25% | Condorcet |  |  | 4 | 6 | 56 |  | 36 |  |  | 102 | 6 |
-| 25% | IRV |  | 2 | 17 | 5 | 29 | 1 | 42 |  | 6 | 102 | 20 |
+| 25% | IRV |  | 2 | 17 | 4 | 30 | 1 | 42 |  | 6 | 102 | 20 |
 | 30% | Condorcet |  |  | 4 | 5 | 59 |  | 34 |  |  | 102 | 7 |
 | 30% | IRV |  | 2 | 17 | 4 | 31 | 1 | 42 |  | 5 | 102 | 20 |
 
@@ -307,18 +307,18 @@ Single observed run, one winner per state (51 races):
 
 | Stop | Method | DSA | PRG | LBR | CUP | STY | OAO | CON | LP | NAT |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| 0% | Condorcet |  |  | 2 | 7 | 18 | 1 | 23 |  |  |
+| 0% | Condorcet |  |  | 2 | 7 | 19 |  | 23 |  |  |
 | 0% | IRV |  | 1 | 12 |  | 6 | 1 | 26 |  | 5 |
-| 5% | Condorcet |  |  | 2 | 6 | 21 |  | 22 |  |  |
-| 5% | IRV |  | 1 | 11 |  | 11 | 1 | 22 |  | 5 |
-| 10% | Condorcet |  |  | 2 | 5 | 23 |  | 21 |  |  |
+| 5% | Condorcet |  |  | 2 | 5 | 22 |  | 22 |  |  |
+| 5% | IRV |  | 1 | 11 | 1 | 11 |  | 22 |  | 5 |
+| 10% | Condorcet |  |  | 2 | 4 | 24 |  | 21 |  |  |
 | 10% | IRV |  | 1 | 11 | 1 | 13 |  | 21 |  | 4 |
 | 15% | Condorcet |  |  | 2 | 3 | 26 |  | 20 |  |  |
 | 15% | IRV |  | 1 | 12 | 1 | 14 |  | 19 |  | 4 |
 | 20% | Condorcet |  |  | 2 | 2 | 29 |  | 18 |  |  |
-| 20% | IRV |  |  | 13 | 1 | 13 |  | 20 |  | 4 |
+| 20% | IRV |  |  | 13 |  | 13 | 1 | 20 |  | 4 |
 | 25% | Condorcet |  |  | 2 | 2 | 31 |  | 16 |  |  |
-| 25% | IRV |  |  | 10 | 3 | 13 | 1 | 20 |  | 4 |
+| 25% | IRV |  |  | 10 | 2 | 13 | 2 | 20 |  | 4 |
 | 30% | Condorcet |  |  | 2 | 2 | 31 |  | 16 |  |  |
 | 30% | IRV |  |  | 11 | 2 | 14 | 2 | 18 |  | 4 |
 
@@ -327,70 +327,70 @@ Bootstrap at turnout 5% (1000 draws), on the 102-seat basis with each state's wi
 | Party | Condorcet | IRV |
 | --- | --- | --- |
 | DSA |  | 0.0 [0–0] |
-| PRG | 0.1 [0–2] | 2.4 [0–8] |
+| PRG | 0.1 [0–2] | 2.5 [0–8] |
 | LBR | 4.3 [2–8] | 20.5 [10–30] |
-| CUP | 21.1 [4–73] | 9.0 [0–41] |
+| CUP | 21.1 [4–72] | 8.9 [0–41] |
 | STY | 35.6 [0–56] | 16.3 [0–32] |
 | OAO | 1.1 [0–4] | 1.9 [0–6] |
-| CON | 39.5 [18–56] | 39.9 [20–58] |
+| CON | 39.5 [18–57] | 39.9 [20–58] |
 | LP | 0.0 [0–1] | 0.0 [0–1] |
-| NAT | 0.2 [0–2] | 11.9 [2–24] |
+| NAT | 0.3 [0–2] | 12.0 [2–25] |
 
 By state (turnout 5%): observed winner · resample leader and its share · delegation
 
 | State | Cond observed | Cond resample | Cond seats | IRV observed | IRV resample | IRV seats |
 | --- | --- | --- | --- | --- | --- | --- |
-| AK | STY | STY 83%, CON 10% | STY/STY | LBR | LBR 54%, STY 28% | LBR/LBR |
+| AK | STY | STY 82%, CON 10% | STY/STY | LBR | LBR 54%, STY 28% | LBR/LBR |
 | AL | CON | CON 88%, STY 9% | CON/CON | STY | CON 43%, STY 35% | CON/STY (split) |
 | AR | CON | CON 50%, STY 47% | CON/STY (split) | STY | STY 41%, CON 38% | STY/CON (split) |
-| AZ | CON | CON 98%, CUP 1% | CON/CON | NAT | NAT 78%, CON 22% | NAT/NAT |
+| AZ | CON | CON 98%, CUP 1% | CON/CON | NAT | NAT 78%, CON 21% | NAT/NAT |
 | CA | STY | STY 55%, CUP 45% | STY/CUP (split) | STY | STY 46%, LBR 28% | STY/LBR (split) |
 | CO | STY | STY 45%, CUP 43% | STY/CUP (split) | LBR | LBR 75%, CON 11% | LBR/LBR |
-| CT | STY | STY 70%, CUP 29% | STY/STY | LBR | STY 42%, LBR 41% | STY/LBR (split) |
-| DC | LBR | LBR 93%, PRG 4% | LBR/LBR | LBR | LBR 62%, PRG 36% | LBR/LBR |
-| DE | CUP | STY 40%, CUP 39% | STY/CUP (split) | OAO | OAO 39%, CUP 35% | OAO/CUP (split) |
+| CT | STY | STY 69%, CUP 30% | STY/STY | LBR | LBR 42%, STY 41% | LBR/STY (split) |
+| DC | LBR | LBR 93%, PRG 4% | LBR/LBR | LBR | LBR 61%, PRG 38% | LBR/LBR |
+| DE | STY | STY 42%, CUP 37% | STY/CUP (split) | CUP | OAO 39%, CUP 35% | OAO/CUP (split) |
 | FL | STY | STY 76%, CUP 14% | STY/STY | CON | CON 48%, STY 45% | CON/STY (split) |
 | GA | STY | STY 64%, CON 26% | STY/STY | STY | STY 59%, CON 24% | STY/STY |
 | HI | STY | STY 46%, CUP 46% | STY/CUP (split) | LBR | LBR 40%, CON 37% | LBR/CON (split) |
-| IA | CON | CON 75%, CUP 18% | CON/CON | CON | CON 48%, NAT 31% | CON/NAT (split) |
-| ID | CON | CON 96%, NAT 4% | CON/CON | CON | CON 79%, NAT 20% | CON/CON |
+| IA | CON | CON 76%, CUP 18% | CON/CON | CON | CON 48%, NAT 31% | CON/NAT (split) |
+| ID | CON | CON 96%, NAT 4% | CON/CON | CON | CON 79%, NAT 21% | CON/CON |
 | IL | STY | STY 77%, CUP 22% | STY/STY | CON | CON 68%, LBR 22% | CON/CON |
-| IN | CON | CON 77%, STY 18% | CON/CON | CON | CON 87%, STY 8% | CON/CON |
+| IN | CON | CON 77%, STY 18% | CON/CON | CON | CON 87%, STY 7% | CON/CON |
 | KS | CON | CON 62%, STY 31% | CON/CON | NAT | NAT 42%, CON 39% | NAT/CON (split) |
-| KY | CON | CON 78%, STY 17% | CON/CON | CON | CON 84%, STY 12% | CON/CON |
+| KY | CON | CON 78%, STY 17% | CON/CON | CON | CON 83%, STY 13% | CON/CON |
 | LA | CON | CON 72%, STY 24% | CON/CON | STY | STY 55%, NAT 23% | STY/STY |
-| MA | CUP | CUP 54%, STY 40% | CUP/STY (split) | LBR | LBR 77%, PRG 10% | LBR/LBR |
-| MD | STY | STY 74%, CUP 25% | STY/STY | STY | STY 41%, LBR 38% | STY/LBR (split) |
-| ME | STY | CUP 60%, STY 26% | CUP/CUP | CON | CON 55%, LBR 26% | CON/CON |
-| MI | CON | CON 79%, STY 13% | CON/CON | NAT | NAT 52%, CON 44% | NAT/CON (split) |
+| MA | CUP | CUP 54%, STY 41% | CUP/STY (split) | LBR | LBR 77%, PRG 11% | LBR/LBR |
+| MD | STY | STY 73%, CUP 26% | STY/STY | STY | STY 40%, LBR 38% | STY/LBR (split) |
+| ME | STY | CUP 59%, STY 27% | CUP/CUP | CON | CON 55%, LBR 26% | CON/CON |
+| MI | CON | CON 79%, STY 13% | CON/CON | NAT | NAT 51%, CON 44% | NAT/CON (split) |
 | MN | CUP | CUP 80%, STY 12% | CUP/CUP | LBR | CON 60%, LBR 34% | CON/CON |
 | MO | CON | CON 86%, STY 10% | CON/CON | STY | STY 43%, CON 40% | STY/CON (split) |
 | MS | CON | CON 66%, STY 29% | CON/CON | CON | CON 74%, STY 21% | CON/CON |
-| MT | CON | CON 87%, STY 8% | CON/CON | CON | CON 73%, NAT 14% | CON/CON |
-| NC | STY | STY 74%, CON 18% | STY/STY | CON | CON 60%, STY 24% | CON/CON |
+| MT | CON | CON 87%, STY 8% | CON/CON | CON | CON 73%, NAT 15% | CON/CON |
+| NC | STY | STY 74%, CON 18% | STY/STY | CON | CON 61%, STY 24% | CON/CON |
 | ND | CON | CON 66%, CUP 18% | CON/CON | CON | CON 39%, CUP 31% | CON/CUP (split) |
-| NE | CON | CON 69%, CUP 19% | CON/CON | CON | CON 39%, NAT 29% | CON/NAT (split) |
+| NE | CON | CON 69%, CUP 20% | CON/CON | CON | CON 39%, NAT 29% | CON/NAT (split) |
 | NH | CUP | CUP 77%, STY 12% | CUP/CUP | CON | CON 64%, LBR 20% | CON/CON |
 | NJ | STY | STY 65%, CUP 30% | STY/STY | CON | CON 49%, LBR 43% | CON/LBR (split) |
 | NM | STY | STY 68%, OAO 17% | STY/STY | LBR | LBR 51%, OAO 24% | LBR/LBR |
 | NV | STY | STY 71%, CUP 17% | STY/STY | CON | CON 40%, LBR 31% | CON/LBR (split) |
 | NY | STY | STY 68%, CUP 31% | STY/STY | STY | LBR 43%, STY 34% | LBR/STY (split) |
 | OH | CON | CON 61%, STY 30% | CON/CON | CON | CON 84%, STY 6% | CON/CON |
-| OK | CON | CON 86%, STY 9% | CON/CON | NAT | NAT 42%, CON 20% | NAT/NAT |
-| OR | CUP | CUP 52%, STY 33% | CUP/STY (split) | LBR | LBR 93%, PRG 5% | LBR/LBR |
-| PA | STY | CUP 50%, STY 44% | CUP/STY (split) | CON | CON 80%, LBR 14% | CON/CON |
-| RI | STY | STY 41%, CUP 40% | STY/CUP (split) | LBR | LBR 44%, CUP 34% | LBR/CUP (split) |
-| SC | STY | STY 52%, CON 41% | STY/CON (split) | STY | STY 57%, CON 27% | STY/STY |
-| SD | CON | CON 85%, STY 8% | CON/CON | CON | CON 73%, NAT 15% | CON/CON |
-| TN | CON | CON 100%, NAT 0% | CON/CON | CON | CON 70%, NAT 30% | CON/CON |
+| OK | CON | CON 87%, STY 9% | CON/CON | NAT | NAT 43%, CON 20% | NAT/NAT |
+| OR | CUP | CUP 51%, STY 33% | CUP/STY (split) | LBR | LBR 93%, PRG 5% | LBR/LBR |
+| PA | STY | CUP 50%, STY 43% | CUP/STY (split) | CON | CON 80%, LBR 14% | CON/CON |
+| RI | STY | STY 42%, CUP 40% | STY/CUP (split) | LBR | LBR 46%, CUP 33% | LBR/CUP (split) |
+| SC | STY | STY 52%, CON 41% | STY/CON (split) | STY | STY 57%, CON 28% | STY/STY |
+| SD | CON | CON 84%, STY 8% | CON/CON | CON | CON 73%, NAT 15% | CON/CON |
+| TN | CON | CON 100%, NAT 0% | CON/CON | CON | CON 69%, NAT 30% | CON/CON |
 | TX | STY | STY 74%, CON 16% | STY/STY | STY | STY 80%, CON 14% | STY/STY |
 | UT | CON | CON 80%, STY 17% | CON/CON | CON | CON 60%, NAT 25% | CON/CON |
 | VA | STY | STY 85%, CUP 8% | STY/STY | STY | CON 61%, STY 15% | CON/CON |
-| VT | LBR | LBR 71%, OAO 13% | LBR/LBR | PRG | PRG 44%, LBR 39% | PRG/LBR (split) |
-| WA | CUP | CUP 61%, STY 36% | CUP/CUP | LBR | LBR 82%, CUP 12% | LBR/LBR |
-| WI | STY | CUP 38%, STY 37% | CUP/STY (split) | NAT | NAT 27%, CON 27% | NAT/CON (split) |
+| VT | LBR | LBR 71%, OAO 12% | LBR/LBR | PRG | PRG 46%, LBR 38% | PRG/LBR (split) |
+| WA | CUP | CUP 59%, STY 37% | CUP/CUP | LBR | LBR 83%, CUP 12% | LBR/LBR |
+| WI | STY | CUP 39%, STY 36% | CUP/STY (split) | NAT | NAT 27%, CON 27% | NAT/CON (split) |
 | WV | CON | CON 97%, CUP 2% | CON/CON | CON | CON 97%, CUP 2% | CON/CON |
-| WY | CON | CON 87%, NAT 6% | CON/CON | CON | CON 50%, NAT 39% | CON/NAT (split) |
+| WY | CON | CON 87%, NAT 6% | CON/CON | CON | CON 49%, NAT 40% | CON/NAT (split) |
 
 ## Legislation
 
@@ -431,40 +431,40 @@ Sources: `houseVoteModelTurnoutL5.json` (houseRawMultiProbPass = STV double, hou
 | Bill | Nation % | House STV | House list | Senate Cond | Senate IRV | Pres (Cond) | Pres (IRV) |
 | --- | ---: | ---: | ---: | ---: | ---: | --- | --- |
 | Extend the 2017 tax cuts | 63 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Raise corporate income tax from 21% to 28% | 58 | 1.00 | 1.00 | 0.79 | 0.64 | SIGN | VETO |
+| Raise corporate income tax from 21% to 28% | 58 | 1.00 | 1.00 | 0.79 | 0.67 | SIGN | VETO |
 | Allow rates on $400k+ earners to rise to 35% | 65 | 1.00 | 1.00 | 1.00 | 0.98 | SIGN | SIGN |
 | Spend $150B/yr on infrastructure | 80 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Grant legal status to long-term undocumented immigrants | 59 | 1.00 | 1.00 | 0.84 | 0.67 | SIGN | VETO |
+| Grant legal status to long-term undocumented immigrants | 59 | 1.00 | 1.00 | 0.84 | 0.69 | SIGN | VETO |
 | Increase border patrols | 80 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Permanent status/pathway for Dreamers | 70 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Forgive up to $20k of student loan debt per person | 54 | 0.11 | 0.00 | 0.22 | 0.04 | SIGN | VETO |
+| Forgive up to $20k of student loan debt per person | 54 | 0.15 | 0.00 | 0.22 | 0.05 | SIGN | VETO |
 | Deny asylum for illegal border crossings | 63 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Ban assault rifles | 60 | 1.00 | 1.00 | 0.88 | 0.73 | SIGN | VETO |
-| Easier concealed-carry permits | 39 | 0.00 | 0.00 | 0.08 | 0.16 | VETO | SIGN |
+| Ban assault rifles | 60 | 1.00 | 1.00 | 0.88 | 0.76 | SIGN | VETO |
+| Easier concealed-carry permits | 39 | 0.00 | 0.00 | 0.08 | 0.14 | VETO | SIGN |
 | Require background checks on all gun sales | 93 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Increase police by 10% | 57 | 1.00 | 1.00 | 0.99 | 0.99 | VETO | SIGN |
 | Decrease police by 10%, increase other funding | 27 | 0.00 | 0.00 | 0.00 | 0.00 | VETO | VETO |
 | Increase spending on mental health & school safety | 86 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Prohibit restrictions on abortion access | 63 | 1.00 | 1.00 | 0.90 | 0.91 | SIGN | VETO |
-| Prohibit abortion-inducing drugs by mail | 41 | 0.00 | 0.00 | 0.37 | 0.39 | SIGN | SIGN |
+| Prohibit restrictions on abortion access | 63 | 1.00 | 1.00 | 0.90 | 0.92 | SIGN | VETO |
+| Prohibit abortion-inducing drugs by mail | 41 | 0.00 | 0.00 | 0.37 | 0.33 | SIGN | SIGN |
 | Prohibit women traveling to another state for abortion | 18 | 0.00 | 0.00 | 0.00 | 0.00 | VETO | VETO |
-| Federal recognition of same-sex & interracial marriages | 66 | 1.00 | 1.00 | 0.95 | 0.95 | SIGN | VETO |
+| Federal recognition of same-sex & interracial marriages | 66 | 1.00 | 1.00 | 0.95 | 0.96 | SIGN | VETO |
 | Ban TikTok unless China sells to a US company | 55 | 1.00 | 1.00 | 0.92 | 0.95 | VETO | SIGN |
 | Renew post-9/11 surveillance programs | 34 | 0.00 | 0.00 | 0.12 | 0.01 | VETO | VETO |
 | Prevent gender transition surgery for minors | 60 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Parental consent for name/pronoun changes at school | 63 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Age verification for adult web content | 79 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| School voucher subsidies | 56 | 1.00 | 1.00 | 0.94 | 0.95 | SIGN | SIGN |
-| Give EPA power to regulate CO2 emissions | 62 | 1.00 | 1.00 | 0.95 | 0.79 | SIGN | VETO |
-| Require 20% renewable electricity | 66 | 1.00 | 1.00 | 1.00 | 0.95 | SIGN | VETO |
-| Strengthen Clean Air/Water Act enforcement (even if it costs jobs) | 55 | 0.97 | 0.76 | 0.48 | 0.20 | SIGN | VETO |
+| School voucher subsidies | 56 | 1.00 | 1.00 | 0.94 | 0.93 | SIGN | SIGN |
+| Give EPA power to regulate CO2 emissions | 62 | 1.00 | 1.00 | 0.95 | 0.81 | SIGN | VETO |
+| Require 20% renewable electricity | 66 | 1.00 | 1.00 | 1.00 | 0.96 | SIGN | VETO |
+| Strengthen Clean Air/Water Act enforcement (even if it costs jobs) | 55 | 0.98 | 0.76 | 0.48 | 0.22 | SIGN | VETO |
 | Increase fossil fuel production in the U.S. | 57 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Halt new oil and gas leases on federal lands | 45 | 0.00 | 0.00 | 0.02 | 0.00 | SIGN | VETO |
 | Prevent government from banning gas stoves | 67 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Relax local zoning laws to allow more apartments/condos | 50 | 0.24 | 0.18 | 0.36 | 0.27 | SIGN | VETO |
 | Expand federal tax incentives for affordable housing | 72 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
-| Require able-bodied Medicaid recipients under 64 to work | 53 | 1.00 | 1.00 | 0.87 | 0.86 | SIGN | SIGN |
-| Repeal the Affordable Care Act | 38 | 0.00 | 0.00 | 0.08 | 0.17 | VETO | SIGN |
+| Require able-bodied Medicaid recipients under 64 to work | 53 | 1.00 | 1.00 | 0.87 | 0.85 | SIGN | SIGN |
+| Repeal the Affordable Care Act | 38 | 0.00 | 0.00 | 0.08 | 0.14 | VETO | SIGN |
 | Expand Medicaid (income <$25k individual / <$40k family) | 79 | 1.00 | 1.00 | 1.00 | 1.00 | SIGN | SIGN |
 | Build a wall between the U.S. and Mexico | 54 | 1.00 | 1.00 | 1.00 | 1.00 | VETO | SIGN |
 
@@ -493,17 +493,17 @@ Which parties form the majority on each kind of issue, at the app defaults (Hous
 
 | Party | DSA | PRG | LBR | CUP | STY | OAO | CON | LP | NAT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Seats | 7 | 72 | 139 | 114 | 140 | 36 | 175 | 1 | 189 |
+| Seats | 3 | 72 | 143 | 115 | 137 | 40 | 177 | 1 | 185 |
 
 | Domain | Items | Pass | DSA | PRG | LBR | CUP | STY | OAO | CON | LP | NAT |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| Taxes & Economy | 5 | 4/5 | 60 | 60 (20) | 60 (20) | 80 (20) | 80 (40) | 80 | 80 (20) | 40 | 60 (20) |
-| Immigration | 5 | 4/5 | 60 | 80 (20) | 80 (20) | 100 (20) | 100 (20) | 100 | 60 | 40 | 40 |
-| Police & Guns | 6 | 4/6 | 67 | 67 (17) | 67 (17) | 100 (33) | 83 (17) | 100 | 67 (17) | 50 | 67 (17) |
-| Abortion | 3 | 2/3 | 67 | 67 (33) | 67 (33) | 67 (33) | 100 (67) | 67 | 67 (33) | 33 | 67 (33) |
-| Civil Liberties | 7 | 6/7 | 29 | 43 (14) | 43 (14) | 57 (29) | 86 (57) | 86 | 86 (57) | 71 | 86 (57) |
-| Environment & Climate | 6 | 5/6 | 50 | 50 (50) | 67 (50) | 83 (50) | 83 (67) | 83 | 50 (17) | 33 | 50 (17) |
-| Healthcare & Housing | 5 | 4/5 | 80 | 80 (20) | 80 (20) | 100 (20) | 100 (20) | 100 | 60 | 0 | 20 |
+| Taxes & Economy | 5 | 4/5 | 60 | 60 | 60 (20) | 80 (20) | 80 (40) | 80 | 80 (20) | 40 | 60 (20) |
+| Immigration | 5 | 4/5 | 60 | 80 | 80 (20) | 100 (20) | 100 (20) | 100 | 60 | 40 | 40 |
+| Police & Guns | 6 | 4/6 | 67 | 67 | 67 (17) | 100 (33) | 83 (17) | 100 | 67 (17) | 50 | 67 (17) |
+| Abortion | 3 | 2/3 | 67 | 67 | 67 (33) | 67 (33) | 100 (67) | 67 | 67 (33) | 33 | 67 (33) |
+| Civil Liberties | 7 | 6/7 | 29 | 43 | 43 (14) | 57 (29) | 86 (57) | 86 | 86 (57) | 71 | 86 (57) |
+| Environment & Climate | 6 | 5/6 | 50 | 50 | 67 (50) | 83 (50) | 83 (67) | 83 | 50 (17) | 33 | 50 (17) |
+| Healthcare & Housing | 5 | 4/5 | 80 | 80 | 80 (20) | 100 (20) | 100 (20) | 100 | 60 | 0 | 20 |
 | Budget | 5 | 4/5 | 60 | 60 | 60 | 100 (20) | 80 | 80 | 100 (20) | 20 | 60 (20) |
 
 | Domain | Most common winning side | Votes | Items | Items that fail |
@@ -604,7 +604,7 @@ Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/
 | All 96 settings by line holding a Senate majority alone (named by its nominee) | NAT 43.8%, CON 20.8%, STY 5.2%, none 30.2% |
 | Races that did not settle | 0 of 4,992 |
 | Senate seats, IRV on the same resamples | CON 48, LBR 24, STY 17, NAT 9, CUP 2, OAO 1, PRG 1 |
-| Senate seats, ranked pairs on the same resamples | CON 44, STY 43, CUP 11, LBR 4 |
+| Senate seats, ranked pairs on the same resamples | STY 45, CON 44, CUP 9, LBR 4 |
 | Presidency, IRV / ranked pairs | CON / STY |
 
 IRV vs Condorcet on real ballots (`analysis/australia/`, write-up `docs/analysis/irv_vs_condorcet_real_ballots.md`): contests where IRV and ranked pairs pick different winners.

@@ -1,4 +1,4 @@
-state_fips,state_abbr,senator_code,senator_label,senator_party,senator_type,primary_cluster,secondary_cluster,total_weighted_respondents,n_candidates_in_race,n_finalists,finalist_CON_1_pct,finalist_LBR_1_pct,finalist_NAT_1_pct,finalist_NAT_2_pct,finalist_STY_1_pct,finalist_PRG_1_pct,finalist_OAO_1_pct,finalist_CUP_1_pct,finalist_DSA_1_pct,finalist_PRG_2_pct,finalist_CON_2_pct,finalist_CON_3_pct
+state_fips,state_abbr,senator_code,senator_label,senator_party,senator_type,primary_cluster,secondary_cluster,total_weighted_respondents,n_candidates_in_race,n_finalists,finalist_CON_1_pct,finalist_LBR_1_pct,finalist_NAT_1_pct,finalist_NAT_2_pct,finalist_STY_1_pct,finalist_PRG_1_pct,finalist_OAO_1_pct,finalist_CUP_1_pct,finalist_DSA_1_pct,finalist_CON_2_pct,finalist_PRG_2_pct,finalist_CON_3_pct
 1,AL,STY_1,STY_1,STY,pure,2,,513.47,12,5,23.9342,21.9386,29.6578,0.0,24.4694,,,,,,,
 2,AK,LBR_1,LBR_1,LBR,pure,1,,85.09,12,5,15.0517,27.5335,23.8362,,24.1594,9.4191,,,,,,
 4,AZ,NAT_1,NAT_1,NAT,pure,3,,888.28,11,5,28.3965,20.3303,34.4616,0.0,,16.8115,,,,,,
@@ -10,7 +10,7 @@ state_fips,state_abbr,senator_code,senator_label,senator_party,senator_type,prim
 11,DC,LBR_1,LBR_1,LBR,pure,1,,82.96,11,5,,20.4369,,,25.3647,26.3478,,15.7783,12.0723,,,
 12,FL,STY_1,STY_1,STY,pure,2,,2119.69,12,5,19.896,21.497,21.077,,22.2534,,,15.2766,,,,
 13,GA,STY_1,STY_1,STY,pure,2,,1011.49,12,5,18.8158,19.154,23.9945,,23.8059,,,14.2298,,,,
-15,HI,LBR_1,LBR_1,LBR,pure,1,,137.04,12,5,25.1448,29.7629,8.0292,,19.242,,,17.8211,,,,
+15,HI,LBR_1,LBR_1,LBR,pure,1,,137.04,12,5,33.174,29.7629,,,19.242,,,17.8211,,0.0,,
 16,ID,CON_1,CON_1,CON,pure,0,,248.5,11,5,27.9701,23.0815,35.0043,0.0,13.9441,,,,,,,
 17,IL,CON_1,CON_1,CON,pure,0,,1041.03,10,5,18.4951,28.3769,18.2214,,20.3592,,,14.5474,,,,
 18,IN,CON_1,CON_1,CON,pure,0,,702.08,11,5,24.1528,19.6075,24.6914,,20.0636,,,11.4847,,,,
@@ -44,9 +44,9 @@ state_fips,state_abbr,senator_code,senator_label,senator_party,senator_type,prim
 47,TN,NAT_1,NAT_1,NAT,pure,3,,836.1,11,5,29.5746,17.5819,34.4247,0.0,18.4187,,,,,,,
 48,TX,STY_1,STY_1,STY,pure,2,,2452.9,12,5,20.0844,19.2015,23.829,,23.5039,,,13.3812,,,,
 49,UT,CON_1,CON_1,CON,pure,0,,331.84,11,5,22.1414,20.9616,28.3919,,17.5696,,,10.9355,,,,
-50,VT,PRG_1,PRG_1,PRG,pure,9,,81.22,11,5,31.0754,24.476,,,,30.4895,,13.9592,,0.0,,
+50,VT,PRG_1,PRG_1,PRG,pure,9,,81.22,11,5,31.0754,24.476,,,,30.4895,,13.9592,,,0.0,
 51,VA,LBR_1,LBR_1,LBR,pure,1,,930.32,12,5,21.9464,16.4192,23.2236,,22.5429,15.8679,,,,,,
 53,WA,LBR_1,LBR_1,LBR,pure,1,,879.52,11,5,15.3113,25.3728,21.9535,,,18.177,,19.1854,,,,
-54,WV,CON_1,CON_1,CON,pure,0,,251.38,13,5,47.1405,,18.2659,,34.5936,,,,,,0.0,0.0
+54,WV,CON_1,CON_1,CON,pure,0,,251.38,13,5,47.1405,,18.2659,,34.5936,,,,,0.0,,0.0
 55,WI,LBR_1,LBR_1,LBR,pure,1,,708.73,11,5,20.0826,17.7901,25.7939,,,14.1884,,22.145,,,,
 56,WY,NAT_1,NAT_1,NAT,pure,3,,71.89,11,5,26.9036,17.9933,36.4239,0.0,,,,18.6793,,,,

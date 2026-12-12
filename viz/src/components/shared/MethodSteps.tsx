@@ -7,12 +7,17 @@ import { SYSTEM_COLORS } from '../../constants/parties';
  * How one counting rule turns ballots into a winner, in three numbered steps, each with a small
  * diagram. Sits under a tab's settings bar and follows the rule the reader has selected.
  */
-export type StepMethod = 'condorcet' | 'irv' | 'fusion';
+export type StepMethod = 'condorcet' | 'irv' | 'fusion' | 'stv' | 'list' | 'mmp';
 
+// The House systems stay neutral, as in the House rule table: their system colours collide with party colours.
+const HOUSE_INK = '#334155';
 const COLOR: Record<StepMethod, string> = {
   condorcet: SYSTEM_COLORS.Condorcet, irv: SYSTEM_COLORS.IRV, fusion: SYSTEM_COLORS.Fusion,
+  stv: HOUSE_INK, list: HOUSE_INK, mmp: HOUSE_INK,
 };
-const TERM: Record<StepMethod, string> = { condorcet: 'Condorcet', irv: 'IRV', fusion: 'Plurality + fusion' };
+const TERM: Record<StepMethod, string> = {
+  condorcet: 'Condorcet', irv: 'IRV', fusion: 'Plurality + fusion', stv: 'STV', list: 'Party List', mmp: 'MMP',
+};
 
 // ---- Diagrams: 64 × 40, neutral strokes in currentColor, the rule's colour for what matters. ----
 
@@ -129,7 +134,91 @@ function MostVotes({ c }: { c: string }) {
   );
 }
 
-function steps(method: StepMethod, office: 'president' | 'senate', scope: 'national' | 'state'): [ReactNode, string][] {
+/** A district holding several seats: the circles are the members it elects. */
+function Districts({ c }: { c: string }) {
+  return (
+    <Svg label="A district that elects several members">
+      <rect x="10" y="4" width="44" height="32" rx="3" fill="none" stroke="currentColor" strokeOpacity=".5" />
+      {[0, 1, 2, 3, 4].map(i => <circle key={i} cx={19 + i * 6.5} cy="20" r="2.6" fill={c} />)}
+    </Svg>
+  );
+}
+
+/** A bar past a dashed quota line; its surplus runs on to a second bar. */
+function Quota({ c }: { c: string }) {
+  return (
+    <Svg label="A candidate past the quota passes the extra votes on">
+      <rect x="6" y="9" width="38" height="8" rx="1.5" fill={c} />
+      <rect x="6" y="23" width="14" height="8" rx="1.5" fill="currentColor" fillOpacity=".45" />
+      <line x1="30" x2="30" y1="4" y2="36" stroke="currentColor" strokeDasharray="2 2" />
+      <path d="M38 19 C38 24 30 24 24 27" fill="none" stroke={c} strokeWidth="1.5" strokeDasharray="2 2" />
+      <path d="M22 24 L25 28 L28 26" fill="none" stroke={c} strokeWidth="1.5" />
+    </Svg>
+  );
+}
+
+/** Seats as blocks, each party's row as long as its vote. */
+function SeatBlocks({ c }: { c: string }) {
+  return (
+    <Svg label="Each party's seats follow its share of the votes">
+      {[[0, 5], [1, 3], [2, 2]].map(([r, n]) => Array.from({ length: n }, (_, k) => (
+        <rect key={`${r}${k}`} x={10 + k * 9} y={6 + r * 11} width="7" height="8" rx="1.5"
+          fill={r === 0 ? c : 'currentColor'} fillOpacity={r === 0 ? 1 : r === 1 ? 0.45 : 0.25} />
+      )))}
+    </Svg>
+  );
+}
+
+/** A party list read from the top. */
+function ListTop({ c }: { c: string }) {
+  return (
+    <Svg label="A party's seats go to the top of its list">
+      <rect x="14" y="2" width="36" height="36" rx="3" fill="none" stroke="currentColor" strokeOpacity=".5" />
+      {[0, 1, 2, 3].map(i => (
+        <g key={i}>
+          <circle cx="22" cy={11 + i * 8} r="2.6" fill={i < 2 ? c : 'none'} stroke={i < 2 ? c : 'currentColor'} strokeOpacity={i < 2 ? 1 : 0.5} />
+          <line x1="28" x2="44" y1={11 + i * 8} y2={11 + i * 8} stroke="currentColor" strokeOpacity=".5" strokeWidth="2" strokeLinecap="round" />
+        </g>
+      ))}
+    </Svg>
+  );
+}
+
+/** District winners filled in, then top-off seats added until the chamber matches the statewide shares. */
+function TopOff({ c }: { c: string }) {
+  return (
+    <Svg label="Top-off seats added until seats match statewide shares">
+      {[0, 1, 2, 3, 4].map(i => <rect key={i} x={6 + i * 10} y="9" width="8" height="8" rx="1.5" fill={c} />)}
+      {[0, 1, 2].map(i => <rect key={i} x={6 + i * 10} y="23" width="8" height="8" rx="1.5" fill="none" stroke={c} strokeDasharray="2 1.5" />)}
+      <line x1="6" x2="56" y1="20" y2="20" stroke="currentColor" strokeOpacity=".4" />
+    </Svg>
+  );
+}
+
+const RESERVE_STEP = "Large states also fill about a fifth of their seats statewide, awarded to bring each party's seats toward its share of the state's first choices.";
+
+function houseSteps(method: 'stv' | 'list' | 'mmp', reserve: boolean): [ReactNode, string][] {
+  const c = COLOR[method];
+  const extra = reserve ? ` ${RESERVE_STEP}` : '';
+  if (method === 'stv') return [
+    [<Districts c={c} />, 'Each district elects several members. Voters rank the candidates.'],
+    [<Quota c={c} />, "A candidate who reaches the quota wins, and the votes the winner does not need move to each voter's next choice."],
+    [<Eliminate c={c} />, `If no one reaches the quota, the last-place candidate drops out and those votes move on, until the district's seats are full.${extra}`],
+  ];
+  if (method === 'list') return [
+    [<Districts c={c} />, 'Each district elects several members. Voters mark one party.'],
+    [<SeatBlocks c={c} />, "Each party's seats follow its share of the district's votes, counted by Sainte-Laguë."],
+    [<ListTop c={c} />, `A party's seats go to the candidates at the top of its list.${extra}`],
+  ];
+  return [
+    [<OneMark c={c} />, "Each voter marks one candidate. The mark picks a member in the voter's district and counts toward that candidate's party share in the state."],
+    [<MostVotes c={c} />, 'The candidate with the most votes wins each district.'],
+    [<TopOff c={c} />, "Top-off seats go to parties until each state's seats match its parties' statewide shares."],
+  ];
+}
+
+function steps(method: StepMethod, office: 'president' | 'senate' | 'house', scope: 'national' | 'state', reserve: boolean): [ReactNode, string][] {
+  if (method === 'stv' || method === 'list' || method === 'mmp') return houseSteps(method, reserve);
   const c = COLOR[method];
   const rank = office === 'president'
     ? 'Voters rank the five finalists from the primary.'
@@ -154,10 +243,12 @@ function steps(method: StepMethod, office: 'president' | 'senate', scope: 'natio
   ];
 }
 
-export function MethodSteps({ methods, office, scope = 'national' }: {
+export function MethodSteps({ methods, office, scope = 'national', reserve = false }: {
   methods: StepMethod[];
-  office: 'president' | 'senate';
+  office: 'president' | 'senate' | 'house';
   scope?: 'national' | 'state';
+  /** House only: the state reserve is on for STV or Party List. */
+  reserve?: boolean;
 }) {
   return (
     <Card className="p-4 space-y-4">
@@ -165,7 +256,7 @@ export function MethodSteps({ methods, office, scope = 'national' }: {
         <div key={m} className={mi > 0 ? 'pt-4 border-t border-border/50' : undefined}>
           <h4 className={`${MINOR_HEADING} mb-2`} style={{ color: COLOR[m] }}>How {TERM[m]} works</h4>
           <ol className="grid gap-3 sm:grid-cols-3">
-            {steps(m, office, scope).map(([art, text], i) => (
+            {steps(m, office, scope, reserve).map(([art, text], i) => (
               <li key={i} className="flex items-start gap-2">
                 <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full text-3xs font-bold flex items-center justify-center text-white"
                   style={{ backgroundColor: COLOR[m] }}>{i + 1}</span>

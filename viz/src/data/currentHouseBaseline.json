@@ -1,0 +1,23 @@
+{
+  "election": "2024 U.S. House general election",
+  "source": "Office of the Clerk, U.S. House of Representatives, Statistics of the Presidential and Congressional Election of November 5, 2024 (published 2025-03-10), compiled from state certified returns",
+  "sourceUrl": "https://clerk.house.gov/member_info/electionInfo/2024/statistics2024.pdf",
+  "builtBy": "pipeline/build_current_house_baseline.py",
+  "districts": 435,
+  "districtsWithVotes": 433,
+  "districtsNoVotesReported": 2,
+  "districtsNoVotesReportedList": [
+    "Florida-20",
+    "Oklahoma-3"
+  ],
+  "districtsOneNamedCandidate": 15,
+  "winnersUnderHalf": 7,
+  "totalVotes": 147996542,
+  "lostVotes": 53670823,
+  "surplusVotes": 20353864,
+  "wastedVotes": 74024686,
+  "lostShare": 36.26,
+  "surplusShare": 13.75,
+  "wastedShare": 50.02,
+  "note": "Shares are of all votes cast for House candidates in the 433 districts with reported votes. Florida and Oklahoma do not print unopposed candidates on the ballot, so Florida-20, Oklahoma-3 report no votes and are left out of numerator and denominator. Candidates on several fusion lines (New York, Connecticut) count once, with their lines summed. Write-in and scattering votes count as votes for losing candidates; blank, void and over/under votes are excluded. Lost: votes for candidates who did not win their district. Surplus: each winner's votes above 50% of the district's votes (the one-seat Droop quota); winners under 50% add none. Maine 2 is the final ranked-choice round and Alaska the first round, as the Clerk reports them. Lost plus surplus is 50% in every district a winner carries with a majority, so wastedShare sits near 50% by construction."
+}

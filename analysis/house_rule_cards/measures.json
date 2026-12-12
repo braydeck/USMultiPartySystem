@@ -1,0 +1,1929 @@
+{
+ "systems": {
+  "double": {
+   "voteShare": {
+    "CON": 18.88,
+    "CUP": 11.3,
+    "DSA": 3.77,
+    "LBR": 13.25,
+    "LP": 1.81,
+    "NAT": 23.48,
+    "OAO": 6.44,
+    "PRG": 8.51,
+    "STY": 12.56
+   },
+   "fptpDrawn": {
+    "in": {
+     "CON": 160,
+     "CUP": 30,
+     "DSA": 4,
+     "LBR": 81,
+     "NAT": 496,
+     "OAO": 10,
+     "PRG": 13,
+     "STY": 79
+    },
+    "off": {
+     "CON": 160,
+     "CUP": 30,
+     "DSA": 4,
+     "LBR": 81,
+     "NAT": 496,
+     "OAO": 10,
+     "PRG": 11,
+     "STY": 79
+    },
+    "gallagher": 25.43,
+    "gallagherDcOffRecomputed": 25.54,
+    "total_in": 873,
+    "enpp_in": 2.67,
+    "largest_in": [
+     "NAT",
+     496,
+     56.8
+    ],
+    "majority_in": 437,
+    "anyMajority_in": true,
+    "gap_in": {
+     "DSA": -3.31,
+     "PRG": -7.02,
+     "LBR": -3.97,
+     "CUP": -7.86,
+     "STY": -3.51,
+     "OAO": -5.29,
+     "CON": -0.55,
+     "LP": -1.81,
+     "NAT": 33.34
+    },
+    "total_off": 871,
+    "enpp_off": 2.66,
+    "largest_off": [
+     "NAT",
+     496,
+     56.9
+    ],
+    "majority_off": 436,
+    "anyMajority_off": true,
+    "gap_off": {
+     "DSA": -3.31,
+     "PRG": -7.25,
+     "LBR": -3.95,
+     "CUP": -7.86,
+     "STY": -3.49,
+     "OAO": -5.29,
+     "CON": -0.51,
+     "LP": -1.81,
+     "NAT": 33.47
+    }
+   },
+   "stv": {
+    "in": {
+     "CON": 177,
+     "CUP": 115,
+     "DSA": 3,
+     "LBR": 143,
+     "LP": 1,
+     "NAT": 185,
+     "OAO": 40,
+     "PRG": 72,
+     "STY": 137
+    },
+    "off": {
+     "CON": 177,
+     "CUP": 115,
+     "DSA": 3,
+     "LBR": 142,
+     "LP": 1,
+     "NAT": 185,
+     "OAO": 40,
+     "PRG": 71,
+     "STY": 137
+    },
+    "gallagher": 4.92,
+    "gallagherDcOffRecomputed": 4.91,
+    "total_in": 873,
+    "enpp_in": 6.11,
+    "largest_in": [
+     "NAT",
+     185,
+     21.2
+    ],
+    "majority_in": 437,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -3.43,
+     "PRG": -0.26,
+     "LBR": 3.13,
+     "CUP": 1.87,
+     "STY": 3.13,
+     "OAO": -1.86,
+     "CON": 1.39,
+     "LP": -1.7,
+     "NAT": -2.29
+    },
+    "total_off": 871,
+    "enpp_off": 6.1,
+    "largest_off": [
+     "NAT",
+     185,
+     21.2
+    ],
+    "majority_off": 436,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -3.43,
+     "PRG": -0.36,
+     "LBR": 3.05,
+     "CUP": 1.9,
+     "STY": 3.17,
+     "OAO": -1.85,
+     "CON": 1.44,
+     "LP": -1.7,
+     "NAT": -2.24
+    },
+    "largestRange": {
+     "lo": 128,
+     "hi": 239,
+     "loPct": 14.7,
+     "hiPct": 27.4,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      153,
+      204
+     ],
+     "CUP": [
+      87,
+      198
+     ],
+     "DSA": [
+      4,
+      15
+     ],
+     "LBR": [
+      105,
+      164
+     ],
+     "LP": [
+      0,
+      8
+     ],
+     "NAT": [
+      128,
+      239
+     ],
+     "OAO": [
+      27,
+      63
+     ],
+     "PRG": [
+      49,
+      90
+     ],
+     "STY": [
+      54,
+      153
+     ]
+    }
+   },
+   "list": {
+    "in": {
+     "CON": 168,
+     "CUP": 112,
+     "DSA": 13,
+     "LBR": 130,
+     "LP": 1,
+     "NAT": 213,
+     "OAO": 42,
+     "PRG": 67,
+     "STY": 127
+    },
+    "off": {
+     "CON": 168,
+     "CUP": 112,
+     "DSA": 13,
+     "LBR": 129,
+     "LP": 1,
+     "NAT": 213,
+     "OAO": 42,
+     "PRG": 66,
+     "STY": 127
+    },
+    "gallagher": 3.27,
+    "gallagherDcOffRecomputed": 3.29,
+    "total_in": 873,
+    "enpp_in": 6.07,
+    "largest_in": [
+     "NAT",
+     213,
+     24.4
+    ],
+    "majority_in": 437,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -2.28,
+     "PRG": -0.84,
+     "LBR": 1.64,
+     "CUP": 1.53,
+     "STY": 1.99,
+     "OAO": -1.63,
+     "CON": 0.36,
+     "LP": -1.7,
+     "NAT": 0.92
+    },
+    "total_off": 871,
+    "enpp_off": 6.06,
+    "largest_off": [
+     "NAT",
+     213,
+     24.5
+    ],
+    "majority_off": 436,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -2.28,
+     "PRG": -0.93,
+     "LBR": 1.56,
+     "CUP": 1.56,
+     "STY": 2.02,
+     "OAO": -1.62,
+     "CON": 0.41,
+     "LP": -1.7,
+     "NAT": 0.97
+    },
+    "largestRange": {
+     "lo": 153,
+     "hi": 259,
+     "loPct": 17.5,
+     "hiPct": 29.7,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      153,
+      201
+     ],
+     "CUP": [
+      84,
+      179
+     ],
+     "DSA": [
+      10,
+      23
+     ],
+     "LBR": [
+      93,
+      150
+     ],
+     "LP": [
+      0,
+      9
+     ],
+     "NAT": [
+      153,
+      259
+     ],
+     "OAO": [
+      26,
+      60
+     ],
+     "PRG": [
+      51,
+      89
+     ],
+     "STY": [
+      51,
+      141
+     ]
+    }
+   },
+   "mmp": {
+    "in": {
+     "CON": 160,
+     "CUP": 98,
+     "DSA": 31,
+     "LBR": 119,
+     "LP": 8,
+     "NAT": 219,
+     "OAO": 58,
+     "PRG": 68,
+     "STY": 112
+    },
+    "off": {
+     "CON": 160,
+     "CUP": 98,
+     "DSA": 31,
+     "LBR": 118,
+     "LP": 8,
+     "NAT": 219,
+     "OAO": 58,
+     "PRG": 67,
+     "STY": 112
+    },
+    "gallagher": 1.5,
+    "gallagherDcOffRecomputed": 1.54,
+    "total_in": 873,
+    "enpp_in": 6.41,
+    "largest_in": [
+     "NAT",
+     219,
+     25.1
+    ],
+    "majority_in": 437,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.22,
+     "PRG": -0.72,
+     "LBR": 0.38,
+     "CUP": -0.07,
+     "STY": 0.27,
+     "OAO": 0.2,
+     "CON": -0.55,
+     "LP": -0.89,
+     "NAT": 1.61
+    },
+    "total_off": 871,
+    "enpp_off": 6.4,
+    "largest_off": [
+     "NAT",
+     219,
+     25.1
+    ],
+    "majority_off": 436,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.21,
+     "PRG": -0.82,
+     "LBR": 0.3,
+     "CUP": -0.05,
+     "STY": 0.3,
+     "OAO": 0.22,
+     "CON": -0.51,
+     "LP": -0.89,
+     "NAT": 1.66
+    }
+   },
+   "stvReserve": {
+    "in": {
+     "CON": 161,
+     "CUP": 103,
+     "DSA": 31,
+     "LBR": 126,
+     "LP": 8,
+     "NAT": 192,
+     "OAO": 57,
+     "PRG": 79,
+     "STY": 116
+    },
+    "off": {
+     "CON": 161,
+     "CUP": 103,
+     "DSA": 31,
+     "LBR": 125,
+     "LP": 8,
+     "NAT": 192,
+     "OAO": 57,
+     "PRG": 78,
+     "STY": 116
+    },
+    "gallagher": 1.69,
+    "gallagherDcOffRecomputed": 1.63,
+    "total_in": 873,
+    "enpp_in": 6.73,
+    "largest_in": [
+     "NAT",
+     192,
+     22.0
+    ],
+    "majority_in": 437,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.22,
+     "PRG": 0.54,
+     "LBR": 1.18,
+     "CUP": 0.5,
+     "STY": 0.73,
+     "OAO": 0.09,
+     "CON": -0.44,
+     "LP": -0.89,
+     "NAT": -1.49
+    },
+    "total_off": 871,
+    "enpp_off": 6.72,
+    "largest_off": [
+     "NAT",
+     192,
+     22.0
+    ],
+    "majority_off": 436,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.21,
+     "PRG": 0.45,
+     "LBR": 1.1,
+     "CUP": 0.53,
+     "STY": 0.76,
+     "OAO": 0.1,
+     "CON": -0.4,
+     "LP": -0.89,
+     "NAT": -1.44
+    },
+    "largestRange": {
+     "lo": 141,
+     "hi": 238,
+     "loPct": 16.2,
+     "hiPct": 27.3,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      144,
+      189
+     ],
+     "CUP": [
+      87,
+      166
+     ],
+     "DSA": [
+      23,
+      35
+     ],
+     "LBR": [
+      95,
+      142
+     ],
+     "LP": [
+      4,
+      17
+     ],
+     "NAT": [
+      141,
+      238
+     ],
+     "OAO": [
+      44,
+      69
+     ],
+     "PRG": [
+      60,
+      91
+     ],
+     "STY": [
+      62,
+      135
+     ]
+    }
+   },
+   "listReserve": {
+    "in": {
+     "CON": 160,
+     "CUP": 102,
+     "DSA": 32,
+     "LBR": 123,
+     "LP": 8,
+     "NAT": 198,
+     "OAO": 58,
+     "PRG": 76,
+     "STY": 116
+    },
+    "off": {
+     "CON": 160,
+     "CUP": 102,
+     "DSA": 32,
+     "LBR": 122,
+     "LP": 8,
+     "NAT": 198,
+     "OAO": 58,
+     "PRG": 75,
+     "STY": 116
+    },
+    "gallagher": 1.27,
+    "gallagherDcOffRecomputed": 1.22,
+    "total_in": 873,
+    "enpp_in": 6.68,
+    "largest_in": [
+     "NAT",
+     198,
+     22.7
+    ],
+    "majority_in": 437,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.1,
+     "PRG": 0.2,
+     "LBR": 0.84,
+     "CUP": 0.38,
+     "STY": 0.73,
+     "OAO": 0.2,
+     "CON": -0.55,
+     "LP": -0.89,
+     "NAT": -0.8
+    },
+    "total_off": 871,
+    "enpp_off": 6.68,
+    "largest_off": [
+     "NAT",
+     198,
+     22.7
+    ],
+    "majority_off": 436,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.1,
+     "PRG": 0.1,
+     "LBR": 0.76,
+     "CUP": 0.41,
+     "STY": 0.76,
+     "OAO": 0.22,
+     "CON": -0.51,
+     "LP": -0.89,
+     "NAT": -0.75
+    },
+    "largestRange": {
+     "lo": 147,
+     "hi": 245,
+     "loPct": 16.8,
+     "hiPct": 28.1,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      144,
+      189
+     ],
+     "CUP": [
+      87,
+      160
+     ],
+     "DSA": [
+      24,
+      37
+     ],
+     "LBR": [
+      90,
+      139
+     ],
+     "LP": [
+      4,
+      18
+     ],
+     "NAT": [
+      147,
+      245
+     ],
+     "OAO": [
+      44,
+      68
+     ],
+     "PRG": [
+      61,
+      91
+     ],
+     "STY": [
+      61,
+      130
+     ]
+    }
+   }
+  },
+  "triple": {
+   "voteShare": {
+    "CON": 18.88,
+    "CUP": 11.3,
+    "DSA": 3.77,
+    "LBR": 13.25,
+    "LP": 1.81,
+    "NAT": 23.48,
+    "OAO": 6.44,
+    "PRG": 8.51,
+    "STY": 12.56
+   },
+   "fptpDrawn": {
+    "in": {
+     "CON": 316,
+     "CUP": 87,
+     "DSA": 23,
+     "LBR": 174,
+     "NAT": 906,
+     "OAO": 18,
+     "PRG": 34,
+     "STY": 168
+    },
+    "off": {
+     "CON": 316,
+     "CUP": 87,
+     "DSA": 23,
+     "LBR": 174,
+     "NAT": 906,
+     "OAO": 18,
+     "PRG": 30,
+     "STY": 168
+    },
+    "gallagher": 22.14,
+    "gallagherDcOffRecomputed": 22.25,
+    "total_in": 1726,
+    "enpp_in": 3.01,
+    "largest_in": [
+     "NAT",
+     906,
+     52.5
+    ],
+    "majority_in": 864,
+    "anyMajority_in": true,
+    "gap_in": {
+     "DSA": -2.44,
+     "PRG": -6.54,
+     "LBR": -3.17,
+     "CUP": -6.26,
+     "STY": -2.83,
+     "OAO": -5.4,
+     "CON": -0.57,
+     "LP": -1.81,
+     "NAT": 29.01
+    },
+    "total_off": 1722,
+    "enpp_off": 3.0,
+    "largest_off": [
+     "NAT",
+     906,
+     52.6
+    ],
+    "majority_off": 862,
+    "anyMajority_off": true,
+    "gap_off": {
+     "DSA": -2.43,
+     "PRG": -6.77,
+     "LBR": -3.15,
+     "CUP": -6.25,
+     "STY": -2.8,
+     "OAO": -5.39,
+     "CON": -0.53,
+     "LP": -1.81,
+     "NAT": 29.13
+    }
+   },
+   "stv": {
+    "in": {
+     "CON": 338,
+     "CUP": 223,
+     "DSA": 18,
+     "LBR": 277,
+     "LP": 5,
+     "NAT": 387,
+     "OAO": 85,
+     "PRG": 128,
+     "STY": 265
+    },
+    "off": {
+     "CON": 338,
+     "CUP": 222,
+     "DSA": 18,
+     "LBR": 276,
+     "LP": 5,
+     "NAT": 387,
+     "OAO": 85,
+     "PRG": 127,
+     "STY": 264
+    },
+    "gallagher": 4.07,
+    "gallagherDcOffRecomputed": 4.05,
+    "total_in": 1726,
+    "enpp_in": 6.15,
+    "largest_in": [
+     "NAT",
+     387,
+     22.4
+    ],
+    "majority_in": 864,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -2.73,
+     "PRG": -1.09,
+     "LBR": 2.8,
+     "CUP": 1.62,
+     "STY": 2.79,
+     "OAO": -1.52,
+     "CON": 0.7,
+     "LP": -1.52,
+     "NAT": -1.06
+    },
+    "total_off": 1722,
+    "enpp_off": 6.14,
+    "largest_off": [
+     "NAT",
+     387,
+     22.5
+    ],
+    "majority_off": 862,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -2.72,
+     "PRG": -1.13,
+     "LBR": 2.78,
+     "CUP": 1.59,
+     "STY": 2.77,
+     "OAO": -1.5,
+     "CON": 0.75,
+     "LP": -1.52,
+     "NAT": -1.01
+    },
+    "largestRange": {
+     "lo": 259,
+     "hi": 469,
+     "loPct": 15.0,
+     "hiPct": 27.2,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      301,
+      399
+     ],
+     "CUP": [
+      171,
+      377
+     ],
+     "DSA": [
+      19,
+      38
+     ],
+     "LBR": [
+      202,
+      312
+     ],
+     "LP": [
+      3,
+      21
+     ],
+     "NAT": [
+      259,
+      469
+     ],
+     "OAO": [
+      67,
+      130
+     ],
+     "PRG": [
+      102,
+      171
+     ],
+     "STY": [
+      113,
+      296
+     ]
+    }
+   },
+   "list": {
+    "in": {
+     "CON": 339,
+     "CUP": 210,
+     "DSA": 29,
+     "LBR": 240,
+     "LP": 11,
+     "NAT": 423,
+     "OAO": 87,
+     "PRG": 134,
+     "STY": 253
+    },
+    "off": {
+     "CON": 339,
+     "CUP": 209,
+     "DSA": 28,
+     "LBR": 239,
+     "LP": 11,
+     "NAT": 423,
+     "OAO": 87,
+     "PRG": 133,
+     "STY": 253
+    },
+    "gallagher": 2.78,
+    "gallagherDcOffRecomputed": 2.83,
+    "total_in": 1726,
+    "enpp_in": 6.13,
+    "largest_in": [
+     "NAT",
+     423,
+     24.5
+    ],
+    "majority_in": 864,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -2.09,
+     "PRG": -0.75,
+     "LBR": 0.65,
+     "CUP": 0.87,
+     "STY": 2.1,
+     "OAO": -1.4,
+     "CON": 0.76,
+     "LP": -1.17,
+     "NAT": 1.03
+    },
+    "total_off": 1722,
+    "enpp_off": 6.12,
+    "largest_off": [
+     "NAT",
+     423,
+     24.6
+    ],
+    "majority_off": 862,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -2.14,
+     "PRG": -0.79,
+     "LBR": 0.63,
+     "CUP": 0.84,
+     "STY": 2.13,
+     "OAO": -1.39,
+     "CON": 0.81,
+     "LP": -1.17,
+     "NAT": 1.08
+    },
+    "largestRange": {
+     "lo": 299,
+     "hi": 507,
+     "loPct": 17.3,
+     "hiPct": 29.4,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      297,
+      392
+     ],
+     "CUP": [
+      165,
+      347
+     ],
+     "DSA": [
+      30,
+      54
+     ],
+     "LBR": [
+      175,
+      288
+     ],
+     "LP": [
+      5,
+      24
+     ],
+     "NAT": [
+      299,
+      507
+     ],
+     "OAO": [
+      65,
+      120
+     ],
+     "PRG": [
+      106,
+      174
+     ],
+     "STY": [
+      111,
+      278
+     ]
+    }
+   },
+   "mmp": {
+    "in": {
+     "CON": 323,
+     "CUP": 195,
+     "DSA": 61,
+     "LBR": 231,
+     "LP": 34,
+     "NAT": 401,
+     "OAO": 114,
+     "PRG": 144,
+     "STY": 223
+    },
+    "off": {
+     "CON": 323,
+     "CUP": 194,
+     "DSA": 60,
+     "LBR": 230,
+     "LP": 34,
+     "NAT": 401,
+     "OAO": 114,
+     "PRG": 143,
+     "STY": 223
+    },
+    "gallagher": 0.43,
+    "gallagherDcOffRecomputed": 0.45,
+    "total_in": 1726,
+    "enpp_in": 6.7,
+    "largest_in": [
+     "NAT",
+     401,
+     23.2
+    ],
+    "majority_in": 864,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.24,
+     "PRG": -0.17,
+     "LBR": 0.13,
+     "CUP": -0.0,
+     "STY": 0.36,
+     "OAO": 0.16,
+     "CON": -0.17,
+     "LP": 0.16,
+     "NAT": -0.25
+    },
+    "total_off": 1722,
+    "enpp_off": 6.68,
+    "largest_off": [
+     "NAT",
+     401,
+     23.3
+    ],
+    "majority_off": 862,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.29,
+     "PRG": -0.21,
+     "LBR": 0.11,
+     "CUP": -0.03,
+     "STY": 0.39,
+     "OAO": 0.18,
+     "CON": -0.12,
+     "LP": 0.16,
+     "NAT": -0.19
+    }
+   },
+   "stvReserve": {
+    "in": {
+     "CON": 317,
+     "CUP": 200,
+     "DSA": 60,
+     "LBR": 237,
+     "LP": 34,
+     "NAT": 390,
+     "OAO": 115,
+     "PRG": 144,
+     "STY": 229
+    },
+    "off": {
+     "CON": 317,
+     "CUP": 199,
+     "DSA": 60,
+     "LBR": 236,
+     "LP": 34,
+     "NAT": 390,
+     "OAO": 115,
+     "PRG": 143,
+     "STY": 228
+    },
+    "gallagher": 1.01,
+    "gallagherDcOffRecomputed": 0.96,
+    "total_in": 1726,
+    "enpp_in": 6.77,
+    "largest_in": [
+     "NAT",
+     390,
+     22.6
+    ],
+    "majority_in": 864,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.29,
+     "PRG": -0.17,
+     "LBR": 0.48,
+     "CUP": 0.29,
+     "STY": 0.71,
+     "OAO": 0.22,
+     "CON": -0.51,
+     "LP": 0.16,
+     "NAT": -0.88
+    },
+    "total_off": 1722,
+    "enpp_off": 6.77,
+    "largest_off": [
+     "NAT",
+     390,
+     22.6
+    ],
+    "majority_off": 862,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.29,
+     "PRG": -0.21,
+     "LBR": 0.45,
+     "CUP": 0.26,
+     "STY": 0.68,
+     "OAO": 0.24,
+     "CON": -0.47,
+     "LP": 0.16,
+     "NAT": -0.83
+    },
+    "largestRange": {
+     "lo": 282,
+     "hi": 472,
+     "loPct": 16.3,
+     "hiPct": 27.3,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      285,
+      369
+     ],
+     "CUP": [
+      171,
+      320
+     ],
+     "DSA": [
+      52,
+      73
+     ],
+     "LBR": [
+      183,
+      275
+     ],
+     "LP": [
+      15,
+      41
+     ],
+     "NAT": [
+      282,
+      472
+     ],
+     "OAO": [
+      90,
+      136
+     ],
+     "PRG": [
+      123,
+      176
+     ],
+     "STY": [
+      122,
+      260
+     ]
+    }
+   },
+   "listReserve": {
+    "in": {
+     "CON": 322,
+     "CUP": 196,
+     "DSA": 62,
+     "LBR": 230,
+     "LP": 33,
+     "NAT": 395,
+     "OAO": 113,
+     "PRG": 146,
+     "STY": 229
+    },
+    "off": {
+     "CON": 322,
+     "CUP": 195,
+     "DSA": 61,
+     "LBR": 229,
+     "LP": 33,
+     "NAT": 395,
+     "OAO": 113,
+     "PRG": 145,
+     "STY": 229
+    },
+    "gallagher": 0.7,
+    "gallagherDcOffRecomputed": 0.69,
+    "total_in": 1726,
+    "enpp_in": 6.73,
+    "largest_in": [
+     "NAT",
+     395,
+     22.9
+    ],
+    "majority_in": 864,
+    "anyMajority_in": false,
+    "gap_in": {
+     "DSA": -0.18,
+     "PRG": -0.05,
+     "LBR": 0.08,
+     "CUP": 0.06,
+     "STY": 0.71,
+     "OAO": 0.11,
+     "CON": -0.22,
+     "LP": 0.1,
+     "NAT": -0.59
+    },
+    "total_off": 1722,
+    "enpp_off": 6.72,
+    "largest_off": [
+     "NAT",
+     395,
+     22.9
+    ],
+    "majority_off": 862,
+    "anyMajority_off": false,
+    "gap_off": {
+     "DSA": -0.23,
+     "PRG": -0.09,
+     "LBR": 0.05,
+     "CUP": 0.02,
+     "STY": 0.74,
+     "OAO": 0.12,
+     "CON": -0.18,
+     "LP": 0.11,
+     "NAT": -0.54
+    },
+    "largestRange": {
+     "lo": 288,
+     "hi": 481,
+     "loPct": 16.7,
+     "hiPct": 27.9,
+     "anyPartyHiAtMajority": false
+    },
+    "seatRanges": {
+     "CON": [
+      285,
+      371
+     ],
+     "CUP": [
+      170,
+      316
+     ],
+     "DSA": [
+      53,
+      75
+     ],
+     "LBR": [
+      178,
+      270
+     ],
+     "LP": [
+      15,
+      42
+     ],
+     "NAT": [
+      288,
+      481
+     ],
+     "OAO": [
+      89,
+      134
+     ],
+     "PRG": [
+      123,
+      176
+     ],
+     "STY": [
+      122,
+      257
+     ]
+    }
+   }
+  }
+ },
+ "unrepresented": {
+  "double": {
+   "stv_candidate_card": 0.76,
+   "stv_firstChoiceShutOut": 17.73,
+   "stv_chart_partyLevel": 0.04,
+   "list": 16.65,
+   "list_chart": 16.65,
+   "mmp": 10.46,
+   "mmp_chart": 10.46,
+   "stvReserve_ballotPath_card": 0.69,
+   "stvReserve_firstChoice": 7.1,
+   "stvReserve_chart_partyLevel": 0.04,
+   "stvReserve_districtOnly": 16.51,
+   "listReserve": 6.86,
+   "listReserve_chart": 6.86,
+   "listReserve_districtOnly": 16.05,
+   "chart_stateTierOnly": {
+    "stvReserve": 10.58,
+    "listReserve": 9.19,
+    "mmp": 59.49
+   }
+  },
+  "triple": {
+   "stv_candidate_card": 0.21,
+   "stv_firstChoiceShutOut": 16.04,
+   "stv_chart_partyLevel": 0.0,
+   "list": 14.77,
+   "list_chart": 14.77,
+   "mmp": 1.52,
+   "mmp_chart": 1.52,
+   "stvReserve_ballotPath_card": 0.13,
+   "stvReserve_firstChoice": 3.77,
+   "stvReserve_chart_partyLevel": 0.0,
+   "stvReserve_districtOnly": 15.69,
+   "listReserve": 3.41,
+   "listReserve_chart": 3.41,
+   "listReserve_districtOnly": 14.34,
+   "chart_stateTierOnly": {
+    "stvReserve": 12.87,
+    "listReserve": 10.94,
+    "mmp": 68.43
+   }
+  }
+ },
+ "wasted": {
+  "double": {
+   "list": 20.98,
+   "stv": 15.03,
+   "fptpDrawn": 73.44,
+   "excessList": 4.34,
+   "excessStv": 0.0,
+   "excessMmp": 4.18
+  },
+  "triple": {
+   "list": 18.96,
+   "stv": 13.89,
+   "fptpDrawn": 71.86,
+   "excessList": 4.19,
+   "excessStv": 0.0,
+   "excessMmp": 2.73
+  }
+ },
+ "mmp": {
+  "double": {
+   "districtIn": 436,
+   "topoffIn": 437,
+   "overhangIn": 23,
+   "districtOff": 435,
+   "topoffOff": 436,
+   "overhangOff": 23,
+   "statesWithOverhangOff": 19,
+   "statesOff": 50,
+   "gallagherDistrictOnly": 15.98,
+   "districtSeatsOff": {
+    "CON": 89,
+    "CUP": 29,
+    "DSA": 3,
+    "LBR": 56,
+    "NAT": 192,
+    "OAO": 10,
+    "PRG": 14,
+    "STY": 42
+   },
+   "topoffSeatsOff": {
+    "CON": 71,
+    "CUP": 69,
+    "DSA": 28,
+    "LBR": 62,
+    "LP": 8,
+    "NAT": 27,
+    "OAO": 48,
+    "PRG": 53,
+    "STY": 70
+   },
+   "overhangByState": [
+    [
+     "OH",
+     2
+    ],
+    [
+     "SC",
+     2
+    ],
+    [
+     "WA",
+     2
+    ],
+    [
+     "WI",
+     2
+    ],
+    [
+     "AZ",
+     1
+    ],
+    [
+     "IL",
+     1
+    ],
+    [
+     "IA",
+     1
+    ],
+    [
+     "MI",
+     1
+    ],
+    [
+     "MS",
+     1
+    ],
+    [
+     "MO",
+     1
+    ],
+    [
+     "MT",
+     1
+    ],
+    [
+     "NE",
+     1
+    ],
+    [
+     "NV",
+     1
+    ],
+    [
+     "NM",
+     1
+    ],
+    [
+     "NC",
+     1
+    ],
+    [
+     "OK",
+     1
+    ],
+    [
+     "OR",
+     1
+    ],
+    [
+     "RI",
+     1
+    ],
+    [
+     "VA",
+     1
+    ]
+   ]
+  },
+  "triple": {
+   "districtIn": 436,
+   "topoffIn": 1290,
+   "overhangIn": 1,
+   "districtOff": 435,
+   "topoffOff": 1287,
+   "overhangOff": 1,
+   "statesWithOverhangOff": 1,
+   "statesOff": 50,
+   "gallagherDistrictOnly": 15.98,
+   "districtSeatsOff": {
+    "CON": 89,
+    "CUP": 29,
+    "DSA": 3,
+    "LBR": 56,
+    "NAT": 192,
+    "OAO": 10,
+    "PRG": 14,
+    "STY": 42
+   },
+   "topoffSeatsOff": {
+    "CON": 234,
+    "CUP": 165,
+    "DSA": 57,
+    "LBR": 174,
+    "LP": 34,
+    "NAT": 209,
+    "OAO": 104,
+    "PRG": 129,
+    "STY": 181
+   },
+   "overhangByState": [
+    [
+     "RI",
+     1
+    ]
+   ]
+  }
+ },
+ "reserve": {
+  "double": {
+   "reserveSeatsIn": 153,
+   "reserveSeatsOff": 153,
+   "districtSeatsIn": 720,
+   "districtSeatsOff": 718,
+   "totalIn": 873,
+   "totalOff": 871,
+   "statesZeroReserveOff": 22,
+   "statesWithReserveOff": 28,
+   "statesOff": 50,
+   "reserveShareOfZeroReserveStatesSeatsOff": 110,
+   "baseDistrictsOff": 153,
+   "baseMeanMagOff": 5.69,
+   "baseMedianMagOff": 6,
+   "baseDistrictsIn": 154,
+   "baseMeanMagIn": 5.67,
+   "resDistrictsOff": 124,
+   "resMeanMagOff": 5.79,
+   "resMedianMagOff": 6.0,
+   "resDistrictsIn": 125,
+   "resMeanMagIn": 5.76,
+   "resMagRangeOff": [
+    2,
+    9
+   ],
+   "baseMagRangeOff": [
+    2,
+    9
+   ],
+   "gallagherDistrictOnly": {
+    "stv": 4.22,
+    "list": 3.51
+   },
+   "reserveSeatsByParty": {
+    "stv": {
+     "CON": 18,
+     "CUP": 12,
+     "DSA": 25,
+     "LBR": 11,
+     "LP": 7,
+     "NAT": 37,
+     "OAO": 21,
+     "PRG": 17,
+     "STY": 5
+    },
+    "list": {
+     "CON": 20,
+     "CUP": 12,
+     "DSA": 25,
+     "LBR": 16,
+     "LP": 8,
+     "NAT": 24,
+     "OAO": 25,
+     "PRG": 14,
+     "STY": 9
+    }
+   },
+   "taageperaThresholdAtMedianM": 10.7
+  },
+  "triple": {
+   "reserveSeatsIn": 326,
+   "reserveSeatsOff": 326,
+   "districtSeatsIn": 1400,
+   "districtSeatsOff": 1396,
+   "totalIn": 1726,
+   "totalOff": 1722,
+   "statesZeroReserveOff": 12,
+   "statesWithReserveOff": 38,
+   "statesOff": 50,
+   "reserveShareOfZeroReserveStatesSeatsOff": 67,
+   "baseDistrictsOff": 277,
+   "baseMeanMagOff": 6.22,
+   "baseMedianMagOff": 6,
+   "baseDistrictsIn": 278,
+   "baseMeanMagIn": 6.21,
+   "resDistrictsOff": 221,
+   "resMeanMagOff": 6.32,
+   "resMedianMagOff": 7,
+   "resDistrictsIn": 222,
+   "resMeanMagIn": 6.31,
+   "resMagRangeOff": [
+    3,
+    10
+   ],
+   "baseMagRangeOff": [
+    3,
+    10
+   ],
+   "gallagherDistrictOnly": {
+    "stv": 3.98,
+    "list": 3.23
+   },
+   "reserveSeatsByParty": {
+    "stv": {
+     "CON": 39,
+     "CUP": 20,
+     "DSA": 47,
+     "LBR": 14,
+     "LP": 31,
+     "NAT": 74,
+     "OAO": 44,
+     "PRG": 40,
+     "STY": 17
+    },
+    "list": {
+     "CON": 42,
+     "CUP": 25,
+     "DSA": 41,
+     "LBR": 29,
+     "LP": 28,
+     "NAT": 60,
+     "OAO": 46,
+     "PRG": 38,
+     "STY": 17
+    }
+   },
+   "taageperaThresholdAtMedianM": 10.7
+  }
+ },
+ "ballotLength": {
+  "double": {
+   "districtsOff": 153,
+   "meanOff": 11.7,
+   "medianOff": 12.0,
+   "minOff": 9,
+   "maxOff": 15,
+   "seatWeightedMeanOff": 12.02,
+   "meanIn": 11.68,
+   "dcCandidates": 9
+  },
+  "triple": {
+   "districtsOff": 277,
+   "meanOff": 12.29,
+   "medianOff": 12.0,
+   "minOff": 9,
+   "maxOff": 17,
+   "seatWeightedMeanOff": 12.59,
+   "meanIn": 12.28,
+   "dcCandidates": 11
+  },
+  "double_reserve": {
+   "districtsOff": 124,
+   "meanOff": 11.92,
+   "medianOff": 12.0,
+   "minOff": 9,
+   "maxOff": 16,
+   "seatWeightedMeanOff": 12.26,
+   "meanIn": 11.9,
+   "dcCandidates": 9
+  },
+  "triple_reserve": {
+   "districtsOff": 221,
+   "meanOff": 12.38,
+   "medianOff": 12.0,
+   "minOff": 9,
+   "maxOff": 16,
+   "seatWeightedMeanOff": 12.67,
+   "meanIn": 12.37,
+   "dcCandidates": 11
+  }
+ },
+ "today": {
+  "states": 50,
+  "seats": 435,
+  "gop": 220,
+  "dem": 215,
+  "gopPrSeats": 216,
+  "demPrSeats": 219,
+  "enpp": 2.0,
+  "largestShare": 50.6
+ },
+ "enep": 6.67,
+ "ruleTable": {
+  "firstChoiceShareDcOff": {
+   "DSA": 3.745,
+   "PRG": 8.461,
+   "LBR": 13.239,
+   "CUP": 11.303,
+   "STY": 12.562,
+   "OAO": 6.44,
+   "CON": 18.91,
+   "LP": 1.813,
+   "NAT": 23.528
+  },
+  "firstChoiceShareDcIn": {
+   "DSA": 3.767,
+   "PRG": 8.51,
+   "LBR": 13.254,
+   "CUP": 11.302,
+   "STY": 12.558,
+   "OAO": 6.442,
+   "CON": 18.876,
+   "LP": 1.809,
+   "NAT": 23.482
+  },
+  "double": {
+   "seatsOutOfLine": {
+    "fptpDrawn": 33.42,
+    "stv": 9.54,
+    "stvReserve": 2.99,
+    "list": 6.45,
+    "listReserve": 2.3,
+    "mmp": 2.44
+   },
+   "floorSeats": {
+    "DSA": 32,
+    "PRG": 72,
+    "LBR": 120,
+    "CUP": 102,
+    "STY": 114,
+    "OAO": 58,
+    "CON": 161,
+    "LP": 8,
+    "NAT": 204
+   },
+   "floor": 1.69,
+   "floorNationalApportionment": 0.14,
+   "wastedState": {
+    "listReserve": {
+     "surplus": 3.72,
+     "noSeat": 4.18,
+     "total": 7.9
+    },
+    "stvReserve": {
+     "surplus": 4.33,
+     "noSeat": 4.28,
+     "total": 8.61
+    },
+    "mmp": {
+     "surplus": 4.19,
+     "noSeat": 4.53,
+     "total": 8.72
+    }
+   },
+   "wastedDistrict": {
+    "stv": {
+     "A": 3.85,
+     "B": 0.69,
+     "total": 4.53
+    },
+    "list": {
+     "A": 4.35,
+     "B": 16.55,
+     "total": 20.9
+    },
+    "stvReserve": {
+     "A": 3.75,
+     "B": 0.62,
+     "total": 4.36
+    },
+    "listReserve": {
+     "A": 3.72,
+     "B": 6.74,
+     "total": 10.46
+    }
+   },
+   "wastedStvReserveOneDefinition": {
+    "noSeat": 0.57,
+    "surplus": 3.749,
+    "electedNoneInDistrict": 0.615,
+    "seatlessInState": 4.28,
+    "surplusAll": 3.762,
+    "total": 4.319
+   },
+   "mmpStrategic": {
+    "even|10": {
+     "switched": 4.93,
+     "switchedDcOff": 4.93,
+     "totalSeats": 871,
+     "seatsOutOfLine": 2.83,
+     "wasted": {
+      "surplus": 3.54,
+      "noSeat": 4.32,
+      "total": 7.87,
+      "noSeatFirstChoice": 4.8
+     }
+    },
+    "even|25": {
+     "switched": 12.32,
+     "switchedDcOff": 12.32,
+     "totalSeats": 871,
+     "seatsOutOfLine": 5.01,
+     "wasted": {
+      "surplus": 3.02,
+      "noSeat": 4.48,
+      "total": 7.5,
+      "noSeatFirstChoice": 5.94
+     }
+    },
+    "even|50": {
+     "switched": 24.65,
+     "switchedDcOff": 24.64,
+     "totalSeats": 871,
+     "seatsOutOfLine": 8.72,
+     "wasted": {
+      "surplus": 2.19,
+      "noSeat": 4.37,
+      "total": 6.56,
+      "noSeatFirstChoice": 8.74
+     }
+    },
+    "even|100": {
+     "switched": 49.3,
+     "switchedDcOff": 49.29,
+     "totalSeats": 871,
+     "seatsOutOfLine": 13.7,
+     "wasted": {
+      "surplus": 3.33,
+      "noSeat": 0.21,
+      "total": 3.54,
+      "noSeatFirstChoice": 15.91
+     }
+    },
+    "close|10": {
+     "switched": 4.93,
+     "switchedDcOff": 4.93,
+     "totalSeats": 871,
+     "seatsOutOfLine": 3.28,
+     "wasted": {
+      "surplus": 3.34,
+      "noSeat": 4.23,
+      "total": 7.56,
+      "noSeatFirstChoice": 4.92
+     }
+    },
+    "close|25": {
+     "switched": 12.32,
+     "switchedDcOff": 12.32,
+     "totalSeats": 871,
+     "seatsOutOfLine": 6.27,
+     "wasted": {
+      "surplus": 2.82,
+      "noSeat": 4.22,
+      "total": 7.03,
+      "noSeatFirstChoice": 6.48
+     }
+    },
+    "close|50": {
+     "switched": 24.65,
+     "switchedDcOff": 24.64,
+     "totalSeats": 871,
+     "seatsOutOfLine": 10.64,
+     "wasted": {
+      "surplus": 2.11,
+      "noSeat": 3.56,
+      "total": 5.67,
+      "noSeatFirstChoice": 10.47
+     }
+    },
+    "close|100": {
+     "switched": 49.3,
+     "switchedDcOff": 49.29,
+     "totalSeats": 871,
+     "seatsOutOfLine": 13.7,
+     "wasted": {
+      "surplus": 3.33,
+      "noSeat": 0.21,
+      "total": 3.54,
+      "noSeatFirstChoice": 15.91
+     }
+    }
+   }
+  },
+  "triple": {
+   "seatsOutOfLine": {
+    "fptpDrawn": 29.09,
+    "stv": 7.87,
+    "stvReserve": 1.8,
+    "list": 5.42,
+    "listReserve": 1.04,
+    "mmp": 0.85
+   },
+   "floorSeats": {
+    "DSA": 60,
+    "PRG": 144,
+    "LBR": 229,
+    "CUP": 194,
+    "STY": 223,
+    "OAO": 114,
+    "CON": 323,
+    "LP": 34,
+    "NAT": 401
+   },
+   "floor": 0.79,
+   "floorNationalApportionment": 0.07,
+   "wastedState": {
+    "listReserve": {
+     "surplus": 3.11,
+     "noSeat": 1.36,
+     "total": 4.47
+    },
+    "stvReserve": {
+     "surplus": 3.19,
+     "noSeat": 1.38,
+     "total": 4.57
+    },
+    "mmp": {
+     "surplus": 2.73,
+     "noSeat": 1.34,
+     "total": 4.08
+    }
+   },
+   "wastedDistrict": {
+    "stv": {
+     "A": 3.44,
+     "B": 0.21,
+     "total": 3.65
+    },
+    "list": {
+     "A": 4.19,
+     "B": 14.74,
+     "total": 18.93
+    },
+    "stvReserve": {
+     "A": 3.81,
+     "B": 0.13,
+     "total": 3.94
+    },
+    "listReserve": {
+     "A": 3.11,
+     "B": 3.34,
+     "total": 6.45
+    }
+   },
+   "wastedStvReserveOneDefinition": {
+    "noSeat": 0.063,
+    "surplus": 3.813,
+    "electedNoneInDistrict": 0.126,
+    "seatlessInState": 1.379,
+    "surplusAll": 3.813,
+    "total": 3.877
+   },
+   "mmpStrategic": {
+    "even|10": {
+     "switched": 4.93,
+     "switchedDcOff": 4.93,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 1.75,
+     "wasted": {
+      "surplus": 2.35,
+      "noSeat": 1.59,
+      "total": 3.94,
+      "noSeatFirstChoice": 1.77
+     }
+    },
+    "even|25": {
+     "switched": 12.32,
+     "switchedDcOff": 12.32,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 3.61,
+     "wasted": {
+      "surplus": 2.08,
+      "noSeat": 1.87,
+      "total": 3.95,
+      "noSeatFirstChoice": 2.49
+     }
+    },
+    "even|50": {
+     "switched": 24.65,
+     "switchedDcOff": 24.64,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 7.28,
+     "wasted": {
+      "surplus": 1.87,
+      "noSeat": 2.16,
+      "total": 4.03,
+      "noSeatFirstChoice": 4.33
+     }
+    },
+    "even|100": {
+     "switched": 49.3,
+     "switchedDcOff": 49.29,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 13.96,
+     "wasted": {
+      "surplus": 1.77,
+      "noSeat": 0.03,
+      "total": 1.81,
+      "noSeatFirstChoice": 15.28
+     }
+    },
+    "close|10": {
+     "switched": 4.93,
+     "switchedDcOff": 4.93,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 2.33,
+     "wasted": {
+      "surplus": 2.3,
+      "noSeat": 1.58,
+      "total": 3.88,
+      "noSeatFirstChoice": 1.88
+     }
+    },
+    "close|25": {
+     "switched": 12.32,
+     "switchedDcOff": 12.32,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 5.46,
+     "wasted": {
+      "surplus": 2.05,
+      "noSeat": 1.79,
+      "total": 3.85,
+      "noSeatFirstChoice": 2.99
+     }
+    },
+    "close|50": {
+     "switched": 24.65,
+     "switchedDcOff": 24.64,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 9.7,
+     "wasted": {
+      "surplus": 1.7,
+      "noSeat": 1.5,
+      "total": 3.2,
+      "noSeatFirstChoice": 5.67
+     }
+    },
+    "close|100": {
+     "switched": 49.3,
+     "switchedDcOff": 49.29,
+     "totalSeats": 1722,
+     "seatsOutOfLine": 13.96,
+     "wasted": {
+      "surplus": 1.77,
+      "noSeat": 0.03,
+      "total": 1.81,
+      "noSeatFirstChoice": 15.28
+     }
+    }
+   }
+  }
+ },
+ "mmpDistrictFields": [
+  "densityTier",
+  "nRespondents",
+  "winner",
+  "winnerShare"
+ ]
+}

@@ -15,6 +15,7 @@ import { PopulationBreakdown } from '../components/shared/PopulationBreakdown';
 import { SenateCompositionCard } from '../components/senate/SenateCompositionCard';
 import { ConceptStrip } from '../components/shared/ConceptStrip';
 import { seatMapToHouseSeats } from '../components/house/PartyListView';
+import currentHouseBaseline from '../data/currentHouseBaseline.json';
 import { uncertaintyAt } from '../lib/uncertainty';
 import { useDcStatehood, rowsWithoutDC, uncertaintyWithoutDC } from '../lib/dc';
 import { configWithoutDC, dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
@@ -195,7 +196,7 @@ export function OverviewTab({
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-lg border border-rose-200 bg-rose-50 p-3">
                 <div className="text-2xs text-muted-foreground">Today&apos;s House <span className="opacity-70">· 2024</span></div>
-                <div className={`${METRIC_VALUE} text-rose-700`}>35.8%</div>
+                <div className={`${METRIC_VALUE} text-rose-700`}>{currentHouseBaseline.lostShare.toFixed(1)}%</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/40 p-3">
                 <div className="text-2xs text-muted-foreground">Party list</div>
@@ -221,7 +222,7 @@ export function OverviewTab({
             <div className="grid grid-cols-3 gap-2">
               <div className="rounded-lg border border-rose-200 bg-rose-50 p-3">
                 <div className="text-2xs text-muted-foreground">Today&apos;s House <span className="opacity-70">· 2024</span></div>
-                <div className={`${METRIC_VALUE} text-rose-700`}>14.2%</div>
+                <div className={`${METRIC_VALUE} text-rose-700`}>{currentHouseBaseline.surplusShare.toFixed(1)}%</div>
               </div>
               <div className="rounded-lg border border-border bg-muted/40 p-3">
                 <div className="text-2xs text-muted-foreground">Party list <span className="opacity-70">· stranded</span></div>

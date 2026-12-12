@@ -5,49 +5,49 @@
    "magnitude": "double",
    "turnoutStop": "5"
   },
-  "nationalEnpp": 6.107145432836778,
+  "nationalEnpp": 6.107243310815685,
   "nationalEnep": 6.665984069897909,
-  "largestSeatShare": 0.21649484536082475,
+  "largestSeatShare": 0.21191294387170675,
   "national": {
    "districts": 154,
    "seats": 873,
    "meanMagnitude": 5.6688311688311686,
-   "meanDistrictEnpp": 4.593094928159863,
+   "meanDistrictEnpp": 4.542980828695114,
    "medianDistrictEnpp": 4.5,
-   "meanDistinctParties": 4.896103896103896,
+   "meanDistinctParties": 4.857142857142857,
    "medianDistinctParties": 5.0,
-   "pooledEnpp": 6.107145432836778
+   "pooledEnpp": 6.107243310815685
   },
   "tiers": {
    "RURAL": {
     "districts": 18,
     "seats": 74,
     "meanMagnitude": 4.111111111111111,
-    "meanDistrictEnpp": 3.2972983806317138,
+    "meanDistrictEnpp": 3.2179333012666347,
     "medianDistrictEnpp": 3.571428571428571,
-    "meanDistinctParties": 3.5,
+    "meanDistinctParties": 3.4444444444444446,
     "medianDistinctParties": 4.0,
-    "pooledEnpp": 4.555740432612312
+    "pooledEnpp": 4.444805194805195
    },
    "SUBURBAN": {
     "districts": 45,
     "seats": 261,
     "meanMagnitude": 5.8,
-    "meanDistrictEnpp": 4.457920597920598,
-    "medianDistrictEnpp": 4.454545454545455,
-    "meanDistinctParties": 4.844444444444444,
+    "meanDistrictEnpp": 4.479918353251686,
+    "medianDistrictEnpp": 4.5,
+    "meanDistinctParties": 4.866666666666666,
     "medianDistinctParties": 5,
-    "pooledEnpp": 5.402569593147751
+    "pooledEnpp": 5.46060120240481
    },
    "URBAN": {
     "districts": 91,
     "seats": 538,
     "meanMagnitude": 5.912087912087912,
-    "meanDistrictEnpp": 4.916250782184848,
+    "meanDistrictEnpp": 4.836262882416729,
     "medianDistrictEnpp": 4.999999999999999,
-    "meanDistinctParties": 5.197802197802198,
+    "meanDistinctParties": 5.131868131868132,
     "medianDistinctParties": 5,
-    "pooledEnpp": 6.514900513189881
+    "pooledEnpp": 6.4680223463687145
    }
   },
   "spm": {
@@ -55,16 +55,16 @@
    "enpp": 4.128110315524718,
    "largestSeatShare": 0.34529201017087513
   },
-  "geographicInflation": 1.329636231856303,
+  "geographicInflation": 1.3443251338944953,
   "seats": {
-   "LBR": 139,
-   "STY": 140,
-   "OAO": 36,
-   "CON": 175,
-   "NAT": 189,
-   "CUP": 114,
+   "LBR": 143,
+   "STY": 137,
+   "OAO": 40,
+   "CON": 177,
+   "NAT": 185,
    "PRG": 72,
-   "DSA": 7,
+   "CUP": 115,
+   "DSA": 3,
    "LP": 1
   }
  },
@@ -74,49 +74,49 @@
    "magnitude": "double",
    "turnoutStop": "5"
   },
-  "nationalEnpp": 6.143179564891465,
+  "nationalEnpp": 6.100594747332442,
   "nationalEnep": 6.665984069897909,
-  "largestSeatShare": 0.20962199312714777,
+  "largestSeatShare": 0.2073310423825888,
   "national": {
    "districts": 154,
    "seats": 873,
    "meanMagnitude": 5.6688311688311686,
-   "meanDistrictEnpp": 4.599929003175756,
+   "meanDistrictEnpp": 4.525369651993029,
    "medianDistrictEnpp": 4.5,
-   "meanDistinctParties": 4.896103896103896,
+   "meanDistinctParties": 4.837662337662338,
    "medianDistinctParties": 5.0,
-   "pooledEnpp": 6.143179564891465
+   "pooledEnpp": 6.100594747332442
   },
   "tiers": {
    "RURAL": {
     "districts": 18,
     "seats": 74,
     "meanMagnitude": 4.111111111111111,
-    "meanDistrictEnpp": 3.2972983806317138,
+    "meanDistrictEnpp": 3.2179333012666347,
     "medianDistrictEnpp": 3.571428571428571,
-    "meanDistinctParties": 3.5,
+    "meanDistinctParties": 3.4444444444444446,
     "medianDistinctParties": 4.0,
-    "pooledEnpp": 4.555740432612312
+    "pooledEnpp": 4.473856209150327
    },
    "SUBURBAN": {
     "districts": 45,
     "seats": 261,
     "meanMagnitude": 5.8,
-    "meanDistrictEnpp": 4.506483146483147,
-    "medianDistrictEnpp": 4.454545454545455,
+    "meanDistrictEnpp": 4.495147568480902,
+    "medianDistrictEnpp": 4.5,
     "meanDistinctParties": 4.866666666666666,
     "medianDistinctParties": 5,
-    "pooledEnpp": 5.503837763593763
+    "pooledEnpp": 5.523473607394795
    },
    "URBAN": {
     "districts": 91,
     "seats": 538,
     "meanMagnitude": 5.912087912087912,
-    "meanDistrictEnpp": 4.9038016928126815,
+    "meanDistrictEnpp": 4.798928422005345,
     "medianDistrictEnpp": 4.999999999999999,
-    "meanDistinctParties": 5.186813186813187,
+    "meanDistinctParties": 5.0989010989010985,
     "medianDistinctParties": 5,
-    "pooledEnpp": 6.529302955109406
+    "pooledEnpp": 6.4164043449346035
    }
   },
   "spm": {
@@ -124,17 +124,17 @@
    "enpp": 4.128110315524718,
    "largestSeatShare": 0.34529201017087513
   },
-  "geographicInflation": 1.3354944305988767,
+  "geographicInflation": 1.3480876075274126,
   "seats": {
-   "LBR": 139,
-   "STY": 140,
-   "OAO": 39,
-   "CON": 178,
-   "NAT": 183,
-   "CUP": 115,
-   "PRG": 72,
-   "DSA": 6,
-   "LP": 1
+   "LBR": 144,
+   "STY": 138,
+   "OAO": 42,
+   "CON": 180,
+   "NAT": 181,
+   "PRG": 69,
+   "CUP": 116,
+   "LP": 1,
+   "DSA": 2
   }
  }
 }

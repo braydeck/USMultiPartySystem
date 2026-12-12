@@ -75,7 +75,7 @@ import senWinnow30 from '../data/senateBucketsTurnoutL30.json';
 import { SenateCoalitionCard } from '../components/senate/SenateCoalitionCard';
 import { SenateWinnowCard } from '../components/senate/SenateWinnowCard';
 import SenateCondorcetView from '../components/senate/SenateCondorcetView';
-import { SenateCompositionCard } from '../components/senate/SenateCompositionCard';
+import { SenateCompositionCard, chamber } from '../components/senate/SenateCompositionCard';
 import { SenateRangeCard } from '../components/senate/SenateRangeCard';
 import { CondorcetFailureCard } from '../components/senate/CondorcetFailureCard';
 import { VariantImpactChart } from '../components/house/VariantImpactChart';
@@ -95,50 +95,8 @@ type SenateFiles = {
 };
 import { delegationSeats } from '../lib/senateDelegations';
 import { PAGE_TITLE, CARD_HEADING, FIELD_LABEL, CARD_HINT } from '../constants/typography';
-import { RuleCards, type Rule } from '../components/shared/RuleCards';
+import { SenateRuleTable } from '../components/senate/SenateRuleTable';
 import { MethodSteps } from '../components/shared/MethodSteps';
-import { SYSTEM_COLORS } from '../constants/parties';
-
-// The chamber's three counting rules, one card each.
-const SENATE_RULES: Rule[] = [
-  {
-    key: 'condorcet',
-    term: 'Condorcet',
-    color: SYSTEM_COLORS.Condorcet,
-    what: 'Elects the candidate who beats every rival one-on-one.',
-    pros: ['Rewards broad acceptability: a candidate many voters rank second can beat one with more first choices.'],
-    cons: ['Leans to the center: a compromise candidate can beat a party with a strong but narrow base.'],
-    cost: 0,
-  },
-  {
-    key: 'irv',
-    term: 'IRV',
-    color: SYSTEM_COLORS.IRV,
-    what: 'Drops the last-place candidate each round and moves those ballots to their next choice, until one holds a majority.',
-    pros: [
-      "A party's voters keep a say after its candidate is out.",
-      'Seats the most parties: six at the default, against four under Condorcet and five under fusion.',
-    ],
-    cons: ['Can knock out a broadly preferred candidate early, which helps parties with a strong first-choice base.'],
-    cost: 1,
-  },
-  {
-    key: 'fusion',
-    term: 'Plurality + fusion',
-    color: SYSTEM_COLORS.Fusion,
-    what: "Parties endorse shared nominees, and a nominee's votes on every endorsing party's line add up. Most votes wins.",
-    pros: [
-      "Uses today's one-mark ballot.",
-      'Each party keeps its own line, so the count shows which parties carried the winner.',
-    ],
-    cons: [
-      'Works only if parties agree on shared nominees before the election. The fusion counts here assume they do.',
-      // Default lines at every stop: DSA | STY:CUP,LBR,OAO,LP,PRG | CON:NAT (viz/public/data/fusion/fusionL*.json).
-      'Folds most parties into a few broad lines. At the default setting there are two coalitions, and Democratic Socialists run alone.',
-    ],
-    cost: 3,
-  },
-];
 
 interface Props {
   condorcetFD:       FDSenateSeat[];
@@ -209,6 +167,15 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
   // dissolved field has no bootstrap either.
   const baseUnc = rawMultiOn ? uncertaintyWithoutDC(uncertaintyAt(gi), dc) : undefined;
   const unc = dzd ? undefined : baseUnc;
+  // The chambers the composition card draws, one per rule, for the rule table's chamber strips.
+  const ruleTableChambers = useMemo(() => ({
+    condorcet: chamber(condRM, unc?.senate.cond).counts,
+    irv: chamber(irvRM, unc?.senate.irv).counts,
+    fusion: fusionAvailable && Object.keys(fusionSenate.states).length ? delegationSeats(fusionSenate.states) : undefined,
+  }), [condRM, irvRM, unc, fusionAvailable, fusionSenate.states]);
+  const fusionSet = fusionCtl.setting;
+  const fusionAtDefaults = fusionSet.scope === 'national' && fusionSet.floor === '21' && fusionSet.rule === 'fit'
+    && fusionSet.model === 'rank' && fusionSet.pull === '100';
   // Coalition / head-to-head / winnow at the current stop. Party-line only — the
   // Crossover pipeline has no equivalent per-state round data.
   const irvRoundsBase = [senIrvRounds0, senIrvRounds5, senIrvRounds10, senIrvRounds15,
@@ -337,7 +304,8 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         <h2 className={`${PAGE_TITLE} mb-1`}>Senate</h2>
       </div>
 
-      <RuleCards rules={SENATE_RULES} active={[fusionOn ? 'fusion' : method]} />
+      <SenateRuleTable active={fusionOn ? 'fusion' : method} chambers={ruleTableChambers}
+        atDefaults={part === '5' && rawMultiOn && !dzd} fusionAtDefaults={fusionAtDefaults} dcOn={dc} />
 
       <StickyControlBar label="Senate settings">
         {SHOW_CROSSOVER && !dzd && (

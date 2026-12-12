@@ -232,6 +232,15 @@ def first_surviving_choice(ballots_arr: np.ndarray, active_set: set) -> np.ndarr
     return result
 
 
+QUOTA_MARGIN = 1e-6
+
+
+def droop_quota(total_votes: float, n_seats: int) -> float:
+    """Exact Droop quota V/(S+1), plus a negligible margin so no more than S candidates can
+    reach it. No whole-ballot +1: the votes are survey weights (docs/framework.md)."""
+    return total_votes / (n_seats + 1) + QUOTA_MARGIN
+
+
 def run_stv(ballots_arr: np.ndarray, weights: np.ndarray,
             cand_codes: list, n_seats: int, lot_label: str = "") -> tuple:
     """Droop-quota STV with Weighted Inclusive Gregory surplus transfers.
@@ -248,7 +257,7 @@ def run_stv(ballots_arr: np.ndarray, weights: np.ndarray,
     active      = set(cand_codes)
     ballot_wts  = weights.astype(float).copy()
     total_votes = float(weights.sum())
-    quota       = total_votes / (n_seats + 1) + 1
+    quota       = droop_quota(total_votes, n_seats)
     elected: list = []
     below_quota   = 0
     transfers: list = []

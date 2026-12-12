@@ -153,6 +153,52 @@ GROUPS = [
     ("single race", SURVEY + [
         "pipeline/build_single_race_data.py", "pipeline/factor_keys.py", "pipeline/stv_config.py",
         "data/outputs/factor_deviation/candidate_factor_centroids.csv"]),
+    # Writes viz/public/data/houseMmpStrategic.json. It imports the sincere builder's counting
+    # and asserts its share-0 run reproduces houseMmp.json, so both ride along as inputs.
+    ("mmp strategic", SURVEY + TURNOUT + [
+        "pipeline/build_house_mmp_strategic.py", "pipeline/build_house_mmp.py",
+        "pipeline/run_house_canonical.py", "pipeline/stv_config.py",
+        PROCESSED + "voter_county_fips.csv", "viz/public/data/houseMmp.json"]),
+    # Writes viz/public/data/houseVoteModelDepth.json: the bill simulator's pass chances from the
+    # STV seat counts of every depth x turnout tree, both maps, plus the crossover trees.
+    ("house vote model depth", SURVEY + GEO + TURNOUT + CANON + RUNNERS + [
+        "pipeline/build_house_votemodel_depth.py", "viz/scripts/prepare_data.py",
+        "pipeline/run_fd_house_stv.py", "pipeline/generate_factor_deviation_ballots.py",
+        "pipeline/generate_factor_deviation_candidates.py"]),
+    # Writes viz/src/data/currentHouseBaseline.json and data/processed/current_house_2024_districts.csv
+    # from the Clerk's 2024 returns; independent of the survey.
+    ("current house baseline", [
+        "pipeline/build_current_house_baseline.py", "data/raw/clerk_house_2024/statistics2024.pdf"]),
+    # Writes viz/src/data/houseRuleTable.json, analysis/house_rule_cards/measures.json and
+    # docs/analysis/house_rule_card_measures.md. Reads the House payloads, the four n_candidates
+    # trees (double, triple, and both reserve), and imports wasted_votes.py, which recounts STV on
+    # the respondent ballots (so the runner, district assignment and checkpoints ride along) and
+    # whose saved output files the measures script reads back.
+    ("house rule cards", SURVEY + GEO + TURNOUT + CANON + RUNNERS + [
+        "data/outputs/canonical_reserve/district_apportionment.csv",
+        "data/outputs/canonical_reserve/ballots_checkpoint.parquet",
+        "data/outputs/canonical_triple_reserve/district_apportionment.csv",
+        "data/outputs/canonical_triple_reserve/ballots_checkpoint.parquet",
+        PROCESSED + "county_to_district_reserve.csv", PROCESSED + "county_to_district_triple_reserve.csv",
+        "pipeline/stv_config.py",
+        "analysis/house_rule_cards/house_rule_card_measures.py", "analysis/house_rule_cards/wasted_votes.py",
+        "analysis/house_rule_cards/wasted_votes.json", "analysis/house_rule_cards/wasted_votes_bootstrap.csv",
+        "analysis/house_rule_cards/wasted_votes_section.md"] + [
+        f"data/outputs/{t}_turnout_l5_top7/house/stv_results_by_district.csv"
+        for t in ("pure_multi", "pure_multi_triple", "pure_multi_reserve", "pure_multi_triple_reserve")] + [
+        f"viz/src/data/{n}.json" for n in (
+            "houseDepthNational", "houseMmpNational", "houseReserveNational", "dcHouseSeats", "houseEnpp",
+            "fptpDisproportionality", "uncertaintyTurnoutL5", "partyListSeatRange")] + [
+        f"viz/public/data/{n}.json" for n in (
+            "housePartyList", "houseMmp", "houseReserve", "houseRepByRank", "houseSeatRanges",
+            "houseMmpStrategic")]),
+    # Writes viz/src/data/senateFit.json and the CSVs beside the script. senateDelegations.ts holds
+    # the split rule the script mirrors; the ellipse builder supplies FACTORS and the chi2 cutoff.
+    ("senate fit", SURVEY + TURNOUT + [
+        "analysis/senate_fit/senate_fit.py", "pipeline/pure_only/turnout_weights.py",
+        "pipeline/build_party_factor_ellipses.py", "viz/src/lib/senateDelegations.ts",
+        "viz/src/data/uncertaintyTurnoutL5.json", "viz/public/data/fusion/fusionL5.json",
+        "viz/src/data/partyFactorEllipses.json"]),
 ]
 
 # Full rebuild in dependency order. resync stage 3 covers the 74 house trees; the rest are the
@@ -164,7 +210,9 @@ REGEN = [
     ("party list", ["python3", "pipeline/build_house_partylist.py"]),
     ("reserve payload", ["python3", "pipeline/build_house_reserve.py"]),
     ("viz payloads (+rank7)", ["python3", "viz/scripts/prepare_data.py"]),
+    ("house vote model depth", ["python3", "pipeline/build_house_votemodel_depth.py"]),
     ("mmp payload", ["python3", "pipeline/build_house_mmp.py"]),
+    ("mmp strategic", ["python3", "pipeline/build_house_mmp_strategic.py"]),
     ("budget priorities", ["python3", "pipeline/build_budget_priorities.py"]),
     ("representation by choice", ["python3", "pipeline/build_house_rep_by_rank.py"]),
     ("hex cartograms (4)", ["python3", "pipeline/build_hex_seat_cartogram.py"]),
@@ -180,6 +228,9 @@ REGEN = [
     ("dc house seats", ["python3", "pipeline/build_dc_seats.py"]),
     ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
     ("single race", ["python3", "pipeline/build_single_race_data.py"]),
+    ("house rule cards", ["python3", "analysis/house_rule_cards/house_rule_card_measures.py"]),
+    ("senate fit", ["python3", "analysis/senate_fit/senate_fit.py"]),
+    ("current house baseline", ["python3", "-I", "pipeline/build_current_house_baseline.py"]),
 ]
 
 

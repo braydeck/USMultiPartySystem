@@ -91,7 +91,7 @@ def compute_vote_totals(fsc: np.ndarray, weights: np.ndarray, active_set: set) -
 
 
 def droop_quota(total_votes: float, n_survivors: int) -> float:
-    return total_votes / (n_survivors + 1) + 1
+    return total_votes / (n_survivors + 1) + 1e-6   # exact Droop, no whole-ballot +1 (framework)
 
 
 def winnow(ballots_arr, weights, active_set, survivors_target, label, cand_names):

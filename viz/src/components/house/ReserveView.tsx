@@ -4,6 +4,7 @@ import { Button } from '@/components/ui/button';
 import { FPTPvsSTV } from './FPTPvsSTV';
 import { Stat, seatMapToHouseSeats } from './PartyListView';
 import type { PLConfig } from './PartyListView';
+import currentHouseBaseline from '../../data/currentHouseBaseline.json';
 import { UrbSubRurChart } from './UrbSubRurChart';
 import { HexCartogram } from './HexCartogram';
 import { HouseGridChart } from './HouseGridChart';
@@ -99,9 +100,9 @@ function seatSpans(u: Record<string, SeatInterval> | undefined, total: number): 
   }]));
 }
 
-const CURRENT_UNREPRESENTED = 35.8;
+const CURRENT_UNREPRESENTED = currentHouseBaseline.lostShare;
 const CURRENT_COVERAGE = 100 - CURRENT_UNREPRESENTED;
-const CURRENT_SURPLUS = 14.2;
+const CURRENT_SURPLUS = currentHouseBaseline.surplusShare;
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 const topoffFill = (party: string) => ({ backgroundColor: getBlendColor(party), opacity: 0.42 });
 
@@ -379,10 +380,10 @@ export function ReserveView({ config, national, system, wyoming, onWyomingChange
             <p className={`${CARD_HINT} mb-3`}>Lower is closer to proportional.</p>
             <div className={`grid gap-2 ${mmpGallagher != null ? 'grid-cols-3' : 'grid-cols-2'}`}>
               <Stat label="List + reserve" value={nat.list.gallagher}
-                tone={nat.list.gallagher <= nat.stv.gallagher ? 'best' : 'mid'} isCount />
+                tone={nat.list.gallagher <= nat.stv.gallagher ? 'best' : 'mid'} isIndex />
               <Stat label="STV + reserve" value={nat.stv.gallagher}
-                tone={nat.stv.gallagher <= nat.list.gallagher ? 'best' : 'mid'} isCount />
-              {mmpGallagher != null && <Stat label="MMP" value={mmpGallagher} tone="mid" isCount />}
+                tone={nat.stv.gallagher <= nat.list.gallagher ? 'best' : 'mid'} isIndex />
+              {mmpGallagher != null && <Stat label="MMP" value={mmpGallagher} tone="mid" isIndex />}
             </div>
             {baseGallagher != null && (
               <p className={`${CARD_HINT} mt-2`}>

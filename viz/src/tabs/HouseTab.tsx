@@ -37,6 +37,7 @@ import { CLUSTER_TO_PARTY, PARTY_TO_CLUSTER, F5_ORDER, PARTY_NAMES, partyOrder, 
 import depthNational from '../data/houseDepthNational.json';
 import mmpNational from '../data/houseMmpNational.json';
 import reserveNational from '../data/houseReserveNational.json';
+import currentHouseBaseline from '../data/currentHouseBaseline.json';
 import { PIPELINE_LABELS, HOUSE_SYSTEM_LABELS } from '../constants/labels';
 import { SHOW_CROSSOVER, PIPELINE_OPTIONS } from '../constants/features';
 import { DEPTH_KEYS, DEPTH_LABELS, type DepthKey } from '../constants/depth';
@@ -108,8 +109,8 @@ import fdDistTri20 from '../data/fdDistrictStvResultsTripleTurnoutL20.json';
 import fdDistTri25 from '../data/fdDistrictStvResultsTripleTurnoutL25.json';
 import fdDistTri30 from '../data/fdDistrictStvResultsTripleTurnoutL30.json';
 import { PAGE_TITLE, CARD_HEADING, MINOR_HEADING, METRIC_VALUE, CARD_HINT } from '../constants/typography';
-import { MechanismStrip, type Mechanism } from '../components/shared/MechanismStrip';
-import { SYSTEM_COLORS } from '../constants/parties';
+import { HouseRuleTable } from '../components/house/HouseRuleTable';
+import { MethodSteps } from '../components/shared/MethodSteps';
 import { RepresentedByChoice } from '../components/house/RepresentedByChoice';
 import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
 import { loadScenario, type ByStop } from '../lib/dissolve';
@@ -117,6 +118,10 @@ import { DissolveCompareContext, type DissolveCompare } from '../lib/dissolveCom
 import { DissolveMenu } from '../components/shared/DissolveMenu';
 import { DcToggle } from '../components/shared/DcToggle';
 import { useDcStatehood, DC_FIPS, houseSizeLabels } from '../lib/dc';
+import {
+  MMP_STRATEGIC_SHARES, MMP_STRATEGIC_SHARE_LABELS, MMP_STRATEGIC_SHAPES, MMP_STRATEGIC_SHAPE_LABELS,
+  strategicMmpConfig, type MmpStrategicData, type MmpStrategicShape, type MmpStrategicShare,
+} from '../lib/mmpStrategic';
 import {
   dcHouse, configWithoutDC, reserveConfigWithoutDC, reserveNationalWithoutDC, mmpNationalWithoutDC,
   depthEntryWithoutDC, houseSeatsWithoutDC, electedCounts, mapWithoutDC,
@@ -133,27 +138,6 @@ type HouseFiles = {
   houseDepthNational: typeof BASE_DEPTH_NATIONAL; houseMmpNational: typeof BASE_MMP_NATIONAL;
   houseReserveNational: ReserveNationalMap; transferMatrix: TransferMatrix;
 };
-
-// The district shape first, then the two counting rules the System toggle switches between.
-const HOUSE_RULES: Mechanism[] = [
-  {
-    term: 'Multi-member districts',
-    what: 'Several seats per district instead of one.',
-    consequence: 'A party needs a quota rather than a plurality, so one district can return several parties.',
-  },
-  {
-    term: 'STV',
-    color: SYSTEM_COLORS.STV,
-    what: 'Ranked ballots; surplus and eliminated votes transfer to later choices.',
-    consequence: 'Almost no vote is wasted, and voters rank candidates rather than parties.',
-  },
-  {
-    term: 'Party list',
-    color: SYSTEM_COLORS['Party List'],
-    what: 'Seats go to party lists by Sainte-Laguë on the same districts.',
-    consequence: 'Proportional by party, but a vote cannot transfer between them.',
-  },
-];
 
 interface Props {
   seats: HouseSeat[];
@@ -262,15 +246,25 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
     dzd ? `${dz.key}/housePartyList/${depth}` : (system === 'mmp' || system === 'list' || scenario === 'rawMulti' || reserve === 'on') ? 'housePartyList' : null,
     dzd ? byDepth('housePartyList') : lazy('housePartyList'));
   const mmpData = useLazyData<Record<string, Record<string, MmpConfig>>>(lazyId('houseMmp', system === 'mmp'), lazy('houseMmp'));
+  // Strategic district voting under single-vote MMP (docs/framework.md, "Mechanical effect only").
+  // A dissolved field has no strategic payload, so it stays sincere and the controls hide.
+  const [mmpShare, setMmpShare] = useUrlState<MmpStrategicShare>('mmpvote', '10', { allowed: MMP_STRATEGIC_SHARES });
+  const [mmpShape, setMmpShape] = useUrlState<MmpStrategicShape>('mmpwhere', 'close', { allowed: MMP_STRATEGIC_SHAPES });
+  const mmpStrategic = system === 'mmp' && !dzd && mmpShare !== '0';
+  const mmpStratData = useLazyData<MmpStrategicData>(mmpStrategic ? 'houseMmpStrategic' : null,
+    () => fetchJson<MmpStrategicData>('data/houseMmpStrategic.json'));
+  const mmpFor = useMemo(() => (map: 'double' | 'triple') => (mmpStrategic
+    ? strategicMmpConfig(mmpData?.[map]?.[part], mmpStratData ?? undefined, map, part, mmpShape, mmpShare)
+    : mmpData?.[map]?.[part]), [mmpStrategic, mmpData, mmpStratData, part, mmpShape, mmpShare]);
   const reserveData = useLazyData<Record<string, Record<string, Record<string, ReserveConfig>>>>(
     reserve !== 'on' ? null : dzd ? `${dz.key}/houseReserve/${depth}` : 'houseReserve',
     dzd ? byDepth('houseReserve') : lazy('houseReserve'));
   const noDC = !dc;
   const reserveConfig = noDC ? reserveConfigWithoutDC(reserveData?.[depth]?.[wyoming]?.[part]) : reserveData?.[depth]?.[wyoming]?.[part];
   const reserveConfigDouble = noDC ? reserveConfigWithoutDC(reserveData?.[depth]?.['double']?.[part]) : reserveData?.[depth]?.['double']?.[part];
-  const mmpConfigRaw = mmpData?.[wyoming]?.[part];
-  const mmpConfig = noDC ? configWithoutDC(mmpConfigRaw) : mmpConfigRaw;
-  const mmpConfigDouble = noDC ? configWithoutDC(mmpData?.['double']?.[part]) : mmpData?.['double']?.[part];
+  const mmpConfigRaw = useMemo(() => mmpFor(wyoming), [mmpFor, wyoming]);
+  const mmpConfigDoubleRaw = useMemo(() => mmpFor('double'), [mmpFor]);
+  const mmpConfigDouble = noDC ? configWithoutDC(mmpConfigDoubleRaw) : mmpConfigDoubleRaw;
   const plConfigRaw = plData?.[depth]?.[wyoming]?.[part];
   const plConfig = noDC ? configWithoutDC(plConfigRaw) : plConfigRaw;
   // DC's seats in this field: its own state rows where a lazy config is loaded (full field or
@@ -284,7 +278,14 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
   const reserveNat = noDC
     ? reserveNationalWithoutDC(reserveNatRaw, dcHouse('reserveList', depth, wyoming, part), dcHouse('reserveStv', depth, wyoming, part))
     : reserveNatRaw;
-  const mmpNat = noDC ? mmpNationalWithoutDC(MMP_NATIONAL[wyoming]?.[part], dcMmp) : MMP_NATIONAL[wyoming]?.[part];
+  const mmpNatRaw = mmpStrategic ? mmpConfigRaw?.national : MMP_NATIONAL[wyoming]?.[part];
+  const mmpNat = noDC ? mmpNationalWithoutDC(mmpNatRaw, dcMmp) : mmpNatRaw;
+  // configWithoutDC drops DC's *Seats counts but not its district from the density tiers.
+  const mmpConfigNoDC = noDC ? configWithoutDC(mmpConfigRaw) : mmpConfigRaw;
+  const mmpTiersNoDC = noDC ? mmpNationalWithoutDC(mmpConfigRaw?.national, dcMmp)?.districtTiers : undefined;
+  const mmpConfig = mmpConfigNoDC && mmpTiersNoDC
+    ? { ...mmpConfigNoDC, national: { ...mmpConfigNoDC.national, districtTiers: mmpTiersNoDC } }
+    : mmpConfigNoDC;
   // Double-Wyoming party-list config, for the party-list view's double-vs-triple comparison rows.
   const plConfigDouble = noDC ? configWithoutDC(plData?.[depth]?.['double']?.[part]) : plData?.[depth]?.['double']?.[part];
   const partyListSeatsForChart = useMemo(
@@ -647,7 +648,8 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
         <h2 className={`${PAGE_TITLE} mb-1`}>House of Representatives</h2>
       </div>
 
-      <MechanismStrip items={HOUSE_RULES} />
+      <HouseRuleTable wyoming={wyoming} system={system} dcOn={dc}
+        atDefaults={part === '5' && depth === 'top7' && scenario === 'rawMulti' && !dzd} />
 
       {/* Scenario toggle — sticky */}
       <StickyControlBar label="House settings">
@@ -667,10 +669,18 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
           <ToggleGroup label="Ballots ranked" value={depth} onChange={setDepth}
             options={[...DEPTH_KEYS]} labels={DEPTH_LABELS} />
         )}
+        {system === 'mmp' && !dzd && (<>
+          <ToggleGroup label="Strategic district voting" value={mmpShare} onChange={setMmpShare}
+            options={MMP_STRATEGIC_SHARES} labels={MMP_STRATEGIC_SHARE_LABELS} />
+          <ToggleGroup label="Where" value={mmpShape} onChange={setMmpShape}
+            options={MMP_STRATEGIC_SHAPES} labels={MMP_STRATEGIC_SHAPE_LABELS} />
+        </>)}
         <ParticipationSlider value={Number(part)} onChange={v => setPart(String(v))} />
         <DissolveMenu status={dz.status} />
         <DcToggle />
       </StickyControlBar>
+
+      <MethodSteps methods={[system]} office="house" reserve={reserve === 'on' && system !== 'mmp'} />
 
       {reserve === 'on' && (system === 'list' || system === 'stv') && (reserveConfig
         ? <ReserveView config={reserveConfig} national={reserveNat!} system={system}
@@ -689,14 +699,25 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
             chamber={chamberNode} gi={gi} reserveU={reserveU} baseU={houseUList} />
         : <div className="py-24 text-center text-sm text-muted-foreground">Loading reserve results…</div>)}
 
-      {system === 'mmp' && (mmpConfig
-        ? <MmpView config={mmpConfig} national={mmpNat!} wyoming={wyoming}
-            onWyomingChange={setWyoming}
-            doubleConfig={mmpConfigDouble} pl={plConfig}
-            reserveNat={reserveNat}
-            clusters={orderedClusters}
-            profilesExtra={constellationNode} chamber={chamberNode} />
-        : <div className="py-24 text-center text-sm text-muted-foreground">Loading MMP results…</div>)}
+      {system === 'mmp' && (
+        <div className="space-y-3">
+          {!dzd && (
+            <p className={CARD_HINT}>
+              Strategic district voting: voters whose party finishes third or lower in their district
+              vote for one of the top two, and with one vote that also leaves their party&apos;s
+              statewide total.
+            </p>
+          )}
+          {mmpConfig
+            ? <MmpView config={mmpConfig} national={mmpNat!} wyoming={wyoming}
+                onWyomingChange={setWyoming}
+                doubleConfig={mmpConfigDouble} pl={plConfig}
+                reserveNat={reserveNat}
+                clusters={orderedClusters}
+                profilesExtra={constellationNode} chamber={chamberNode} />
+            : <div className="py-24 text-center text-sm text-muted-foreground">Loading MMP results…</div>}
+        </div>
+      )}
 
       {system === 'list' && reserve !== 'on' && (plConfig
         ? <PartyListView config={plConfig} wyoming={wyoming} onWyomingChange={setWyoming}
@@ -871,7 +892,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
                 <h5 className={`${MINOR_HEADING} mb-1`}>Representational coverage</h5>
                 <p className={`${CARD_HINT} mb-3`}>Posterior identity on a seated party.</p>
                 <div className="grid grid-cols-3 gap-2">
-                  <Stat label="Today's House" value={100 - 35.8} tone="worst" note="2024 · binary" />
+                  <Stat label="Today's House" value={100 - currentHouseBaseline.lostShare} tone="worst" note="2024 · binary" />
                   <Stat label="Party list" value={plConfig.national.softCoverage.listState}
                     tone={plConfig.national.softCoverage.listState >= plConfig.national.softCoverage.stvState ? 'best' : 'mid'} />
                   <Stat label="STV" value={plConfig.national.softCoverage.stvState}
@@ -882,7 +903,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
                 <h5 className={`${MINOR_HEADING} mb-1`}>Voters left unrepresented</h5>
                 <p className={`${CARD_HINT} mb-3`}>Nobody they voted for won a seat.</p>
                 <div className="grid grid-cols-3 gap-2">
-                  <Stat label="Today's House" value={35.8} tone="worst" note="2024" />
+                  <Stat label="Today's House" value={currentHouseBaseline.lostShare} tone="worst" note="2024" />
                   <Stat label="Party list" value={plConfig.national.unrepresented.list} tone="mid" />
                   <Stat label="STV" value={plConfig.national.unrepresented.stv} tone="best" sub={plConfig.national.firstPartyShutOut && `${plConfig.national.firstPartyShutOut.stv.toFixed(1)}% saw their first-choice party win no seat`} />
                 </div>
@@ -891,7 +912,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
                 <h5 className={`${MINOR_HEADING} mb-1`}>Over-quota surplus</h5>
                 <p className={`${CARD_HINT} mb-3`}>Votes above what a winner needed.</p>
                 <div className="grid grid-cols-3 gap-2">
-                  <Stat label="Today's House" value={14.2} tone="worst" note="2024" />
+                  <Stat label="Today's House" value={currentHouseBaseline.surplusShare} tone="worst" note="2024" />
                   <Stat label="Party list" value={plConfig.national.excess.list} tone="mid" note="stranded" />
                   <Stat label="STV" value={plConfig.national.excess.stv} tone="best" note="transferred" />
                 </div>
@@ -907,11 +928,11 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
               <h5 className={`${MINOR_HEADING} mb-1`}>Gallagher index</h5>
               <p className={`${CARD_HINT} mb-3`}>Lower is closer to proportional.</p>
               <div className="grid grid-cols-3 gap-2 max-w-md">
-                <Stat label="FPTP (drawn)" value={plConfig.national.gallagher.fptp} tone="worst" isCount />
+                <Stat label="FPTP (drawn)" value={plConfig.national.gallagher.fptp} tone="worst" isIndex />
                 <Stat label="Party list" value={plConfig.national.gallagher.list}
-                  tone={plConfig.national.gallagher.list <= plConfig.national.gallagher.stv ? 'best' : 'mid'} isCount />
+                  tone={plConfig.national.gallagher.list <= plConfig.national.gallagher.stv ? 'best' : 'mid'} isIndex />
                 <Stat label="STV" value={plConfig.national.gallagher.stv}
-                  tone={plConfig.national.gallagher.stv <= plConfig.national.gallagher.list ? 'best' : 'mid'} isCount />
+                  tone={plConfig.national.gallagher.stv <= plConfig.national.gallagher.list ? 'best' : 'mid'} isIndex />
               </div>
             </div>
           )}

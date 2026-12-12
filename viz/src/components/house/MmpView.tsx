@@ -3,6 +3,7 @@ import { Card } from '@/components/ui/card';
 import { FPTPvsSTV } from './FPTPvsSTV';
 import { Stat, seatMapToHouseSeats } from './PartyListView';
 import type { PLConfig } from './PartyListView';
+import currentHouseBaseline from '../../data/currentHouseBaseline.json';
 import type { ReserveNational } from './ReserveView';
 import { UrbSubRurChart } from './UrbSubRurChart';
 import { MmpMap } from './MmpMap';
@@ -49,15 +50,16 @@ export interface MmpStateRow {
   topoffSeats: SeatMap;
   mmpSeats: SeatMap;
   overhang: number;
-  unrepresented: number;
-  softCoverage: number;
+  /** Sincere payload only; the strategic-voting configs leave them out (nothing reads them per state). */
+  unrepresented?: number;
+  softCoverage?: number;
 }
 
 export interface MmpConfig {
   national: MmpNational;
   byState: Record<string, MmpStateRow>;
   districts: Record<string, Record<string, {
-    winner: string; densityTier?: string; nRespondents: number; winnerShare: number;
+    winner: string; densityTier?: string; nRespondents: number; winnerShare?: number;
   }>>;
 }
 
@@ -372,7 +374,7 @@ export function MmpView({ config, national, wyoming, onWyomingChange, doubleConf
               <h5 className={`${MINOR_HEADING} mb-1`}>Voters left unrepresented</h5>
               <p className={`${CARD_HINT} mb-3`}>Nobody they voted for won a seat.</p>
               <div className="grid grid-cols-2 sm:grid-cols-4 xl:grid-cols-2 gap-2">
-                <Stat label="Today's House" value={35.8} tone="worst" note="2024" />
+                <Stat label="Today's House" value={currentHouseBaseline.lostShare} tone="worst" note="2024" />
                 {pl && <Stat label={reserveNat ? 'Party list + reserve' : 'Party list'}
                   value={reserveNat ? reserveNat.list.unrepresented : pl.national.unrepresented.list} tone="mid" note={reserveNat ? 'district + reserve' : 'district'} />}
                 <Stat label="MMP" value={nat.unrepresented} tone="mid" note="district + top-off" />
@@ -414,20 +416,20 @@ export function MmpView({ config, national, wyoming, onWyomingChange, doubleConf
             {pl ? (
               <div className="grid grid-cols-2 lg:grid-cols-5 gap-2">
                 <Stat label="Winner-take-all" value={pl.national.gallagher.fptp} tone="worst"
-                  note="drawn map" isCount />
+                  note="drawn map" isIndex />
                 <Stat label="Current districts" value={nat.gallagher.districtOnly} tone="worst"
-                  note="MMP tier 1 alone" isCount />
+                  note="MMP tier 1 alone" isIndex />
                 <Stat label={reserveNat ? 'STV + reserve' : 'STV'}
-                  value={reserveNat ? reserveNat.stv.gallagher : pl.national.gallagher.stv} tone="mid" isCount />
+                  value={reserveNat ? reserveNat.stv.gallagher : pl.national.gallagher.stv} tone="mid" isIndex />
                 <Stat label={reserveNat ? 'Party list + reserve' : 'Party list'}
-                  value={reserveNat ? reserveNat.list.gallagher : pl.national.gallagher.list} tone="mid" isCount />
-                <Stat label="MMP" value={nat.gallagher.mmp} tone="best" isCount />
+                  value={reserveNat ? reserveNat.list.gallagher : pl.national.gallagher.list} tone="mid" isIndex />
+                <Stat label="MMP" value={nat.gallagher.mmp} tone="best" isIndex />
               </div>
             ) : (
               <div className="grid grid-cols-2 gap-2">
                 <Stat label="Current districts" value={nat.gallagher.districtOnly} tone="worst"
-                  note="MMP tier 1 alone" isCount />
-                <Stat label="MMP" value={nat.gallagher.mmp} tone="best" isCount />
+                  note="MMP tier 1 alone" isIndex />
+                <Stat label="MMP" value={nat.gallagher.mmp} tone="best" isIndex />
               </div>
             )}
             <p className={`${CARD_HINT} mt-3`}>

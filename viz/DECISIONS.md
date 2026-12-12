@@ -3,6 +3,115 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-11
+
+- **The House tab's three mechanism cards (multi-member districts, STV, Party List) are removed**: the rule table
+  and method steps now carry what they said. Ruled by Brayden on seeing the built table.
+- **One wasted-vote definition for every House row:** a vote is wasted when it helped elect no one in its
+  district and, where the rule has a statewide count (the reserve, MMP), its first-choice party won no seat in
+  the state; plus over-votes. List + reserve stays 7.9% at the defaults; STV + reserve is recomputed (was the
+  district figure, 4.4%). Rejected: the state-level first-choice recount for STV + reserve (8.6%), which ignores
+  transfers and so counts STV more harshly than the STV row itself, and showing two definitions side by side.
+- **No floor on the House table.** Exact proportionality within each state reaches 1.7% seats out of line
+  (double map), but nationally apportioned seats reach 0.1%, so the floor needs a qualifier and reads as a
+  hypothetical benchmark, as "closest possible" did on the Senate. The figure stays in
+  `docs/analysis/house_rule_card_measures.md`.
+
+## 2026-12-10
+
+- **Under strategic voting, MMP's disproportionality is measured against sincere first choices.** A switched vote
+  gives up the voter's preference to stay relevant; measured on counted votes, the switch reads as agreement and
+  the Gallagher index falls (1.50 sincere to 1.10 at the default 10%, rises-with-closeness, double map) while
+  against first choices it rises (1.86; 10.54 when every eligible voter switches). Rejected: counted votes
+  (hides the cost the setting exists to show), and showing both (the counted figure invites the wrong reading).
+  The counted-vote figure stays in the payload.
+- **The wasted-vote row is House-only.** Single-winner Condorcet has no final round to count surplus from, and
+  the Senate and Presidency cards keep their own measures (spoiler cost, Condorcet failures).
+- **Every STV count drops the +1 from the Droop quota**: votes ÷ (seats + 1) plus 1e-6 (framework, ballots and
+  slates). The +1 is the whole-ballot convention of real counts (Droop 1881; Scottish rules floor(V/(S+1))+1);
+  on survey weights of about 197 per House district it raised House quotas 3.6% (double) and 7.2% (triple) and
+  moved 19 and 59 seats. Scaling weights to real district electorates was considered: the +1 then shrinks to
+  about one part in a million and gives the same result as dropping it, with more machinery. Applies to House,
+  Senate winnow and presidential primary.
+- **The ~20% reserve is shown as a change to STV and Party List, not as its own rule** (supersedes a same-day
+  ruling that gave it its own card). Party List with the reserve is the primary list proposal, so the House
+  comparison reads "Party List, then Party List with the reserve," and the same for STV, with a note on how the
+  reserve works. Rejected: a separate reserve card or row.
+- **The Senate comparison table (mockup C3, `docs/design/rule_card_mockups.html`) replaces the rule cards at the
+  top of the Senate tab**: description and pills, ballot glyph, place among the state's voters, place among all
+  voters, chamber strip with parties seated, cost pips. The "FPTP today vs. multi-party Senate" panel stays as it
+  is. Supersedes the same-day number-first cards (mockup B).
+- **House C4 is the House design**, with each column's baseline tag on a second header line so the columns stay
+  narrow.
+- **Senate fit is the average place voters give their senator's party among all nine parties** (1 best, 9 worst),
+  read over the senator's own state and over the country, averaged over the 100 seats
+  (`analysis/senate_fit/senate_fit.py`). At the defaults: Condorcet 3.83 state / 4.13 country, fusion 4.01 / 4.41,
+  IRV 4.12 / 4.51. The scale is all nine parties, not the five-finalist Senate ballot, because fusion has no
+  finalists and the voter's full preference order is what the senator should fit. Rejected: top three of nine
+  (supersedes the same-day ruling; the cut decided the winner, IRV at top three, Condorcet at top four), and
+  factor-space overlap (rules within 1.4 points; four-dimensional shapes too narrow).
+  Both fit columns are anchored by "Party at random: 5th" (a voter's average place for a random party among nine).
+  Rejected as the anchor: the closest possible chamber (3.76, each state's highest-placed party in both seats),
+  which needed a hypothetical chamber explained and has no clean country-level counterpart.
+- **Rule tables use neutral colors** for rule names, glyphs and bars (mockup C4): the system colors (Party List
+  #0369a1 is Labor's azure) collide with party colors. Rules are told apart by name and description.
+- **Definitions open from a "?" button** that shows on hover and toggles on tap, since phones have no hover;
+  no definition lists or run-on notes under tables. Pills sit in a row under each rule's description.
+- **The Senate is not measured by party seat shares.** A single-winner seat credits a coalition-elected or
+  compromise senator to one party, so party-level proportionality misreads fusion and Condorcet. Rejected: seats
+  out of line with national first choices (27% fusion, 40% IRV, 55% Condorcet at the defaults). Proposed instead,
+  pending measurement: one voter-level fit read two ways, against the senator's own state and against the country
+  (Golder and Stramski 2010, many-to-one and many-to-many congruence).
+- **House table is mockup C3** (`docs/design/rule_card_mockups.html`): each rule named with a one-line description
+  ("Rank candidates. Your vote moves to your next choice until it helps elect someone."), wasted votes and seats
+  out of line as percentages on short bars, baselines as tags in the column headers, the reserve under STV and
+  Party List and 10% local switching under MMP as indented change lines, advantages and tradeoffs as the app's
+  outline badges (Legislation verdict tints). Definitions sit in a short two-column list under the table, never as
+  run-on inline text. Seats out of line (share of seats that would change party to match first choices)
+  replaces the Gallagher index in the display.
+- **House rules move to one comparison table** (mockup C2) rather than four text cards: wasted votes and seat fit
+  on shared axes, each number at the end of its own bar. The first table put the wasted-vote total beside the
+  Gallagher column, where it read as describing the index.
+- **IRV's Senate card counts the seated parties from the chamber the page draws** (split-rule delegations,
+  `delegationSeats` on the bootstrap). At the defaults that is seven under IRV, four under Condorcet and five under
+  fusion; the card's "six" dated from the 2026-12-04 cards, before the hybrid ballots.
+
+## 2026-12-09
+
+- **House rule cards: cost pips measure the vote a small party loses by running alone.** STV almost nothing
+  (its votes transfer), Party List a little (votes below a district's threshold elect no one); MMP's pip is set
+  from the measures (`docs/analysis/house_rule_card_measures.md`). The Senate meaning (spoiler cost) does not
+  carry to multi-member districts.
+- **Multi-member districts move into step 1** of the STV and Party List method steps ("each district elects
+  4 to 9 members"), replacing that item of the House `MechanismStrip`. MMP's step 1 names the 436 real districts.
+- **List + reserve is the preferred list option**, not list alone; the reserve cards report their own
+  disproportionality. The reserve is per state because House seats are apportioned to states (framework,
+  "Constitutional limits"); the card says so.
+- **House cards lead with wasted votes**, in two parts measured alike for every rule: surplus beyond what a
+  party's seats needed, and votes that elect no one the voter marked. Today's House sits beside them once its
+  baseline is traced (the app's 35.8 and 14.2 have no source yet).
+- **STV's card leads with transfers.** Later preferences count only under STV; that is its differentiator. Its
+  first-choice shut-out (17.4%, close to List's 16.7%) is not the card's measure.
+- **No reserve in small states is not a tradeoff.** Every state without a reserve (22 of 50 double, 12 triple)
+  elects its whole delegation in one statewide district, already proportional within the state.
+- **The model's MMP is single-vote**: one first choice decides the plurality district race and the state top-off.
+  The card describes it that way.
+- **Single-vote MMP gets a strategic-voting range** (framework, "Mechanical effect only"). Like fusion, the
+  plurality tier is modelled with the response it invites: a share of voters whose party finishes third or
+  lower switch to one of the top two, and under one vote that also moves the state top-off. Multi-member
+  districts stay sincere (Cox's M+1 rule). Purpose: design choices inside a reform (one vote or two, how
+  overhang is handled) change the result. Sizing at the defaults: `analysis/house_rule_cards/mmp_dilemma.py`.
+- **MMP strategic-voting setting:** voters whose party finishes third or lower switch to their preferred of the
+  district's top two (viability read once from the sincere count); stops 0/10/25/50/100% of those voters, default
+  10% (about 5% of all voters, near Johnston and Pattie's 1983-87 British estimates); two shapes, Even and Rises
+  with closeness (same number of switchers, concentrated where their party trails most and the top two are close).
+- **Wasted votes are counted where the vote counts:** surplus beyond the seats' quota plus votes that elect no
+  one, at the district for STV and List, at the state for MMP and the reserve.
+- **Today's House baseline gets a source:** 2024 district returns (House Clerk's *Statistics of the Presidential and Congressional Election*; MEDSL's
+  download needs a personal-details form), committed with a builder, replacing
+  the hard-coded 35.8% and 14.2%.
+- **Rule cards get shorter on every tab** (House, Senate, Presidency): one-line "what", short points.
+
 ## 2026-12-07
 
 - **Ballots are hybrid: own party first, the rest by distance** (framework, ballot assumption). Rank 1 is the

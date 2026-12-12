@@ -7,140 +7,292 @@
  "parties": [
   {
    "party": "NAT",
-   "seats": 189,
-   "belowQuota": 11,
-   "ownShare": 0.9624,
+   "seats": 185,
+   "belowQuota": 2,
+   "ownShare": 0.9667,
    "byOrigin": {
-    "NAT": 0.9624,
-    "CON": 0.0305,
-    "LP": 0.0064
+    "NAT": 0.9667,
+    "CON": 0.0281,
+    "LP": 0.0047
    },
    "ownDepth": {
-    "1": 0.757,
-    "2": 0.225,
-    "3": 0.018
+    "1": 0.7523,
+    "2": 0.2285,
+    "3": 0.0192
    },
    "marginalByOrigin": {
-    "NAT": 0.9323,
-    "CON": 0.0549,
-    "LP": 0.0115
+    "NAT": 0.9404,
+    "CON": 0.0503,
+    "LP": 0.0084
    },
-   "marginalOwnShare": 0.9323,
+   "marginalOwnShare": 0.9404,
    "perDistrict": {
-    "districtsWon": 130,
+    "districtsWon": 127,
     "median": 1,
     "max": 3,
     "hist": {
-     "1": 76,
-     "2": 49,
+     "1": 74,
+     "2": 48,
      "3": 5
     },
-    "multiSeatShare": 0.4154
+    "multiSeatShare": 0.4173
    }
   },
   {
    "party": "CON",
-   "seats": 175,
-   "belowQuota": 4,
-   "ownShare": 0.8761,
+   "seats": 177,
+   "belowQuota": 0,
+   "ownShare": 0.8873,
    "byOrigin": {
-    "CON": 0.8761,
-    "NAT": 0.0686,
-    "STY": 0.0176,
-    "CUP": 0.0154,
-    "LP": 0.0127,
-    "OAO": 0.0093
+    "CON": 0.8873,
+    "NAT": 0.0705,
+    "CUP": 0.0127,
+    "STY": 0.012,
+    "LP": 0.0118,
+    "OAO": 0.0057
    },
    "ownDepth": {
-    "1": 0.862,
-    "2": 0.138
+    "1": 0.8549,
+    "2": 0.1451
    },
    "marginalByOrigin": {
-    "CON": 0.83,
-    "NAT": 0.0942,
-    "STY": 0.0242,
-    "CUP": 0.0211,
-    "LP": 0.0175,
-    "OAO": 0.0128
+    "CON": 0.8433,
+    "NAT": 0.098,
+    "CUP": 0.0177,
+    "STY": 0.0167,
+    "LP": 0.0164,
+    "OAO": 0.0079
    },
-   "marginalOwnShare": 0.83,
+   "marginalOwnShare": 0.8433,
    "perDistrict": {
     "districtsWon": 141,
     "median": 1,
     "max": 2,
     "hist": {
-     "1": 107,
-     "2": 34
+     "1": 105,
+     "2": 36
     },
-    "multiSeatShare": 0.2411
+    "multiSeatShare": 0.2553
    }
   },
   {
    "party": "LBR",
-   "seats": 139,
-   "belowQuota": 2,
-   "ownShare": 0.7605,
+   "seats": 143,
+   "belowQuota": 1,
+   "ownShare": 0.7763,
    "byOrigin": {
-    "LBR": 0.7605,
-    "PRG": 0.1039,
-    "DSA": 0.0519,
-    "CUP": 0.0258,
-    "OAO": 0.0246,
-    "STY": 0.0157,
-    "LP": 0.0111,
-    "NAT": 0.0057
+    "LBR": 0.7763,
+    "PRG": 0.0956,
+    "DSA": 0.0537,
+    "CUP": 0.0266,
+    "OAO": 0.0224,
+    "STY": 0.0144,
+    "LP": 0.0106
    },
    "ownDepth": {
-    "1": 0.9608,
-    "2": 0.0392
+    "1": 0.9497,
+    "2": 0.0503
    },
    "marginalByOrigin": {
-    "LBR": 0.7419,
-    "PRG": 0.112,
-    "DSA": 0.056,
-    "CUP": 0.0278,
-    "OAO": 0.0265,
-    "STY": 0.0169,
-    "LP": 0.012,
-    "NAT": 0.0061
+    "LBR": 0.7516,
+    "PRG": 0.1061,
+    "DSA": 0.0596,
+    "CUP": 0.0295,
+    "OAO": 0.0249,
+    "STY": 0.016,
+    "LP": 0.0118
    },
-   "marginalOwnShare": 0.7419,
+   "marginalOwnShare": 0.7516,
    "perDistrict": {
-    "districtsWon": 130,
+    "districtsWon": 131,
     "median": 1,
     "max": 2,
     "hist": {
-     "1": 121,
-     "2": 9
+     "1": 119,
+     "2": 12
     },
-    "multiSeatShare": 0.0692
+    "multiSeatShare": 0.0916
    }
   },
   {
-   "party": "LP",
-   "seats": 1,
-   "belowQuota": 1,
-   "ownShare": 0.7535,
+   "party": "STY",
+   "seats": 137,
+   "belowQuota": 0,
+   "ownShare": 0.7581,
    "byOrigin": {
-    "LP": 0.7535,
-    "CUP": 0.1236,
-    "STY": 0.0918,
-    "CON": 0.0249,
-    "NAT": 0.0033,
-    "LBR": 0.0029
+    "STY": 0.7581,
+    "OAO": 0.0695,
+    "CON": 0.035,
+    "CUP": 0.0327,
+    "NAT": 0.0308,
+    "LP": 0.0297,
+    "DSA": 0.0176,
+    "LBR": 0.0162,
+    "PRG": 0.0103
+   },
+   "ownDepth": {
+    "1": 0.9393,
+    "2": 0.0607
+   },
+   "marginalByOrigin": {
+    "STY": 0.7288,
+    "OAO": 0.0779,
+    "CON": 0.0392,
+    "CUP": 0.0367,
+    "NAT": 0.0346,
+    "LP": 0.0333,
+    "DSA": 0.0197,
+    "LBR": 0.0182,
+    "PRG": 0.0115
+   },
+   "marginalOwnShare": 0.7288,
+   "perDistrict": {
+    "districtsWon": 124,
+    "median": 1,
+    "max": 2,
+    "hist": {
+     "1": 111,
+     "2": 13
+    },
+    "multiSeatShare": 0.1048
+   }
+  },
+  {
+   "party": "CUP",
+   "seats": 115,
+   "belowQuota": 0,
+   "ownShare": 0.7546,
+   "byOrigin": {
+    "CUP": 0.7546,
+    "OAO": 0.0839,
+    "STY": 0.0385,
+    "CON": 0.0334,
+    "LP": 0.0215,
+    "NAT": 0.0213,
+    "PRG": 0.0206,
+    "LBR": 0.0195,
+    "DSA": 0.0067
+   },
+   "ownDepth": {
+    "1": 0.9814,
+    "2": 0.0186
+   },
+   "marginalByOrigin": {
+    "CUP": 0.7455,
+    "OAO": 0.087,
+    "STY": 0.0399,
+    "CON": 0.0346,
+    "LP": 0.0223,
+    "NAT": 0.022,
+    "PRG": 0.0213,
+    "LBR": 0.0202,
+    "DSA": 0.007
+   },
+   "marginalOwnShare": 0.7455,
+   "perDistrict": {
+    "districtsWon": 111,
+    "median": 1,
+    "max": 2,
+    "hist": {
+     "1": 107,
+     "2": 4
+    },
+    "multiSeatShare": 0.036
+   }
+  },
+  {
+   "party": "PRG",
+   "seats": 72,
+   "belowQuota": 3,
+   "ownShare": 0.6771,
+   "byOrigin": {
+    "PRG": 0.6771,
+    "DSA": 0.1629,
+    "LBR": 0.1125,
+    "OAO": 0.0309,
+    "CUP": 0.0124,
+    "STY": 0.0034
+   },
+   "ownDepth": {
+    "1": 0.997,
+    "2": 0.003
+   },
+   "marginalByOrigin": {
+    "PRG": 0.6747,
+    "DSA": 0.1641,
+    "LBR": 0.1134,
+    "OAO": 0.0312,
+    "CUP": 0.0125,
+    "STY": 0.0035
+   },
+   "marginalOwnShare": 0.6747,
+   "perDistrict": {
+    "districtsWon": 71,
+    "median": 1,
+    "max": 2,
+    "hist": {
+     "1": 70,
+     "2": 1
+    },
+    "multiSeatShare": 0.0141
+   }
+  },
+  {
+   "party": "DSA",
+   "seats": 3,
+   "belowQuota": 0,
+   "ownShare": 0.6588,
+   "byOrigin": {
+    "DSA": 0.6588,
+    "PRG": 0.1877,
+    "LBR": 0.1066,
+    "STY": 0.0343,
+    "LP": 0.0119
    },
    "ownDepth": {
     "1": 1.0
    },
    "marginalByOrigin": {
-    "LP": 0.7535,
-    "CUP": 0.1236,
-    "STY": 0.0918,
-    "CON": 0.0249,
-    "NAT": 0.0033,
-    "LBR": 0.0029
+    "DSA": 0.6588,
+    "PRG": 0.1877,
+    "LBR": 0.1066,
+    "STY": 0.0343,
+    "LP": 0.0119
    },
-   "marginalOwnShare": 0.7535,
+   "marginalOwnShare": 0.6588,
+   "perDistrict": {
+    "districtsWon": 3,
+    "median": 1,
+    "max": 1,
+    "hist": {
+     "1": 3
+    },
+    "multiSeatShare": 0.0
+   }
+  },
+  {
+   "party": "LP",
+   "seats": 1,
+   "belowQuota": 0,
+   "ownShare": 0.6428,
+   "byOrigin": {
+    "LP": 0.6428,
+    "CUP": 0.1248,
+    "CON": 0.1055,
+    "STY": 0.1003,
+    "NAT": 0.0267
+   },
+   "ownDepth": {
+    "1": 1.0
+   },
+   "marginalByOrigin": {
+    "LP": 0.6428,
+    "CUP": 0.1248,
+    "CON": 0.1055,
+    "STY": 0.1003,
+    "NAT": 0.0267
+   },
+   "marginalOwnShare": 0.6428,
    "perDistrict": {
     "districtsWon": 1,
     "median": 1,
@@ -152,200 +304,44 @@
    }
   },
   {
-   "party": "CUP",
-   "seats": 114,
-   "belowQuota": 2,
-   "ownShare": 0.7303,
-   "byOrigin": {
-    "CUP": 0.7303,
-    "OAO": 0.0952,
-    "STY": 0.0342,
-    "CON": 0.0324,
-    "NAT": 0.0312,
-    "LBR": 0.0243,
-    "PRG": 0.0242,
-    "LP": 0.0219,
-    "DSA": 0.0062
-   },
-   "ownDepth": {
-    "1": 0.9826,
-    "2": 0.0174
-   },
-   "marginalByOrigin": {
-    "CUP": 0.7206,
-    "OAO": 0.0986,
-    "STY": 0.0354,
-    "CON": 0.0336,
-    "NAT": 0.0323,
-    "LBR": 0.0252,
-    "PRG": 0.0251,
-    "LP": 0.0227,
-    "DSA": 0.0065
-   },
-   "marginalOwnShare": 0.7206,
-   "perDistrict": {
-    "districtsWon": 110,
-    "median": 1,
-    "max": 2,
-    "hist": {
-     "1": 106,
-     "2": 4
-    },
-    "multiSeatShare": 0.0364
-   }
-  },
-  {
-   "party": "STY",
-   "seats": 140,
-   "belowQuota": 3,
-   "ownShare": 0.7148,
-   "byOrigin": {
-    "STY": 0.7148,
-    "OAO": 0.0787,
-    "NAT": 0.0488,
-    "CON": 0.0379,
-    "CUP": 0.0353,
-    "LP": 0.0295,
-    "LBR": 0.0194,
-    "DSA": 0.0179,
-    "PRG": 0.0177
-   },
-   "ownDepth": {
-    "1": 0.9421,
-    "2": 0.0579
-   },
-   "marginalByOrigin": {
-    "STY": 0.6811,
-    "OAO": 0.088,
-    "NAT": 0.0546,
-    "CON": 0.0423,
-    "CUP": 0.0395,
-    "LP": 0.033,
-    "LBR": 0.0217,
-    "DSA": 0.02,
-    "PRG": 0.0198
-   },
-   "marginalOwnShare": 0.6811,
-   "perDistrict": {
-    "districtsWon": 127,
-    "median": 1,
-    "max": 2,
-    "hist": {
-     "1": 114,
-     "2": 13
-    },
-    "multiSeatShare": 0.1024
-   }
-  },
-  {
-   "party": "PRG",
-   "seats": 72,
-   "belowQuota": 5,
-   "ownShare": 0.6543,
-   "byOrigin": {
-    "PRG": 0.6543,
-    "DSA": 0.1794,
-    "LBR": 0.1105,
-    "OAO": 0.0317,
-    "CUP": 0.0157,
-    "STY": 0.0078
-   },
-   "ownDepth": {
-    "1": 1.0
-   },
-   "marginalByOrigin": {
-    "PRG": 0.6543,
-    "DSA": 0.1794,
-    "LBR": 0.1105,
-    "OAO": 0.0317,
-    "CUP": 0.0157,
-    "STY": 0.0078
-   },
-   "marginalOwnShare": 0.6543,
-   "perDistrict": {
-    "districtsWon": 72,
-    "median": 1,
-    "max": 1,
-    "hist": {
-     "1": 72
-    },
-    "multiSeatShare": 0.0
-   }
-  },
-  {
-   "party": "DSA",
-   "seats": 7,
-   "belowQuota": 2,
-   "ownShare": 0.6428,
-   "byOrigin": {
-    "DSA": 0.6428,
-    "LBR": 0.1824,
-    "PRG": 0.1288,
-    "OAO": 0.0221,
-    "STY": 0.0129,
-    "LP": 0.0073,
-    "CUP": 0.0037
-   },
-   "ownDepth": {
-    "1": 1.0
-   },
-   "marginalByOrigin": {
-    "DSA": 0.6428,
-    "LBR": 0.1824,
-    "PRG": 0.1288,
-    "OAO": 0.0221,
-    "STY": 0.0129,
-    "LP": 0.0073,
-    "CUP": 0.0037
-   },
-   "marginalOwnShare": 0.6428,
-   "perDistrict": {
-    "districtsWon": 7,
-    "median": 1,
-    "max": 1,
-    "hist": {
-     "1": 7
-    },
-    "multiSeatShare": 0.0
-   }
-  },
-  {
    "party": "OAO",
-   "seats": 36,
-   "belowQuota": 2,
-   "ownShare": 0.6238,
+   "seats": 40,
+   "belowQuota": 1,
+   "ownShare": 0.6087,
    "byOrigin": {
-    "OAO": 0.6238,
-    "CUP": 0.0912,
-    "STY": 0.0869,
-    "LBR": 0.0729,
-    "PRG": 0.0663,
-    "DSA": 0.0424,
-    "CON": 0.0144,
-    "NAT": 0.0021
+    "OAO": 0.6087,
+    "CUP": 0.099,
+    "STY": 0.0818,
+    "PRG": 0.0758,
+    "LBR": 0.0693,
+    "DSA": 0.0523,
+    "CON": 0.0108,
+    "NAT": 0.0023
    },
    "ownDepth": {
-    "1": 1.0
+    "1": 0.9815,
+    "2": 0.0185
    },
    "marginalByOrigin": {
-    "OAO": 0.6238,
-    "CUP": 0.0912,
-    "STY": 0.0869,
-    "LBR": 0.0729,
-    "PRG": 0.0663,
-    "DSA": 0.0424,
-    "CON": 0.0144,
-    "NAT": 0.0021
+    "OAO": 0.5971,
+    "CUP": 0.1019,
+    "STY": 0.0842,
+    "PRG": 0.078,
+    "LBR": 0.0713,
+    "DSA": 0.0539,
+    "CON": 0.0112,
+    "NAT": 0.0023
    },
-   "marginalOwnShare": 0.6238,
+   "marginalOwnShare": 0.5971,
    "perDistrict": {
-    "districtsWon": 36,
+    "districtsWon": 39,
     "median": 1,
-    "max": 1,
+    "max": 2,
     "hist": {
-     "1": 36
+     "1": 38,
+     "2": 1
     },
-    "multiSeatShare": 0.0
+    "multiSeatShare": 0.0256
    }
   }
  ],
@@ -353,180 +349,178 @@
   {
    "party": "OAO",
    "byDest": {
-    "STY": 0.3883,
-    "CUP": 0.3638,
-    "LBR": 0.1291,
-    "PRG": 0.0689,
-    "CON": 0.0437,
-    "DSA": 0.0036
+    "STY": 0.3975,
+    "CUP": 0.3577,
+    "LBR": 0.1317,
+    "PRG": 0.0758,
+    "CON": 0.0345,
+    "DSA": 0.0022
    },
-   "crossShare": 0.8919,
-   "internalShare": 0.0226,
-   "exhaustedShare": 0.0855,
-   "surplusShare": 0.0796
+   "crossShare": 0.8901,
+   "internalShare": 0.0275,
+   "exhaustedShare": 0.0824,
+   "surplusShare": 0.1533
   },
   {
    "party": "PRG",
    "byDest": {
-    "LBR": 0.6758,
-    "STY": 0.1096,
-    "OAO": 0.0797,
-    "CUP": 0.0779,
-    "DSA": 0.0562
+    "LBR": 0.6409,
+    "OAO": 0.1072,
+    "STY": 0.0976,
+    "CUP": 0.085,
+    "DSA": 0.0688
    },
-   "crossShare": 0.8451,
-   "internalShare": 0.0397,
-   "exhaustedShare": 0.1152,
-   "surplusShare": 0.1985
-  },
-  {
-   "party": "NAT",
-   "byDest": {
-    "CON": 0.5891,
-    "STY": 0.2585,
-    "CUP": 0.1168,
-    "LBR": 0.029,
-    "LP": 0.0061
-   },
-   "crossShare": 0.2506,
-   "internalShare": 0.7316,
-   "exhaustedShare": 0.0178,
-   "surplusShare": 0.7621
+   "crossShare": 0.8808,
+   "internalShare": 0.0502,
+   "exhaustedShare": 0.069,
+   "surplusShare": 0.2527
   },
   {
    "party": "DSA",
    "byDest": {
-    "PRG": 0.7143,
-    "LBR": 0.1785,
-    "STY": 0.0406,
-    "OAO": 0.0365,
-    "CUP": 0.0301
+    "PRG": 0.6769,
+    "LBR": 0.2034,
+    "OAO": 0.0674,
+    "STY": 0.0418,
+    "CUP": 0.0104
    },
-   "crossShare": 0.9975,
+   "crossShare": 0.9982,
    "internalShare": 0.0,
-   "exhaustedShare": 0.0025,
-   "surplusShare": 0.0093
+   "exhaustedShare": 0.0018,
+   "surplusShare": 0.0129
   },
   {
-   "party": "LBR",
+   "party": "NAT",
    "byDest": {
-    "PRG": 0.4281,
-    "OAO": 0.1886,
-    "CUP": 0.1474,
-    "STY": 0.1381,
-    "DSA": 0.0908,
-    "CON": 0.0067
+    "CON": 0.7035,
+    "STY": 0.1813,
+    "CUP": 0.1007,
+    "LP": 0.0134
    },
-   "crossShare": 0.6616,
-   "internalShare": 0.2908,
-   "exhaustedShare": 0.0477,
-   "surplusShare": 0.5277
+   "crossShare": 0.2136,
+   "internalShare": 0.7648,
+   "exhaustedShare": 0.0216,
+   "surplusShare": 0.8117
   },
   {
    "party": "CON",
    "byDest": {
-    "NAT": 0.4658,
-    "STY": 0.2681,
-    "CUP": 0.2046,
-    "OAO": 0.0416,
-    "LP": 0.0119,
-    "LBR": 0.008
+    "NAT": 0.4916,
+    "STY": 0.2649,
+    "CUP": 0.1611,
+    "OAO": 0.0499,
+    "LP": 0.0231,
+    "LBR": 0.0092
    },
-   "crossShare": 0.3337,
-   "internalShare": 0.6104,
-   "exhaustedShare": 0.0559,
-   "surplusShare": 0.6909
+   "crossShare": 0.3273,
+   "internalShare": 0.6213,
+   "exhaustedShare": 0.0514,
+   "surplusShare": 0.7239
+  },
+  {
+   "party": "LBR",
+   "byDest": {
+    "PRG": 0.474,
+    "OAO": 0.2085,
+    "CUP": 0.1375,
+    "STY": 0.1183,
+    "DSA": 0.0601
+   },
+   "crossShare": 0.6331,
+   "internalShare": 0.3302,
+   "exhaustedShare": 0.0366,
+   "surplusShare": 0.6223
   },
   {
    "party": "CUP",
    "byDest": {
-    "STY": 0.3117,
-    "LBR": 0.2129,
-    "CON": 0.1847,
-    "OAO": 0.1837,
-    "PRG": 0.0737,
-    "LP": 0.015,
-    "NAT": 0.0149,
-    "DSA": 0.0034
+    "STY": 0.257,
+    "OAO": 0.2322,
+    "LBR": 0.2312,
+    "CON": 0.1762,
+    "PRG": 0.0729,
+    "LP": 0.0186,
+    "NAT": 0.0088,
+    "DSA": 0.0031
    },
-   "crossShare": 0.7186,
-   "internalShare": 0.1576,
-   "exhaustedShare": 0.1238,
-   "surplusShare": 0.3568
+   "crossShare": 0.7008,
+   "internalShare": 0.1768,
+   "exhaustedShare": 0.1224,
+   "surplusShare": 0.4772
   },
   {
    "party": "STY",
    "byDest": {
-    "CUP": 0.2873,
-    "CON": 0.2484,
-    "OAO": 0.2196,
-    "LBR": 0.1335,
-    "PRG": 0.0547,
-    "NAT": 0.0291,
-    "LP": 0.0168,
-    "DSA": 0.0106
+    "CUP": 0.3247,
+    "OAO": 0.2381,
+    "CON": 0.2073,
+    "LBR": 0.1275,
+    "NAT": 0.0376,
+    "PRG": 0.032,
+    "LP": 0.0172,
+    "DSA": 0.0155
    },
-   "crossShare": 0.5584,
-   "internalShare": 0.3027,
-   "exhaustedShare": 0.1389,
-   "surplusShare": 0.5168
+   "crossShare": 0.5408,
+   "internalShare": 0.3192,
+   "exhaustedShare": 0.1401,
+   "surplusShare": 0.5979
   },
   {
    "party": "LP",
    "byDest": {
-    "STY": 0.2805,
-    "NAT": 0.2084,
-    "CUP": 0.2001,
-    "CON": 0.1854,
-    "LBR": 0.1028,
-    "DSA": 0.0084,
-    "OAO": 0.0081,
-    "PRG": 0.0063
+    "STY": 0.3075,
+    "CUP": 0.2029,
+    "NAT": 0.1872,
+    "CON": 0.1761,
+    "LBR": 0.1043,
+    "OAO": 0.009,
+    "DSA": 0.0083,
+    "PRG": 0.0047
    },
-   "crossShare": 0.9744,
+   "crossShare": 0.9657,
    "internalShare": 0.0,
-   "exhaustedShare": 0.0256,
-   "surplusShare": 0.0
+   "exhaustedShare": 0.0343,
+   "surplusShare": 0.001
   }
  ],
  "exhaustion": {
-  "chamber": 0.0294,
+  "chamber": 0.0273,
   "byParty": [
    {
     "party": "LP",
-    "share": 0.0949
+    "share": 0.1072
    },
    {
     "party": "OAO",
-    "share": 0.0547
-   },
-   {
-    "party": "PRG",
-    "share": 0.0457
+    "share": 0.0494
    },
    {
     "party": "CUP",
-    "share": 0.0416
-   },
-   {
-    "party": "DSA",
-    "share": 0.0405
+    "share": 0.036
    },
    {
     "party": "STY",
-    "share": 0.0324
+    "share": 0.0342
+   },
+   {
+    "party": "DSA",
+    "share": 0.0322
+   },
+   {
+    "party": "PRG",
+    "share": 0.0284
    },
    {
     "party": "CON",
     "share": 0.0215
    },
    {
-    "party": "LBR",
-    "share": 0.0183
+    "party": "NAT",
+    "share": 0.0175
    },
    {
-    "party": "NAT",
-    "share": 0.0149
+    "party": "LBR",
+    "share": 0.0153
    }
   ]
  }

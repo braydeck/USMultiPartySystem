@@ -94,7 +94,7 @@ export function TodaySenateBar() {
 /** Seats per party on the 102 basis, with the split rule where resampling exists: a state whose
  *  winner changes from sample to sample sends one senator of each party, because its two seats are
  *  decided by two electorates six years apart. Elsewhere the single modelled winner, doubled. */
-function chamber(seats: FDSenateSeat[], u?: MethodUncertainty): { counts: Record<string, number>; total: number; split: number } {
+export function chamber(seats: FDSenateSeat[], u?: MethodUncertainty): { counts: Record<string, number>; total: number; split: number } {
   if (u) {
     const d = delegationSeats(u.states);
     return { counts: d, total: Object.values(d).reduce((a, b) => a + b, 0),

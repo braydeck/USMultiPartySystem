@@ -1,0 +1,21 @@
+measure,units,rule,split_states,state_fit,country_fit,coverage,seats
+top3,%,Condorcet (Ranked Pairs),11,45.688,40.421,46.564,LBR=2 CUP=17 STY=37 CON=44
+top3,%,IRV,21,49.882,42.953,58.672,PRG=1 LBR=21 CUP=3 STY=16 OAO=1 CON=48 NAT=10
+top3,%,Plurality + fusion,15,43.897,36.996,42.931,LBR=13 CUP=11 STY=40 CON=17 NAT=19
+top3,%,Best possible (per state),0,54.726,48.8,53.106,LBR=18 CON=80 LP=2
+factor_space,%,Condorcet (Ranked Pairs),11,29.935,25.411,32.246,LBR=2 CUP=17 STY=37 CON=44
+factor_space,%,IRV,21,31.337,25.189,39.064,PRG=1 LBR=21 CUP=3 STY=16 OAO=1 CON=48 NAT=10
+factor_space,%,Plurality + fusion,15,30.244,24.209,31.704,LBR=13 CUP=11 STY=40 CON=17 NAT=19
+factor_space,%,Best possible (per state),0,32.695,25.935,30.969,LBR=16 STY=18 CON=50 NAT=16
+mean_position,position,Condorcet (Ranked Pairs),11,3.83,4.129,3.591,LBR=2 CUP=17 STY=37 CON=44
+mean_position,position,IRV,21,4.119,4.51,3.531,PRG=1 LBR=21 CUP=3 STY=16 OAO=1 CON=48 NAT=10
+mean_position,position,Plurality + fusion,15,4.011,4.405,3.817,LBR=13 CUP=11 STY=40 CON=17 NAT=19
+mean_position,position,Best possible (per state),0,3.755,3.991,3.777,LBR=4 CUP=24 STY=60 CON=12
+top2,%,Condorcet (Ranked Pairs),11,36.689,30.789,36.325,LBR=2 CUP=17 STY=37 CON=44
+top2,%,IRV,21,41.091,34.551,48.118,PRG=1 LBR=21 CUP=3 STY=16 OAO=1 CON=48 NAT=10
+top2,%,Plurality + fusion,15,34.465,27.772,32.6,LBR=13 CUP=11 STY=40 CON=17 NAT=19
+top2,%,Best possible (per state),0,46.887,42.881,45.013,LBR=10 CON=90
+top4,%,Condorcet (Ranked Pairs),11,63.154,58.472,70.511,LBR=2 CUP=17 STY=37 CON=44
+top4,%,IRV,21,59.712,52.866,70.233,PRG=1 LBR=21 CUP=3 STY=16 OAO=1 CON=48 NAT=10
+top4,%,Plurality + fusion,15,60.882,54.844,63.262,LBR=13 CUP=11 STY=40 CON=17 NAT=19
+top4,%,Best possible (per state),0,67.543,64.013,66.692,LBR=2 CUP=2 STY=84 OAO=4 CON=8

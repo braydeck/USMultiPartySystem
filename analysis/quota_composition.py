@@ -95,7 +95,7 @@ def run_stv_instrumented(ballots_arr, weights, cand_codes, n_seats, first_party,
     active = set(cand_codes)
     ballot_wts = weights.astype(float).copy()
     total_votes = float(weights.sum())
-    quota = total_votes / (n_seats + 1) + 1
+    quota = H.droop_quota(total_votes, n_seats)
     elected: list = []
     seats: list = []
     below_quota = 0
@@ -270,7 +270,7 @@ def main():
         for i, p_first in enumerate(first_party):
             flows["ballot_weight"][p_first] += float(d_count_weights[i])
 
-        quota_d = float(d_count_weights.sum()) / (n_seats_eff + 1) + 1
+        quota_d = H.droop_quota(float(d_count_weights.sum()), n_seats_eff)
         own_quotas: dict = defaultdict(float)
         for i, p_first in enumerate(first_party):
             own_quotas[p_first] += float(d_count_weights[i])

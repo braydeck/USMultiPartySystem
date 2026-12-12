@@ -1,4 +1,5 @@
 import { MINOR_HEADING, CARD_HINT } from '../../constants/typography';
+import { COST_LABEL } from '../../lib/ruleTable';
 
 /**
  * One card per counting rule, side by side: what it does, its advantages, its tradeoffs, and what a
@@ -18,8 +19,6 @@ export interface Rule {
   /** What running its own candidate costs a party: 0 almost nothing, 1 a little, 3 a lot. */
   cost: 0 | 1 | 3;
 }
-
-const COST_LABEL: Record<Rule['cost'], string> = { 0: 'Almost nothing', 1: 'A little', 3: 'A lot' };
 
 export function CostPips({ n, color }: { n: number; color: string }) {
   return (

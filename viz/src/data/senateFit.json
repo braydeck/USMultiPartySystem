@@ -1,0 +1,26 @@
+{
+ "provenance": "analysis/senate_fit/senate_fit.py, mean position of the senator's party among all nine (1 best, 9 worst); app defaults: turnout stop 5%, rank-7 Senate, DC off (100 seats)",
+ "settings": {
+  "turnoutStop": 5,
+  "dc": "off",
+  "seats": 100
+ },
+ "partyAtRandom": 5,
+ "rules": {
+  "condorcet": {
+   "state": 3.83,
+   "country": 4.129,
+   "closerOfTwo": 3.591
+  },
+  "irv": {
+   "state": 4.119,
+   "country": 4.51,
+   "closerOfTwo": 3.531
+  },
+  "fusion": {
+   "state": 4.011,
+   "country": 4.405,
+   "closerOfTwo": 3.817
+  }
+ }
+}

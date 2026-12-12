@@ -1,0 +1,50 @@
+{
+ "provenance": "analysis/house_rule_cards/house_rule_card_measures.py (ruleTable block); % of seats or voters, DC off",
+ "settings": {
+  "depth": "top7",
+  "turnoutStop": 5,
+  "field": "rawMulti",
+  "dc": "off",
+  "mmpSwitch": "close|10 (10% of third-place-or-lower backers, close districts)"
+ },
+ "double": {
+  "seatsOutOfLine": {
+   "fptpDrawn": 33.42,
+   "stv": 9.54,
+   "stvReserve": 2.99,
+   "list": 6.45,
+   "listReserve": 2.3,
+   "mmp": 2.44,
+   "mmpSwitch": 3.28
+  },
+  "wasted": {
+   "stv": 4.53,
+   "stvReserve": 4.319,
+   "list": 20.9,
+   "listReserve": 7.9,
+   "mmp": 8.72
+  },
+  "gaveUpFirstChoice": 4.93,
+  "statesWithoutReserve": 22
+ },
+ "triple": {
+  "seatsOutOfLine": {
+   "fptpDrawn": 29.09,
+   "stv": 7.87,
+   "stvReserve": 1.8,
+   "list": 5.42,
+   "listReserve": 1.04,
+   "mmp": 0.85,
+   "mmpSwitch": 2.33
+  },
+  "wasted": {
+   "stv": 3.65,
+   "stvReserve": 3.877,
+   "list": 18.93,
+   "listReserve": 4.47,
+   "mmp": 4.08
+  },
+  "gaveUpFirstChoice": 4.93,
+  "statesWithoutReserve": 12
+ }
+}

@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rule card treatments: House and Senate</title>
+<style>
+  :root {
+    --bg: #f8fafc; --card: #ffffff; --border: #e2e8f0; --ink: #0f172a; --ink2: #334155; --muted: #64748b; --faint: #94a3b8;
+    --over: #475569; --none: #cbd5e1; --today: #0f172a;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 1180px; margin: 0 auto; padding: 32px 24px 80px; }
+  h1 { font-size: 22px; margin: 0 0 4px; }
+  .lede { color: var(--muted); margin: 0 0 28px; max-width: 760px; }
+  nav { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+  nav button { font: inherit; font-size: 13px; padding: 6px 12px; border: 1px solid var(--border); background: var(--card); border-radius: 6px; cursor: pointer; color: var(--ink2); }
+  nav button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+  section.variant { margin: 0 0 44px; }
+  .vhead { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+  .vtag { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--ink2); border-radius: 4px; padding: 2px 7px; }
+  .vhead h2 { font-size: 16px; margin: 0; }
+  .vnote { color: var(--muted); font-size: 13px; margin: 0 0 14px; max-width: 820px; }
+  .grid { display: grid; gap: 12px; }
+  .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  @media (max-width: 980px) { .g4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) { .g4, .g3 { grid-template-columns: 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+  .card.on { box-shadow: 0 0 0 2px var(--ring, #1d4ed8); border-color: transparent; }
+  .term { font-weight: 700; font-size: 15px; margin: 0; }
+  .what { color: var(--muted); font-size: 12.5px; margin: 0; }
+  .lbl { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: 3px; }
+  ul.pts { list-style: none; margin: 0; padding: 0; display: grid; gap: 3px; }
+  ul.pts li { display: flex; gap: 6px; font-size: 12.5px; color: var(--ink2); }
+  ul.pts li span.m { width: 10px; flex: none; color: var(--muted); }
+  .foot { margin-top: auto; padding-top: 9px; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 11.5px; color: var(--muted); }
+  .pips { display: inline-flex; gap: 2px; vertical-align: middle; }
+  .pips i { width: 12px; height: 6px; border-radius: 2px; background: #e2e8f0; display: block; }
+  .foot b { color: var(--ink); font-weight: 600; margin-left: 6px; }
+  .big { font-size: 30px; font-weight: 700; letter-spacing: -.02em; line-height: 1; font-variant-numeric: tabular-nums; }
+  .big small { font-size: 13px; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-left: 4px; }
+  .row { display: flex; align-items: center; gap: 10px; }
+  .glyph { flex: none; }
+  .hb { position: relative; height: 14px; }
+  .hb .track { position: absolute; inset: 0; background: repeating-linear-gradient(90deg, transparent 0 calc(20% - 1px), #e2e8f0 calc(20% - 1px) 20%); }
+  .seg { position: absolute; top: 0; bottom: 0; }
+  .seg.first { border-radius: 0 0 0 0; }
+  .tick { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--today); border-radius: 1px; }
+  .ticklbl { position: absolute; top: 18px; font-size: 10.5px; color: var(--ink2); transform: translateX(-100%); white-space: nowrap; }
+  .scale { display: flex; justify-content: space-between; font-size: 10px; color: var(--faint); margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .legend { display: flex; gap: 14px; font-size: 11.5px; color: var(--ink2); flex-wrap: wrap; }
+  .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+  .strip { display: flex; height: 14px; gap: 2px; }
+  .strip div { height: 100%; border-radius: 2px; }
+  .striplbl { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--muted); margin-top: 3px; }
+  /* comparison table */
+  table.cmp { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--card); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  table.cmp th { text-align: left; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 10px 12px 6px; border-bottom: 1px solid var(--border); vertical-align: bottom; }
+  table.cmp td { padding: 10px 12px; border-bottom: 1px solid #f1f5f9; vertical-align: middle; font-size: 12.5px; color: var(--ink2); }
+  table.cmp tr:last-child td { border-bottom: 0; }
+  table.cmp tr.on td { background: #f1f5ff; }
+  table.cmp tr.sub td { padding-top: 0; padding-bottom: 8px; border-bottom: 1px solid #f1f5f9; }
+  table.cmp tr.ref td { background: #f8fafc; color: var(--muted); }
+  table.cmp td.name { font-weight: 700; font-size: 13.5px; white-space: nowrap; }
+  td.num { font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+  .dotaxis { position: relative; height: 18px; }
+  .dotaxis .line { position: absolute; left: 0; right: 0; top: 8px; height: 2px; background: #e2e8f0; border-radius: 1px; }
+  .dotaxis .dot { position: absolute; top: 3px; width: 12px; height: 12px; border-radius: 50%; transform: translateX(-50%); box-shadow: 0 0 0 2px #fff; }
+  .dotaxis .ghost { position: absolute; top: 4px; width: 10px; height: 10px; border-radius: 50%; transform: translateX(-50%); border: 2px dashed; background: #fff; }
+  table.cmp .glyph { width: 46px; height: 54px; }
+  .info { display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%; border:1px solid #94a3b8; color:#475569; font-size:10px; font-weight:700; cursor:pointer; background:#fff; margin-left:4px; vertical-align:1px; position:relative; text-transform:none; letter-spacing:0; padding:0; font-family:inherit; }
+  .info:hover, .info:focus-visible, .info.open { background:#0f172a; color:#fff; border-color:#0f172a; outline:none; }
+  .pop { display:none; position:absolute; left:50%; top:20px; transform:translateX(-50%); width:230px; background:#0f172a; color:#fff; font-size:12px; font-weight:400; line-height:1.4; text-align:left; padding:8px 10px; border-radius:8px; z-index:20; box-shadow:0 6px 20px rgba(15,23,42,.18); white-space:normal; }
+  .info:hover .pop, .info.open .pop { display:block; }
+  table.tight td { padding-top:8px; padding-bottom:8px; }
+  table.tight tr.sub td { padding-top:0; padding-bottom:7px; }
+  #tip { position: fixed; pointer-events: none; background: #0f172a; color: #fff; font-size: 12px; padding: 6px 8px; border-radius: 6px; opacity: 0; transition: opacity .08s; z-index: 10; max-width: 260px; }
+  .hit { cursor: default; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
+  hr.sep { border: 0; border-top: 1px solid var(--border); margin: 40px 0 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Rule card treatments</h1>
+  <p class="lede">The current text cards beside three alternatives that lean on small charts, for the House (four rules) and the Senate (three). All numbers are the app defaults: double map, turnout 5%, depth 7, DC off. The card ringed is the rule selected in the settings bar.</p>
+
+  <nav id="tabs">
+    <button data-t="house" class="on">House</button>
+    <button data-t="senate">Senate</button>
+  </nav>
+
+  <div id="house"></div>
+  <div id="senate" hidden></div>
+</main>
+<div id="tip"></div>
+
+<script>
+const PARTY = { DSA:'#15803d', PRG:'#14b8a6', LBR:'#0369a1', CUP:'#c026d3', STY:'#a78bfa', OAO:'#4c1d95', CON:'#ef4444', LP:'#f59e0b', NAT:'#7f1d1d' };
+const NAME = { DSA:'Democratic Socialists', PRG:'Progressive', LBR:'Labor', CUP:'Civic Union', STY:'Solidarity', OAO:'Order and Opportunity', CON:'Conservative', LP:'Libertarian', NAT:'Nationalist' };
+const ORDER = ['DSA','PRG','LBR','CUP','STY','OAO','CON','LP','NAT'];
+const COST = { 0:'Almost nothing', 1:'A little', 3:'A lot' };
+const VOTE = { CON:18.88, CUP:11.3, DSA:3.77, LBR:13.25, LP:1.81, NAT:23.48, OAO:6.44, PRG:8.51, STY:12.56 };
+const TODAY = { over: 13.75, none: 36.26 };
+
+const HOUSE = [
+  { key:'stv', term:'STV', color:'#1d4ed8', ballot:'rank', cost:0, on:true,
+    what:'Each district elects 4 to 9. Rank candidates; votes move on when not needed.',
+    whatLong:'Each district elects 4 to 9 members. Votes a winner does not need, and votes for a dropped candidate, move to the voter’s next choice.',
+    over:3.85, none:0.69, gal:4.92,
+    pro:['Later choices count: 99% help elect someone they ranked.'],
+    con:['Seats sit further from first choices than Party List.','Ballots list about 12 candidates.'],
+    short:{ pro:'Later choices count', con:'Long ballot (about 12 names)' },
+    seats:{CON:177,CUP:115,DSA:3,LBR:142,LP:1,NAT:185,OAO:40,PRG:71,STY:137} },
+  { key:'list', term:'Party List', color:'#0369a1', ballot:'mark', cost:1,
+    what:'Each district elects 4 to 9. Mark one party; seats follow votes.',
+    whatLong:'Each district elects 4 to 9 members. Voters mark one party, and seats go to parties in proportion to their votes.',
+    over:4.35, none:16.55, gal:3.27,
+    pro:['One mark, and seats follow votes closely.'],
+    con:['A vote for a party too small to win in its district elects no one.'],
+    short:{ pro:'One mark', con:'Small-party votes elect no one' },
+    seats:{CON:168,CUP:112,DSA:13,LBR:129,LP:1,NAT:213,OAO:42,PRG:66,STY:127} },
+  { key:'reserve', term:'~20% state reserve', color:'#0f766e', ballot:'reserve', cost:null,
+    what:'Large states fill about a fifth of seats statewide to correct district results.',
+    whatLong:'States with 10 or more seats fill about a fifth of them statewide, correcting the district results. Shown with STV.',
+    over:3.75, none:0.62, gal:1.69, galAlt:1.27, altLabel:'with List',
+    pro:['Seats land closer to statewide vote shares.'],
+    con:['A second map and a second count in each large state.'],
+    short:{ pro:'Closest to statewide shares', con:'Second map and count' },
+    seats:{CON:161,CUP:103,DSA:31,LBR:125,LP:8,NAT:192,OAO:57,PRG:78,STY:116} },
+  { key:'mmp', term:'MMP', color:'#7c3aed', ballot:'mmp', cost:1,
+    what:'One vote elects a district winner and sets the statewide share.',
+    whatLong:'One vote elects a plurality winner in each of 435 districts and sets each party’s statewide share. Top-off seats bring each state toward that share.',
+    over:4.19, none:4.53, gal:1.50, galStrat:1.86,
+    pro:['Keeps one member per district.'],
+    con:['49% back a local third-place party; if 10% of them switch, seats drift from first choices (1.5 to 1.9).','23 seats of overhang in 19 states.'],
+    short:{ pro:'One member per district', con:'Pressure to vote top-two locally' },
+    seats:{CON:160,CUP:98,DSA:31,LBR:118,LP:8,NAT:219,OAO:58,PRG:67,STY:112} },
+];
+
+const SENATE = [
+  { key:'condorcet', term:'Condorcet', color:'#a16207', ballot:'pairs', cost:0, on:true,
+    what:'Elects the candidate who beats every rival one-on-one.',
+    pro:['A broadly acceptable second choice can win.'], con:['Favors compromise candidates over strong, narrow bases.'],
+    short:{ pro:'Broad acceptability wins', con:'Leans to the center' },
+    seats:{CON:44,STY:37,CUP:17,LBR:2} },
+  { key:'irv', term:'IRV', color:'#16a34a', ballot:'rounds', cost:1,
+    what:'Drops the last-place candidate each round until one has a majority.',
+    pro:['Votes for a dropped candidate still count.','Seats the most parties.'], con:['Can drop a broadly preferred candidate early.'],
+    short:{ pro:'Seats the most parties', con:'Can drop a consensus pick early' },
+    seats:{CON:48,LBR:21,STY:16,NAT:10,CUP:3,OAO:1,PRG:1} },
+  { key:'fusion', term:'Plurality + fusion', color:'#4338ca', ballot:'fusion', cost:3,
+    what:'Parties endorse shared nominees; votes add up across lines. Most votes wins.',
+    pro:['Today’s one-mark ballot.'], con:['Assumes parties agree on nominees before the election.','Two coalitions form; Democratic Socialists run alone.'],
+    short:{ pro:'Today’s ballot', con:'Needs pre-election deals' },
+    seats:{NAT:19,CON:17,STY:40,LBR:13,CUP:11} },
+];
+
+// ---------- small builders ----------
+const el = (h) => { const t = document.createElement('template'); t.innerHTML = h.trim(); return t.content.firstChild; };
+const pips = (n) => n == null ? '' : `<span class="pips" aria-hidden="true">${[0,1,2].map(i => `<i style="background:${i < n ? '#334155' : '#e2e8f0'}"></i>`).join('')}</span>`;
+const costFoot = (r, label) => r.cost == null
+  ? `<div class="foot"><span>${label}</span><span><b>Follows STV or List</b></span></div>`
+  : `<div class="foot"><span>${label}</span><span>${pips(r.cost === 3 ? 3 : r.cost)}<b>${COST[r.cost]}</b></span></div>`;
+const pts = (pro, con) => `<div><div class="lbl">Advantages</div><ul class="pts">${pro.map(t => `<li><span class="m">+</span>${t}</li>`).join('')}</ul></div>
+  <div><div class="lbl">Tradeoffs</div><ul class="pts">${con.map(t => `<li><span class="m">−</span>${t}</li>`).join('')}</ul></div>`;
+
+function wastedBar(r, { max = 52, today = true, height = 14 } = {}) {
+  const w = (v) => (v / max * 100).toFixed(2) + '%';
+  const tot = (r.over + r.none).toFixed(1);
+  return `<div class="hb" style="height:${height}px">
+      <div class="seg hit" data-tip="Over-votes: ${r.over.toFixed(1)}% of votes went past what the seat needed" style="left:0;width:${w(r.over)};background:var(--over);border-radius:3px 0 0 3px"></div>
+      <div class="seg hit" data-tip="Elect no one: ${r.none.toFixed(1)}% of votes elected no one the voter marked" style="left:calc(${w(r.over)} + 2px);width:${w(r.none)};background:var(--none);border-radius:0 3px 3px 0"></div>
+      ${today ? `<div class="tick hit" data-tip="Today’s House, 2024: 50.0% wasted (13.7% over-votes, 36.3% elect no one)" style="left:${w(TODAY.over + TODAY.none)}"></div>` : ''}
+    </div>`;
+}
+const wastedLegend = `<div class="legend"><span><i class="sw" style="background:var(--over)"></i>Over-votes</span><span><i class="sw" style="background:var(--none)"></i>Elect no one</span><span><i class="sw" style="background:var(--today);width:2px"></i>Today’s House (50%)</span></div>`;
+
+function stripFrom(seats, total, labelLeft, labelRight) {
+  const parts = ORDER.filter(p => seats[p]).map(p => `<div class="hit" data-tip="${NAME[p]}: ${seats[p]}${total === 100 ? '' : ' seats'} (${(seats[p] / total * 100).toFixed(1)}%)" style="flex:${seats[p]};background:${PARTY[p]}"></div>`).join('');
+  return `<div class="strip">${parts}</div>${labelLeft ? `<div class="striplbl"><span>${labelLeft}</span><span>${labelRight || ''}</span></div>` : ''}`;
+}
+const voteStrip = () => stripFrom(VOTE, 100.0);
+
+// Ballot glyphs, 34x40, ink only (identity is carried by the term color, not the glyph).
+function glyph(kind) {
+  const box = (x, y, t) => `<rect x="${x}" y="${y}" width="8" height="7" rx="1.5" fill="#fff" stroke="#64748b"/>${t ? `<text x="${x + 4}" y="${y + 5.8}" font-size="6" text-anchor="middle" fill="#0f172a" font-weight="700">${t}</text>` : ''}`;
+  const line = (x, y, w) => `<rect x="${x}" y="${y + 2.5}" width="${w}" height="2" rx="1" fill="#cbd5e1"/>`;
+  const frame = (inner) => `<svg class="glyph" width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="1" y="1" width="32" height="38" rx="3" fill="#f8fafc" stroke="#94a3b8"/>${inner}</svg>`;
+  const check = (x, y) => `<path d="M${x + 1.5} ${y + 3.6} l2 2 l3.6 -4" stroke="#0f172a" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
+  switch (kind) {
+    case 'rank': return frame([0,1,2,3].map(i => box(5, 6 + i * 8, ['1','2','3',''][i]) + line(16, 6 + i * 8, 12)).join(''));
+    case 'mark': return frame([0,1,2,3].map(i => box(5, 6 + i * 8) + (i === 1 ? check(5, 6 + i * 8) : '') + line(16, 6 + i * 8, 12)).join(''));
+    case 'mmp': return frame([0,1,2,3].map(i => box(5, 6 + i * 8) + (i === 2 ? check(5, 6 + i * 8) : '') + line(16, 6 + i * 8, 8)).join('') + `<path d="M26 22 l4 -5 M26 22 l4 5" stroke="#334155" stroke-width="1.6" stroke-linecap="round"/>`);
+    case 'reserve': return `<svg class="glyph" width="34" height="40" viewBox="0 0 34 40" aria-hidden="true"><rect x="1" y="1" width="32" height="38" rx="3" fill="#f8fafc" stroke="#94a3b8"/>${[0,1,2,3,4,5].map(i => `<rect x="${5 + (i % 3) * 8.5}" y="${7 + Math.floor(i / 3) * 9}" width="7" height="7.5" rx="1.5" fill="#e2e8f0" stroke="#94a3b8"/>`).join('')}<rect x="5" y="27" width="24" height="6" rx="1.5" fill="#334155" opacity=".85"/></svg>`;
+    case 'pairs': { const W = [[0,1,1,1],[0,0,1,1],[0,0,0,1],[0,0,0,0]], c = (r, k) => r === k ? '#fff' : W[r][k] ? (r === 0 ? '#334155' : '#94a3b8') : '#f1f5f9';
+      return frame([0,1,2,3].map(r => [0,1,2,3].map(k => `<rect x="${6 + k * 5.8}" y="${8 + r * 5.8}" width="5" height="5" rx="1" fill="${c(r, k)}" stroke="${r === k ? '#cbd5e1' : 'none'}" stroke-width=".6"/>`).join('')).join('') + `<rect x="5.4" y="7.4" width="23.8" height="6.2" rx="1.6" fill="none" stroke="#334155" stroke-width=".9"/><text x="17" y="35" font-size="5.5" text-anchor="middle" fill="#64748b">A wins all</text>`); }
+    case 'rounds': return frame(`<rect x="6" y="12" width="6" height="20" rx="1.5" fill="#334155"/><rect x="14" y="16" width="6" height="16" rx="1.5" fill="#94a3b8"/><rect x="22" y="25" width="6" height="7" rx="1.5" fill="none" stroke="#94a3b8" stroke-dasharray="1.6 1.2"/><path d="M25 23 C25 15 18 9 11 9" stroke="#334155" stroke-width="1.2" fill="none"/><path d="M11 9 l2.4 -1.6 M11 9 l2.4 1.6" stroke="#334155" stroke-width="1.2" stroke-linecap="round"/><path d="M25 23 C25 18 20 13 18 13" stroke="#334155" stroke-width="1.2" fill="none" opacity=".55"/><path d="M5 34h24" stroke="#94a3b8"/>`);
+    case 'fusion': return frame(`${line(5, 5, 12)}${line(5, 13, 12)}${line(5, 21, 12)}<path d="M18 8.5 C24 8.5 22 19 27 19 M18 16.5 C22 16.5 23 19 27 19 M18 24.5 C24 24.5 22 19 27 19" stroke="#334155" stroke-width="1.4" fill="none"/><circle cx="28" cy="19" r="2.4" fill="#334155"/>${line(5, 29, 22)}`);
+  }
+}
+
+function galDots(r, max = 26) {
+  const x = (v) => (v / max * 100).toFixed(2) + '%';
+  return `<div class="dotaxis"><div class="line"></div>
+    <div class="dot hit" data-tip="${r.term}: ${r.gal.toFixed(2)}" style="left:${x(r.gal)};background:${r.color}"></div>
+    ${r.galStrat ? `<div class="ghost hit" data-tip="If 10% of eligible voters switch to a top-two candidate: ${r.galStrat.toFixed(2)} against first choices" style="left:${x(r.galStrat)};border-color:${r.color}"></div>` : ''}
+  </div>`;
+}
+
+// ---------- HOUSE variants ----------
+function houseA() {
+  const cards = HOUSE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.whatLong}</p></div>
+      <div><div class="lbl">Wasted votes</div><div style="font-size:12.5px;color:var(--ink2)"><b>${(r.over + r.none).toFixed(1)}%</b>: ${r.over.toFixed(1)}% over-votes, ${r.none.toFixed(1)}% elect no one. Today’s House: 50.0%.</div></div>
+      ${pts(r.pro, r.con)}
+      ${costFoot(r, 'Lost by running alone')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">A</span><h2>Current: text cards</h2></div>
+    <p class="vnote">Today’s Senate and Presidency pattern with the House text drafted last round. Every element is a sentence.</p>
+    <div class="grid g4">${cards}</div></section>`;
+}
+
+function houseB() {
+  const cards = HOUSE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div class="row">${glyph(r.ballot)}<div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.what}</p></div></div>
+      <div>
+        <div class="lbl">Wasted votes</div>
+        <div class="big">${(r.over + r.none).toFixed(1)}<small>%</small></div>
+        <div style="margin-top:8px">${wastedBar(r)}</div>
+      </div>
+      <ul class="pts"><li><span class="m">+</span>${r.pro[0]}</li><li><span class="m">−</span>${r.con[0]}</li></ul>
+      ${costFoot(r, 'Lost by running alone')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">B</span><h2>Number first</h2></div>
+    <p class="vnote">Each card leads with its wasted-vote total as a large figure over a bar split into over-votes and votes that elect no one, against today’s House at 50%. A ballot glyph shows how you vote. One advantage, one tradeoff.</p>
+    <div style="margin-bottom:10px">${wastedLegend}</div>
+    <div class="grid g4">${cards}</div></section>`;
+}
+
+// App badge convention: shadcn Badge, outline variant, rounded-md, text-xs semibold, tinted with the
+// Legislation verdict bands (teal "Likely Passes", magenta "Likely Fails"), stacked so they align.
+const PRO = { bg:'#e3f2ef', text:'#134e4a', border:'#8fccc2' }, CON_ = { bg:'#f4e4ed', text:'#7a1f58', border:'#c884ab' };
+const pill = (t, k) => `<span style="display:inline-flex;align-items:center;border:1px solid ${k.border};background:${k.bg};color:${k.text};border-radius:6px;padding:1px 8px;font-size:11.5px;font-weight:600;max-width:170px">${t}</span>`;
+const pills = (pro, con) => `<div style="display:flex;flex-direction:column;align-items:flex-start;gap:4px">${(pro || []).map(t => pill(t, PRO)).join('')}${(con || []).map(t => pill(t, CON_)).join('')}</div>`;
+
+function houseC3() {
+  const ROWS = [
+    { term:'STV', desc:'Rank candidates. Your vote moves to your next choice until it helps elect someone.', color:'#1d4ed8', ballot:'rank', cost:0, on:true, wasted:4.5, off:9.6, pro:['Later choices count'], con:['Long ballot'] },
+    { sub:'+ state reserve', short:'Big states elect a fifth of seats statewide', color:'#1d4ed8', wasted:4.4, off:2.9, base:{ wasted:4.5, off:9.6 }, what:'Statewide top-up in large states' },
+    { term:'Party List', desc:'Pick a party. Each party wins seats in line with its share of the district vote.', color:'#0369a1', ballot:'mark', cost:1, wasted:20.9, off:6.5, pro:['One mark'], con:['Small-party votes elect no one'] },
+    { sub:'+ state reserve', short:'Big states elect a fifth of seats statewide', color:'#0369a1', wasted:7.9, off:2.3, base:{ wasted:20.9, off:6.5 }, what:'Statewide top-up in large states' },
+    { term:'MMP', desc:'One vote picks your district\u2019s member and your party\u2019s statewide share. Extra seats even it out.', color:'#7c3aed', ballot:'mmp', cost:1, wasted:8.7, off:2.5, pro:['One member per district'], con:['Rewards voting top-two locally'] },
+    { sub:'+ 10% switch locally', short:'Some third-place backers vote top-two',  color:'#7c3aed', wasted:null, off:3.3, base:{ wasted:8.7, off:2.5 }, what:'Third-place backers switch to a top-two candidate' },
+  ];
+  const WMAX = 22, SMAX = 10.5;
+  const pct = (v, max) => (Math.min(v, max) / max * 100).toFixed(2) + '%';
+  const delta = (now, was, unit) => {
+    if (now == null) return '';
+    const d = now - was, up = d > 0;
+    return `<span style="font-size:10.5px;font-weight:600;color:${up ? CON_.text : PRO.text};margin-left:2px;white-space:nowrap">${up ? '+' : '−'}${Math.abs(d).toFixed(1)}${unit}</span>`;
+  };
+  const cell = (v, max, color, h, extra) => v == null
+    ? `<span class="hit" data-tip="Not yet measured at this setting" style="color:var(--faint)">—</span>`
+    : `<div style="display:flex;align-items:center;gap:8px"><div style="width:90px;flex:none;height:${h}px;background:#f1f5f9;border-radius:3px;position:relative">
+         <div class="hit" data-tip="${v.toFixed(1)}%" style="position:absolute;left:0;top:0;bottom:0;width:${pct(v, max)};background:${color};border-radius:3px"></div></div>
+       <span style="font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)">${v.toFixed(1)}%</span>${extra || ''}</div>`;
+  const rows = ROWS.map(r => r.sub
+    ? `<tr class="sub"><td style="padding-left:26px;font-weight:600;font-size:12px;color:${r.color};white-space:nowrap" class="hit" data-tip="${r.what}">${r.sub}<span style="font-weight:400;color:var(--muted);margin-left:6px">${r.short}</span></td>
+        <td></td>
+        <td>${r.wasted == null ? `<span class="hit" data-tip="10% of the 49% of voters whose party finishes third or lower in their district" style="font-size:11.5px;color:var(--ink2)"><b>4.9%</b> of voters give up their first choice</span>` : cell(r.wasted, WMAX, 'var(--over)', 8, delta(r.wasted, r.base.wasted, ' pts'))}</td>
+        <td>${cell(r.off, SMAX, r.color, 8, delta(r.off, r.base.off, ' pts'))}</td>
+        <td></td><td></td></tr>`
+    : `<tr class="${r.on ? 'on' : ''}">
+        <td style="max-width:200px"><div class="name" style="color:${r.color};font-weight:700;font-size:13.5px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px">${r.desc}</div></td>
+        <td>${glyph(r.ballot)}</td>
+        <td>${cell(r.wasted, WMAX, 'var(--over)', 12)}</td>
+        <td>${cell(r.off, SMAX, r.color, 12)}</td>
+        <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td>
+        <td>${pills(r.pro, r.con)}</td></tr>`).join('');
+  const ref = (t) => `<div style="margin-top:4px"><span style="display:inline-block;font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2);background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:0 6px">${t}</span></div>`;
+  return `<section class="variant"><div class="vhead"><span class="vtag">C3</span><h2>Compact table: percentages, reserve and strategic voting as changes</h2></div>
+    <p class="vnote">Both measures are percentages on short bars. The baseline moves into the column header as a tag, so the bars no longer stretch to 50%. Indented lines show what the reserve and strategic voting change, with the difference beside each value (teal better, magenta worse). Advantages and tradeoffs use the app’s badge style.</p>
+    <table class="cmp">
+      <thead><tr><th>Rule</th><th>Ballot</th>
+        <th>Wasted votes${ref('Today’s House: 50%')}</th>
+        <th>Seats out of line with first choices${ref('One winner per seat, same voters: 33%')}</th>
+        <th>Lost by running alone</th><th></th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <dl style="display:grid;grid-template-columns:max-content 1fr;gap:3px 14px;margin:12px 0 0;font-size:12px">
+      <dt style="font-weight:600;color:var(--ink2)">Wasted votes</dt><dd style="margin:0;color:var(--muted)">Over-votes, plus votes that elect no one the voter marked</dd>
+      <dt style="font-weight:600;color:var(--ink2)">Seats out of line</dt><dd style="margin:0;color:var(--muted)">Seats that would change party to match first choices</dd>
+      <dt style="font-weight:600;color:var(--ink2)">State reserve</dt><dd style="margin:0;color:var(--muted)">States with 10+ seats fill a fifth statewide</dd>
+      <dt style="font-weight:600;color:var(--ink2)">10% switch</dt><dd style="margin:0;color:var(--muted)">Third-place backers who vote top-two locally</dd>
+    </dl></section>`;
+}
+
+// Tap-or-hover definitions: a "?" button that opens on hover (desktop) and toggles on tap (phones).
+const info = (t) => `<button type="button" class="info" aria-label="What this means">?<span class="pop" role="tooltip">${t}</span></button>`;
+const NEUTRAL = { a:'#334155', b:'#94a3b8' };
+const inlinePills = (pro, con) => `<div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:5px">${pro.map(t => pill(t, PRO).replace('max-width:170px', 'white-space:nowrap')).join('')}${con.map(t => pill(t, CON_).replace('max-width:170px', 'white-space:nowrap')).join('')}</div>`;
+const nbar = (v, max, color, h) => `<div style="display:flex;align-items:center;gap:8px"><div style="width:90px;flex:none;height:${h}px;background:#f1f5f9;border-radius:3px;position:relative"><div style="position:absolute;left:0;top:0;bottom:0;width:${(Math.min(v, max) / max * 100).toFixed(1)}%;background:${color};border-radius:3px"></div></div><span style="font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums">${v.toFixed(1)}%</span>`;
+const dl = (now, was) => { const d = now - was, up = d > 0; return `<span style="font-size:10.5px;font-weight:600;white-space:nowrap;color:${up ? CON_.text : PRO.text}">${up ? '+' : '−'}${Math.abs(d).toFixed(1)} pts</span>`; };
+
+function houseC4() {
+  const ROWS = [
+    { term:'STV', desc:'Rank candidates. Your vote moves to your next choice until it helps elect someone.', ballot:'rank', cost:0, on:true, wasted:4.5, off:9.5, pro:['Later choices count'], con:['Long ballot'] },
+    { sub:'+ state reserve', def:'States with 10 or more seats fill about a fifth of them statewide. The 22 smaller states already elect statewide.', wasted:4.4, off:3.0, base:[4.5, 9.5] },
+    { term:'Party List', desc:'Pick a party. Each party wins seats in line with its share of the district vote.', ballot:'mark', cost:1, wasted:20.9, off:6.5, pro:['One mark'], con:['Small-party votes elect no one'] },
+    { sub:'+ state reserve', def:'States with 10 or more seats fill about a fifth of them statewide. The 22 smaller states already elect statewide.', wasted:7.9, off:2.3, base:[20.9, 6.5] },
+    { term:'MMP', desc:'One vote picks your district’s member and your party’s statewide share. Extra seats even it out.', ballot:'mmp', cost:1, wasted:8.7, off:2.4, pro:['One member per district'], con:['Rewards voting top-two locally'] },
+    { sub:'+ 10% switch locally', def:'10% of voters whose party finishes third or lower in their district vote for one of the top two instead. Seats are measured against the choices they gave up.', wasted:null, gaveUp:4.9, off:3.3, base:[8.7, 2.4] },
+  ];
+  const rows = ROWS.map(r => r.sub
+    ? `<tr class="sub"><td style="padding-left:22px;font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap">${r.sub}${info(r.def)}</td><td></td>
+        <td>${r.wasted == null ? `<span style="font-size:11.5px;color:var(--ink2)"><b>${r.gaveUp}%</b> give up their first choice</span>` : nbar(r.wasted, 22, NEUTRAL.a, 7) + ' ' + dl(r.wasted, r.base[0]) + '</div>'}</td>
+        <td>${nbar(r.off, 10.5, NEUTRAL.b, 7)} ${dl(r.off, r.base[1])}</div></td><td></td></tr>`
+    : `<tr class="${r.on ? 'on' : ''}">
+        <td style="max-width:330px"><div style="font-weight:700;font-size:13.5px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px">${r.desc}</div>${inlinePills(r.pro, r.con)}</td>
+        <td>${glyph(r.ballot).replace('class="glyph"', 'class="glyph" style="width:30px;height:36px"')}</td>
+        <td>${nbar(r.wasted, 22, NEUTRAL.a, 11)}</div></td>
+        <td>${nbar(r.off, 10.5, NEUTRAL.b, 11)}</div></td>
+        <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td></tr>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">C4</span><h2>Tighter table: neutral colors, pills under each rule, definitions behind “?”</h2></div>
+    <p class="vnote">Rule names and bars are neutral, so nothing competes with party colors. The pills sit in a row under each description, which drops the tall pill column. Definitions open from a “?” on hover or tap (phones have no hover). Selected rule tinted.</p>
+    <table class="cmp tight">
+      <thead><tr><th>Rule</th><th>Ballot</th>
+        <th>Wasted votes${info('Over-votes, plus votes that elect no one the voter marked.')}${tag('Today: 50%')}</th>
+        <th>Seats out of line${info('The share of seats that would change party if every party held its share of first choices.')}${tag('One winner per seat: 33%')}</th>
+        <th>Lost by running alone${info('How much of a small party’s vote is lost when it runs its own candidates.')}</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></section>`;
+}
+
+const tag = (t) => `<span style="display:table;margin-top:4px;font-size:10.5px;font-weight:600;letter-spacing:0;text-transform:none;color:var(--ink2);background:#f1f5f9;border:1px solid var(--border);border-radius:6px;padding:0 6px">${t}</span>`;
+
+function senateC2() {
+  const ROWS = [
+    { term:'Condorcet', desc:'Rank candidates. The winner beats every rival head-to-head.', ballot:'pairs', cost:0, on:true, seats:{CON:44,STY:37,CUP:17,LBR:2}, state:3.83, country:4.13, pro:['Broad acceptability wins'], con:['Leans to the center'] },
+    { term:'IRV', desc:'Rank candidates. Last place drops each round and its votes move on.', ballot:'rounds', cost:1, seats:{CON:48,LBR:21,STY:16,NAT:10,CUP:3,OAO:1,PRG:1}, state:4.12, country:4.51,
+      stateNote:'Counting only the closer of each voter’s two senators, IRV places them 3.53rd, Condorcet 3.59th, and fusion 3.82nd.', pro:['Seats the most parties'], con:['Can drop a consensus pick early'] },
+    { term:'Plurality + fusion', desc:'Mark one line. Parties share nominees, and their votes add up.', ballot:'fusion', cost:3, seats:{NAT:19,CON:17,STY:40,LBR:13,CUP:11}, state:4.01, country:4.41, pro:['Today’s ballot'], con:['Needs pre-election deals'] },
+  ];
+  const BEST = { state:3.76, country:3.99 };
+  const place = (v, best, note) => `<div style="white-space:nowrap"><span style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums">${v.toFixed(2)}</span><span style="font-size:11.5px;color:var(--muted)"> of 9 parties</span>${note ? info(note) : ''}</div>
+      ${best ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums">${(v - best).toFixed(2)} places from the closest possible</div>` : ''}`;
+  const rows = ROWS.map(r => `<tr class="${r.on ? 'on' : ''}">
+      <td style="max-width:300px"><div style="font-weight:700;font-size:13.5px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px">${r.desc}</div>${inlinePills(r.pro, r.con)}</td>
+      <td>${glyph(r.ballot)}</td>
+      <td>${place(r.state, null, r.stateNote)}</td><td>${place(r.country, null)}</td>
+      <td style="min-width:150px"><div style="width:140px">${stripFrom(r.seats, 100)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">${Object.keys(r.seats).length} of 9 parties seated</div></td>
+      <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td></tr>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">C3</span><h2>Senate table: where voters place their senators’ party</h2></div>
+    <p class="vnote">Each voter orders all nine parties. A senator’s fit is the place their party holds in that order, averaged over voters: 1 is the voter’s own party, 9 the party furthest from them. Lower is closer. A fusion nominee counts as the party that won the seat.</p>
+    <table class="cmp tight"><thead><tr><th>Rule</th><th>How it counts</th>
+      <th>Place among their state’s voters${info('Each voter orders all nine parties: their own party first, then the rest by how close each sits to them on the four issue scales. This is the place their state’s senators’ party holds in that order, averaged over the state’s voters and both senators. It comes from voters’ full preferences, not the Senate ballot, which lists only the candidates still running. A party drawn at random would average 5th.')}${tag('Party at random: 5th')}</th>
+      <th>Place among all voters${info('The same place, averaged over every voter in the country for every senator. A senator who fits their own state can sit far from voters elsewhere.')}${tag('Party at random: 5th')}</th>
+      <th>Chamber</th><th>Cost of running its own candidate${info('How much a party’s allies lose when it runs its own candidate.')}</th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="legend" style="margin-top:10px">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${NAME[p]}</span>`).join('')}</div></section>`;
+}
+
+function houseC() {
+  // Seats out of line with first choices: the seats that would change party if every party held exactly
+  // its share of first choices (half the summed seat-vote gaps, times the chamber). 871 seats, DC off.
+  const ROWS = [
+    { term:'STV', color:'#1d4ed8', ballot:'rank', cost:0, on:true, over:3.85, none:0.69, off:83,
+      pro:'Later choices count', con:'Long ballot (about 12 names)' },
+    { sub:true, term:'+ state reserve', color:'#1d4ed8', over:3.75, none:0.62, off:26, base:{ wasted:4.54, off:83 } },
+    { term:'Party List', color:'#0369a1', ballot:'mark', cost:1, over:4.35, none:16.55, off:57,
+      pro:'One mark', con:'Small-party votes elect no one' },
+    { sub:true, term:'+ state reserve', color:'#0369a1', over:3.72, none:4.18, off:20, base:{ wasted:20.90, off:57 } },
+    { term:'MMP', color:'#7c3aed', ballot:'mmp', cost:1, over:4.19, none:4.53, off:22, offStrat:29,
+      pro:'One member per district', con:'Pressure to vote top-two locally' },
+  ];
+  const WMAX = 52, SMAX = 300;
+  const pct = (v, max) => (v / max * 100).toFixed(2) + '%';
+  const bar = (segs, max, label, tick, h) => `<div class="hb" style="height:${h}px">
+      ${segs.map((g, i) => `<div class="seg hit" data-tip="${g.tip}" style="left:calc(${pct(g.from, max)} + ${i * 2}px);width:${pct(g.v, max)};background:${g.c};border-radius:${segs.length === 1 ? '3px' : i === 0 ? '3px 0 0 3px' : '0 3px 3px 0'}"></div>`).join('')}
+      <div style="position:absolute;left:calc(${pct(segs.reduce((a, g) => a + g.v, 0), max)} + ${segs.length * 2 + 6}px);top:50%;transform:translateY(-50%);font-size:12px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums">${label}</div>
+      ${tick ? `<div class="tick hit" data-tip="${tick.tip}" style="left:${pct(tick.v, max)}"></div>` : ''}
+    </div>`;
+  const rows = ROWS.map(r => {
+    const tot = r.over + r.none;
+    const wTip = { v: 50.0, tip: 'Today’s House, 2024: 50.0% of votes wasted (13.7% over-votes, 36.3% elect no one)' };
+    const sTip = { v: 291, tip: 'One plurality winner per seat, same voters: 291 of 871 seats out of line' };
+    const w = bar([{ from:0, v:r.over, c:'var(--over)', tip:`Over-votes: ${r.over.toFixed(1)}%` }, { from:r.over, v:r.none, c:'var(--none)', tip:`Elect no one: ${r.none.toFixed(1)}%` }],
+      WMAX, `${tot.toFixed(1)}%`, r.sub ? null : wTip, r.sub ? 10 : 14);
+    const sOff = bar([{ from:0, v:r.off, c:r.color, tip:`${r.off} of 871 seats would change party if seats matched first choices` }],
+      SMAX, `${r.off}<span style="font-weight:400;color:var(--muted)"> of 871</span>`, r.sub ? null : sTip, r.sub ? 10 : 14)
+      + (r.offStrat ? `<div style="font-size:10.5px;color:var(--muted);margin-top:4px">${r.offStrat} if 10% of voters backing a local third-place party switch</div>` : '');
+    const delta = r.sub ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px">\u2212${Math.abs(tot - r.base.wasted).toFixed(1)} points</div>` : '';
+    const sdelta = r.sub ? `<div style="font-size:10.5px;color:var(--muted);margin-top:3px">−${r.base.off - r.off} seats</div>` : '';
+    if (r.sub) return `<tr class="sub"><td class="name" style="padding-left:26px;font-weight:600;font-size:12px;color:${r.color}">${r.term}</td><td></td>
+        <td>${w}${delta}</td><td>${sOff}${sdelta}</td><td></td><td style="font-size:12px;color:var(--muted)">Same ballot, plus a statewide count</td></tr>`;
+    return `<tr class="${r.on ? 'on' : ''}">
+      <td class="name" style="color:${r.color}">${r.term}</td>
+      <td>${glyph(r.ballot)}</td>
+      <td style="width:26%">${w}</td>
+      <td style="width:26%">${sOff}</td>
+      <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td>
+      <td style="min-width:200px"><span style="color:var(--muted)">+</span> ${r.pro}<br><span style="color:var(--muted)">−</span> ${r.con}</td>
+    </tr>`;
+  }).join('');
+  const sub = (t) => `<div style="font-weight:400;text-transform:none;letter-spacing:0;margin-top:3px;font-size:11px;color:var(--muted)">${t}</div>`;
+  return `<section class="variant"><div class="vhead"><span class="vtag">C2</span><h2>Comparison table, reserve as a change to STV and List</h2></div>
+    <p class="vnote">The reserve appears as an indented line under the rule it sits on, so the table reads as “Party List, then Party List with the reserve.” Every number sits at the end of its own bar. The Gallagher index is replaced by a count of seats.</p>
+    <table class="cmp">
+      <thead><tr><th>Rule</th><th>Ballot</th>
+        <th>Wasted votes${sub('<span class="legend" style="gap:10px"><span><i class="sw" style="background:var(--over)"></i>Over-votes</span><span><i class="sw" style="background:var(--none)"></i>Elect no one</span><span><i class="sw" style="background:var(--today);width:2px"></i>Today’s House, 50%</span></span>')}</th>
+        <th>Seats out of line with first choices${sub('Seats that would change party if each held its share of first choices. Tick: one plurality winner per seat, 291')}</th>
+        <th>Lost by running alone</th><th>In a phrase</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table>
+    <p class="note"><b>State reserve:</b> states with 10 or more seats fill about a fifth of them statewide, correcting what the districts left out of line. The 22 smaller states already elect their whole delegation in one statewide district.</p></section>`;
+}
+
+function houseD() {
+  const cards = HOUSE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div class="row">${glyph(r.ballot)}<div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.what}</p></div></div>
+      <div>
+        <div class="lbl">Seats against first choices</div>
+        ${stripFrom(r.seats, 871, '', '')}
+        <div style="height:4px"></div>
+        ${voteStrip()}
+        <div class="striplbl" style="margin-top:2px"><span>Top: seats · bottom: first choices</span><span>Gallagher ${r.gal.toFixed(1)}</span></div>
+      </div>
+      <div>
+        <div class="lbl">Wasted votes · ${(r.over + r.none).toFixed(1)}%</div>
+        ${wastedBar(r, { height: 10 })}
+      </div>
+      ${costFoot(r, 'Lost by running alone')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">D</span><h2>Outcome strips, no prose</h2></div>
+    <p class="vnote">Each card shows what the rule does to the chamber: a seat strip directly above the first-choice strip, so a gap between them reads as distortion. The wasted-vote bar sits below. Advantages and tradeoffs move to hover or the method steps.</p>
+    <div style="margin-bottom:10px" class="legend">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${NAME[p]}</span>`).join('')}</div>
+    <div class="grid g4">${cards}</div></section>`;
+}
+
+// ---------- SENATE variants ----------
+const nParties = (s) => Object.keys(s).length;
+function senateA() {
+  const cards = SENATE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.what}</p></div>
+      ${pts(r.pro, r.con)}
+      ${costFoot(r, 'Cost of running its own candidate')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">A</span><h2>Current: text cards (tightened)</h2></div>
+    <p class="vnote">The live Senate cards with last round’s shorter text.</p><div class="grid g3">${cards}</div></section>`;
+}
+function senateB() {
+  const cards = SENATE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div class="row">${glyph(r.ballot)}<div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.what}</p></div></div>
+      <div>
+        <div class="lbl">Parties seated</div>
+        <div class="big">${nParties(r.seats)}<small>of 9</small></div>
+        <div style="margin-top:8px">${stripFrom(r.seats, 100, '100 seats', '')}</div>
+      </div>
+      ${pills([r.short.pro], [r.short.con])}
+      ${costFoot(r, 'Cost of running its own candidate')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">B</span><h2>Number first</h2></div>
+    <p class="vnote">Each card leads with how many parties it seats, over the chamber it draws (split delegations), with a ballot glyph and one point a side.</p>
+    <div style="margin-bottom:10px" class="legend">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${NAME[p]}</span>`).join('')}</div>
+    <div class="grid g3">${cards}</div></section>`;
+}
+function senateC() {
+  const ROWS = [
+    { term:'Condorcet', desc:'Rank candidates. The winner beats every rival head-to-head.', color:'#a16207', ballot:'pairs', cost:0, on:true, country:55.3, seats:{CON:44,STY:37,CUP:17,LBR:2}, pro:['Broad acceptability wins'], con:['Leans to the center'] },
+    { term:'IRV', desc:'Rank candidates. The last place drops each round and its votes move on.', color:'#16a34a', ballot:'rounds', cost:1, country:40.3, seats:{CON:48,LBR:21,STY:16,NAT:10,CUP:3,OAO:1,PRG:1}, pro:['Seats the most parties'], con:['Can drop a consensus pick early'] },
+    { term:'Plurality + fusion', desc:'Mark one line. Parties share nominees and their votes add up.', color:'#4338ca', ballot:'fusion', cost:3, country:27.4, seats:{NAT:19,CON:17,STY:40,LBR:13,CUP:11}, pro:['Today’s ballot'], con:['Needs pre-election deals'] },
+  ];
+  const bar = (v, max, color) => `<div style="display:flex;align-items:center;gap:8px"><div style="width:110px;height:12px;background:#f1f5f9;border-radius:3px;position:relative"><div class="hit" data-tip="${v.toFixed(1)}%" style="position:absolute;left:0;top:0;bottom:0;width:${(v / max * 100).toFixed(1)}%;background:${color};border-radius:3px"></div></div><span style="font-size:12.5px;font-weight:600;font-variant-numeric:tabular-nums">${v.toFixed(1)}%</span></div>`;
+  const rows = ROWS.map(r => `<tr class="${r.on ? 'on' : ''}">
+      <td style="max-width:230px"><div style="color:${r.color};font-weight:700;font-size:13.5px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:2px">${r.desc}</div></td>
+      <td>${glyph(r.ballot)}</td>
+      <td>${bar(r.country, 60, r.color)}</td>
+      <td><span class="hit" data-tip="Not yet measured: closeness of each senator to their own state’s voters" style="display:inline-block;font-size:11px;color:var(--faint);border:1px dashed var(--border);border-radius:6px;padding:1px 8px">to measure</span></td>
+      <td style="min-width:150px"><div style="width:140px">${stripFrom(r.seats, 100)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">${Object.keys(r.seats).length} of 9 parties</div></td>
+      <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td>
+      <td>${pills(r.pro, r.con)}</td></tr>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">C2</span><h2>Comparison table built on representation</h2></div>
+    <p class="vnote">Two questions side by side: does the Senate as a whole look like the country, and does each senator fit their own state? The country column is measured against national first choices; the state column is not yet computed. This table could replace the current “FPTP today vs. multi-party Senate” panel.</p>
+    <table class="cmp"><thead><tr><th>Rule</th><th>How it counts</th><th>Seats out of line with the country</th><th>Senators who fit their state</th><th>Chamber</th><th>Cost of running its own candidate</th><th></th></tr></thead><tbody>${rows}</tbody></table>
+    <div class="legend" style="margin-top:10px">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${NAME[p]}</span>`).join('')}</div></section>`;
+}
+
+function senateD() {
+  // Spoiler cost as the visual: what a small party's own candidate costs its allies.
+  const cards = SENATE.map(r => `<article class="card ${r.on ? 'on' : ''}" style="--ring:${r.color}">
+      <div class="row">${glyph(r.ballot)}<div><p class="term" style="color:${r.color}">${r.term}</p><p class="what">${r.what}</p></div></div>
+      ${stripFrom(r.seats, 100, `${nParties(r.seats)} parties seated`, '')}
+      ${costFoot(r, 'Cost of running its own candidate')}
+    </article>`).join('');
+  return `<section class="variant"><div class="vhead"><span class="vtag">D</span><h2>Strip and cost only</h2></div>
+    <p class="vnote">The most compact form: the chamber strip and the cost pips, with advantages and tradeoffs in the method steps underneath.</p>
+    <div class="grid g3">${cards}</div></section>`;
+}
+
+document.getElementById('house').append(...[houseC4(), houseC3()].map(el));
+document.getElementById('senate').append(...[senateC2(), senateB()].map(el));
+
+document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
+  document.getElementById('house').hidden = b.dataset.t !== 'house';
+  document.getElementById('senate').hidden = b.dataset.t !== 'senate';
+});
+document.addEventListener('click', (e) => { const b = e.target.closest('.info'); document.querySelectorAll('.info.open').forEach(x => { if (x !== b) x.classList.remove('open'); }); if (b) b.classList.toggle('open'); });
+const tip = document.getElementById('tip');
+document.addEventListener('mousemove', (e) => {
+  const t = e.target.closest('.hit');
+  if (!t) { tip.style.opacity = 0; return; }
+  tip.textContent = t.dataset.tip; tip.style.opacity = 1;
+  tip.style.left = Math.min(e.clientX + 12, innerWidth - 270) + 'px'; tip.style.top = (e.clientY + 14) + 'px';
+});
+</script>
+</body>
+</html>

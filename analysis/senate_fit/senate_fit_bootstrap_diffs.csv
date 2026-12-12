@@ -1,0 +1,13 @@
+measure,read,diff,mean,lo95,hi95,P_first_better
+top3,state,Condorcet (Ranked Pairs) minus IRV,-4.168,-5.171,-3.291,0.0
+top3,state,Condorcet (Ranked Pairs) minus Plurality + fusion,1.84,1.011,2.572,1.0
+top3,state,IRV minus Plurality + fusion,6.008,5.129,6.939,1.0
+top3,country,Condorcet (Ranked Pairs) minus IRV,-2.531,-2.81,-2.247,0.0
+top3,country,Condorcet (Ranked Pairs) minus Plurality + fusion,3.431,3.257,3.627,1.0
+top3,country,IRV minus Plurality + fusion,5.962,5.679,6.216,1.0
+mean_position,state,Condorcet (Ranked Pairs) minus IRV,-0.29,-0.329,-0.247,1.0
+mean_position,state,Condorcet (Ranked Pairs) minus Plurality + fusion,-0.184,-0.216,-0.152,1.0
+mean_position,state,IRV minus Plurality + fusion,0.106,0.062,0.151,0.0
+mean_position,country,Condorcet (Ranked Pairs) minus IRV,-0.381,-0.388,-0.372,1.0
+mean_position,country,Condorcet (Ranked Pairs) minus Plurality + fusion,-0.276,-0.285,-0.266,1.0
+mean_position,country,IRV minus Plurality + fusion,0.105,0.097,0.112,0.0

@@ -189,14 +189,14 @@ Senate baselines use the same respondent resamples and the app's two-per-state r
 | DSA | 0 | 0 | 0 | 0 | 0 | 0 |
 | PRG | 1 | 0 | 1 | 0 | 4 | 0 |
 | LBR | 24 | 4 | 23 | 4 | 2 | 15 |
-| CUP | 2 | 11 | 3 | 17 | 1 | 11 |
-| STY | 17 | 43 | 16 | 37 | 11 | 40 |
+| CUP | 2 | 9 | 3 | 17 | 1 | 11 |
+| STY | 17 | 45 | 16 | 37 | 11 | 40 |
 | OAO | 1 | 0 | 1 | 0 | 4 | 0 |
 | CON | 48 | 44 | 48 | 44 | 12 | 17 |
 | LP | 0 | 0 | 0 | 0 | 0 | 0 |
 | NAT | 9 | 0 | 10 | 0 | 68 | 19 |
 
-Ranked pairs cycles, Senate: 1 of 51 states on the full sample; 2.2% of state resamples.
+Ranked pairs cycles, Senate: 1 of 51 states on the full sample; 2.9% of state resamples.
 
 | Presidency | Winner | EC |
 | --- | --- | --- |

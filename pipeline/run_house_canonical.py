@@ -430,7 +430,7 @@ def run_stv(ballots: np.ndarray, weights: np.ndarray,
     active     = set(cand_codes)
     ballot_wts = weights.astype(float).copy()
     total_v    = float(weights.sum())
-    quota      = total_v / (n_seats + 1) + 1
+    quota      = total_v / (n_seats + 1) + 1e-6   # exact Droop, no whole-ballot +1 (framework)
     elected: list = []
 
     history = History()   # ties: Scottish rules 49 and 51 (pipeline/tiebreak.py)

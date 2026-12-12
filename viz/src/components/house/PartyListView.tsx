@@ -18,6 +18,7 @@ import { F5_ORDER, PARTY_NAMES, PARTY_TO_CLUSTER } from '../../constants/parties
 import { populationShares, voteSharesAt, partyListSharesAt } from '../../lib/uncertainty';
 import type { DistrictResult, HouseStateEntry, HouseSeat, ClusterProfile } from '../../types';
 import type { SeatInterval } from '../../lib/uncertainty';
+import currentHouseBaseline from '../../data/currentHouseBaseline.json';
 import { CARD_HEADING, MINOR_HEADING, CARD_HINT } from '../../constants/typography';
 import { RepresentedByChoice } from './RepresentedByChoice';
 
@@ -25,9 +26,9 @@ type SeatMap = Record<string, number>;
 interface Metrics { list: number; stv: number; fptp: number }
 interface ListStv { list: number; stv: number }
 
-const CURRENT_UNREPRESENTED = 35.8;
+const CURRENT_UNREPRESENTED = currentHouseBaseline.lostShare;
 const CURRENT_COVERAGE = 100 - CURRENT_UNREPRESENTED;
-const CURRENT_SURPLUS = 14.2;
+const CURRENT_SURPLUS = currentHouseBaseline.surplusShare;
 
 export interface PLConfig {
   national: {
@@ -287,11 +288,11 @@ export function PartyListView({ config, wyoming, onWyomingChange, districtCounty
             <h5 className={`${MINOR_HEADING} mb-1`}>Gallagher index</h5>
             <p className={`${CARD_HINT} mb-3`}>Lower is closer to proportional.</p>
             <div className="grid grid-cols-3 gap-2 max-w-md">
-              <Stat label="FPTP (drawn)" value={nat.gallagher.fptp} tone="worst" isCount />
+              <Stat label="FPTP (drawn)" value={nat.gallagher.fptp} tone="worst" isIndex />
               <Stat label="Party list" value={nat.gallagher.list}
-                tone={nat.gallagher.list <= nat.gallagher.stv ? 'best' : 'mid'} isCount />
+                tone={nat.gallagher.list <= nat.gallagher.stv ? 'best' : 'mid'} isIndex />
               <Stat label="STV" value={nat.gallagher.stv}
-                tone={nat.gallagher.stv <= nat.gallagher.list ? 'best' : 'mid'} isCount />
+                tone={nat.gallagher.stv <= nat.gallagher.list ? 'best' : 'mid'} isIndex />
             </div>
           </div>
 
@@ -328,8 +329,9 @@ export function PartyListView({ config, wyoming, onWyomingChange, districtCounty
   );
 }
 
-export function Stat({ label, value, tone, note, isCount, sub }: {
-  label: string; value: number; tone: 'worst' | 'mid' | 'best'; note?: string; isCount?: boolean; sub?: string;
+/** `isCount` shows a whole number, `isIndex` an index to two decimals (Gallagher), otherwise a percent. */
+export function Stat({ label, value, tone, note, isCount, isIndex, sub }: {
+  label: string; value: number; tone: 'worst' | 'mid' | 'best'; note?: string; isCount?: boolean; isIndex?: boolean; sub?: string;
 }) {
   const cls = tone === 'worst' ? 'border-rose-200 bg-rose-50 text-rose-700'
     : tone === 'best' ? 'border-emerald-200 bg-emerald-50 text-emerald-700'
@@ -338,7 +340,7 @@ export function Stat({ label, value, tone, note, isCount, sub }: {
     <div className={`min-w-0 rounded-lg border p-3 ${cls}`}>
       <div className="text-2xs text-muted-foreground">{label}{note && <span className="ml-1 opacity-70">· {note}</span>}</div>
       <div className="text-xl font-bold tabular-nums">
-        {isCount ? value.toFixed(0) : `${value.toFixed(value >= 10 ? 1 : 2)}%`}
+        {isIndex ? value.toFixed(2) : isCount ? value.toFixed(0) : `${value.toFixed(value >= 10 ? 1 : 2)}%`}
       </div>
       {sub && <div className="text-2xs text-muted-foreground mt-1 leading-snug">{sub}</div>}
     </div>
