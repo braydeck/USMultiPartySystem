@@ -12,7 +12,7 @@
 
 ## Waiting on the researcher
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `src/components/shared/PartyProfileCard.tsx`).
-- About tab questions: `docs/about_refresh/NEXT.md`.
+- About tab: five questions in `docs/about_refresh/NEXT.md` (η² rounding, one citation, three unsourced claims).
 
 ## Next steps
 1. Presidency: decide whether its rule cards move to the table design. Check first; don't remove them unasked.
@@ -28,7 +28,7 @@
 11. Validation backlog (`docs/framework.md`): rerun 2018 and 2020 on the nine-party typology, NZ retrodiction, and the ESS check.
 
 ## Handed off in parallel
-- `docs/about_refresh/`: About tab refresh, open (CLAUDE.md Parallel work).
+- None open. The About tab refresh finished 2026-12-14; its open questions and proposals for this file's owner are in `docs/about_refresh/NEXT.md`.
 
 ## Running
 - `cd viz && npx vite --port 5183 --strictPort`

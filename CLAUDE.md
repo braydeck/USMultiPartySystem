@@ -273,7 +273,7 @@ spaced one. Propose moving UI elements rather than removing them. See the user's
 
 | Folder | For | Started | Status | Result |
 |---|---|---|---|---|
-| `docs/about_refresh/` | About tab copy and numbers brought to the nine-party model | 2026-12-04, DC statehood session | open | commit to main |
+| `docs/about_refresh/` | About tab copy and numbers brought to the nine-party model | 2026-12-04, DC statehood session; rebriefed 2026-12-14 | done 2026-12-14 | 975ef391, 8c95fb67; open questions in `docs/about_refresh/NEXT.md` |
 
 ## Deeper notes
 
