@@ -937,7 +937,7 @@ export function AboutTab() {
               ))}
             </div>
             <p className={`${CARD_HINT} leading-relaxed mt-4`}>
-              Turnout is <strong>validated</strong>: each respondent is matched to the TargetSmart voter file via CES <code>TS_g2024</code>. The {TURNOUT_MIN}%-to-{TURNOUT_MAX}% spread across parties is therefore a measured gap. Coding unmatched respondents as non-voters is the field standard. Grimmer &amp; Hersh (2018) show it recovers actual state turnout far better than dropping them. The weighted national validated turnout ({turnoutVerification.national.verifiedVoted}%) lands on the voting-age-population benchmark (~59%;
+              Turnout is <strong>validated</strong>: each respondent is matched to the TargetSmart voter file via CES <code>TS_g2024</code>. The {TURNOUT_MIN}%-to-{TURNOUT_MAX}% spread across parties is therefore a measured gap. Respondents the voter file cannot match are counted as non-voters. The weighted national validated turnout ({turnoutVerification.national.verifiedVoted}%) lands on the voting-age-population benchmark (~59%;
               the widely-cited 64% figure uses the narrower eligible-population denominator). The simulation uses each party&apos;s turnout relative to the average, because every count normalizes ballot
               weight against the quota. A uniform error in validated turnout leaves the results unchanged. Voters in low-engagement parties are hardest to find on the voter file, so those parties&apos; measured turnout is slightly understated. The slider raises it.
             </p>

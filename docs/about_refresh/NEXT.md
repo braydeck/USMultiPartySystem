@@ -12,11 +12,14 @@
 - Not verified: dark mode; the lab-only "Two Scenarios" section (`?lab=crossover`) was not touched.
 
 ## Waiting on the researcher
-1. η² for Cultural Conservatism shows as 0.74 on the page (stored 0.745; the factor list and `docs/AGENT_SUMMARY.md` both print 0.74). The 2026-12-14 ruling text says 0.75. Say if the page should round up.
-2. "Grimmer & Hersh (2018)" in the Turnout validation note is unverified: I could not confirm that paper makes the unmatched-as-non-voter claim. Give the right citation or cut the clause.
-3. Cut for lack of a committed source: Solidarity turnout "as high as 41%" and survey over-reporting "roughly 3 points". A scratch computation gives 97.7% self-reported against 94.2% validated among matched respondents (3.5 points); it returns to the page if a script for it is committed.
-4. "Members vote like their party's voters" replaces the "Perfect party cohesion" assumption, tagged as a scope choice with Whipped as the other bound. The claim that real legislators are more unified than their voters carries no citation on the page.
-5. "Government Distrust is a floor" still states that post-wave returners "run about eleven years older"; no source was checked.
+1. Survey over-reporting of turnout was cut from the Turnout note for lack of a committed source. A scratch computation gives 97.7% self-reported against 94.2% validated among matched respondents (3.5 points). Restore the sentence only with a committed script.
+2. "Government Distrust is a floor" still states that post-wave returners "run about eleven years older"; no source was checked.
+
+## Resolved 2026-12-14 (log in `viz/DECISIONS.md`)
+- Cultural Conservatism's η² is 0.7447 unrounded, so the page's 0.74 stands. The 0.75 in `CLAUDE.md` and the 2026-12-14 ruling is a double rounding; fix both.
+- The Grimmer & Hersh (2018) citation is dropped: that paper argues coding unmatched respondents as non-voters adds measurement error.
+- The cohesion assumption cites Bafumi and Herron (2010, APSR): members of Congress are more extreme than the voters they represent. No party-unity percentage is given.
+- Solidarity turnout "as high as 41%" stays cut (no source).
 
 ## Proposed for the main line (it owns these files)
 - `CLAUDE.md` invariants say House districts run 4-9 seats (double) and 4-10 (triple). The payloads give 2-9 and 3-10: the single-district small states have 2 or 3 seats (`districtStvResultsTurnoutL5.json`, `...TripleTurnoutL5.json`, `seatCount`).

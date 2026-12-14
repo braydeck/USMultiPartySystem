@@ -178,7 +178,7 @@ const ASSUMPTIONS: {
     label: 'Members vote like their party’s voters',
     lede: 'Each member votes yes with the probability that the party’s voters support the bill, independently of colleagues.',
     bias: 'design', tag: 'Scope choice',
-    body: 'The Legislation tab’s default treats every member as a draw from their party’s voters, so a party whose voters split 55 to 45 splits its votes about the same way. Real legislators vote with their party more often than their voters agree with it. The Whipped setting is the other bound: every member votes with the party’s majority.',
+    body: 'The Legislation tab’s default treats every member as a draw from their party’s voters, so a party whose voters split 55 to 45 splits its votes about the same way. Members of Congress take more extreme positions than the voters they represent (Bafumi and Herron 2010), so real parties split less on a bill than this model’s do. The Whipped setting is the other bound: every member votes with the party’s majority.',
   },
   {
     label: 'Government Distrust is a floor',
