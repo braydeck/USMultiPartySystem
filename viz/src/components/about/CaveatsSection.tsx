@@ -6,6 +6,7 @@ import { UNCERTAINTY_STOPS, uncertaintyAt } from '../../lib/uncertainty';
 import type { StateUncertainty } from '../../lib/uncertainty';
 import { DEFAULT_GAP_STOP, DEFAULT_STOP_INDEX } from '../../lib/participationStops';
 import { SHOW_CROSSOVER } from '../../constants/features';
+import { useDcStatehood, withoutDC } from '../../lib/dc';
 import { MINOR_HEADING, TABLE_HEADER, BODY_PROSE, CARD_HINT } from '../../constants/typography';
 
 // Local like HouseGridChart's copy: used here only to label bootstrap cells on hover.
@@ -139,22 +140,25 @@ const SCOPE = {
     'How different counting rules produce different outcomes from the same ballots',
     'Which policy positions hold majority support across a chamber',
     'Where different electoral systems disagree and why',
-    'How intra-party factionalism moves seats',
+    ...(SHOW_CROSSOVER ? ['How intra-party factionalism moves seats'] : []),
   ],
   cannot: [
     'Which party type would win in 2028',
     'Which parties would definitely form or who would run',
-    'How strategic voting would change outcomes',
+    'How strategic voting would change STV, IRV, or Condorcet results. The House tab models local switching under MMP only',
     'How new parties would shift voter alignments over time',
     'Whether these parties could govern together',
     'How media, money, and endorsements would shape the race',
   ],
 };
 
+// analysis/efa/exploration/listwise_check/DECISIONS.md, 2026-11-04: 17 of 20 seeds reach one cap-9 solution,
+// 8 of 9 clusters stable under resampling; the ninth (Libertarian) sits at the 0.75 line. The whole
+// solution's resample ARI is 0.749 (0.632 at cap 10).
 const ROBUSTNESS = [
-  { label: 'Item set', body: 'Re-run under a mechanical selection rule' },
-  { label: 'Policy domains', body: 'Four additional domains added' },
-  { label: 'Factor count', body: 'Alternative counts and rotations' },
+  { label: 'Random starts', body: '17 of 20 random starts reach the same nine-party solution' },
+  { label: 'Resampling', body: '8 of 9 parties clear the stability line when the survey is resampled. Libertarian sits on it.' },
+  { label: 'Every interval refits the parties', body: 'Each bootstrap draw re-clusters the parties on its resample before counting' },
 ];
 
 type Bias = 'over' | 'under' | 'unknown' | 'design';
@@ -171,22 +175,22 @@ const ASSUMPTIONS: {
   source?: { href: string; label: string };
 }[] = [
   {
-    label: 'Perfect party cohesion',
-    lede: 'Members vote with their party on every bill, so passage probabilities come out sharper than a real chamber’s.',
-    bias: 'over', tag: 'Overstates certainty',
-    body: 'Senators and representatives vote with their party 100% of the time in the legislation model. Real legislatures run from about 70% discipline (US Democrats) to about 95% (UK Conservatives).',
+    label: 'Members vote like their party’s voters',
+    lede: 'Each member votes yes with the probability that the party’s voters support the bill, independently of colleagues.',
+    bias: 'design', tag: 'Scope choice',
+    body: 'The Legislation tab’s default treats every member as a draw from their party’s voters, so a party whose voters split 55 to 45 splits its votes about the same way. Real legislators vote with their party more often than their voters agree with it. The Whipped setting is the other bound: every member votes with the party’s majority.',
   },
   {
-    label: 'Institutional distrust is a floor',
+    label: 'Government Distrust is a floor',
     lede: 'The most distrustful voters are the least likely to have returned for the post-election wave the factor is built from.',
     bias: 'under', tag: 'Understates distrust',
-    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. That attrition is not random: the returners run about eleven years older and more politically engaged than the full 60,000, and the post-election weights correct the demographic margins but not the engagement gap. Institutional distrust is the factor most exposed, because it is built entirely from post-wave items (election fairness, trust in federal and state government), and among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation more likely understates distrust than overstates it, especially toward elections and state government.',
+    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. That attrition is not random: the returners run about eleven years older and more politically engaged than the full 60,000, and the post-election weights correct the demographic margins but not the engagement gap. Government Distrust is the factor most exposed, because it is built entirely from post-wave items (election fairness, trust in federal and state government), and among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation more likely understates distrust than overstates it, especially toward elections and state government.',
   },
   {
     label: 'Sincere voting',
     lede: 'Ballots rank by genuine proximity. No burying strong rivals, no tactical top-ranking.',
     bias: 'unknown', tag: 'Direction unknown',
-    body: 'Voters rank candidates by ideological proximity. In real ranked-choice elections, strategic voting (burying strong competitors, propping up weak ones) is common. This simulation shows what sincere preferences would produce.',
+    body: 'Voters rank candidates by ideological proximity. In real ranked-choice elections, strategic voting (burying strong competitors, propping up weak ones) is common. This simulation shows what sincere preferences would produce. Two views model a response to the rule: local switching under MMP on the House tab, and coalitions under plurality with fusion.',
   },
   {
     label: 'Static ideological space',
@@ -212,15 +216,15 @@ const ASSUMPTIONS: {
   },
   {
     label: 'The whole Senate is elected at once',
-    lede: 'One race per state plus DC, filling both seats. Contested states split their delegation.',
+    lede: 'One race per state, filling both seats. Contested states split their delegation.',
     bias: 'design', tag: 'Scope choice',
     body: 'The Senate has staggered six-year terms, so a real election fills only about a third of it. This simulation fills all 100 seats (102 with DC statehood) in one snapshot, because it is modeling what kind of senator each state’s 2024 electorate would choose, not reconstructing the class-by-class calendar. Two contests six years apart cannot be simulated separately, so each state runs one race. The winner takes both seats unless the top two parties’ resample win shares fall within 21 points of each other, and then the state sends one of each. The 21-point cutoff is a judgement set on the gaps themselves. Sorted, the gaps between first and second run to about 18 points under both IRV and Ranked Pairs and then jump past 22, so any cutoff in that empty stretch splits the same states.',
   },
   {
     label: 'House districts are idealized',
-    lede: 'Urban, suburban and rural tiers from census geography. No gerrymandering.',
+    lede: 'Districts follow county lines, and each district’s seats follow its population. No gerrymandering.',
     bias: 'design', tag: 'Scope choice',
-    body: 'Districts are assigned urban/suburban/rural tiers based on census geography. Actual multi-member STV districts would be drawn differently, and gerrymandering is not modeled.',
+    body: 'Districts are built from whole counties, with the largest counties cut by ZIP code, and each district elects 2 to 9 members on the default map in proportion to its people. Real multi-member districts would be drawn by legislatures or commissions, and gerrymandering is not modeled.',
   },
   {
     label: 'Population vs. voters',
@@ -230,24 +234,26 @@ const ASSUMPTIONS: {
   },
 ];
 
-// Per-state CES sample sizes, from the clustering input file. Four cases that break the
-// sample-size story: the top row is the largest of the four, so the bars are read against it.
+// Three large samples and the smallest one, where the smallest sample has the winner that repeats most often. n: data/processed/typology_cluster_assignments.csv, rows per inputstate.
+// conf: Condorcet pModal, src/data/uncertaintyTurnoutL5.json senate.cond.states. The top row is the
+// largest, so the bars are read against it. Ranks and n include DC among 51.
 const SAMPLE_CASES = [
-  { state: 'Michigan', n: 1531, rank: '8th-largest sample', conf: 0.43 },
-  { state: 'North Carolina', n: 1444, rank: '10th-largest', conf: 0.35 },
-  { state: 'Indiana', n: 978, rank: 'above median', conf: 0.34 },
-  { state: 'Wyoming', n: 70, rank: 'smallest sample', conf: 0.52 },
+  { state: 'Michigan', n: 1649, rank: '8th-largest sample', conf: 0.79 },
+  { state: 'North Carolina', n: 1557, rank: '10th-largest', conf: 0.74 },
+  { state: 'Indiana', n: 1079, rank: '18th-largest', conf: 0.77 },
+  { state: 'Wyoming', n: 79, rank: 'smallest sample', conf: 0.87 },
 ];
 const SAMPLE_MAX = Math.max(...SAMPLE_CASES.map(c => c.n));
 
 export function CaveatsSection() {
   const u = uncertaintyAt(DEFAULT_STOP_INDEX);
+  const [dc] = useDcStatehood();
 
   const senate = useMemo(() => {
     if (!u) return null;
     return {
-      cond: racesOf(u.senate.cond.states),
-      irv: racesOf(u.senate.irv.states),
+      cond: racesOf(withoutDC(u.senate.cond.states, dc)),
+      irv: racesOf(withoutDC(u.senate.irv.states, dc)),
       condDisagree: Object.entries(u.senate.cond.states)
         .filter(([, s]) => s.modal !== partyOf(s.observed))
         .map(([f]) => FIPS_TO_ABBR[f] ?? f).sort(),
@@ -255,7 +261,7 @@ export function CaveatsSection() {
         .filter(([, s]) => s.modal !== partyOf(s.observed))
         .map(([f]) => FIPS_TO_ABBR[f] ?? f).sort(),
     };
-  }, [u]);
+  }, [u, dc]);
 
   const house = useMemo(() => {
     const rows = Object.entries(u?.house.seats ?? {})
@@ -269,10 +275,13 @@ export function CaveatsSection() {
       first: rows[0],
       second: rows[1],
       pluralityGap: rows[0].iv.lo - rows[1].iv.hi,
+      halfSeats: rows.map(r => ({ party: r.party, seats: Math.round((r.iv.hi - r.iv.lo) / 2) })).sort((a, b) => b.seats - a.seats),
     };
   }, [u]);
 
   const wy = u?.senate.irv.states['56']?.decomp;
+  // The two parties with the largest IRV win share in Wyoming.
+  const wyParties = wy ? Object.entries(wy).sort((a, b) => b[1].win - a[1].win).slice(0, 2).map(([p]) => p) : [];
   const nDraws = u?.nDraws ?? 1000;
   const nElections = nDraws * UNCERTAINTY_STOPS.length;
 
@@ -319,9 +328,9 @@ export function CaveatsSection() {
 
       {/* Robustness */}
       <Card className="p-5 bg-emerald-50 border-emerald-200">
-        <div className="font-semibold text-emerald-900 mb-1">The parties survive robustness checks</div>
+        <div className="font-semibold text-emerald-900 mb-1">Eight of the nine parties recur when the survey is resampled</div>
         <p className="text-sm text-emerald-800 leading-relaxed mb-3">
-          Three parts of the recipe were re-run against alternatives. The core parties reappear every time.
+          The nine-party solution was refit from different random starts and on resampled respondents.
         </p>
         <div className="grid sm:grid-cols-3 gap-2 mb-3">
           {ROBUSTNESS.map(r => (
@@ -337,7 +346,7 @@ export function CaveatsSection() {
           Parties are stable ideological types, but which
           individual voter lands in which is a statistical estimate.{' '}
           <a
-            href="https://github.com/braydeck/USMultiPartySystem/blob/main/docs/EFA_ITEM_SELECTION_ROBUSTNESS.md"
+            href="https://github.com/braydeck/USMultiPartySystem/blob/main/analysis/efa/exploration/listwise_check/DECISIONS.md"
             target="_blank" rel="noopener noreferrer"
             className="underline hover:text-emerald-900"
           >
@@ -355,8 +364,9 @@ export function CaveatsSection() {
           <p className={`${BODY_PROSE} mb-4`}>
             Each state&apos;s respondents are resampled {nDraws.toLocaleString()} times, with replacement
             and within state, and every chamber re-runs on every draw at all seven participation stops.
-            Headlines report the most likely result across those draws. Figures here describe the
-            app&apos;s default {DEFAULT_GAP_STOP}% stop.
+            Each draw also refits the nine parties on its own resample, rebuilds the ballots from that
+            fit, and counts every chamber on them. Headlines report the most likely result across those draws.
+            Figures here describe the app&apos;s default {DEFAULT_GAP_STOP}% stop.
           </p>
 
           <div className="grid grid-cols-3 gap-3 mb-5">
@@ -375,13 +385,16 @@ export function CaveatsSection() {
           {house && (
             <>
               <div className="text-sm font-semibold text-foreground mb-1">
-                The House barely moves. 871 seats average out the noise
+                House delegations shift by up to ±{house.halfSeats[0].seats} seats across resamples
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
-                Every delegation lands inside a band a few seats wide. {partyName(house.first.party)}&apos;s
-                floor across resamples sits {house.pluralityGap} seats above{' '}
-                {partyName(house.second.party)}&apos;s ceiling. Each seat is one of hundreds of district counts, and the draws that cost a
-                party a seat in one district often hand it one in another.
+                Half the 95% band runs from ±{house.halfSeats[house.halfSeats.length - 1].seats} seats
+                ({partyName(house.halfSeats[house.halfSeats.length - 1].party)}) to ±{house.halfSeats[0].seats} seats
+                ({partyName(house.halfSeats[0].party)}).{' '}
+                {house.pluralityGap > 0
+                  ? <>{partyName(house.first.party)}&apos;s floor across resamples sits {house.pluralityGap} seats above{' '}
+                    {partyName(house.second.party)}&apos;s ceiling.</>
+                  : <>{partyName(house.first.party)}&apos;s and {partyName(house.second.party)}&apos;s ranges overlap by {-house.pluralityGap} seats.</>}
               </p>
               <div className="mb-2">
                 <SeatRangeStrip seats={u!.house.seats} order={[...F5_ORDER]} label="Seats across resamples" />
@@ -392,11 +405,10 @@ export function CaveatsSection() {
                 Sampling puts smaller delegations relative size at risk 
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
-                The same few-seat band is a rounding error against{' '}
-                {partyName(house.tightest.party)}&apos;s {Math.round(house.tightest.iv.expected)} seats and
-                close to a third of {partyName(house.widest.party)}&apos;s{' '}
-                {Math.round(house.widest.iv.expected)}. Read the large delegations as counts and the small
-                ones as ranges.
+                Half the band is ±{Math.round(house.tightest.rel * 100)}% of {partyName(house.tightest.party)}&apos;s{' '}
+                {Math.round(house.tightest.iv.expected)} seats and ±{Math.round(house.widest.rel * 100)}% of{' '}
+                {partyName(house.widest.party)}&apos;s {Math.round(house.widest.iv.expected)}. Read the large
+                delegations as counts and the small ones as ranges.
               </p>
               <div className="mb-5">
                 <BandWidths rows={house.bands} max={house.widest.rel} />
@@ -408,22 +420,19 @@ export function CaveatsSection() {
             A senate seat is one winner, so nothing averages out
           </div>
           <p className={`${BODY_PROSE} mb-3`}>
-            Each cell is one of the 51 state races, sorted by how often its winner repeats. The two methods are
-            equally reliable on average but differently shaped. Condorcet is more decisive where it is
-            decisive and closer to a coin flip where it is not. IRV&apos;s answer rides on an elimination order that reshuffles every
-            round, but keeps extremes from winning in most races.
+            Each cell is one state race, sorted by how often its winner repeats across resamples.
           </p>
           <div className="space-y-4 mb-5">
             <ConfidenceStrip name="Condorcet" races={senate.cond} />
             <ConfidenceStrip name="IRV" races={senate.irv} />
           </div>
 
-          <div className="text-sm font-semibold text-foreground mb-1">Sample size has small effects on shakiness</div>
+          <div className="text-sm font-semibold text-foreground mb-1">Sample size does not explain which races are unstable</div>
+          {/* Correlations and medians from src/data/uncertaintyTurnoutL5.json (pModal) against rows per inputstate in
+              data/processed/typology_cluster_assignments.csv, 51 races including DC. */}
           <p className={`${BODY_PROSE} mb-3`}>
-            Log sample size correlates with confidence in the winner at just +0.30 under Condorcet and
-            +0.34 under IRV. The median sample across the 13 least stable Condorcet races is 385
-            respondents against 661 across all 51, so size does some work, and some of the least stable
-            races carry some of the largest samples in the file.
+            Log sample size correlates with how often the winner repeats at −0.09 under Condorcet and +0.21 under IRV.
+            The 13 least stable Condorcet races have a median sample of 850 respondents, against 715 across all 51.
           </p>
           <div className="rounded-lg border border-border divide-y divide-border/60 mb-5">
             {SAMPLE_CASES.map(c => (
@@ -448,15 +457,15 @@ export function CaveatsSection() {
             </div>
           </div>
 
-          {wy && (
+          {wy && wyParties.length === 2 && (
             <>
               <div className="text-sm font-semibold text-foreground mb-1">
-                A race can be unstable without either party being weak
+                Wyoming under IRV: reaching the final round, and winning it
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
-                Wyoming under IRV. Conservative and Libertarian win almost the same share of the draws in
-                which they reach the final round. What separates them is getting there, and Libertarian won
-                the observed sample by surviving that far.
+                Wyoming under IRV. {PARTY_NAMES[wyParties[0]]} reaches the final round in {pct(wy[wyParties[0]].final)}% of draws
+                and wins {pct(wy[wyParties[0]].winIfFinal ?? 0)}% of those. {PARTY_NAMES[wyParties[1]]} reaches it
+                in {pct(wy[wyParties[1]].final)}% and wins {pct(wy[wyParties[1]].winIfFinal ?? 0)}%.
               </p>
               <div className="rounded-lg border border-border p-3 mb-5">
                 {[
@@ -464,10 +473,10 @@ export function CaveatsSection() {
                   { k: 'winIfFinal' as const, l: 'Wins once it gets there' },
                   { k: 'win' as const, l: 'Wins the seat' },
                 ].map(row => (
-                  <div key={row.k} className="grid grid-cols-[9.5rem_1fr_1fr] items-center gap-3 py-1">
+                  <div key={row.k} className="grid grid-cols-[5.5rem_minmax(0,1fr)_minmax(0,1fr)] sm:grid-cols-[9.5rem_minmax(0,1fr)_minmax(0,1fr)] items-center gap-2 sm:gap-3 py-1">
                     <span className="text-xs text-muted-foreground leading-snug">{row.l}</span>
-                    {['CON', 'LP'].map(p => (
-                      <span key={p} className="inline-flex items-center gap-2">
+                    {wyParties.map(p => (
+                      <span key={p} className="inline-flex min-w-0 items-center gap-2">
                         <span className="text-2xs font-semibold w-16 shrink-0" style={{ color: partyColor(p) }}>
                           {PARTY_NAMES[p]}
                         </span>
@@ -483,7 +492,8 @@ export function CaveatsSection() {
           {u && (
             <>
               <div className="text-sm font-semibold text-foreground mb-1">
-                IRV&apos;s presidency is settled. Condorcet&apos;s is close to a coin flip
+                {partyName(u.president.cond.modal)} wins the Condorcet count in {pct(u.president.cond.dist[u.president.cond.modal] ?? 0)}% of draws;{' '}
+                {partyName(u.president.irv.modal)} wins the instant runoff in {pct(u.president.irv.dist[u.president.irv.modal] ?? 0)}%
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
                 Share of the {nDraws.toLocaleString()} draws each party wins the presidency. No draw of
@@ -519,10 +529,10 @@ export function CaveatsSection() {
                 districts moved is not recoverable from it.
               </p>
               <p>
-                This captures <em>sampling</em> uncertainty only. Candidate fields are held fixed, because
-                the senate&apos;s per-state candidate pool comes from a committed 52-row state profile that
-                cannot be resampled, so the true uncertainty is wider than shown and the senate ranges
-                carry no uncertainty at all about who runs.
+                This captures sampling uncertainty and party-fit uncertainty. Each draw refits the nine parties on its
+                resample and rebuilds the ballots and each state&apos;s candidate profiles from that fit, so
+                slate sizes and candidate pools follow the refit parties. The four factor scores come from the
+                published factor analysis and are not refit, and who actually runs is not resampled.
               </p>
               <p>
                 Where the observed sample names a different winner than the likely one, the vote-flow chart
@@ -598,8 +608,11 @@ export function CaveatsSection() {
           <div><span className="font-medium text-muted-foreground">Factor analysis:</span> Polychoric EFA, 41 items → 4 factors, oblique (oblimin) rotation</div>
           <div><span className="font-medium text-muted-foreground">Clustering:</span> Dirichlet Process Gaussian Mixture Model (DPGMM), 9 clusters</div>
           <div><span className="font-medium text-muted-foreground">Ballot scoring:</span> own party (highest GMM posterior) first, other parties by Mahalanobis distance to each party’s center under the pooled within-party covariance{SHOW_CROSSOVER && ' (Party-Line); GMM posterior + Gaussian proximity σ=0.35, equal factor weights (Crossover variants)'}</div>
-          <div><span className="font-medium text-muted-foreground">STV counting:</span> Droop quota, weighted inclusive Gregory surplus transfers</div>
-          <div><span className="font-medium text-muted-foreground">Legislation model:</span> Normal approximation of chamber Bernoulli vote counts</div>
+          <div><span className="font-medium text-muted-foreground">STV counting:</span> exact Droop quota, votes ÷ (seats + 1); weighted inclusive Gregory surplus transfers</div>
+          <div><span className="font-medium text-muted-foreground">House alternatives:</span> Party List (Sainte-Laguë), MMP, state reserve</div>
+          <div><span className="font-medium text-muted-foreground">Plurality + fusion:</span> party lines merge by overlap of their voters&apos; factor-space shapes (Bhattacharyya coefficient); votes on every line count for the nominee it endorses</div>
+          <div><span className="font-medium text-muted-foreground">Legislation, chamber vote model:</span> sum of independent per-party binomials at each party&apos;s observed support</div>
+          <div><span className="font-medium text-muted-foreground">Legislation, candidate vote model:</span> per-bill logistic regression on the four factor scores, predicting from party centroids</div>
         </div>
       </Card>
     </div>
