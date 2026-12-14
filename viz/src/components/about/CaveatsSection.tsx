@@ -144,7 +144,7 @@ const SCOPE = {
   ],
   cannot: [
     'Which party type would win in 2028',
-    'Which parties would definitely form or who would run',
+    'Which parties would form or who would run',
     'How strategic voting would change STV, IRV, or Condorcet results. The House tab models local switching under MMP only',
     'How new parties would shift voter alignments over time',
     'Whether these parties could govern together',
@@ -184,11 +184,11 @@ const ASSUMPTIONS: {
     label: 'Government Distrust is a floor',
     lede: 'The most distrustful voters are the least likely to have returned for the post-election wave the factor is built from.',
     bias: 'under', tag: 'Understates distrust',
-    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. That attrition is not random: the returners run about eleven years older and more politically engaged than the full 60,000, and the post-election weights correct the demographic margins but not the engagement gap. Government Distrust is the factor most exposed, because it is built entirely from post-wave items (election fairness, trust in federal and state government), and among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation more likely understates distrust than overstates it, especially toward elections and state government.',
+    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. The respondents who returned are about eleven years older and more politically engaged than the full 60,000. The post-election weights correct the demographic margins and leave the engagement gap. Government Distrust is built entirely from post-wave items (election fairness, trust in federal and state government). Among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation likely understates distrust, especially toward elections and state government.',
   },
   {
     label: 'Sincere voting',
-    lede: 'Ballots rank by genuine proximity. No burying strong rivals, no tactical top-ranking.',
+    lede: 'Every voter ranks parties by ideological distance. No voter buries a strong rival or ranks tactically.',
     bias: 'unknown', tag: 'Direction unknown',
     body: 'Voters rank candidates by ideological proximity. In real ranked-choice elections, strategic voting (burying strong competitors, propping up weak ones) is common. This simulation shows what sincere preferences would produce. Two views model a response to the rule: local switching under MMP on the House tab, and coalitions under plurality with fusion.',
   },
@@ -196,19 +196,19 @@ const ASSUMPTIONS: {
     label: 'Static ideological space',
     lede: 'The four-factor space is fit to 2024 and held fixed. Platforms and alignments never move.',
     bias: 'unknown', tag: 'Direction unknown',
-    body: 'The four-factor space is fit to CES 2024 data and held fixed. In reality, the emergence of new parties would shift voter alignments, party platforms would evolve, and the factor structure itself might change.',
+    body: 'The four-factor space is fit to CES 2024 data and held fixed. New parties would shift voter alignments, party platforms would evolve, and the factor structure might change.',
   },
   {
     label: 'Slate discipline is total',
     lede: 'Every voter ranks their party’s slate in the same order, so transfers never leak to a rival before the party is exhausted.',
     bias: 'over', tag: 'Overstates discipline',
-    body: 'Same-party candidates share their party’s place on every ballot, so they occupy consecutive ranks, and within that block every voter lists the slate in one fixed order. That is the strong-discipline limit case: real parties control their transfers imperfectly and unevenly, and how well a party manages them is part of how it converts votes into seats. Slate size does respond to local strength, by one rule in both chambers. Each party’s expected vote at the selected turnout is counted in Droop quotas, the share of the vote that guarantees a seat. A party expecting to win k seats runs k+1 candidates, capped at half the seats plus one. A party polling under one quota runs a single candidate. The Senate’s first round applies the same rule with five seats. The fixed 27-candidate presidential field is hand-specified instead, three candidates for each of the nine parties. So mis-nomination is possible, but cross-party slates and factional tickets are not modeled at all.',
+    body: 'Same-party candidates share their party’s place on every ballot, so they occupy consecutive ranks, and within that block every voter lists the slate in one fixed order. The model therefore assumes complete slate discipline. Real parties control their transfers imperfectly and unevenly, and a party that manages its transfers well converts more of its votes into seats. Slate size responds to local strength by one rule in both chambers. Each party’s expected vote at the selected turnout is counted in Droop quotas, the share of the vote that guarantees a seat. A party expecting to win k seats runs k+1 candidates, capped at half the seats plus one. A party polling under one quota runs a single candidate. The Senate’s first round applies the same rule with five seats. The 27-candidate presidential field is set by hand, three candidates for each of the nine parties. A party can nominate too many or too few candidates. Cross-party slates and factional tickets are not modeled.',
   },
   {
     label: 'Full compliance with the ranking instruction',
-    lede: 'Every ballot ranks exactly as deep as the instruction asks, so exhaustion comes out higher than a real electorate’s.',
+    lede: 'Every ballot ranks as deep as the instruction asks and no deeper, so more ballots exhaust than in a real electorate.',
     bias: 'over', tag: 'Overstates exhaustion',
-    body: 'Ballots truncate at the instructed depth for every voter. In the 2024 ACT election, where Hare-Clark fills 5-seat electorates and the ballot says to number five boxes, 98.2% of formal voters met that minimum, 68.4% stopped at exactly five, and roughly 30% went past it, with both rates steady across 2012, 2016, 2020 and 2024. Real depth therefore sits at the instruction and above it, so truncating everyone at the instruction understates ranking depth and the below-quota and exhaustion figures at each depth are ceilings rather than point estimates. What supports the shape of the assumption is that ACT exhaustion clusters heavily at preference five, the instructed number, even though its level is lower than modeled here. Two limits on the comparison: the ACT votes under compulsory turnout, so its compliance rate is an upper bound, and its last-parcel surplus rule activates fewer deep preferences than the weighted inclusive Gregory transfers used here, so ballot depth should carry somewhat more weight in this model than in the ACT counts.',
+    body: 'Ballots truncate at the instructed depth for every voter. In the 2024 ACT election, where Hare-Clark fills 5-seat electorates and the ballot says to number five boxes, 98.2% of formal voters met that minimum, 68.4% stopped at five, and roughly 30% went past it, with both rates steady across 2012, 2016, 2020, and 2024. Real voters rank to the instructed depth or past it, so cutting every ballot at the instruction understates ranking depth. The below-quota and exhaustion figures at each depth are ceilings. ACT ballots exhaust most often at preference five, the instructed number, and at a lower rate than modeled here. The ACT votes under compulsory turnout, so its compliance rate is an upper bound. Its last-parcel surplus rule activates fewer deep preferences than the weighted inclusive Gregory transfers used here, so ballot depth should carry somewhat more weight in this model than in the ACT counts.',
     source: {
       href: 'https://www.parliament.act.gov.au/__data/assets/pdf_file/0009/3052467/Ballot-paper-preference-analysis-impact-of-ballot-paper-instructions.pdf',
       label: 'Elections ACT, Ballot paper instructions under Hare-Clark, March 2026 ↗',
@@ -218,7 +218,7 @@ const ASSUMPTIONS: {
     label: 'The whole Senate is elected at once',
     lede: 'One race per state, filling both seats. Contested states split their delegation.',
     bias: 'design', tag: 'Scope choice',
-    body: 'The Senate has staggered six-year terms, so a real election fills only about a third of it. This simulation fills all 100 seats (102 with DC statehood) in one snapshot, because it is modeling what kind of senator each state’s 2024 electorate would choose, not reconstructing the class-by-class calendar. Two contests six years apart cannot be simulated separately, so each state runs one race. The winner takes both seats unless the top two parties’ resample win shares fall within 21 points of each other, and then the state sends one of each. The 21-point cutoff is a judgement set on the gaps themselves. Sorted, the gaps between first and second run to about 18 points under both IRV and Ranked Pairs and then jump past 22, so any cutoff in that empty stretch splits the same states.',
+    body: 'The Senate has staggered six-year terms, so a real election fills only about a third of it. This simulation fills all 100 seats (102 with DC statehood) in one snapshot, to show what kind of senator each state’s 2024 electorate would choose. Two contests six years apart cannot be simulated separately, so each state runs one race. The winner takes both seats unless the top two parties’ resample win shares fall within 21 points of each other, and then the state sends one of each. The 21-point cutoff is a judgement based on the gaps between first and second place. Sorted, those gaps run to about 18 points under both IRV and Ranked Pairs and then jump past 22, so any cutoff in that empty stretch splits the same states.',
   },
   {
     label: 'House districts are idealized',
@@ -230,7 +230,7 @@ const ASSUMPTIONS: {
     label: 'Population vs. voters',
     lede: 'The typology is built on the weighted population; the elections run on validated 2024 turnout, sweepable under Turnout.',
     bias: 'design', tag: 'Scope choice',
-    body: 'The party typology is built on the full weighted survey population (latent preference). Real electorates are shaped by uneven turnout, so the office simulations default to observed 2024 validated turnout and let you sweep the contraction effect (see the Turnout section). CES also skews somewhat more educated and engaged than the adult population, which the survey weights only partly correct.',
+    body: 'The party typology is built on the full weighted survey population (latent preference). Real electorates are shaped by uneven turnout, so the elections run on validated 2024 turnout, opening with 5% of the turnout gap closed, and the Turnout setting sweeps the rest (see the Turnout section). CES also skews somewhat more educated and engaged than the adult population, which the survey weights only partly correct.',
   },
 ];
 
@@ -295,7 +295,7 @@ export function CaveatsSection() {
         </p>
         <p className="text-slate-300 text-sm leading-relaxed">
           It measures what electoral rules do to a real distribution of American opinion. Party
-          formation, candidate emergence, strategic voting and campaign dynamics are all outside the
+          formation, candidate emergence, strategic voting, and campaign dynamics are all outside the
           model. Nothing here forecasts 2028.
         </p>
       </Card>
@@ -343,8 +343,7 @@ export function CaveatsSection() {
           ))}
         </div>
         <p className="text-sm text-emerald-800 leading-relaxed">
-          Parties are stable ideological types, but which
-          individual voter lands in which is a statistical estimate.{' '}
+          The parties are stable ideological types. Each voter&apos;s party assignment is a statistical estimate.{' '}
           <a
             href="https://github.com/braydeck/USMultiPartySystem/blob/main/analysis/efa/exploration/listwise_check/DECISIONS.md"
             target="_blank" rel="noopener noreferrer"
@@ -359,7 +358,7 @@ export function CaveatsSection() {
       {senate && (
         <Card className="p-5">
           <div className="font-semibold text-foreground mb-1">
-            Resampling moves the small delegations and the close races, but relative size is steady.
+            How much the results move when the survey is resampled
           </div>
           <p className={`${BODY_PROSE} mb-4`}>
             Each state&apos;s respondents are resampled {nDraws.toLocaleString()} times, with replacement
@@ -402,13 +401,12 @@ export function CaveatsSection() {
               <div className="mb-5"><RangeKey /></div>
 
               <div className="text-sm font-semibold text-foreground mb-1">
-                Sampling puts smaller delegations relative size at risk 
+                Small delegations move most relative to their size 
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
                 Half the band is ±{Math.round(house.tightest.rel * 100)}% of {partyName(house.tightest.party)}&apos;s{' '}
                 {Math.round(house.tightest.iv.expected)} seats and ±{Math.round(house.widest.rel * 100)}% of{' '}
-                {partyName(house.widest.party)}&apos;s {Math.round(house.widest.iv.expected)}. Read the large
-                delegations as counts and the small ones as ranges.
+                {partyName(house.widest.party)}&apos;s {Math.round(house.widest.iv.expected)}. Read the large delegations as counts and the small delegations as ranges.
               </p>
               <div className="mb-5">
                 <BandWidths rows={house.bands} max={house.widest.rel} />
@@ -463,7 +461,7 @@ export function CaveatsSection() {
                 Wyoming under IRV: reaching the final round, and winning it
               </div>
               <p className={`${BODY_PROSE} mb-3`}>
-                Wyoming under IRV. {PARTY_NAMES[wyParties[0]]} reaches the final round in {pct(wy[wyParties[0]].final)}% of draws
+                {PARTY_NAMES[wyParties[0]]} reaches the final round in {pct(wy[wyParties[0]].final)}% of draws
                 and wins {pct(wy[wyParties[0]].winIfFinal ?? 0)}% of those. {PARTY_NAMES[wyParties[1]]} reaches it
                 in {pct(wy[wyParties[1]].final)}% and wins {pct(wy[wyParties[1]].winIfFinal ?? 0)}%.
               </p>
@@ -519,35 +517,26 @@ export function CaveatsSection() {
                 These are <strong className="text-foreground">bootstrap percentile intervals</strong>, not
                 credible intervals. An election outcome is a complex, discontinuous function of the
                 underlying data, so resampling is the right tool for it. Per-party ranges do not sum to the
-                chamber size, because two parties cannot both land at their maximum; the most likely and
-                expected chambers both do sum correctly.
+                chamber size, because two parties cannot both land at their maximum. The most likely chamber and the expected chamber each sum to the chamber size.
               </p>
               <p>
-                The House bootstrap resolves to chamber totals, not to per-district winners, so there is
-                no district-level counterpart to the senate&apos;s reproduction rates. A delegation&apos;s
-                band is the net of hundreds of districts moving in both directions, and which particular
-                districts moved is not recoverable from it.
+                The House bootstrap records chamber totals only, so the House has no district-level version of how often each Senate winner repeats. A delegation&apos;s band is the net of hundreds of districts moving in both directions. The band does not show which districts moved.
               </p>
               <p>
-                This captures sampling uncertainty and party-fit uncertainty. Each draw refits the nine parties on its
+                The intervals capture sampling uncertainty and party-fit uncertainty. Each draw refits the nine parties on its
                 resample and rebuilds the ballots and each state&apos;s candidate profiles from that fit, so
                 slate sizes and candidate pools follow the refit parties. The four factor scores come from the
-                published factor analysis and are not refit, and who actually runs is not resampled.
+                published factor analysis and are not refit, and the candidates who run are not resampled.
               </p>
               <p>
-                Where the observed sample names a different winner than the likely one, the vote-flow chart
-                for that state shows an <strong className="text-foreground">example count</strong> that
-                produces the likely winner instead, chosen to be typical of those draws; its individual
-                percentages illustrate one path rather than measuring that state.{' '}
+                In some states the observed sample names a different winner than the most likely winner across resamples. The vote-flow chart for such a state shows an <strong className="text-foreground">example count</strong> that produces the likely winner, chosen to be typical of those draws. The example count&apos;s percentages illustrate one path and do not measure that state.{' '}
                 {senate.irvDisagree.length} states are substituted this way under IRV
                 ({senate.irvDisagree.join(', ')}). {senate.condDisagree.length} disagree under Condorcet
-                ({senate.condDisagree.join(', ')}), where there are no elimination rounds to substitute, so
-                the head-to-head view names the likely winner in a note and leaves the observed
-                sample&apos;s own margins on screen. Hatching on the map marks something broader and not
-                the same set: any race whose winner changes in more than half of resamples.
+                ({senate.condDisagree.join(', ')}). Condorcet has no elimination rounds to substitute, so the head-to-head view names the likely winner in a note and leaves the observed
+                sample&apos;s own margins on screen. Hatching on the map marks a different, broader set: any race whose winner changes in more than half of resamples.
               </p>
               <p>
-                The pattern above holds at the other participation stops; the particular states change.
+                The same kinds of disagreement appear at the other participation stops, in different states.
               </p>
             </div>
           </details>

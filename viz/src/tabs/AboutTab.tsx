@@ -59,7 +59,7 @@ const SINGLE_SEAT_SYSTEMS = [
     used: "Today's system (comparison baseline) · Single Race",
     color: '#64748b',
     how: 'Whoever wins the most votes in a single-member district takes the seat outright, even without a majority. Every other vote in that district elects no one.',
-    why: 'The baseline every chamber in this app compares against. Produces the two-party equilibrium and the disproportionality shown throughout.',
+    why: 'Every chamber in this app is compared against this rule. It produces the two-party equilibrium and the disproportionality shown throughout.',
   },
   {
     name: 'Condorcet',
@@ -86,7 +86,7 @@ const SINGLE_SEAT_SYSTEMS = [
     how: "Each party keeps its own ballot line, and several parties can endorse the same nominee. A voter marks one line. The votes on every line that endorses a nominee add up, and the nominee with the most votes wins. Before the election, the two lines whose voters sit closest together in the four-factor space merge, and merging repeats until no two lines are close enough. A party stays on a line only when more than half its voters rank that line's nominee above the strongest rival line's nominee.",
     // Default settings (national scope, overlap floor 21, pull 100, best-fit nominee, next-choice model),
     // national row of viz/public/data/fusion/fusionL5.json: 'DSA|STY:CUP,LBR,OAO,LP,PRG|CON:NAT'.
-    why: "Shows what today's winner-take-all count does to nine parties that can share nominees. At the default settings the parties form two main lines: Solidarity, endorsed by Civic Union, Labor, Order and Opportunity, Libertarian, and Progressive, and Conservative, endorsed by Nationalist. Democratic Socialists run alone.",
+    why: "Fusion shows what today's winner-take-all count does to nine parties that can share nominees. At the default settings the parties form two main lines: Solidarity, endorsed by Civic Union, Labor, Order and Opportunity, Libertarian, and Progressive, and Conservative, endorsed by Nationalist. Democratic Socialists run alone.",
   },
 ];
 
@@ -96,7 +96,7 @@ const PROPORTIONAL_SYSTEMS = [
     full: 'Single Transferable Vote',
     used: 'House · Presidential Primary · Senate first round',
     color: '#1d4ed8',
-    how: 'Voters rank candidates. Once a candidate passes the Droop quota, votes ÷ (seats + 1), the votes above that quota transfer to next choices at reduced value, so no ballot is ever counted twice. Losers transfer at full value. Continues until seats are filled.',
+    how: 'Voters rank candidates. Once a candidate passes the Droop quota, votes ÷ (seats + 1), the votes above that quota transfer to next choices at reduced value, so no ballot is ever counted twice. Ballots of eliminated candidates transfer at full value. Counting continues until every seat is filled.',
     why: 'A party with a quota of votes wins a seat, so seat shares follow vote shares in multi-seat races.',
   },
   {
@@ -105,7 +105,7 @@ const PROPORTIONAL_SYSTEMS = [
     used: 'House',
     color: '#0369a1',
     how: "Candidate votes are pooled by party within each multi-member district. Seats are allocated to parties by the Sainte-Laguë (Webster) divisor method, then filled by each party's top vote-getters.",
-    why: "Delivers proportional seat shares directly from vote share, without STV's ranked transfers. Shown alongside STV as a second proportional method for the House.",
+    why: "Party List turns vote shares into proportional seat shares without STV's ranked transfers. The House tab shows it beside STV as a second proportional method.",
   },
   {
     name: 'MMP',
@@ -155,7 +155,7 @@ const STEPS = [
   {
     n: 2, color: '#7c3aed',
     title: 'Exploratory Factor Analysis (EFA)',
-    body: 'A pool of 41 policy items is reduced to 4 underlying ideological dimensions using polychoric EFA (oblimin rotation). These factors capture the latent structure of American opinion: not what people say they believe, but the correlated belief clusters that actually organize political space.',
+    body: 'Polychoric EFA (oblimin rotation) reduces 41 policy items to 4 underlying ideological dimensions. Each factor is a set of positions that respondents tend to hold together.',
   },
   {
     n: 3, color: '#16a34a',
@@ -305,7 +305,7 @@ export function AboutTab() {
             </p>
             <p className="text-slate-300 text-sm leading-relaxed">
               Winner-take-all voting compresses a multi-dimensional electorate into two parties. Count the same
-              voters proportionally and nine parties win seats, in coalitions that cut across today&apos;s two.
+              voters proportionally and nine parties win seats, in coalitions that cut across today&apos;s two parties.
               The claim: the counting rule produces the two-party split.
             </p>
           </Card>
@@ -314,7 +314,7 @@ export function AboutTab() {
           <div className="grid sm:grid-cols-3 gap-4">
             {[
               { accent: '#1d4ed8', icon: '◎', title: '2024 Pre-Election Survey Data', body: 'Drawn from the 2024 Cooperative Election Study: 49,431 respondents and 41 policy questions.' },
-              { accent: '#16a34a', icon: '◈', title: '"Parties" derived from clusters', body: 'Each party is a statistically distinct voter cluster from factor analysis of the survey. Read it as an electoral force that would shape a multiparty system, not a firm prediction of the parties that would form.' },
+              { accent: '#16a34a', icon: '◈', title: '"Parties" derived from clusters', body: 'Each party is a statistically distinct voter cluster from factor analysis of the survey. Read each one as a group of voters that would shape a multiparty system. The parties that would form could differ.' },
               { accent: '#ea580c', icon: '◆', title: 'Proportional and Preferential Voting', body: 'Elections run under STV, IRV, Condorcet, Party List, MMP, and plurality with fusion. STV already runs in Ireland, Australia, Cambridge, and Portland.' },
             ].map(p => (
               <Card key={p.title} className="p-5">
@@ -382,7 +382,7 @@ export function AboutTab() {
           <Card className="overflow-hidden">
             <div className="px-5 py-4 border-b border-border/50 bg-muted">
               <div className="font-semibold text-foreground">From Survey Responses to Election Results</div>
-              <p className={`${CARD_HINT} mt-0.5`}>A five-step pipeline, each grounded in published methods</p>
+              <p className={`${CARD_HINT} mt-0.5`}>Five steps, each using a published method</p>
             </div>
             <div className="divide-y divide-slate-100">
               {STEPS.map((step, i) => (
@@ -471,7 +471,7 @@ export function AboutTab() {
             <div className="font-semibold text-foreground mb-1">How a voter becomes a ranked ballot</div>
             <p className={`${BODY_PROSE} mb-4`}>
               A voter ranks their own party first, then every other party by how near its center sits to
-              them. A party&apos;s candidates take consecutive ranks as a slate. Nothing is hand-assigned.
+              them. A party&apos;s candidates take consecutive ranks as a slate.
               When a candidate is eliminated, each of their ballots moves to the next candidate on it.
             </p>
 
@@ -504,9 +504,7 @@ export function AboutTab() {
             <div className="rounded-lg border border-border p-4 mb-4">
               <div className={`${MINOR_HEADING} mb-2.5`}>How many candidates a party runs</div>
               <p className={`${CARD_HINT} mb-2.5`}>
-                A party expecting to win a seat runs one more candidate than that, so slate size is set by
-                the Droop quota rather than by a fixed share. The bar scales with district size, and every
-                party fields at least one candidate everywhere:
+                A party expecting to win a seat runs one more candidate than that, so the Droop quota sets slate size. The share a party needs for a second candidate depends on district size, and every party fields at least one candidate everywhere:
               </p>
               <div className="grid grid-cols-3 sm:grid-cols-6 gap-2">
                 {SLATE_THRESHOLDS.map(t => (
@@ -519,9 +517,7 @@ export function AboutTab() {
               </div>
               <p className={`${CARD_HINT} mt-2.5`}>
                 Each further quota adds another candidate, capped at half the district&apos;s seats plus one.
-                So nominating badly is possible in both directions: too many candidates splits the vote, too
-                few leaves surplus unharvested. It also means a party polling under one local quota runs a
-                single candidate no matter how large the district. The Senate&apos;s first round cuts each
+                A party can nominate too many candidates and split its vote, or too few and leave surplus votes unused. A party polling under one local quota runs a single candidate in a district of any size. The Senate&apos;s first round cuts each
                 state&apos;s field to five finalists and sizes slates by the same rule with five seats. Parties
                 run one to three candidates each, about 11 per state (9 to 13).
                 {/* Senate field at the 5% stop: n_candidates_in_race in
@@ -547,12 +543,9 @@ export function AboutTab() {
 
           {/* Why the default asks for seven ranks */}
           <Card className="p-5">
-            <div className="font-semibold text-foreground mb-2">Ballot depth is an instruction, not a guess</div>
+            <div className="font-semibold text-foreground mb-2">Ballot depth follows the ballot instruction</div>
             <p className={`${BODY_PROSE} mb-3`}>
-              How deep people rank is set by ballot instruction. Short ballots break
-              proportional representation: once all of a voter&apos;s choices are eliminated, the ballot
-              exhausts and stops transferring, so late seats fill below the quota that is supposed to earn
-              them. Share of House seats filled below quota, by instructed depth (double-Wyoming, 5% relative increased turnout):
+              The ballot instruction sets how many candidates each voter ranks. Short ballots break proportional representation. Once all of a voter&apos;s choices are eliminated, the ballot exhausts and stops transferring, so late seats fill below the quota. Share of House seats filled below quota, by instructed depth (double-Wyoming, 5% of the turnout gap closed):
             </p>
             {/* viz/public/data/housePartyList.json [depth].double['5'].national.belowQuota.stv: 19.59, 4.24, 0.8, 0.0, 0.0 of 873 seats (DC's value is 0). */}
             <div className="grid grid-cols-5 gap-2 text-center mb-3">
@@ -568,7 +561,7 @@ export function AboutTab() {
               At 10 ranks and at full ranking every seat fills at quota.
             </p>
 
-            <div className={`${MINOR_HEADING} mb-2.5`}>Case Study of the Australian Senate: Voters follow ranking instructions</div>
+            <div className={`${MINOR_HEADING} mb-2.5`}>Case study, Australian Capital Territory: voters follow ranking instructions</div>
             <div className="grid sm:grid-cols-[8rem_1fr] gap-3 mb-2.5">
               <div className="rounded-lg bg-muted/50 border border-border p-3 text-center flex flex-col justify-center">
                 <div className="text-2xl font-bold tabular-nums text-foreground">98.2%</div>
@@ -589,9 +582,7 @@ export function AboutTab() {
               </div>
             </div>
             <p className={`${CARD_HINT} leading-relaxed`}>
-              Shares of formal voters in the Australian Capital Territory, where STV fills 5-seat districts and the ballot says to number at least five boxes. In 2024, 98.2% met that minimum, and between 26% and 35% ranked past five in each of the four elections. The below-quota figures above are therefore likely ceilings. Two caveats:
-              Australia has compulsory turnout and its
-              last-parcel surplus rule only transfers the &ldquo;most recent parcel of voters&rdquo; to fill the seat. This sim uses the
+              Shares of formal voters in the Australian Capital Territory, where STV fills 5-seat districts and the ballot says to number at least five boxes. In 2024, 98.2% met that minimum, and between 26% and 35% ranked past five in each of the four elections. The below-quota shares by rank are therefore likely ceilings. Australia has compulsory turnout. Its last-parcel surplus rule transfers only the &ldquo;most recent parcel of voters&rdquo; to fill the seat. This simulation uses the
               weighted inclusive Gregory method, which transfers every ballot the candidate holds, so depth likely
               matters somewhat more in this model.{' '}
               <a
@@ -617,10 +608,7 @@ export function AboutTab() {
               party&apos;s share of the adult population.
             </p>
             <p className={`${CARD_HINT} leading-relaxed`}>
-              Party formation is complex, so treat these less as firm predictions of what parties would form and
-              more as <strong>nine electoral forces</strong> that would shape a multiparty system. They show how, even
-              inside a two-party system, voter preferences are diverse and cross-cutting, and they are the clusters
-              that emerge from the specific battery of CES items used here.
+              Party formation is complex. Treat these as <strong>nine electoral forces</strong> that would shape a multiparty system. The parties that would form could differ. Voter preferences inside a two-party system are diverse and cross-cutting. These nine clusters come from the specific set of CES questions used here.
             </p>
           </Card>
 
@@ -736,7 +724,7 @@ export function AboutTab() {
             <div className="font-semibold text-foreground mb-1">One ballot never counts more than once</div>
             <p className={`${BODY_PROSE} mb-4`}>
               When a candidate clears the quota, the votes above it would otherwise be wasted, so STV passes
-              them on. Only the excess moves: a ballot is split between the candidate it just helped elect
+              them on. Only the excess moves: a ballot is split between the candidate it helped elect
               and the next choice on it. The pieces always sum back to the one vote the voter cast.
             </p>
 
@@ -780,9 +768,7 @@ export function AboutTab() {
               <div className="bg-muted rounded-lg p-3">
                 <div className="text-xs font-semibold text-foreground mb-1">Weighted inclusive Gregory</div>
                 <p className={`${CARD_HINT} leading-relaxed`}>
-                  Every ballot the candidate holds transfers, not just the parcel that arrived last, and each
-                  moves at its own value rather than a flat rate. Flat-rate variants can hand a ballot back
-                  more value than it arrived with; weighting it is what keeps the total at one vote.
+                  Every ballot the candidate holds transfers, including the ballots that arrived before the last parcel. Each ballot moves at its own value. Flat-rate variants can hand a ballot back more value than it arrived with. Weighting each ballot keeps the total at one vote.
                 </p>
               </div>
             </div>
@@ -880,13 +866,10 @@ export function AboutTab() {
           <Card className="bg-slate-900 text-white border-slate-700 px-6 py-7">
             <div className="text-xs font-mono text-muted-foreground uppercase tracking-widest mb-3">The turnout slider</div>
             <p className="text-lg font-semibold leading-snug mb-3">
-              Elections aren&apos;t decided by the population. They&apos;re decided by whoever shows up. The
-              &ldquo;turnout gap closed&rdquo; slider lets you test how much that matters.
+              Voters decide elections, and voters are only part of the population. The &ldquo;turnout gap closed&rdquo; slider tests how much the results depend on who votes.
             </p>
             <p className="text-slate-300 text-sm leading-relaxed">
-              Turnout is deeply uneven, and it doesn&apos;t fall evenly across the parties. The app opens at 5% of that
-              gap closed, a small mobilization of suppressed voters; the slider sweeps the rest, from observed 2024
-              turnout toward a more equal electorate, so you can see which results depend on it.
+              Turnout differs across the nine parties. The app opens with 5% of that turnout gap closed, a small mobilization of low-turnout parties&apos; voters. The slider covers the rest, from observed 2024 turnout toward a more equal electorate, so you can see which results depend on turnout.
             </p>
           </Card>
 
@@ -897,9 +880,7 @@ export function AboutTab() {
               2024 turnout, the lowest of the nine. {PARTY_NAMES[TURNOUT_RANKED[0].party]} ({pct(TURNOUT_RANKED[0].turnoutPresidential)}) and{' '}
               {PARTY_NAMES[TURNOUT_RANKED[1].party]} ({pct(TURNOUT_RANKED[1].turnoutPresidential)}) vote most. So Solidarity casts{' '}
               {pct(popRow('STY').voteShare)} of the votes, and Nationalist casts {pct(popRow('NAT').voteShare)} from{' '}
-              {pct(popRow('NAT').popShare)} of adults. Winner-take-all converts that gap directly into power: the
-              most engaged parties are over-represented and the least engaged are under-represented, before a
-              single seat is allocated.
+              {pct(popRow('NAT').popShare)} of adults. Under winner-take-all, the parties that vote most are over-represented and the parties that vote least are under-represented before any seat is allocated.
             </p>
             <p className={BODY_PROSE}>
               A party&apos;s share of voters equals its population share times its turnout relative to the
@@ -913,11 +894,7 @@ export function AboutTab() {
             <p className={`${BODY_PROSE} mb-3`}>
               The slider compresses the turnout gap between parties. The documented effect of proportional representation
               (Cox, Fiva &amp; Smith on Norway&apos;s 1919 reform) is a <strong>contraction</strong>: mobilization
-              moves from the over-mobilized to the under-mobilized. At &ldquo;X% gap closed,&rdquo; the suppressed
-              parties close X% of their turnout gap toward the mobilized ones (each pairwise gap shrinks by X%). The
-              model is upward-only, lifting the suppressed while holding the high-turnout parties fixed. That is
-              conservative for the question of whether the high-turnout parties keep their advantage, since it never
-              deflates them.
+              moves from the over-mobilized to the under-mobilized. At &ldquo;X% gap closed,&rdquo; the low-turnout parties close X% of their turnout gap toward the high-turnout parties (each pairwise gap shrinks by X%). The model only raises turnout: low-turnout parties rise and high-turnout parties stay fixed. High-turnout parties never lose turnout, so the test of whether they keep their advantage is conservative.
             </p>
             <div className="grid sm:grid-cols-3 gap-3 mt-3">
               <div className="bg-emerald-50 border border-emerald-200 rounded-lg p-3">
@@ -930,20 +907,16 @@ export function AboutTab() {
               </div>
               <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
                 <div className="text-xs font-semibold text-amber-800 mb-1">20–30% · Stress</div>
-                <p className="text-2xs text-amber-700 leading-relaxed">Beyond documented one-cycle effects; included to test what heavier mobilization would take. Above 30% is excluded entirely.</p>
+                <p className="text-2xs text-amber-700 leading-relaxed">Beyond documented one-cycle effects; included to test what heavier mobilization would take. The slider stops at 30%.</p>
               </div>
             </div>
             <p className={`${BODY_PROSE} mt-4`}>
-              The app opens at <strong>5% gap closed</strong>, one notch off the pure-observed floor. A proportional
-              system gives currently-suppressed voters someone to vote for, so the opening view credits a small
-              mobilization rather than assuming none. Five percent sits at the conservative low end of the plausible
-              band, well under the ceiling the quasi-experimental evidence supports. Every result is still checkable at
-              0%, and the findings that matter hold at both.
+              The app opens at <strong>5% gap closed</strong>, one stop above observed turnout. A proportional system gives voters in low-turnout parties someone to vote for, so the opening view assumes a small mobilization. Five percent sits at the low end of the plausible band, under the ceiling the quasi-experimental evidence supports. Every result can be checked at 0%. The largest House delegation, the largest Senate delegation under each count, and both presidential winners are the same at 0% and 5%.
             </p>
           </Card>
 
           <Card className="p-5">
-            <div className="font-semibold text-foreground mb-3">How to read it: each claim against its hostile end</div>
+            <div className="font-semibold text-foreground mb-3">How each result changes across the turnout stops</div>
             {/* President: viz/public/data/generalDepth.json (top3-top10) and src/data/rawMultiPresidentialElectionTurnout*.json
                 (full ranking), irvWinner and condorcetWinner, 5 depths x 7 stops; resample modal from
                 src/data/uncertaintyTurnout*.json president.irv.modal. House: src/data/houseDepthNational.json
@@ -964,16 +937,9 @@ export function AboutTab() {
               ))}
             </div>
             <p className={`${CARD_HINT} leading-relaxed mt-4`}>
-              Turnout is <strong>validated</strong> (matched to the TargetSmart voter file via CES <code>TS_g2024</code>),
-              not self-reported, so the {TURNOUT_MIN}%-to-{TURNOUT_MAX}% spread across parties is a measured gap. Two facts
-              support the treatment. First, coding unmatched respondents as non-voters is the field standard:
-              Grimmer &amp; Hersh (2018) show it recovers actual state turnout far better than dropping them, and the
-              weighted national validated turnout ({turnoutVerification.national.verifiedVoted}%) lands on the voting-age-population benchmark (~59%;
-              the widely-cited 64% figure uses the narrower eligible-population denominator). Second, the
-              simulation uses each party&apos;s turnout relative to the average, because every count normalizes ballot
-              weight against the quota. A uniform error in validated turnout leaves the results unchanged. Low-engagement
-              parties are hardest to locate on the voter file, so their floor is slightly understated, and the
-              compression slider sweeps that upward.
+              Turnout is <strong>validated</strong>: each respondent is matched to the TargetSmart voter file via CES <code>TS_g2024</code>. The {TURNOUT_MIN}%-to-{TURNOUT_MAX}% spread across parties is therefore a measured gap. Coding unmatched respondents as non-voters is the field standard. Grimmer &amp; Hersh (2018) show it recovers actual state turnout far better than dropping them. The weighted national validated turnout ({turnoutVerification.national.verifiedVoted}%) lands on the voting-age-population benchmark (~59%;
+              the widely-cited 64% figure uses the narrower eligible-population denominator). The simulation uses each party&apos;s turnout relative to the average, because every count normalizes ballot
+              weight against the quota. A uniform error in validated turnout leaves the results unchanged. Voters in low-engagement parties are hardest to find on the voter file, so those parties&apos; measured turnout is slightly understated. The slider raises it.
             </p>
           </Card>
 
