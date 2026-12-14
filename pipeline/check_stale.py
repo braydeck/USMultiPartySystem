@@ -169,6 +169,22 @@ GROUPS = [
     # from the Clerk's 2024 returns; independent of the survey.
     ("current house baseline", [
         "pipeline/build_current_house_baseline.py", "data/raw/clerk_house_2024/statistics2024.pdf"]),
+    # Writes analysis/house_rule_cards/wasted_votes.json, wasted_votes_bootstrap.csv and
+    # wasted_votes_section.md (and splices section 12 into docs/analysis/house_rule_card_measures.md).
+    # Recounts STV on the respondent ballots through the runner's own functions (so the runner,
+    # district assignment and checkpoints ride along), reads the four n_candidates trees' district
+    # results and the three House national payloads it checks itself against.
+    ("wasted votes", SURVEY + GEO + TURNOUT + CANON + RUNNERS + [
+        "data/outputs/canonical_reserve/district_apportionment.csv",
+        "data/outputs/canonical_reserve/ballots_checkpoint.parquet",
+        "data/outputs/canonical_triple_reserve/district_apportionment.csv",
+        "data/outputs/canonical_triple_reserve/ballots_checkpoint.parquet",
+        PROCESSED + "county_to_district_reserve.csv", PROCESSED + "county_to_district_triple_reserve.csv",
+        "pipeline/stv_config.py", "analysis/house_rule_cards/wasted_votes.py"] + [
+        f"data/outputs/{t}_turnout_l5_top7/house/{f}.csv"
+        for t in ("pure_multi", "pure_multi_triple", "pure_multi_reserve", "pure_multi_triple_reserve")
+        for f in ("stv_results_by_district", "stv_representation_by_district")] + [
+        f"viz/src/data/{n}.json" for n in ("houseDepthNational", "houseMmpNational", "houseReserveNational")]),
     # Writes viz/src/data/houseRuleTable.json, analysis/house_rule_cards/measures.json and
     # docs/analysis/house_rule_card_measures.md. Reads the House payloads, the four n_candidates
     # trees (double, triple, and both reserve), and imports wasted_votes.py, which recounts STV on
@@ -228,6 +244,7 @@ REGEN = [
     ("dc house seats", ["python3", "pipeline/build_dc_seats.py"]),
     ("fusion plurality", ["python3", "analysis/fusion/fusion_plurality.py"]),
     ("single race", ["python3", "pipeline/build_single_race_data.py"]),
+    ("wasted votes", ["python3", "analysis/house_rule_cards/wasted_votes.py"]),
     ("house rule cards", ["python3", "analysis/house_rule_cards/house_rule_card_measures.py"]),
     ("senate fit", ["python3", "analysis/senate_fit/senate_fit.py"]),
     ("current house baseline", ["python3", "-I", "pipeline/build_current_house_baseline.py"]),

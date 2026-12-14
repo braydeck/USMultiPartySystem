@@ -1,5 +1,5 @@
 {
-  "commit": "3362b121",
+  "commit": "79f0802b",
   "inputs": {
     "analysis/enpp/house_enpp.py": "2deceabd80e45915",
     "analysis/fusion/coalitions.py": "89363ea0243797a1",
@@ -23,9 +23,13 @@
     "data/outputs/pure_multi/presidential_ballots.csv": "5128a8ce4f899674",
     "data/outputs/pure_multi/state_candidate_profiles.csv": "5ed6276dc4838391",
     "data/outputs/pure_multi/state_pod_assignments.csv": "723a470ffec9d685",
+    "data/outputs/pure_multi_reserve_turnout_l5_top7/house/stv_representation_by_district.csv": "f644a999078ac93d",
     "data/outputs/pure_multi_reserve_turnout_l5_top7/house/stv_results_by_district.csv": "4a7e4e7309f5d743",
+    "data/outputs/pure_multi_triple_reserve_turnout_l5_top7/house/stv_representation_by_district.csv": "be8fea44f057d2cb",
     "data/outputs/pure_multi_triple_reserve_turnout_l5_top7/house/stv_results_by_district.csv": "174b869c794af8e0",
+    "data/outputs/pure_multi_triple_turnout_l5_top7/house/stv_representation_by_district.csv": "9a010e8283f2ac6a",
     "data/outputs/pure_multi_triple_turnout_l5_top7/house/stv_results_by_district.csv": "1ed92e90e00dcaef",
+    "data/outputs/pure_multi_turnout_l5_top7/house/stv_representation_by_district.csv": "05010fb67f0e99f0",
     "data/outputs/pure_multi_turnout_l5_top7/house/stv_results_by_district.csv": "76a96f943e2b591e",
     "data/outputs/pure_multi_turnout_l5_top7/senate/senate_stv_buckets.csv": "5aaa258a3fc7482d",
     "data/processed/county_split_zcta.csv": "6e7711a01568273f",
@@ -122,5 +126,5 @@
     "viz/src/lib/senateDelegations.ts": "085f21f18349c88c"
   },
   "note": "Written by pipeline/check_stale.py --regenerate. Records the inputs as they stood when every committed output last reproduced. Commit this with the regenerated outputs.",
-  "verified_at": "2026-12-12T01:08:13Z"
+  "verified_at": "2026-12-14T17:36:22Z"
 }
