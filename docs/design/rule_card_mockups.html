@@ -79,6 +79,35 @@
   .hit { cursor: default; }
   .note { font-size: 12px; color: var(--muted); margin-top: 10px; }
   hr.sep { border: 0; border-top: 1px solid var(--border); margin: 40px 0 28px; }
+
+  .phone { width:390px; border:1px solid var(--border); border-radius:22px; background:#fff; padding:14px 12px 18px; box-shadow:0 8px 28px rgba(15,23,42,.08); flex:none; }
+  .phones { display:flex; gap:28px; flex-wrap:wrap; align-items:flex-start; }
+  .ph-h { font-size:15px; font-weight:700; margin:2px 4px 8px; }
+  .cg { display:grid; grid-template-columns: 1fr 64px 72px 62px; align-items:center; column-gap:6px; }
+  .cg.head { font-size:9.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); padding:0 6px 6px; border-bottom:1px solid var(--border); }
+  .cg.head > div:not(:first-child), .cg .n { text-align:right; }
+  .cg .n { font-size:15px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .cg .n small { font-size:10px; font-weight:400; color:var(--muted); }
+  details.rr { border-bottom:1px solid var(--border); }
+  details.rr > summary { list-style:none; cursor:pointer; padding:10px 6px; }
+  details.rr > summary::-webkit-details-marker { display:none; }
+  details.rr[open] > summary { background:#f8fafc; }
+  details.rr.on > summary { background:#eff6ff; }
+  .rname { font-weight:700; font-size:13.5px; display:flex; align-items:center; gap:5px; }
+  .chev { width:14px; height:14px; color:#94a3b8; transition:transform .15s; flex:none; }
+  details.rr[open] .chev { transform:rotate(90deg); }
+  .rbody { padding:2px 8px 12px 25px; font-size:12px; color:var(--muted); line-height:1.4; }
+  .subrow { padding:7px 6px; border-bottom:1px solid var(--border); font-size:12px; }
+  .subrow .lab { padding-left:19px; font-weight:600; color:var(--ink2); }
+  .subrow .n { font-size:13px; }
+  .dlt { display:block; font-size:9.5px; font-weight:600; }
+  .mcard { border:1px solid var(--border); border-radius:12px; padding:12px; margin-bottom:10px; }
+  .mcard.on { border-color:#93c5fd; background:#f8fbff; }
+  .mstats { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-top:10px; }
+  .mstat { background:#f8fafc; border-radius:8px; padding:6px 8px; }
+  .mstat .k { font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
+  .mstat .v { font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .msub { font-size:11.5px; color:var(--ink2); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
 </style>
 </head>
 <body>
@@ -89,10 +118,12 @@
   <nav id="tabs">
     <button data-t="house" class="on">House</button>
     <button data-t="senate">Senate</button>
+    <button data-t="phone">Phone</button>
   </nav>
 
   <div id="house"></div>
   <div id="senate" hidden></div>
+  <div id="phone" hidden></div>
 </main>
 <div id="tip"></div>
 
@@ -344,7 +375,7 @@ function senateC2() {
     { term:'Plurality + fusion', desc:'Mark one line. Parties share nominees, and their votes add up.', ballot:'fusion', cost:3, seats:{NAT:19,CON:17,STY:40,LBR:13,CUP:11}, state:4.01, country:4.41, pro:['Today’s ballot'], con:['Needs pre-election deals'] },
   ];
   const BEST = { state:3.76, country:3.99 };
-  const place = (v, best, note) => `<div style="white-space:nowrap"><span style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums">${v.toFixed(2)}</span><span style="font-size:11.5px;color:var(--muted)"> of 9 parties</span>${note ? info(note) : ''}</div>
+  const place = (v, best, note) => `<div style="white-space:nowrap"><span style="font-size:17px;font-weight:700;font-variant-numeric:tabular-nums">${v.toFixed(1)}th</span><span style="font-size:11.5px;color:var(--muted)"> of 9</span>${note ? info(note) : ''}</div>
       ${best ? `<div style="font-size:10.5px;color:var(--muted);margin-top:2px;font-variant-numeric:tabular-nums">${(v - best).toFixed(2)} places from the closest possible</div>` : ''}`;
   const rows = ROWS.map(r => `<tr class="${r.on ? 'on' : ''}">
       <td style="max-width:300px"><div style="font-weight:700;font-size:13.5px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35;margin-top:1px">${r.desc}</div>${inlinePills(r.pro, r.con)}</td>
@@ -352,11 +383,11 @@ function senateC2() {
       <td>${place(r.state, null, r.stateNote)}</td><td>${place(r.country, null)}</td>
       <td style="min-width:150px"><div style="width:140px">${stripFrom(r.seats, 100)}</div><div style="font-size:10.5px;color:var(--muted);margin-top:3px">${Object.keys(r.seats).length} of 9 parties seated</div></td>
       <td style="white-space:nowrap">${pips(r.cost)} <span style="font-size:11.5px">${COST[r.cost]}</span></td></tr>`).join('');
-  return `<section class="variant"><div class="vhead"><span class="vtag">C3</span><h2>Senate table: where voters place their senators’ party</h2></div>
-    <p class="vnote">Each voter orders all nine parties. A senator’s fit is the place their party holds in that order, averaged over voters: 1 is the voter’s own party, 9 the party furthest from them. Lower is closer. A fusion nominee counts as the party that won the seat.</p>
+  return `<section class="variant"><div class="vhead"><span class="vtag">C3</span><h2>Senate table: how voters rank their senators’ party</h2></div>
+    <p class="vnote">How voters rank the senators’ party among all nine: 1st is their own party, 9th their last choice. A party picked at random averages 5th.</p>
     <table class="cmp tight"><thead><tr><th>Rule</th><th>How it counts</th>
-      <th>Place among their state’s voters${info('Each voter orders all nine parties: their own party first, then the rest by how close each sits to them on the four issue scales. This is the place their state’s senators’ party holds in that order, averaged over the state’s voters and both senators. It comes from voters’ full preferences, not the Senate ballot, which lists only the candidates still running. A party drawn at random would average 5th.')}${tag('Party at random: 5th')}</th>
-      <th>Place among all voters${info('The same place, averaged over every voter in the country for every senator. A senator who fits their own state can sit far from voters elsewhere.')}${tag('Party at random: 5th')}</th>
+      <th>Rank from home-state voters${info('Averaged over each state’s voters for their own two senators. It uses each voter’s full order of all nine parties, not the Senate ballot, which lists only the candidates still running.')}</th>
+      <th>Rank from all voters${info('Averaged over every voter in the country for all 100 senators. A senator who fits their own state can sit far from voters elsewhere.')}</th>
       <th>Chamber</th><th>Cost of running its own candidate${info('How much a party’s allies lose when it runs its own candidate.')}</th></tr></thead><tbody>${rows}</tbody></table>
     <div class="legend" style="margin-top:10px">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${NAME[p]}</span>`).join('')}</div></section>`;
 }
@@ -500,11 +531,63 @@ function senateD() {
 
 document.getElementById('house').append(...[houseC4(), houseC3()].map(el));
 document.getElementById('senate').append(...[senateC2(), senateB()].map(el));
+const CHEV = `<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 3l5 5-5 5"/></svg>`;
+const HROWS = [
+  { term:'STV', desc:'Rank candidates. Your vote moves to your next choice until it helps elect someone.', ballot:'rank', cost:0, on:true, w:4.5, o:9.5, pro:['Later choices count'], con:['Long ballot'],
+    sub:{ lab:'+ state reserve', w:4.3, o:3.0 } },
+  { term:'Party List', desc:'Pick a party. Each party wins seats in line with its share of the district vote.', ballot:'mark', cost:1, w:20.9, o:6.5, pro:['One mark'], con:['Small-party votes elect no one'],
+    sub:{ lab:'+ state reserve', w:7.9, o:2.3 } },
+  { term:'MMP', desc:'One vote picks your district’s member and your party’s statewide share. Extra seats even it out.', ballot:'mmp', cost:1, w:8.7, o:2.4, pro:['One member per district'], con:['Rewards voting top-two locally'],
+    sub:{ lab:'+ 10% switch locally', gave:4.9, o:3.3 } },
+];
+const SROWS = [
+  { term:'Condorcet', desc:'Rank candidates. The winner beats every rival head-to-head.', ballot:'pairs', cost:0, on:true, st:3.83, co:4.13, seated:4, seats:{CON:44,STY:37,CUP:17,LBR:2}, pro:['Broad acceptability wins'], con:['Leans to the center'] },
+  { term:'IRV', desc:'Rank candidates. Last place drops each round and its votes move on.', ballot:'rounds', cost:1, st:4.12, co:4.51, seated:7, seats:{CON:48,LBR:21,STY:16,NAT:10,CUP:3,OAO:1,PRG:1}, pro:['Seats the most parties'], con:['Can drop a consensus pick early'] },
+  { term:'Plurality + fusion', desc:'Mark one line. Parties share nominees, and their votes add up.', ballot:'fusion', cost:3, st:4.01, co:4.41, seated:5, seats:{NAT:19,CON:17,STY:40,LBR:13,CUP:11}, pro:['Today’s ballot'], con:['Needs pre-election deals'] },
+];
+const g = (h) => glyph(h).replace('class="glyph"', 'class="glyph" style="width:30px;height:36px;flex:none"');
+const dlt = (now, was) => { const d = +(now - was).toFixed(1); return `<span class="dlt" style="color:${d > 0 ? CON_.text : PRO.text}">${d > 0 ? '+' : '−'}${Math.abs(d).toFixed(1)}</span>`; };
+
+function phoneA() {
+  const house = `<div class="phone"><div class="ph-h">House of Representatives</div>
+    <div class="cg head"><div>Rule</div><div>Wasted${info('Over-votes, plus votes that elect no one the voter marked. Today’s House: 50%.')}</div><div>Out of line${info('Seats that would change party if every party held its share of first choices. One winner per seat: 33%.')}</div><div>Lost alone${info('How much of a small party’s vote is lost when it runs its own candidates.')}</div></div>
+    ${HROWS.map(r => `<details class="rr ${r.on ? 'on' : ''}"><summary class="cg"><div class="rname">${CHEV}${r.term}</div><div class="n">${r.w.toFixed(1)}<small>%</small></div><div class="n">${r.o.toFixed(1)}<small>%</small></div><div style="text-align:right">${pips(r.cost)}</div></summary>
+        <div class="rbody"><div style="display:flex;gap:10px;align-items:flex-start">${g(r.ballot)}<div>${r.desc}${inlinePills(r.pro, r.con)}<div style="margin-top:6px">Lost by running alone: ${COST[r.cost].toLowerCase()}</div></div></div></div></details>
+      <div class="subrow cg"><div class="lab">${r.sub.lab}</div>${r.sub.gave ? `<div class="n" style="grid-column:span 1;font-size:11px;font-weight:600;text-align:right;line-height:1.15">${r.sub.gave}%<span class="dlt" style="color:var(--muted);font-weight:400">give up 1st</span></div>` : `<div class="n">${r.sub.w.toFixed(1)}%${dlt(r.sub.w, r.w)}</div>`}<div class="n">${r.sub.o.toFixed(1)}%${dlt(r.sub.o, r.o)}</div><div></div></div>`).join('')}
+    <div style="font-size:11px;color:var(--muted);margin:8px 6px 0">Tap a rule for how it works.</div></div>`;
+  const senate = `<div class="phone"><div class="ph-h">Senate</div>
+    <div style="font-size:11.5px;color:var(--ink2);line-height:1.4;margin:0 6px 10px">How voters rank the senators’ party among all nine: 1st is their own party, 9th their last choice. A party picked at random averages 5th.</div>
+    <div class="cg head"><div>Rule</div><div>Home state${info('Averaged over each state’s voters for their own two senators. It uses each voter’s full order of all nine parties, not the Senate ballot.')}</div><div>Nationwide${info('Averaged over every voter in the country for all 100 senators.')}</div><div>Parties${info('Parties holding at least one of the 100 seats.')}</div></div>
+    ${SROWS.map(r => `<details class="rr ${r.on ? 'on' : ''}"><summary class="cg"><div class="rname">${CHEV}${r.term}</div><div class="n">${r.st.toFixed(1)}<small>th</small></div><div class="n">${r.co.toFixed(1)}<small>th</small></div><div class="n">${r.seated}<small> of 9</small></div></summary>
+        <div class="rbody"><div style="display:flex;gap:10px;align-items:flex-start">${g(r.ballot)}<div>${r.desc}${inlinePills(r.pro, r.con)}<div style="margin:8px 0 3px">${stripFrom(r.seats, 100)}</div><div>Cost of running its own candidate: ${COST[r.cost].toLowerCase()}</div></div></div></div></details>`).join('')}
+    <div style="font-size:11px;color:var(--muted);margin:8px 6px 0">Tap a rule for how it works.</div></div>`;
+  return `<section class="variant"><div class="vhead"><span class="vtag">P1</span><h2>Phone: the same table, numbers only, tap a rule to open it</h2></div>
+    <p class="vnote">Below phone width the table keeps every rule and every measure, so rules still compare down a column, and drops the descriptions, glyphs, bars, and pills into a panel that opens on tap. Baselines move into the “?”. Sub-rows stay visible with their change.</p>
+    <div class="phones">${house}${senate}</div></section>`;
+}
+
+function phoneB() {
+  const house = `<div class="phone"><div class="ph-h">House of Representatives</div>
+    ${HROWS.map(r => `<div class="mcard ${r.on ? 'on' : ''}"><div style="display:flex;gap:10px;align-items:flex-start">${g(r.ballot)}<div><div style="font-weight:700;font-size:14px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35">${r.desc}</div></div></div>
+      <div class="mstats"><div class="mstat"><div class="k">Wasted</div><div class="v">${r.w.toFixed(1)}%</div></div><div class="mstat"><div class="k">Out of line</div><div class="v">${r.o.toFixed(1)}%</div></div><div class="mstat"><div class="k">Lost alone</div><div class="v" style="padding-top:5px">${pips(r.cost)}</div></div></div>
+      ${inlinePills(r.pro, r.con)}
+      <div class="msub"><b>${r.sub.lab.replace('+ ', 'With ')}</b>: ${r.sub.gave ? `${r.sub.gave}% give up their first choice` : `${r.sub.w.toFixed(1)}% wasted`}, ${r.sub.o.toFixed(1)}% out of line</div></div>`).join('')}</div>`;
+  const senate = `<div class="phone"><div class="ph-h">Senate</div>
+    ${SROWS.map(r => `<div class="mcard ${r.on ? 'on' : ''}"><div style="display:flex;gap:10px;align-items:flex-start">${g(r.ballot)}<div><div style="font-weight:700;font-size:14px">${r.term}</div><div style="font-size:11.5px;color:var(--muted);line-height:1.35">${r.desc}</div></div></div>
+      <div class="mstats"><div class="mstat"><div class="k">State</div><div class="v">${r.st.toFixed(2)}</div></div><div class="mstat"><div class="k">Country</div><div class="v">${r.co.toFixed(2)}</div></div><div class="mstat"><div class="k">Parties</div><div class="v">${r.seated}<span style="font-size:10px;font-weight:400;color:var(--muted)"> of 9</span></div></div></div>
+      <div style="margin-top:8px">${stripFrom(r.seats, 100)}</div>${inlinePills(r.pro, r.con)}</div>`).join('')}</div>`;
+  return `<section class="variant"><div class="vhead"><span class="vtag">P2</span><h2>Phone: one card per rule</h2></div>
+    <p class="vnote">Each rule becomes a card with its three numbers in tiles. Everything shows at once, but comparing rules means scrolling between cards.</p>
+    <div class="phones">${house}${senate}</div></section>`;
+}
+document.getElementById('phone').append(...[phoneA(), phoneB()].map(el));
+
 
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   document.querySelectorAll('#tabs button').forEach(x => x.classList.toggle('on', x === b));
   document.getElementById('house').hidden = b.dataset.t !== 'house';
   document.getElementById('senate').hidden = b.dataset.t !== 'senate';
+  document.getElementById('phone').hidden = b.dataset.t !== 'phone';
 });
 document.addEventListener('click', (e) => { const b = e.target.closest('.info'); document.querySelectorAll('.info.open').forEach(x => { if (x !== b) x.classList.remove('open'); }); if (b) b.classList.toggle('open'); });
 const tip = document.getElementById('tip');

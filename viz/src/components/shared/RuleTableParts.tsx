@@ -88,3 +88,57 @@ export function Delta({ now, was }: { now: number; was: number }) {
   );
 }
 
+
+/** Phone layout: four columns, the first wider; rules open in a native <details>. */
+export const PHONE_GRID = 'grid grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)_minmax(0,1fr)_minmax(0,0.9fr)] items-center gap-x-2';
+
+export function PhoneHead({ cols }: { cols: { label: string; info?: ReactNode }[] }) {
+  return (
+    <div className={cn(PHONE_GRID, 'border-b border-border px-3 pt-2.5 pb-1.5 text-3xs font-bold uppercase tracking-wider text-muted-foreground')}>
+      {cols.map((c, i) => (
+        <div key={c.label} className={i > 0 ? 'text-right' : undefined}>
+          {c.label}{c.info && <InfoTip label={`What ${c.label.toLowerCase()} means`}>{c.info}</InfoTip>}
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** One tappable rule row: name and numbers in the summary, everything else in the panel. */
+export function PhoneRule({ name, selected, cells, children }: { name: string; selected?: boolean; cells: ReactNode[]; children: ReactNode }) {
+  return (
+    <details className={cn('group border-b border-border/50', selected && 'bg-blue-50/70')}>
+      <summary className={cn(PHONE_GRID, 'cursor-pointer list-none px-3 py-2.5 [&::-webkit-details-marker]:hidden')}>
+        <div className="flex items-center gap-1 text-sm font-bold text-foreground">
+          <svg viewBox="0 0 12 12" className="h-3 w-3 shrink-0 text-muted-foreground transition-transform group-open:rotate-90" aria-hidden><path d="M4 2l4 4-4 4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" /></svg>
+          <span className="min-w-0">{name}</span>
+        </div>
+        {cells.map((c, i) => <div key={i} className="text-right text-sm font-bold tabular-nums text-foreground">{c}</div>)}
+      </summary>
+      <div className="px-3 pb-3 pl-8 text-xs text-foreground">{children}</div>
+    </details>
+  );
+}
+
+/** Glyph, description and pills: the open panel's shared top. */
+export function PhoneBody({ glyph, desc, pro, con, children }: { glyph: ReactNode; desc: string; pro: string[]; con: string[]; children?: ReactNode }) {
+  return (
+    <div className="flex items-start gap-2.5">
+      <div className="shrink-0">{glyph}</div>
+      <div className="min-w-0">
+        <div className="text-2xs leading-snug text-muted-foreground">{desc}</div>
+        <div className="mt-1.5 flex flex-wrap gap-1">
+          {pro.map(t => <RulePill key={t} tone="pro">{t}</RulePill>)}
+          {con.map(t => <RulePill key={t} tone="con">{t}</RulePill>)}
+        </div>
+        {children}
+      </div>
+    </div>
+  );
+}
+
+export function PhoneCost({ cost }: { cost: 0 | 1 | 3 }) {
+  return <span className="inline-flex justify-end"><CostPips n={cost} color={NEUTRAL_INK} /></span>;
+}
+
+export const PHONE_FOOTER = 'Tap a rule for how it works.';

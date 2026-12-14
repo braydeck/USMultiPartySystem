@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import { InfoTip } from '../shared/InfoTip';
 import { RuleGlyph, type GlyphKind } from '../shared/RuleGlyph';
-import { ColHead, CostCell, RuleName } from '../shared/RuleTableParts';
-import { TABLE_SHELL, SELECTED_ROW } from '../../lib/ruleTable';
+import {
+  ColHead, CostCell, RuleName, PhoneHead, PhoneRule, PhoneBody, PHONE_FOOTER,
+} from '../shared/RuleTableParts';
+import { TABLE_SHELL, SELECTED_ROW, COST_LABEL } from '../../lib/ruleTable';
 import { PARTY_COLORS, PARTY_NAMES, F5_ORDER } from '../../constants/parties';
 import { cn } from '@/lib/utils';
 import fit from '../../data/senateFit.json';
@@ -25,19 +27,17 @@ const RULES: Rule[] = [
     glyph: 'fusion', cost: 3, pro: ['Today’s ballot'], con: ['Needs pre-election deals'] },
 ];
 
-const ORDINAL = (v: string) => {
-  const n = Number(v.slice(-2));
-  if (n >= 11 && n <= 13) return 'th';
-  return { 1: 'st', 2: 'nd', 3: 'rd' }[Number(v.slice(-1))] ?? 'th';
-};
-const place2 = (v: number) => v.toFixed(2);
-const nth = (v: number) => `${place2(v)}${ORDINAL(place2(v))}`;
+const nth = (v: number) => `${v.toFixed(1)}th`;
 
-function ChamberStrip({ counts }: { counts?: Record<string, number> }) {
+const KEY_LINE = 'How voters rank the senators’ party among all nine: 1st is their own party, 9th their last choice. A party picked at random averages 5th.';
+const HOME_INFO = 'Averaged over each state’s voters for their own two senators. It uses each voter’s full order of all nine parties, not the Senate ballot, which lists only the candidates still running.';
+const ALL_INFO = 'Averaged over every voter in the country for all 100 senators. A senator who fits their own state can sit far from voters elsewhere.';
+
+function ChamberStrip({ counts, wide }: { counts?: Record<string, number>; wide?: boolean }) {
   const parties = F5_ORDER.filter(p => (counts?.[p] ?? 0) > 0);
   if (!counts || parties.length === 0) return <span className="text-2xs text-muted-foreground">Not drawn at this setting</span>;
   return (
-    <div className="w-[140px]">
+    <div className={wide ? 'w-full max-w-[18rem]' : 'w-[140px]'}>
       <div className="flex h-3.5 gap-0.5" role="img"
         aria-label={parties.map(p => `${PARTY_NAMES[p] ?? p} ${counts[p]}`).join(', ')}>
         {parties.map(p => (
@@ -53,8 +53,8 @@ function ChamberStrip({ counts }: { counts?: Record<string, number> }) {
 function Place({ value, note }: { value: number; note?: ReactNode }) {
   return (
     <div className="whitespace-nowrap">
-      <span className="text-base font-bold tabular-nums text-foreground">{place2(value)}</span>
-      <span className="text-2xs text-muted-foreground"> of 9 parties</span>
+      <span className="text-base font-bold tabular-nums text-foreground">{nth(value)}</span>
+      <span className="text-2xs text-muted-foreground"> of 9</span>
       {note && <InfoTip label="What this place counts">{note}</InfoTip>}
     </div>
   );
@@ -79,18 +79,49 @@ export function SenateRuleTable({ active, chambers, atDefaults, fusionAtDefaults
   const fr = fit.rules;
   const closerNote = `Counting only the closer of each voter’s two senators, IRV places them ${nth(fr.irv.closerOfTwo)}, Condorcet ${nth(fr.condorcet.closerOfTwo)}, and fusion ${nth(fr.fusion.closerOfTwo)}.`;
 
+  const homeInfo = note(HOME_INFO);
+  const allInfo = note(ALL_INFO);
+  const partiesSeated = (k: SenateRuleKey) => {
+    const c = chambers[k];
+    return c ? F5_ORDER.filter(p => (c[p] ?? 0) > 0).length : null;
+  };
+
   return (
-    <div className={TABLE_SHELL}>
+    <div>
+      <p className="mb-2 text-xs leading-snug text-foreground/80">{KEY_LINE}</p>
+      <div className="sm:hidden rounded-lg border border-border bg-card">
+        <PhoneHead cols={[
+          { label: 'Rule' },
+          { label: 'Home state', info: homeInfo },
+          { label: 'Nationwide', info: allInfo },
+          { label: 'Parties', info: 'Parties holding at least one of the 100 seats.' },
+        ]} />
+        {RULES.map(r => {
+          const f = fr[r.key], n = partiesSeated(r.key);
+          return (
+            <PhoneRule key={r.key} name={r.term} selected={active === r.key}
+              cells={[
+                nth(f.state), nth(f.country),
+                n === null ? '—' : <>{n}<span className="text-2xs font-normal text-muted-foreground"> of 9</span></>,
+              ]}>
+              <PhoneBody glyph={<RuleGlyph kind={r.glyph} />} desc={r.desc} pro={r.pro} con={r.con}>
+                <div className="mt-2"><ChamberStrip counts={chambers[r.key]} wide /></div>
+                <div className="mt-1.5">Cost of running its own candidate: {COST_LABEL[r.cost].toLowerCase()}</div>
+              </PhoneBody>
+            </PhoneRule>
+          );
+        })}
+        <div className="px-3 py-2 text-3xs text-muted-foreground">{PHONE_FOOTER}</div>
+      </div>
+    <div className={cn(TABLE_SHELL, 'hidden sm:block')}>
       <table className="w-full min-w-[56rem] border-collapse text-xs">
         <caption className="sr-only">Senate counting rules compared on where voters place their senators' party, the chamber each draws, and the cost of running alone</caption>
         <thead>
           <tr className="border-b border-border">
             <ColHead label="Rule" />
             <ColHead label="How it counts" />
-            <ColHead label="Place among their state’s voters" tag={`Party at random: ${nthWhole(fit.partyAtRandom)}`}
-              info={note('Each voter orders all nine parties: their own party first, then the rest by how close each sits to them on the four issue scales. This is the place their state’s senators’ party holds in that order, averaged over the state’s voters and both senators. It comes from voters’ full preferences, not the Senate ballot, which lists only the candidates still running. A party drawn at random would average 5th.')} />
-            <ColHead label="Place among all voters" tag={`Party at random: ${nthWhole(fit.partyAtRandom)}`}
-              info={note('The same place, averaged over every voter in the country for every senator. A senator who fits their own state can sit far from voters elsewhere.')} />
+            <ColHead label="Rank from home-state voters" info={homeInfo} />
+            <ColHead label="Rank from all voters" info={allInfo} />
             <ColHead label="Chamber" />
             <ColHead label="Cost of running its own candidate" info="How much a party’s allies lose when it runs its own candidate." />
           </tr>
@@ -113,7 +144,8 @@ export function SenateRuleTable({ active, chambers, atDefaults, fusionAtDefaults
           })}
         </tbody>
       </table>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 border-t border-border/50 px-3 py-2">
+    </div>
+      <div className="flex flex-wrap gap-x-3 gap-y-1 pt-2">
         {F5_ORDER.map(p => (
           <span key={p} className="flex items-center gap-1.5 text-3xs text-muted-foreground">
             <span className="h-2.5 w-2.5 rounded-sm" style={{ backgroundColor: PARTY_COLORS[p] }} />{PARTY_NAMES[p] ?? p}
@@ -122,8 +154,4 @@ export function SenateRuleTable({ active, chambers, atDefaults, fusionAtDefaults
       </div>
     </div>
   );
-}
-
-function nthWhole(n: number) {
-  return `${n}${ORDINAL(String(n))}`;
 }

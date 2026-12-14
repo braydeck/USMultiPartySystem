@@ -3,6 +3,20 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-14
+
+- **Phone layout for the rule tables is P1** (`docs/design/rule_card_mockups.html`, Phone tab): below 640px the
+  table keeps every rule and every measure as numbers only, and each rule opens on tap to its glyph, description,
+  pills, and (Senate) chamber strip and cost. Sub-rows stay visible with their change. Baselines move into the
+  "?". Senate summary columns are home state, nationwide, and parties seated (IRV's strongest number stays on the
+  summary); cost moves into the tap panel. Rejected: one card per rule (P2; comparing rules means scrolling past
+  whole cards), a transposed table (six House rows become six columns), and horizontal scroll (awkward).
+- **Senate fit reads as a rank**: "Rank from home-state voters" / "Rank from all voters" (phone: "Home state" /
+  "Nationwide"), values to one decimal with "th" ("3.8th of 9"), under an always-visible key: 1st is the voter's
+  own party, 9th their last choice, a party at random averages 5th. One decimal keeps every rule's order on both
+  columns. Rejected: "Place among their state's voters, 3.83 of 9 parties" (read as meaningless) and the key behind
+  a "?" (it is needed to read the numbers at all).
+
 ## 2026-12-11
 
 - **The House tab's three mechanism cards (multi-member districts, STV, Party List) are removed**: the rule table

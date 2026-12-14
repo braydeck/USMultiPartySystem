@@ -3,8 +3,9 @@ import { InfoTip } from '../shared/InfoTip';
 import { RuleGlyph, type GlyphKind } from '../shared/RuleGlyph';
 import {
   ColHead, CostCell, Delta, NeutralBar, RuleName,
+  PhoneHead, PhoneRule, PhoneBody, PhoneCost, PHONE_GRID, PHONE_FOOTER,
 } from '../shared/RuleTableParts';
-import { TABLE_SHELL, SELECTED_ROW, fmt1 } from '../../lib/ruleTable';
+import { TABLE_SHELL, SELECTED_ROW, fmt1, COST_LABEL, tenths, BETTER, WORSE } from '../../lib/ruleTable';
 import { cn } from '@/lib/utils';
 import table from '../../data/houseRuleTable.json';
 import currentHouseBaseline from '../../data/currentHouseBaseline.json';
@@ -77,8 +78,54 @@ export function HouseRuleTable({ wyoming, system, atDefaults, dcOn }: {
   );
   const [stv, list, mmp] = RULES;
 
+  const wastedInfo = note('Over-votes, plus votes that elect no one the voter marked. Where a rule also counts statewide (the reserve, MMP), a vote that elects no one in its district is not wasted when its first-choice party wins a seat in the state.');
+  const outInfo = note('The share of seats that would change party if every party held its share of first choices.');
+
+  const change = (now: number, was: number) => {
+    const d = tenths(now) - tenths(was);
+    return (
+      <span className="block text-3xs font-semibold" style={{ color: d > 0 ? WORSE : d < 0 ? BETTER : undefined }}>
+        {d > 0 ? '+' : d < 0 ? '−' : ''}{(Math.abs(d) / 10).toFixed(1)}
+      </span>
+    );
+  };
+  const phoneSub = (label: string, def: string, wasted: ReactNode, outOfLine: number, base: { out: number }) => (
+    <div className={cn(PHONE_GRID, 'border-b border-border/50 px-3 py-1.5 pl-8')}>
+      <div className="text-2xs font-semibold text-foreground/80">{label}<InfoTip label="What this row changes">{def}</InfoTip></div>
+      <div className="text-right text-xs font-semibold tabular-nums">{wasted}</div>
+      <div className="text-right text-xs font-semibold tabular-nums">{fmt1(outOfLine)}%{change(outOfLine, base.out)}</div>
+      <div />
+    </div>
+  );
+  const phoneMain = (r: Rule, wasted: number, out: number) => (
+    <PhoneRule key={r.key} name={r.term} selected={system === r.key}
+      cells={[`${fmt1(wasted)}%`, `${fmt1(out)}%`, <PhoneCost key="c" cost={r.cost} />]}>
+      <PhoneBody glyph={<RuleGlyph kind={r.glyph} />} desc={r.desc} pro={r.pro} con={r.con}>
+        <div className="mt-1.5">Lost by running alone: {COST_LABEL[r.cost].toLowerCase()}</div>
+      </PhoneBody>
+    </PhoneRule>
+  );
+
   return (
-    <div className={TABLE_SHELL}>
+    <>
+    <div className="sm:hidden rounded-lg border border-border bg-card">
+      <PhoneHead cols={[
+        { label: 'Rule' },
+        { label: 'Wasted', info: <>{wastedInfo} Today’s House: {Math.round(currentHouseBaseline.wastedShare)}%.</> },
+        { label: 'Out of line', info: <>{outInfo} One winner per seat: {Math.round(o.fptpDrawn)}%.</> },
+        { label: 'Lost alone', info: 'How much of a small party’s vote is lost when it runs its own candidates.' },
+      ]} />
+      {phoneMain(stv, w.stv, o.stv)}
+      {phoneSub('+ state reserve', reserveDef, <>{fmt1(w.stvReserve)}%{change(w.stvReserve, w.stv)}</>, o.stvReserve, { out: o.stv })}
+      {phoneMain(list, w.list, o.list)}
+      {phoneSub('+ state reserve', reserveDef, <>{fmt1(w.listReserve)}%{change(w.listReserve, w.list)}</>, o.listReserve, { out: o.list })}
+      {phoneMain(mmp, w.mmp, o.mmp)}
+      {phoneSub('+ 10% switch locally', switchDef,
+        <>{fmt1(t.gaveUpFirstChoice)}%<span className="block text-3xs font-normal text-muted-foreground">give up 1st</span></>,
+        o.mmpSwitch, { out: o.mmp })}
+      <div className="px-3 py-2 text-3xs text-muted-foreground">{PHONE_FOOTER}</div>
+    </div>
+    <div className={cn(TABLE_SHELL, 'hidden sm:block')}>
       <table className="w-full min-w-[46rem] border-collapse text-xs">
         <caption className="sr-only">House counting rules compared on wasted votes, seats out of line with first choices, and the cost of running alone</caption>
         <thead>
@@ -86,9 +133,9 @@ export function HouseRuleTable({ wyoming, system, atDefaults, dcOn }: {
             <ColHead label="Rule" />
             <ColHead label="Ballot" />
             <ColHead label="Wasted votes" tag={`Today: ${Math.round(currentHouseBaseline.wastedShare)}%`}
-              info={note('Over-votes, plus votes that elect no one the voter marked. Where a rule also counts statewide (the reserve, MMP), a vote that elects no one in its district is not wasted when its first-choice party wins a seat in the state.')} />
+              info={wastedInfo} />
             <ColHead label="Seats out of line" tag={`One winner per seat: ${Math.round(o.fptpDrawn)}%`}
-              info={note('The share of seats that would change party if every party held its share of first choices.')} />
+              info={outInfo} />
             <ColHead label="Lost by running alone" info="How much of a small party’s vote is lost when it runs its own candidates." />
           </tr>
         </thead>
@@ -104,5 +151,6 @@ export function HouseRuleTable({ wyoming, system, atDefaults, dcOn }: {
         </tbody>
       </table>
     </div>
+    </>
   );
 }
