@@ -50,6 +50,20 @@ senator's party among all nine parties on their ballot order, read over the sena
 country (many-to-one and many-to-many congruence: Golder and Stramski, "Ideological Congruence and Electoral
 Institutions," 2010; the ranked analogue of Achen's 1978 distance measures).
 
+**Each House rule answers to its own measure.** Disproportionality against first choices (Loosemore and
+Hanby 1971) is Party List's own standard: a list counts first choices and rounds what is left over, so its
+seats should track them. STV departs from first choices by design, sending each vote on through the voter's
+rankings, so the same measure marks it down for working as intended (9.5 seats out of line at the defaults,
+against Party List's 6.5). STV's standard is whether a ballot helps elect someone the voter ranked: under
+the one wasted-vote definition, STV with the reserve tier wastes 4.3% of votes and Party List with the
+reserve 7.9% (double map). Every proportional rule has to place the fraction of a quota a party has left
+over. Party List rounds it by formula, so a seat can go to a party holding part of a quota: 436 of 873
+double-map list seats go to a party short of a Droop quota for that seat. STV lets each voter's rankings
+send it on, so at top-10 and full ranking every winner reaches a full quota of ballots, lower preferences
+counted at full weight among them. Gallagher (1992, "Comparing Proportional Representation Electoral
+Systems: Quotas, Thresholds, Paradoxes and Majorities") finds STV about as proportional as a
+largest-remainder list on a Droop quota at the same district size.
+
 Plurality is where the app models a response to the rule, because a plurality race with nine sincere
 parties shows a result no one would see. Under fusion, parties form coalitions before the election. Under
 single-vote MMP, voters whose party finishes third or lower in their district can vote for one of the top
@@ -128,6 +142,13 @@ the four below it (DSA, LP, OAO, PRG) reach neither.
 candidates, which rewards candidates for cultivating a personal vote (Carey and Shugart 1995). Factions
 can then compete inside one party instead of splitting off, as in Ireland's and Malta's large parties.
 The model has no competition inside parties: slates vote in a fixed order at the strong-discipline limit.
+So the model cannot show STV's candidate-level advantage, electing the candidates a quota of voters find
+acceptable across and within parties. In the simulation STV differs from Party List only through
+transfers between parties and through ballot depth. A shallow ballot passes votes mostly along the
+voter's own party's slate, so STV at top-3 behaves close to a list with transfers inside each party. That
+resemblance comes from the slate assumption, not from STV in general: with no transfers at all, STV
+becomes the single non-transferable vote, which is only semi-proportional and costs a party that runs
+too many candidates.
 
 **Party cohesion under STV.** STV lets voters choose among a party's own candidates, which rewards a
 personal following and constituency service (Katz, *A Theory of Parties and Electoral Systems*, 1980;
@@ -169,10 +190,19 @@ uses the same rule with five seats. Solidarity wins every
 presidential head-to-head; the national IRV count eliminates it in round 2 (21.1% against
 Conservative's 22.3%) because Civic Union's transfers follow distance.
 
+Party List counts each voter's first choice only (each voter's top party, matching STV's first
+preference), so a voter who sits between two parties counts the same as one at a party's center. An STV
+ballot carries the voter's position relative to every party: a voter near a border ranks the neighboring
+party next, and the vote moves there when the first choice is eliminated or elected with a surplus. STV
+therefore uses more of what the typology measures about each voter, including how uncertain the
+assignment is. It uses the order, not the strength: two voters with the same ranking cast the same ballot
+however close they sit to a border. The prediction that this makes STV results depend less on exact
+borders did not hold (Party borders are approximate).
+
 **Opinion is held fixed.** Voters take positions from party leaders (Lenz, *Follow the Leader?*,
 2012; Barber and Pope 2019), so 2024 opinion was measured under two-party cues. Divides that neither
 party mobilizes are probably under-measured (Schattschneider, *The Semisovereign People*, 1960).
-Cultural Conservatism, which separates the nine parties most (η² 0.75), is the dimension the two
+Cultural Conservatism, which separates the nine parties most (η² 0.74), is the dimension the two
 parties sort on hardest.
 
 **Party borders are approximate.** Most voters sit in one continuous mass, and a cluster is a region

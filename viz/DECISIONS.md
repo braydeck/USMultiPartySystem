@@ -5,6 +5,18 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-15
 
+- **Each House rule answers to its own measure** (framework, "Each House rule answers to its own
+  measure"). Seats out of line against first choices is Party List's standard; wasted votes (a ballot
+  that helps elect no one it ranked) is STV's. The House table's "?" definitions say so, one sentence
+  per row. Rejected: presenting seats out of line as a neutral score that STV loses. Party List's
+  below-quota count (436 of 873) stays off the site; below-quota stays an STV measure.
+- **Framework states what the model cannot show for STV:** candidate-level choice inside parties is
+  held fixed by the slate assumption, so STV differs from Party List here only through transfers between
+  parties and depth; shallow STV resembling a list comes from that assumption. And STV's ballot carries
+  each voter's position relative to every party, so it uses the typology's assignment uncertainty in
+  order (not strength), which Party List's first-choice count drops. The tested prediction that this
+  makes STV less border-sensitive did not hold and is stated beside it.
+
 - **One source for STV House seats:** every displayed STV seat count reads `houseDepthNational.json`
   (depth, map, turnout stop, then `dcHouse`). The House comparison bar used the full-ranking tree
   (`houseSeatsTurnout*`, NAT 181) beside the rank-7 headline (NAT 185), and the quiz used an older

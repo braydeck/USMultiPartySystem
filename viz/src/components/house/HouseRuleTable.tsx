@@ -78,8 +78,8 @@ export function HouseRuleTable({ wyoming, system, atDefaults, dcOn }: {
   );
   const [stv, list, mmp] = RULES;
 
-  const wastedInfo = note('Over-votes, plus votes that elect no one the voter marked. Where a rule also counts statewide (the reserve, MMP), a vote that elects no one in its district is not wasted when its first-choice party wins a seat in the state.');
-  const outInfo = note('The share of seats that would change party if every party held its share of first choices.');
+  const wastedInfo = note('Over-votes, plus votes that elect no one the voter marked. Where a rule also counts statewide (the reserve, MMP), a vote that elects no one in its district is not wasted when its first-choice party wins a seat in the state. This is STV’s own standard: an STV ballot moves on through the voter’s rankings until it helps elect someone.');
+  const outInfo = note('The share of seats that would change party if every party held its share of first choices. This is Party List’s own standard: a list seats parties by first choices, while STV moves votes on through voters’ rankings and departs from first choices by design.');
 
   const change = (now: number, was: number) => {
     const d = tenths(now) - tenths(was);
