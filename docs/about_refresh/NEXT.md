@@ -24,7 +24,12 @@ Nothing open.
 
 ## Proposed for the main line (it owns these files)
 - `CLAUDE.md` invariants say House districts run 4-9 seats (double) and 4-10 (triple). The payloads give 2-9 and 3-10: the single-district small states have 2 or 3 seats (`districtStvResultsTurnoutL5.json`, `...TripleTurnoutL5.json`, `seatCount`).
-- `CLAUDE.md` trap 5 below-quota figures are stale (now 19.6 / 4.2 / 0.8 / 0 / 0%).
+- `CLAUDE.md` trap 5, measured 2026-12-15 by `analysis/about/below_quota_by_depth.py` (5% stop, double map; CSV beside it). Replace everything from "Depth explains the movement" through "re-measure before quoting." with:
+  > Depth explains the movement: 19.6% of seats sit below quota at top-3 (171 of 873, in 122 of 154 districts), 4.2% at top-5 (37 seats), 0.8% at top-7 (7 seats, 7 districts), and none at top-10 or full ranking. Benchmark a figure before calling it high: one such seat in each of the 154 districts would be 17.6%. Measured 2026-12-15 at the 5% stop on the double map by `analysis/about/below_quota_by_depth.py`; re-measure after any rebuild.
+  
+  With DC dropped the shares are 19.6 / 4.2 / 0.8 / 0 / 0% of 871 and the benchmark is 153 of 871, 17.6%. Two things outside that replacement no longer match the data and are the main line's call: the trap's title and opening describe a floor at full ranking, and full ranking now has no below-quota seats; the "Concentration is a plausible story for which districts sit at the floor" sentence has no floor left to explain.
+- `pipeline/candidate_vote_model.py` docstring fixed (b88f9a57); the main line restamps `check_stale`.
+- `houseSeatsTurnout*.json` are read by `App.tsx`, `LegislationTab.tsx`, and `HouseTab.tsx`, so no deletion is proposed; the main line traces the 181-against-185 disagreement.
 - `CLAUDE.md` says the candidate vote model uses 5 factors; `candidate_vote_params.csv` has four, and the docstring of `pipeline/candidate_vote_model.py` still says 5.
 - The bundled `houseSeatsTurnout*.json` are not top-7 and disagree with `houseDepthNational.json` (stop 5: Nationalist 181 against 185). Check nothing displayed reads them.
 - Party List's system color `#0369a1` equals Labor's party color in the About tab's Voting Systems cards.

@@ -1,0 +1,11 @@
+depth,scope,total_seats,districts,below_quota_seats,below_quota_seat_pct,districts_with_below_quota,districts_with_below_quota_pct,benchmark_one_per_district_pct,payload_housePartyList_national_pct,payload_houseDepthNational_national_pct,payload_byState_implied_seats
+top3,with DC,873,154,171,19.59,122,79.22,17.64,19.59,19.59,171.0
+top3,DC dropped,871,153,171,19.63,122,79.74,17.57,19.59,19.59,
+top5,with DC,873,154,37,4.24,34,22.08,17.64,4.24,4.24,37.0
+top5,DC dropped,871,153,37,4.25,34,22.22,17.57,4.24,4.24,
+top7,with DC,873,154,7,0.8,7,4.55,17.64,0.8,0.8,7.0
+top7,DC dropped,871,153,7,0.8,7,4.58,17.57,0.8,0.8,
+top10,with DC,873,154,0,0.0,0,0.0,17.64,0.0,0.0,0.0
+top10,DC dropped,871,153,0,0.0,0,0.0,17.57,0.0,0.0,
+rank-all,with DC,873,154,0,0.0,0,0.0,17.64,0.0,0.0,0.0
+rank-all,DC dropped,871,153,0,0.0,0,0.0,17.57,0.0,0.0,
