@@ -5,6 +5,9 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-15
 
+- **Party Overlap keeps its full 9×9 on phones** with party codes as row labels and cells taller than wide
+  (about 31×40px, 11px numbers), plus a code-to-name key. The overflow came from full-name row labels, not the
+  cell count. Rejected: a lower triangle (the matrix is not symmetric) and a pick-a-party list.
 - **Survey over-reporting of turnout stays cut from the About Turnout note** (ruled in the About refresh session;
   6b9f58d7). The scratch figure (97.7% self-reported against 94.2% validated) has no committed script.
 - **The Caveats returner profile is corrected** (a2bbca8d): `analysis/about/returner_profile.py` gives the 49,431

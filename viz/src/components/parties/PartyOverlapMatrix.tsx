@@ -6,6 +6,8 @@ import { alsoInRows, similarityOrder } from '../../lib/partyOverlap';
 import { orderRows } from '../../lib/partyFlow';
 import { CARD_HEADING, CARD_HINT } from '../../constants/typography';
 import { PARTY_NAMES } from '../../constants/parties';
+import { useIsPhone } from '../../hooks/useIsPhone';
+import { PartyCode } from '../shared/PartyRowLabel';
 import { Card } from '@/components/ui/card';
 
 const AXES = { row: 'voters of', col: 'also sit in' };
@@ -17,6 +19,7 @@ const SORT_LABELS: Record<Sort, string> = { similarity: 'Similarity', ideology: 
  *  party's space, on all four factors at once. */
 export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
   const [sort, setSort] = useUrlState<Sort>('ovsort', 'similarity', { allowed: [...SORTS] });
+  const phone = useIsPhone();
   const rows = useMemo(() => alsoInRows(), []);
   const ordered = useMemo(() => {
     if (sort === 'ideology') return orderRows(rows, 'ideology');
@@ -43,7 +46,16 @@ export function PartyOverlapMatrix({ selected = [] }: { selected?: string[] }) {
         </div>
         <ToggleGroup label="Order" value={sort} onChange={setSort} options={SORTS} labels={SORT_LABELS} />
       </div>
-      <PartyFlowHeatmap rows={ordered} axes={AXES} selected={selected} />
+      <PartyFlowHeatmap rows={ordered} axes={AXES} selected={selected} compact={phone} />
+      {phone && (
+        <p className={`${CARD_HINT} mt-3 flex flex-wrap gap-x-3 gap-y-1`}>
+          {ordered.map(r => (
+            <span key={r.party} className="inline-flex items-center gap-1">
+              <PartyCode code={r.party} className="text-3xs font-bold" /> {PARTY_NAMES[r.party]}
+            </span>
+          ))}
+        </p>
+      )}
     </Card>
   );
 }

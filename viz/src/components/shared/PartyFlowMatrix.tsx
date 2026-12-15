@@ -109,7 +109,7 @@ export function PartyFlowBars({ rows, axes, extras = [] }: {
  *
  *  Columns follow the row order, so the self cells fall on the diagonal and leave it empty.
  *  Any party that lends votes without holding a row of its own is appended after them. */
-export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected = [] }: {
+export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected = [], compact = false }: {
   rows: FlowRow[];
   axes: FlowAxes;
   extras?: FlowExtra[];
@@ -117,7 +117,12 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
   selfLabel?: string;
   /** Parties to emphasize; the rest fade but stay for context. Empty fades nothing. */
   selected?: string[];
+  /** Phone layout: code row labels in a narrow column, nine tall narrow cells sharing the width. */
+  compact?: boolean;
 }) {
+  const labelCol = compact ? 'w-[34px] shrink-0' : LABEL_COL;
+  const cellW = compact ? 'flex-1 min-w-0' : 'flex-1 min-w-6';
+  const cellH = compact ? 'h-10 text-2xs' : 'h-7 text-3xs';
   const dim = (p: string) => selected.length > 0 && !selected.includes(p);
   const rowOrder = rows.map(r => r.party);
   // Parties that lend votes without holding a row of their own (possible under the state filter).
@@ -128,11 +133,14 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
   const hasSelf = rows.some(r => r.selfShare != null);
 
   return (
-    <div className="overflow-x-auto">
-      <div className="inline-block min-w-full">
+    <div className={compact ? '' : 'overflow-x-auto'}>
+      <div className={compact ? 'w-full' : 'inline-block min-w-full'}>
+        {compact && (
+          <p className={`${TABLE_HEADER} mb-1`}>↓ {axes.row} · → {axes.col}</p>
+        )}
         <div className="flex items-end gap-px mb-1">
-          <span className={`${LABEL_COL} ${TABLE_HEADER} leading-tight pr-2`}>
-            ↓ {axes.row}<br />→ {axes.col}
+          <span className={`${labelCol} ${TABLE_HEADER} leading-tight pr-2`}>
+            {!compact && <>↓ {axes.row}<br />→ {axes.col}</>}
           </span>
           {extras.map(e => (
             <span key={e.label} className={`${EXTRA_COL} text-center ${TABLE_HEADER}`} title={e.hint}>
@@ -142,7 +150,7 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
           {hasSelf && <span className={`w-11 shrink-0 text-center ${TABLE_HEADER}`}>{selfLabel ?? 'Own'}</span>}
           {hasSelf && <span className="w-2 shrink-0" />}
           {cols.map(c => (
-            <span key={c} className="flex-1 min-w-6 flex justify-center text-3xs font-bold transition-opacity"
+            <span key={c} className={`${cellW} flex justify-center text-3xs font-bold transition-opacity`}
               style={{ opacity: dim(c) ? 0.28 : 1 }} title={name(c)}>
               <PartyCode code={c} />
             </span>
@@ -155,9 +163,9 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
           return (
             <div key={row.party} className="flex items-stretch gap-px mb-px transition-opacity"
               style={{ opacity: dim(row.party) ? 0.28 : 1 }}>
-              <span className={`${LABEL_COL} text-xs font-medium truncate self-center`}
+              <span className={`${labelCol} ${compact ? 'text-2xs font-bold' : 'text-xs font-medium'} truncate self-center`}
                 style={{ color: color(row.party) }} title={row.hint ? `${name(row.party)} — ${row.hint}` : name(row.party)}>
-                {name(row.party)}
+                {compact ? row.party : name(row.party)}
               </span>
               {extras.map(e => <ExtraCell key={e.label} extra={e} row={row} />)}
               {hasSelf && (
@@ -173,7 +181,7 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
               {cols.map(c => {
                 if (c === row.party) {
                   return (
-                    <span key={c} className="flex-1 min-w-6 h-7 rounded-sm bg-muted/40"
+                    <span key={c} className={`${cellW} ${cellH.split(' ')[0]} rounded-sm bg-muted/40`}
                       title={hasSelf
                         ? `${name(row.party)} — own votes are in the ${selfLabel ?? 'Own'} column`
                         : `${name(row.party)} — own share left out`} />
@@ -184,7 +192,7 @@ export function PartyFlowHeatmap({ rows, axes, selfLabel, extras = [], selected 
                 return (
                   <span
                     key={c}
-                    className="flex-1 min-w-6 h-7 flex items-center justify-center rounded-sm text-3xs font-semibold tabular-nums"
+                    className={`${cellW} ${cellH} flex items-center justify-center rounded-sm font-semibold tabular-nums`}
                     style={bg
                       ? { backgroundColor: bg, color: cividisText(bg) }
                       : { backgroundColor: 'var(--muted)' }}
