@@ -3,6 +3,8 @@ import type { CandidateVoteRow } from '../../types';
 import { F5_ORDER, PARTY_NAMES, getPartyColor } from '../../constants/parties';
 import { cividisForFrac, cividisText } from '../../lib/cividis';
 import { useIsPhone } from '../../hooks/useIsPhone';
+import { PartyCode } from '../shared/PartyRowLabel';
+import { CARD_HINT } from '../../constants/typography';
 import type { VoteMode } from '../../constants/labels';
 
 // How often two parties land in the same place on policy. The global vote model picks the lens:
@@ -53,35 +55,42 @@ export function PartyAgreement({ candidateVotes, voteModel }: { candidateVotes: 
   );
 
   if (phone) {
-    const cols = parties.slice(0, -1), rows = parties.slice(1);
-    const TCOLS = `34px repeat(${cols.length}, minmax(0, 1fr))`;
     return (
       <div data-l1>
-        <div className="grid gap-px items-end mb-px" style={{ gridTemplateColumns: TCOLS }}>
-          <span />
-          {cols.map((p) => (
-            <span key={p} className="text-2xs font-bold text-center px-0" style={{ color: getPartyColor(p) }} title={PARTY_NAMES[p] ?? p}>{p}</span>
+        <div className="flex items-end gap-px mb-1">
+          <span className="w-[34px] shrink-0" />
+          {parties.map((p) => (
+            <span key={p} className="flex-1 min-w-0 flex justify-center text-3xs font-bold" title={PARTY_NAMES[p] ?? p}>
+              <PartyCode code={p} />
+            </span>
           ))}
         </div>
-        {rows.map((row, i) => (
-          <div key={row} className="grid gap-px items-center mb-px" style={{ gridTemplateColumns: TCOLS }}>
-            <span className="text-2xs font-bold text-right pr-1" style={{ color: getPartyColor(row) }} title={PARTY_NAMES[row] ?? row}>{row}</span>
-            {cols.map((col, j) => {
-              if (j > i) return <div key={col} className="h-9" />;
+        {parties.map((row) => (
+          <div key={row} className="flex items-stretch gap-px mb-px">
+            <span className="w-[34px] shrink-0 text-2xs font-bold truncate self-center" style={{ color: getPartyColor(row) }} title={PARTY_NAMES[row] ?? row}>{row}</span>
+            {parties.map((col) => {
+              if (col === row) return <span key={col} className="flex-1 min-w-0 h-10 rounded-sm bg-muted/40" />;
               const v = M[row]?.[col];
-              if (v == null || Number.isNaN(v)) return <div key={col} className="h-9 rounded-[2px] bg-muted/30" />;
+              if (v == null || Number.isNaN(v)) return <span key={col} className="flex-1 min-w-0 h-10 rounded-sm bg-muted/30" />;
               const bg = cividisForFrac(v / 100);
               return (
-                <div key={col} className="h-9 rounded-[2px] flex items-center justify-center text-2xs font-semibold tabular-nums"
+                <span key={col} className="flex-1 min-w-0 h-10 rounded-sm flex items-center justify-center text-2xs font-semibold tabular-nums"
                   style={{ backgroundColor: bg, color: cividisText(bg) }}
                   title={`${PARTY_NAMES[row] ?? row} & ${PARTY_NAMES[col] ?? col}: ${view === 'position' ? `${Math.round(v)} similarity` : `agree ${Math.round(v)}% of the time`}`}>
                   {Math.round(v)}
-                </div>
+                </span>
               );
             })}
           </div>
         ))}
         {legend}
+        <p className={`${CARD_HINT} mt-3 flex flex-wrap gap-x-3 gap-y-1`}>
+          {parties.map((p) => (
+            <span key={p} className="inline-flex items-center gap-1">
+              <PartyCode code={p} className="text-3xs font-bold" /> {PARTY_NAMES[p]}
+            </span>
+          ))}
+        </p>
       </div>
     );
   }

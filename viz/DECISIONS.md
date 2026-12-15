@@ -5,6 +5,9 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-15
 
+- **The Legislation agreement matrix on phones is the full 9×9 in the Party Overlap style** (codes as row labels,
+  cells taller than wide, 11px numbers), superseding the same-day lower triangle (L1). In the triangle a party's
+  values run along its row and then down its column, so reading one party means switching direction partway.
 - **Party Overlap keeps its full 9×9 on phones** with party codes as row labels and cells taller than wide
   (about 31×40px, 11px numbers), plus a code-to-name key. The overflow came from full-name row labels, not the
   cell count. Rejected: a lower triangle (the matrix is not symmetric) and a pick-a-party list.
