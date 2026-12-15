@@ -918,7 +918,7 @@ export function CompareTab({ clusters, fdProfiles, clusterSpreads }: Props) {
       {/* Marks where the bar sits in normal flow, so the collapse triggers off the bar's own
           position rather than a page-wide scroll count. */}
       <div ref={sentinelRef} aria-hidden="true" />
-      <div ref={barRef} className="sticky top-[40px] z-10 bg-white/95 backdrop-blur-sm border-b border-border/50 -mx-4 px-4 py-2">
+      <div ref={barRef} data-sticky-bar className="sticky top-[40px] z-10 bg-white/95 backdrop-blur-sm border-b border-border/50 -mx-4 px-4 py-2">
         {/* Condensed summary — mobile only, when scrolled */}
         {compact && (
           <button
@@ -1107,7 +1107,7 @@ export function CompareTab({ clusters, fdProfiles, clusterSpreads }: Props) {
                 const highlightCount = vars.filter(v => v.highlighted).length + distKeys.filter(distDiverges).length;
 
                 return (
-                  <Card key={sectionKey} className="overflow-hidden">
+                  <Card key={sectionKey} className="sm:overflow-hidden">
                     <button
                       className="w-full flex items-center justify-between px-4 py-3 hover:bg-muted transition-colors text-left"
                       onClick={() => toggleSection(sectionKey)}

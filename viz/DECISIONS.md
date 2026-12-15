@@ -3,6 +3,24 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-15
+
+- **Survey over-reporting of turnout stays cut from the About Turnout note** (ruled in the About refresh session;
+  6b9f58d7). The scratch figure (97.7% self-reported against 94.2% validated) has no committed script.
+- **The Caveats returner profile is corrected** (a2bbca8d): `analysis/about/returner_profile.py` gives the 49,431
+  scored respondents an average age of 55.4 against 38.7 for the 10,569 not scored (unweighted), and 54.2%
+  against 30.2% following the news most of the time; after weighting, age matches the full sample (49.5 against
+  49.4) and the engagement gap is 2.6 points. Replaces "about eleven years older," which had no source and was wrong.
+- **Parties positions on phones use Q1** (`docs/design/rule_card_mockups.html`, "Phone: Parties, Legislation"):
+  below 640px each position's text sits on its own line with the nine party cells under it, party header pinned,
+  US average beside the text; the C/M/D badges become a tap-open sentence naming the united parties and those far
+  from the US. Rejected: Q2, one dot per party on a 0-100 line (close parties overlap; identity rests on color).
+- **The Legislation agreement matrix on phones is the lower triangle (L1):** each pair once, 8 columns, no
+  sideways scroll. Desktop keeps the full matrix. Rejected: L2, pick a party and rank the rest (loses the
+  whole-chamber view).
+- **The state map sizes its labels from its own width** (the resize observer never attached, so labels drew at
+  about 9.3px on desktop against the intended 11px). Desktop labels grow to the intended size.
+
 ## 2026-12-14
 
 - **About tab House resample copy is computed from the bootstrap payload**, not typed, because draws that refit

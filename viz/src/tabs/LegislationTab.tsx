@@ -316,6 +316,7 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
           {voteModel === 'whipped'
             ? 'Share of bills where both parties whip the same yes/no vote. Reflects party positions, so it does not change with the seat controls above.'
             : 'Closeness of each pair of parties across all bills: 100 − their average gap in support. Reflects party positions, so it does not change with the seat controls above.'}
+          <span className="sm:hidden"> Each pair appears once.</span>
         </p>
         <PartyAgreement candidateVotes={candidateVotes} voteModel={voteModel} />
       </Card>

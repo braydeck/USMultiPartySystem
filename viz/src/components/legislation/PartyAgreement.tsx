@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { CandidateVoteRow } from '../../types';
 import { F5_ORDER, PARTY_NAMES, getPartyColor } from '../../constants/parties';
 import { cividisForFrac, cividisText } from '../../lib/cividis';
+import { useIsPhone } from '../../hooks/useIsPhone';
 import type { VoteMode } from '../../constants/labels';
 
 // How often two parties land in the same place on policy. The global vote model picks the lens:
@@ -12,6 +13,7 @@ import type { VoteMode } from '../../constants/labels';
 const parties = F5_ORDER;
 
 export function PartyAgreement({ candidateVotes, voteModel }: { candidateVotes: CandidateVoteRow[]; voteModel: VoteMode }) {
+  const phone = useIsPhone();
   const view: 'position' | 'binary' = voteModel === 'whipped' ? 'binary' : 'position';
 
   const { position, binary } = useMemo(() => {
@@ -39,8 +41,53 @@ export function PartyAgreement({ candidateVotes, voteModel }: { candidateVotes: 
   const M = view === 'position' ? position : binary;
   const COLS = `44px repeat(${parties.length}, minmax(30px, 1fr))`;
 
+  const caption = view === 'position' ? 'cell = 100 − average gap in support across the bills' : 'cell = % of bills where both parties predict the same yes/no vote';
+  const legend = (
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs sm:text-3xs text-muted-foreground mt-2 pt-1.5 border-t border-border/40">
+      <span className="flex items-center gap-1">
+        {[0, .33, .66, 1].map((t) => <span key={t} className="w-3 h-2.5" style={{ backgroundColor: cividisForFrac(t) }} />)}
+        0 (opposite) → 100 (identical)
+      </span>
+      <span>{caption}</span>
+    </div>
+  );
+
+  if (phone) {
+    const cols = parties.slice(0, -1), rows = parties.slice(1);
+    const TCOLS = `34px repeat(${cols.length}, minmax(0, 1fr))`;
+    return (
+      <div data-l1>
+        <div className="grid gap-px items-end mb-px" style={{ gridTemplateColumns: TCOLS }}>
+          <span />
+          {cols.map((p) => (
+            <span key={p} className="text-2xs font-bold text-center px-0" style={{ color: getPartyColor(p) }} title={PARTY_NAMES[p] ?? p}>{p}</span>
+          ))}
+        </div>
+        {rows.map((row, i) => (
+          <div key={row} className="grid gap-px items-center mb-px" style={{ gridTemplateColumns: TCOLS }}>
+            <span className="text-2xs font-bold text-right pr-1" style={{ color: getPartyColor(row) }} title={PARTY_NAMES[row] ?? row}>{row}</span>
+            {cols.map((col, j) => {
+              if (j > i) return <div key={col} className="h-9" />;
+              const v = M[row]?.[col];
+              if (v == null || Number.isNaN(v)) return <div key={col} className="h-9 rounded-[2px] bg-muted/30" />;
+              const bg = cividisForFrac(v / 100);
+              return (
+                <div key={col} className="h-9 rounded-[2px] flex items-center justify-center text-2xs font-semibold tabular-nums"
+                  style={{ backgroundColor: bg, color: cividisText(bg) }}
+                  title={`${PARTY_NAMES[row] ?? row} & ${PARTY_NAMES[col] ?? col}: ${view === 'position' ? `${Math.round(v)} similarity` : `agree ${Math.round(v)}% of the time`}`}>
+                  {Math.round(v)}
+                </div>
+              );
+            })}
+          </div>
+        ))}
+        {legend}
+      </div>
+    );
+  }
+
   return (
-    <div>
+    <div data-l1>
       <div className="overflow-x-auto">
         <div className="min-w-[560px]">
           <div className="grid gap-px items-end mb-px" style={{ gridTemplateColumns: COLS }}>
@@ -67,13 +114,7 @@ export function PartyAgreement({ candidateVotes, voteModel }: { candidateVotes: 
               })}
             </div>
           ))}
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-3xs text-muted-foreground mt-2 pt-1.5 border-t border-border/40">
-            <span className="flex items-center gap-1">
-              {[0, .33, .66, 1].map((t) => <span key={t} className="w-3 h-2.5" style={{ backgroundColor: cividisForFrac(t) }} />)}
-              0 (opposite) → 100 (identical)
-            </span>
-            <span>{view === 'position' ? 'cell = 100 − average gap in support across the bills' : 'cell = % of bills where both parties predict the same yes/no vote'}</span>
-          </div>
+          {legend}
         </div>
       </div>
     </div>

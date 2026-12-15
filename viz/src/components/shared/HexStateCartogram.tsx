@@ -70,7 +70,8 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
   const phone = useIsPhone();
   const pointerType = useRef('mouse');
   const [width, setWidth] = useState(1000);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [boxEl, setBoxEl] = useState<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [zt, setZt] = useState<d3.ZoomTransform>(d3.zoomIdentity);
@@ -83,15 +84,21 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
     return () => { live = false; };
   }, [basis]);
 
+  // The box only renders once the tiling has loaded, so the observer attaches when the
+  // element exists (callback ref -> state), not on mount.
+  const setBox = useCallback((el: HTMLDivElement | null) => {
+    boxRef.current = el;
+    setBoxEl(el);
+  }, []);
   useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
+    if (!boxEl) return;
+    setWidth(boxEl.clientWidth || 1000);
     const ro = new ResizeObserver(([e]) => {
       setWidth(e.contentRect.width || 1000);
     });
-    ro.observe(el);
+    ro.observe(boxEl);
     return () => ro.disconnect();
-  }, []);
+  }, [boxEl]);
 
   const stateFills = useMemo(() => (cg ? fills(cg) : []), [cg, fills]);
   const fillByAbbr = useMemo(
@@ -182,7 +189,7 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
 
       <div className="flex-1 min-w-0">
         <div className="mx-auto w-full" style={{ maxWidth: maxW }}>
-          <div ref={boxRef} className="relative rounded-lg bg-white border border-border"
+          <div ref={setBox} className="relative rounded-lg bg-white border border-border"
             aria-label={ariaLabel} role="img">
             {hover && (
               <div className="absolute z-10 bg-white border border-border rounded px-2 py-1 text-xs text-foreground shadow-sm pointer-events-none"
