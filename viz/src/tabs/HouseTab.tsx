@@ -47,12 +47,6 @@ import { StickyControlBar } from '../components/shared/StickyControlBar';
 import { CollapsibleSection } from '../components/shared/CollapsibleSection';
 import { populationShares, voteSharesAt, partyListSharesAt, houseSeatsFor, houseMap, loadHouseRanges, type HouseRangeData } from '../lib/uncertainty';
 // Compression stops (5-point steps to 30% of the turnout gap closed); floor comes via props.
-import houseSeatsL5 from '../data/houseSeatsTurnoutL5.json';
-import houseSeatsL10 from '../data/houseSeatsTurnoutL10.json';
-import houseSeatsL15 from '../data/houseSeatsTurnoutL15.json';
-import houseSeatsL20 from '../data/houseSeatsTurnoutL20.json';
-import houseSeatsL25 from '../data/houseSeatsTurnoutL25.json';
-import houseSeatsL30 from '../data/houseSeatsTurnoutL30.json';
 import houseStateMapL5 from '../data/houseStateMapTurnoutL5.json';
 import houseStateMapL10 from '../data/houseStateMapTurnoutL10.json';
 import houseStateMapL15 from '../data/houseStateMapTurnoutL15.json';
@@ -80,13 +74,6 @@ import fdDist15 from '../data/fdDistrictStvResultsTurnoutL15.json';
 import fdDist20 from '../data/fdDistrictStvResultsTurnoutL20.json';
 import fdDist25 from '../data/fdDistrictStvResultsTurnoutL25.json';
 import fdDist30 from '../data/fdDistrictStvResultsTurnoutL30.json';
-import seatsTri0 from '../data/houseSeatsTripleTurnout.json';
-import seatsTri5 from '../data/houseSeatsTripleTurnoutL5.json';
-import seatsTri10 from '../data/houseSeatsTripleTurnoutL10.json';
-import seatsTri15 from '../data/houseSeatsTripleTurnoutL15.json';
-import seatsTri20 from '../data/houseSeatsTripleTurnoutL20.json';
-import seatsTri25 from '../data/houseSeatsTripleTurnoutL25.json';
-import seatsTri30 from '../data/houseSeatsTripleTurnoutL30.json';
 import distTri0 from '../data/districtStvResultsTripleTurnout.json';
 import distTri5 from '../data/districtStvResultsTripleTurnoutL5.json';
 import distTri10 from '../data/districtStvResultsTripleTurnoutL10.json';
@@ -129,19 +116,17 @@ import {
 
 // The scenario files the House tab reads for a dissolved field (see lib/dissolve.ts); the three
 // big bundles below them load lazily per depth, like their full-field counterparts.
-const HOUSE_FILES = ['houseSeats', 'houseStateMap', 'districtStvResults', 'houseSeatsTriple', 'districtStvResultsTriple',
+const HOUSE_FILES = ['houseStateMap', 'districtStvResults', 'districtStvResultsTriple',
   'houseDepthNational', 'houseMmpNational', 'houseReserveNational', 'transferMatrix'] as const;
 type HouseFiles = {
-  houseSeats: ByStop<HouseSeat[]>; houseStateMap: ByStop<Record<string, HouseStateEntry>>;
-  districtStvResults: ByStop<Record<string, DistrictResult[]>>; houseSeatsTriple: ByStop<HouseSeat[]>;
+  houseStateMap: ByStop<Record<string, HouseStateEntry>>;
+  districtStvResults: ByStop<Record<string, DistrictResult[]>>;
   districtStvResultsTriple: ByStop<Record<string, DistrictResult[]>>;
   houseDepthNational: typeof BASE_DEPTH_NATIONAL; houseMmpNational: typeof BASE_MMP_NATIONAL;
   houseReserveNational: ReserveNationalMap; transferMatrix: TransferMatrix;
 };
 
 interface Props {
-  seats: HouseSeat[];
-  seatsProbBased: HouseSeat[];
   transfers: TransferMatrix;
   stateMap: Record<string, HouseStateEntry>;
   clusters: ClusterProfile[];
@@ -156,21 +141,19 @@ interface Props {
   clusterSpreads: { party: string; n: number; [key: string]: string | number }[];
   fdAttractionDrivers: { variant: string; party: string; axis: string; direction: string; attracted: string; attractedPct: number; factors: { factor: string; pct: number }[] }[];
   fdDistrictResults: Record<string, DistrictResult[]>;
-  seatsTriple: HouseSeat[];
   fdHouseSeatsTriple: FDHouseSeat[];
   stateMapTriple: Record<string, HouseStateEntry>;
   districtResultsTriple: Record<string, DistrictResult[]>;
   fdDistrictResultsTriple: Record<string, DistrictResult[]>;
   districtCountyMapTriple: Record<string, string[]>;
-  seatsTurnout: HouseSeat[];
   stateMapTurnout: Record<string, HouseStateEntry>;
   districtResultsTurnout: Record<string, DistrictResult[]>;
 }
 
 type WyomingRule = 'double' | 'triple';
 
-// Population share by party code, stop-invariant. The pre-built houseSeats*.json bundles already
-// carry these as pctPopulation; the depth bundles carry no population field, so they read it here.
+// Population share by party code, stop-invariant. The depth bundles carry no population field, so
+// every seat row reads it here.
 const LP_SHARES = populationShares();
 
 /** National seat counts and their density-tier split, per ballot depth x Wyoming map x turnout
@@ -200,7 +183,7 @@ function tierBlockToHouseSeats(tiers: TierBlock): HouseSeat[] {
   }).filter(s => s.national > 0) as unknown as HouseSeat[];
 }
 
-export function HouseTab({ seats, transfers, clusters, fptpStates, districtCountyMap, fdVariantAttraction, fdCandidatePositions, clusterSpreads, fdAttractionDrivers, stateMapTriple, districtCountyMapTriple, seatsTurnout, stateMapTurnout, districtResultsTurnout}: Props) {
+export function HouseTab({ transfers, clusters, fptpStates, districtCountyMap, fdVariantAttraction, fdCandidatePositions, clusterSpreads, fdAttractionDrivers, stateMapTriple, districtCountyMapTriple, stateMapTurnout, districtResultsTurnout}: Props) {
   const [scenarioSel, setScenario] = useUrlState<'rawMulti' | 'factorDev'>('scenario', 'rawMulti', { allowed: PIPELINE_OPTIONS, map: { factorDev: 'crossover', rawMulti: 'party-line' } });
   // With parties dissolved every payload below is that field's run (party-line only, no bootstrap).
   const dz = useScenarioFiles<HouseFiles>(HOUSE_FILES);
@@ -309,21 +292,17 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
   // Compression stops [0,5,10,15,20,25,30] per scenario × Wyoming. Every cell now tracks the
   // slider: RawMulti/Crossover × double/triple.
   const rmDistrictRaw = dzd?.districtStvResults[part] ?? [districtResultsTurnout, houseDistL5, houseDistL10, houseDistL15, houseDistL20, houseDistL25, houseDistL30][gi] as unknown as Record<string, DistrictResult[]>;
-  const rmSeatsRaw = dzd?.houseSeats[part] ?? [seatsTurnout, houseSeatsL5, houseSeatsL10, houseSeatsL15, houseSeatsL20, houseSeatsL25, houseSeatsL30][gi] as unknown as HouseSeat[];
-  const rmSeats    = noDC ? houseSeatsWithoutDC(rmSeatsRaw, electedCounts(rmDistrictRaw[DC_FIPS])) : rmSeatsRaw;
   const rmStateMapRaw = dzd?.houseStateMap[part] ?? [stateMapTurnout, houseStateMapL5, houseStateMapL10, houseStateMapL15, houseStateMapL20, houseStateMapL25, houseStateMapL30][gi] as unknown as Record<string, HouseStateEntry>;
   const rmStateMap = noDC ? mapWithoutDC(rmStateMapRaw)! : rmStateMapRaw;
   const rmDistrict = noDC ? mapWithoutDC(rmDistrictRaw)! : rmDistrictRaw;
   const fdSeatsGi        = [fdSeats0, fdSeats5, fdSeats10, fdSeats15, fdSeats20, fdSeats25, fdSeats30][gi] as unknown as FDHouseSeat[];
   const fdSeatsTripleGi  = [fdSeatsTri0, fdSeatsTri5, fdSeatsTri10, fdSeatsTri15, fdSeatsTri20, fdSeatsTri25, fdSeatsTri30][gi] as unknown as FDHouseSeat[];
-  const seatsTripleRaw   = dzd?.houseSeatsTriple[part] ?? [seatsTri0, seatsTri5, seatsTri10, seatsTri15, seatsTri20, seatsTri25, seatsTri30][gi] as unknown as HouseSeat[];
   const fdDistrictRaw      = [fdDist0, fdDist5, fdDist10, fdDist15, fdDist20, fdDist25, fdDist30][gi] as unknown as Record<string, DistrictResult[]>;
   const fdDistrictTripleRaw = [fdDistTri0, fdDistTri5, fdDistTri10, fdDistTri15, fdDistTri20, fdDistTri25, fdDistTri30][gi] as unknown as Record<string, DistrictResult[]>;
   const fdDistrictGi       = noDC ? mapWithoutDC(fdDistrictRaw)! : fdDistrictRaw;
   const fdDistrictTripleGi = noDC ? mapWithoutDC(fdDistrictTripleRaw)! : fdDistrictTripleRaw;
   const districtTripleRaw  = dzd?.districtStvResultsTriple[part] ?? [distTri0, distTri5, distTri10, distTri15, distTri20, distTri25, distTri30][gi] as unknown as Record<string, DistrictResult[]>;
   const districtTripleGi   = noDC ? mapWithoutDC(districtTripleRaw)! : districtTripleRaw;
-  const seatsTripleGi      = noDC ? houseSeatsWithoutDC(seatsTripleRaw, electedCounts(districtTripleRaw[DC_FIPS])) : seatsTripleRaw;
   const stateMapTripleGi   = noDC ? mapWithoutDC(stateMapTriple)! : stateMapTriple;
   // Sampling uncertainty at the active stop, map and depth. The default chamber (double, rank-7)
   // comes from the bundled uncertainty payloads and resolves at first paint; every other map and
@@ -387,10 +366,10 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       urban: v.urban, suburban: v.suburban, rural: v.rural,
       national: v.national,
       pctNational: v.national / fdTotal * 100,
-      pctPopulation: seats.find(s => s.party === Number(k))?.pctPopulation ?? 0,
+      pctPopulation: LP_SHARES[CLUSTER_TO_PARTY[k]]?.point ?? 0,
     }));
     return noDC ? houseSeatsWithoutDC(rows, electedCounts(fdDistrictRaw[DC_FIPS])) : rows;
-  }, [fdSeatsGi, seats, noDC, fdDistrictRaw]);
+  }, [fdSeatsGi, noDC, fdDistrictRaw]);
 
   // FD aggregation for triple Wyoming
   const fdSeatsTripleAggregated: HouseSeat[] = useMemo(() => {
@@ -411,10 +390,10 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
       urban: v.urban, suburban: v.suburban, rural: v.rural,
       national: v.national,
       pctNational: v.national / fdTotal * 100,
-      pctPopulation: seats.find(s => s.party === Number(k))?.pctPopulation ?? 0,
+      pctPopulation: LP_SHARES[CLUSTER_TO_PARTY[k]]?.point ?? 0,
     }));
     return noDC ? houseSeatsWithoutDC(rows, electedCounts(fdDistrictTripleRaw[DC_FIPS])) : rows;
-  }, [fdSeatsTripleGi, seats, noDC, fdDistrictTripleRaw]);
+  }, [fdSeatsTripleGi, noDC, fdDistrictTripleRaw]);
 
   // Helper: convert cluster to percentile-based constellation node
   const clusterToNode = (c: ClusterProfile) => {
@@ -436,9 +415,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
   // National seat counts by party for the active depth, from the 71 KB bundled projection of
   // housePartyList.json rather than the 4.1 MB file itself. These drive the headline charts, so
   // sourcing them here is what lets those render at first paint instead of after a fetch.
-  const stvDepthSeats = useMemo(() => {
-    if (depth === 'full' || scenario !== 'rawMulti') return null;
-    const cfg = depthEntry;
+  const depthEntryToSeats = (cfg: typeof depthEntry): HouseSeat[] | null => {
     if (!cfg) return null;
     const total = Object.values(cfg.national.stvSeats).reduce((a, b) => a + b, 0) || 1;
     return F5_ORDER.map(code => {
@@ -457,7 +434,19 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
         pctPopulation: LP_SHARES[code]?.point ?? 0,
       };
     }).filter(r => r.national > 0) as unknown as HouseSeat[];
-  }, [depth, scenario, depthEntry]);
+  };
+  const stvDepthSeats = useMemo(
+    () => (scenario === 'rawMulti' ? depthEntryToSeats(depthEntry) : null),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [scenario, depthEntry]);
+  // The double-magnitude bar beside the triple one: same bundle, same depth, stop and DC setting.
+  const doubleEntryRaw = DEPTH_NATIONAL[depth]?.['double']?.[part];
+  const doubleStvSeats = useMemo(
+    () => depthEntryToSeats(noDC
+      ? depthEntryWithoutDC(doubleEntryRaw, wyoming === 'double' ? dcStv : dcHouse('stv', depth, 'double', part), undefined)
+      : doubleEntryRaw),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [doubleEntryRaw, noDC, wyoming, dcStv, depth, part]);
 
   // Per-state and per-district detail for the same run. This is the part that genuinely needs the
   // big payload, and it feeds the map and state table further down the page, where arriving a
@@ -489,9 +478,9 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
 
   const activeSeats = useMemo(() => {
     if (stvDepthSeats) return stvDepthSeats;
-    if (wyoming === 'triple') return scenario === 'rawMulti' ? seatsTripleGi : fdSeatsTripleAggregated;
-    return scenario === 'rawMulti' ? rmSeats : fdSeatsAggregated;
-  }, [stvDepthSeats, wyoming, scenario, rmSeats, seatsTripleGi, fdSeatsAggregated, fdSeatsTripleAggregated]);
+    if (scenario === 'rawMulti') return [];
+    return wyoming === 'triple' ? fdSeatsTripleAggregated : fdSeatsAggregated;
+  }, [stvDepthSeats, wyoming, scenario, fdSeatsAggregated, fdSeatsTripleAggregated]);
   const activeTotalSeats = activeSeats.reduce((s, r) => s + r.national, 0);
 
   // VotesVsSeats data for STV view — built from activeSeats + uncertainty bootstrap
@@ -743,7 +732,7 @@ export function HouseTab({ seats, transfers, clusters, fptpStates, districtCount
           seats={activeSeats}
           voteShare={scenario === 'rawMulti' ? depthEntry?.national.voteShare : undefined}
           systemLabel="STV"
-          doubleSeats={rmSeats}
+          doubleSeats={scenario === 'rawMulti' ? doubleStvSeats ?? undefined : fdSeatsAggregated}
           wyoming={wyoming}
         />
       </Card>

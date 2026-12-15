@@ -5,6 +5,12 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-15
 
+- **One source for STV House seats:** every displayed STV seat count reads `houseDepthNational.json`
+  (depth, map, turnout stop, then `dcHouse`). The House comparison bar used the full-ranking tree
+  (`houseSeatsTurnout*`, NAT 181) beside the rank-7 headline (NAT 185), and the quiz used an older
+  run (`houseSeats.json`, Solidarity 221 against 137 at rank-7, 5%). Rejected: keeping the
+  full-ranking files as a second source. Whether to delete them waits on the reader count.
+
 - **The Legislation agreement matrix on phones is the full 9×9 in the Party Overlap style** (codes as row labels,
   cells taller than wide, 11px numbers), superseding the same-day lower triangle (L1). In the triangle a party's
   values run along its row and then down its column, so reading one party means switching direction partway.

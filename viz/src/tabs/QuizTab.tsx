@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useDcStatehood } from '../lib/dc';
-import { dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
-import type { QuizQuestion as QuizQuestionType, ClusterProfile, HouseSeat } from '../types';
+import { defaultStvSeats } from '../lib/dcHouse';
+import type { QuizQuestion as QuizQuestionType, ClusterProfile } from '../types';
 import { QuizQuestion } from '../components/quiz/QuizQuestion';
 import { QuizProgress } from '../components/quiz/QuizProgress';
 import { QuizResult, type RankEntry } from '../components/quiz/QuizResult';
 import { classifyQuiz, estimateFactorZScores, questionsFor, QUIZ_VERSION_SIZE, QUIZ_PLACEMENT, type QuizVersion } from '../utils/quizScoring';
 import { useUrlState } from '../hooks/useUrlState';
-import { F5_ORDER_WFP } from '../constants/parties';
+import { F5_ORDER_WFP, PARTY_TO_CLUSTER } from '../constants/parties';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { submitQuizResult, submitVibe, answersToVariableMap, track } from '../utils/analytics';
@@ -20,10 +20,9 @@ const RESULT_ALIASES = { POP: 'LP' };
 interface Props {
   questions: QuizQuestionType[];
   clusters: ClusterProfile[];
-  houseSeats: HouseSeat[];
 }
 
-export function QuizTab({ questions: allQuestions, clusters, houseSeats }: Props) {
+export function QuizTab({ questions: allQuestions, clusters }: Props) {
   const [version, setVersion] = useState<QuizVersion | null>(null);
   const questions = version ? questionsFor(allQuestions, version) : [];
   const [answers, setAnswers] = useState<Record<number, number>>({});
@@ -40,11 +39,11 @@ export function QuizTab({ questions: allQuestions, clusters, houseSeats }: Props
 
   // The House at the default settings, without DC unless DC statehood is on.
   const [dc] = useDcStatehood();
-  const chamber = dc ? houseSeats : houseSeatsWithoutDC(houseSeats, dcHouse('stv', 'top7', 'double', '5')?.seats);
+  const stv = defaultStvSeats(dc);
   const seatsById: Record<string, number> = Object.fromEntries(
-    chamber.map(h => [String(h.party), h.national])
+    Object.entries(stv).map(([code, n]) => [PARTY_TO_CLUSTER[code], n])
   );
-  const chamberTotal = chamber.reduce((a, h) => a + h.national, 0);
+  const chamberTotal = Object.values(stv).reduce((a, b) => a + b, 0);
 
   // The result is shorter than the last question's scroll position; start it at the heading, not under the sticky bar.
   useEffect(() => { if (resultParty) window.scrollTo(0, 0); }, [resultParty]);

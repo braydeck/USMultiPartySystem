@@ -1,0 +1,21 @@
+system,map,scope,quota,total_seats,below_quota_seats,below_quota_pct_of_seats,districts,districts_with_below_quota,districts_pct,benchmark_one_per_district_pct,topoff_seats,topoff_below_quota,topoff_below_quota_pct_of_topoff,district_tier_seats,district_seats_below_quota,note
+Party List,double,with DC,Droop V/(S+1),873,436,49.94,154,154,100.0,17.64,,,,,,
+Party List,double,with DC,Hare V/S (context),873,555,63.57,154,154,100.0,17.64,,,,,,
+Party List,double,DC dropped,Droop V/(S+1),871,434,49.83,153,153,100.0,17.57,,,,,,
+Party List,double,DC dropped,Hare V/S (context),871,553,63.49,153,153,100.0,17.57,,,,,,
+Party List,triple,with DC,Droop V/(S+1),1726,781,45.25,278,278,100.0,16.11,,,,,,
+Party List,triple,with DC,Hare V/S (context),1726,1012,58.63,278,278,100.0,16.11,,,,,,
+Party List,triple,DC dropped,Droop V/(S+1),1722,778,45.18,277,277,100.0,16.09,,,,,,
+Party List,triple,DC dropped,Hare V/S (context),1722,1009,58.59,277,277,100.0,16.09,,,,,,
+MMP,double,with DC,Droop V/(T+1),873,153,17.53,51,51,100.0,,437.0,112.0,25.63,436.0,41.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP,double,with DC,Hare V/T (context),873,195,22.34,51,51,100.0,,437.0,142.0,32.49,436.0,53.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP district tier,double,with DC,plurality winner share < 50%,436,430,98.62,436,430,98.62,,,,,,,
+MMP,double,DC dropped,Droop V/(T+1),871,151,17.34,50,50,100.0,,436.0,111.0,25.46,435.0,40.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP,double,DC dropped,Hare V/T (context),871,193,22.16,50,50,100.0,,436.0,141.0,32.34,435.0,52.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP district tier,double,DC dropped,plurality winner share < 50%,435,429,98.62,435,429,98.62,,,,,,,
+MMP,triple,with DC,Droop V/(T+1),1726,173,10.02,51,51,100.0,,1290.0,172.0,13.33,436.0,1.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP,triple,with DC,Hare V/T (context),1726,206,11.94,51,51,100.0,,1290.0,202.0,15.66,436.0,4.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP district tier,triple,with DC,plurality winner share < 50%,436,430,98.62,436,430,98.62,,,,,,,
+MMP,triple,DC dropped,Droop V/(T+1),1722,170,9.87,50,50,100.0,,1287.0,169.0,13.13,435.0,1.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP,triple,DC dropped,Hare V/T (context),1722,203,11.79,50,50,100.0,,1287.0,199.0,15.46,435.0,4.0,MMP rows: 'districts' = states; 'districts_with_below_quota' = states with >=1 below-quota top-off seat
+MMP district tier,triple,DC dropped,plurality winner share < 50%,435,429,98.62,435,429,98.62,,,,,,,

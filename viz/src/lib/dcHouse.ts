@@ -1,4 +1,5 @@
 import dcHouseSeats from '../data/dcHouseSeats.json';
+import depthNational from '../data/houseDepthNational.json';
 import { CLUSTER_TO_PARTY } from '../constants/parties';
 import type { HouseSeat } from '../types';
 import { DC_FIPS } from './dc';
@@ -166,3 +167,13 @@ export function electedCounts(districts: { elected: string[] }[] | undefined): C
 }
 
 export { PARTY_CLUSTER };
+
+/**
+ * National STV seats at the app defaults (top7, double, 5% turnout gap) from `houseDepthNational.json`,
+ * the file the House tab's headline bar reads. For the tabs that have no settings bar.
+ */
+export function defaultStvSeats(dc: boolean): Counts {
+  const nat = (depthNational as unknown as Record<string, Record<string, Record<string, { national: { stvSeats: Counts } }>>>)
+    .top7?.double?.['5']?.national.stvSeats ?? {};
+  return dc ? nat : subtract(nat, dcHouse('stv', 'top7', 'double', '5')?.seats);
+}

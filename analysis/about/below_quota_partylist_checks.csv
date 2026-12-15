@@ -1,0 +1,13 @@
+check,result
+PL double: recomputed total seats == payload,873 == 873
+PL double: districts whose recomputed list seats differ from payload listElected,0 of 154
+PL double: listElected identical in all 5 depth payloads (all districts),True
+PL double: national listSeats identical in all 5 depth payloads,True
+PL triple: recomputed total seats == payload,1726 == 1726
+PL triple: districts whose recomputed list seats differ from payload listElected,0 of 278
+PL triple: listElected identical in all 5 depth payloads (all districts),True
+PL triple: national listSeats identical in all 5 depth payloads,True
+MMP double: states whose recomputed district/top-off seats differ from payload,0 of 51 []
+MMP double: recomputed total/district/top-off vs payload,873/436/437 vs 873/436/437
+MMP triple: states whose recomputed district/top-off seats differ from payload,0 of 51 []
+MMP triple: recomputed total/district/top-off vs payload,1726/436/1290 vs 1726/436/1290

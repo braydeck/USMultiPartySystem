@@ -1,4 +1,6 @@
 import { useMemo, useState } from 'react';
+import { useIsPhone } from '../../hooks/useIsPhone';
+import { useElementWidth } from '../../hooks/useElementWidth';
 import { getBlendColor, FACTOR_LABELS } from '../../constants/parties';
 import { layoutSeatDots, INNER_R, RING_GAP } from '../../lib/parliamentLayout';
 import type { ParliamentSegment } from '../../lib/parliamentLayout';
@@ -14,6 +16,7 @@ interface Props {
   globalRange?: [number, number]; // fixed min/max across all scenarios for stable labels
 }
 
+const PHONE_MIN_PX = 10.5;
 const CAT_LABELS = ['Very Low', 'Low', 'Medium', 'High', 'Very High'];
 
 /** Band divider line color — kept local rather than CHART_FILL.faint so it can be tuned
@@ -59,6 +62,8 @@ function hexAt(cx: number, cy: number, r: number): string {
 
 export function ParliamentChart({ segments, factor, globalRange }: Props) {
   const [hoveredCode, setHoveredCode] = useState<string | null>(null);
+  const phone = useIsPhone();
+  const [boxRef, boxWidth] = useElementWidth();
 
   const { groupedDots, nRings, dotSize, slotFracs } = useMemo(() => layoutSeatDots(segments), [segments]);
 
@@ -66,13 +71,24 @@ export function ParliamentChart({ segments, factor, globalRange }: Props) {
   if (totalSeats === 0) return null;
 
   const outerR = INNER_R + RING_GAP * (nRings - 1);
-  const labelR = outerR + 18;
 
   // Wide enough for a band label sitting flat against the arc end: "Very Low" is set
   // end-anchored there and ran off the edge at the old 44.
-  const VB_W = (outerR + 78) * 2;
-  const oy = outerR + 52;
-  const VB_H = oy + 22;
+  // On a phone the 13-unit labels render near 6px, so size them to land at PHONE_MIN_PX on screen
+  // and widen the side margins to fit the larger text. Desktop keeps 13 units and the 78 margin.
+  const wide = phone && boxWidth > 0;
+  let fontPx = 13, sideMargin = 78;
+  if (wide) {
+    const w = Math.min(boxWidth, 760);
+    for (let i = 0; i < 6; i++) {
+      fontPx = Math.max(13, (PHONE_MIN_PX * 2 * (outerR + sideMargin)) / w);
+      sideMargin = Math.max(78, 12 + 5.4 * fontPx);
+    }
+  }
+  const labelR = outerR + 18 + (fontPx - 13) * 0.6;
+  const VB_W = (outerR + sideMargin) * 2;
+  const oy = outerR + 52 + (fontPx - 13) * 1.2;
+  const VB_H = oy + 22 + (fontPx - 13) * 1.2;
   const ox = VB_W / 2;
 
   const factorLabel = FACTOR_LABELS[factor] ?? factor;
@@ -102,7 +118,7 @@ export function ParliamentChart({ segments, factor, globalRange }: Props) {
   const arcMaxLabel = globalRange ? globalRange[1].toFixed(2) : maxVal.toFixed(2);
 
   return (
-    <div>
+    <div ref={boxRef}>
       <svg
         viewBox={`0 0 ${VB_W} ${VB_H}`}
         // Capped: the hemicycle is about 2:1, so at full width on a wide monitor it runs
@@ -142,19 +158,19 @@ export function ParliamentChart({ segments, factor, globalRange }: Props) {
             const ly = -labelR * Math.sin(angle);
             const anchor = mid < 0.12 ? 'end' : mid > 0.88 ? 'start' : 'middle';
             return (
-              <text key={i} x={lx} y={ly} textAnchor={anchor} fontSize={13} fill={'#6c757d'}>
+              <text key={i} x={lx} y={ly} textAnchor={anchor} fontSize={fontPx} fill={'#6c757d'}>
                 {CAT_LABELS[b.band]}
               </text>
             );
           })}
 
           {/* Min/max value at arc ends */}
-          <text x={-outerR - 6} y={4} textAnchor="end" fontSize={13} fill={CHART_FILL.tick}>{arcMinLabel}</text>
-          <text x={outerR + 6} y={4} textAnchor="start" fontSize={13} fill={CHART_FILL.tick}>{arcMaxLabel}</text>
+          <text x={-outerR - 6} y={4} textAnchor="end" fontSize={fontPx} fill={CHART_FILL.tick}>{arcMinLabel}</text>
+          <text x={outerR + 6} y={4} textAnchor="start" fontSize={fontPx} fill={CHART_FILL.tick}>{arcMaxLabel}</text>
         </g>
 
         {/* Bottom axis label */}
-        <text x={VB_W / 2} y={VB_H - 2} fontSize={13} fill={CHART_FILL.tick} textAnchor="middle">
+        <text x={VB_W / 2} y={VB_H - 2} fontSize={fontPx} fill={CHART_FILL.tick} textAnchor="middle">
           ← Low {factorLabel}  ·  High →
         </text>
       </svg>

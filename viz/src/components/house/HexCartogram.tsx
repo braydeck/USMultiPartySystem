@@ -8,6 +8,8 @@ import {
 } from '../../lib/hexCartogram';
 import type { DistrictResult } from '../../types';
 import { CARD_HINT, FOOTNOTE } from '../../constants/typography';
+import { useIsPhone } from '../../hooks/useIsPhone';
+import { stateName } from '../shared/HexStateCartogram';
 
 /**
  * One hexagon = one seat, laid out on a population-scaled cartogram of the states.
@@ -123,8 +125,14 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
   const [cg, setCg] = useState<Cartogram | null>(null);
   const [err, setErr] = useState(false);
   const [hover, setHover] = useState<HoverInfo | null>(null);
+  // Touch equivalent of `hover`: a tap pins the readout, tapping elsewhere clears it.
+  const [tapped, setTapped] = useState<HoverInfo | null>(null);
+  const phone = useIsPhone();
+  const pointerType = useRef('mouse');
+  const districtAt = useRef<string | null>(null);
   const [width, setWidth] = useState(1000);
-  const boxRef = useRef<HTMLDivElement>(null);
+  const boxRef = useRef<HTMLDivElement | null>(null);
+  const [boxEl, setBoxEl] = useState<HTMLDivElement | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const zoomRef = useRef<d3.ZoomBehavior<SVGSVGElement, unknown> | null>(null);
   const [zt, setZt] = useState<d3.ZoomTransform>(d3.zoomIdentity);
@@ -137,13 +145,28 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
     return () => { live = false; };
   }, [wyoming, variant]);
 
-  useEffect(() => {
-    const el = boxRef.current;
-    if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width || 1000));
-    ro.observe(el);
-    return () => ro.disconnect();
+  // The box only renders once the tiling has loaded, so the observer attaches when the
+  // element exists (callback ref -> state), not on mount.
+  const setBox = useCallback((el: HTMLDivElement | null) => {
+    boxRef.current = el;
+    setBoxEl(el);
   }, []);
+  useEffect(() => {
+    if (!boxEl) return;
+    setWidth(boxEl.clientWidth || 1000);
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width || 1000));
+    ro.observe(boxEl);
+    return () => ro.disconnect();
+  }, [boxEl]);
+
+  useEffect(() => {
+    if (!tapped) return;
+    const away = (e: PointerEvent) => {
+      if (!boxRef.current?.contains(e.target as Node)) setTapped(null);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [tapped]);
 
   const electedByDistrict = useMemo(() => {
     const out: Record<string, string[]> = {};
@@ -256,6 +279,12 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
   if (err) return <p className={`${CARD_HINT} italic py-8 text-center`}>Could not load the seat cartogram.</p>;
   if (!cg || !view) return <div className="py-24 text-center text-sm text-muted-foreground">Loading the seat map…</div>;
 
+  const tap = (e: React.MouseEvent, districtId: string, abbr: string) => {
+    if (pointerType.current === 'mouse' || !districtId) return;
+    const r = boxRef.current?.getBoundingClientRect();
+    setTapped({ districtId, abbr, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
+  };
+
   const pxPerUnit = width / view.w;
   const rPx = cg.meta.R * pxPerUnit;
   // Zooming makes the hexes bigger, so the lines have to grow with them or the borders
@@ -270,6 +299,27 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
   const labelSize = labelUnits / zt.k;
 
   const hoverDistrict = hover ? districtById[hover.districtId] : undefined;
+  const tapDistrict = tapped ? districtById[tapped.districtId] : undefined;
+  const readout = (h: HoverInfo, d: DistrictResult, full: boolean) => (
+    <>
+      <span className="font-semibold">
+        {full ? stateName(h.abbr) : h.abbr}
+        {h.districtId.endsWith('-RES')
+          ? ' · Statewide'
+          : ` · District ${districtNumber(h.districtId)}`}
+      </span>
+      {' · '}{d.seatCount} seat{d.seatCount === 1 ? '' : 's'}
+      <div className="flex flex-wrap gap-1 mt-1">
+        {F5_ORDER.filter(p => d.elected.includes(p)).map(p => (
+          <span key={p} className="px-1 rounded text-3xs font-bold text-white"
+            style={{ backgroundColor: PARTY_COLORS[p] ?? '#6b7280' }}
+            title={PARTY_NAMES[p]}>
+            {p} {d.elected.filter(x => x === p).length}
+          </span>
+        ))}
+      </div>
+    </>
+  );
 
   // Bound the height rather than the width: the cartogram is about 1.4:1, so at full
   // width it runs taller than a laptop viewport and the reader never sees it whole.
@@ -282,7 +332,7 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
     <div className="space-y-2 mx-auto w-full" style={{ maxWidth: maxW }}>
       {toolbar && <div className="flex justify-end">{toolbar}</div>}
       <div
-        ref={boxRef}
+        ref={setBox}
         className="relative rounded-lg bg-white border border-border"
         aria-label="House seat cartogram" role="img"
       >
@@ -293,22 +343,13 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
             role="status"
             aria-live="polite"
           >
-            <span className="font-semibold">
-              {hover.abbr}
-              {hover.districtId.endsWith('-RES')
-                ? ' · Statewide'
-                : ` · District ${districtNumber(hover.districtId)}`}
-            </span>
-            {' — '}{hoverDistrict.seatCount} seat{hoverDistrict.seatCount === 1 ? '' : 's'}
-            <div className="flex flex-wrap gap-1 mt-1">
-              {F5_ORDER.filter(p => hoverDistrict.elected.includes(p)).map(p => (
-                <span key={p} className="px-1 rounded text-3xs font-bold text-white"
-                  style={{ backgroundColor: PARTY_COLORS[p] ?? '#6b7280' }}
-                  title={PARTY_NAMES[p]}>
-                  {p} {hoverDistrict.elected.filter(x => x === p).length}
-                </span>
-              ))}
-            </div>
+            {readout(hover, hoverDistrict, false)}
+          </div>
+        )}
+        {!hover && tapped && tapDistrict && (
+          <div className={`absolute left-2 z-10 bg-white border border-border rounded px-2 py-1 text-xs text-foreground shadow-md pointer-events-none ${tapped.y > (boxRef.current?.clientHeight ?? 0) / 2 ? 'top-2 max-w-[calc(100%-9rem)]' : 'bottom-2 max-w-[calc(100%-1rem)]'}`}
+            role="status" aria-live="polite">
+            {readout(tapped, tapDistrict, true)}
           </div>
         )}
         <div className="absolute top-2 right-2 z-10 flex gap-1">
@@ -325,6 +366,7 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
           ref={svgRef}
           viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
           style={{ width: '100%', height: 'auto', display: 'block', cursor: 'grab' }}
+          onPointerDown={e => { pointerType.current = e.pointerType; }}
           onMouseLeave={() => setHover(null)}
         >
           <defs>
@@ -346,8 +388,12 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
               <g
                 key={st.abbr}
                 opacity={selected !== null && selected !== st.abbr ? 0.34 : 1}
-                onClick={() => onSelectState(st.abbr)}
+                onClick={e => {
+                  tap(e, st.mini!.district, st.abbr);
+                  onSelectState(st.abbr);
+                }}
                 onMouseMove={e => {
+                  if (pointerType.current !== 'mouse') return;
                   const r = boxRef.current?.getBoundingClientRect();
                   setHover({ districtId: st.mini!.district, abbr: st.abbr,
                     x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
@@ -388,11 +434,16 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
               dim={selected !== null && selected !== st.abbr}
               wSeat={wSeat} wDistrict={wDistrict} wCasing={wCasing}
               onHover={(districtId, e) => {
+                if (pointerType.current !== 'mouse') return;
                 const r = boxRef.current?.getBoundingClientRect();
                 setHover({ districtId, abbr: st.abbr, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
               }}
               onLeave={() => setHover(null)}
-              onClick={() => onSelectState(st.abbr)}
+              onClick={e => {
+                tap(e, districtAt.current ?? '', st.abbr);
+                onSelectState(st.abbr);
+              }}
+              onDistrictDown={did => { districtAt.current = did; }}
             />
           ))}
 
@@ -410,7 +461,7 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
           </g>
 
           <g pointerEvents="none">
-            {labels.map(l => (
+            {!phone && labels.map(l => (
               <g key={l.abbr} opacity={selected !== null && selected !== l.abbr ? 0.4 : 1}>
                 {l.leader && (
                   <line x1={l.leader[0]} y1={l.leader[1]} x2={l.leader[2]} y2={l.leader[3]}
@@ -432,6 +483,7 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
           </g>
         </svg>
       </div>
+      {phone && <p className={CARD_HINT}>Tap a state for details.</p>}
       <p className={FOOTNOTE}>
         {footnote}
         {footnote ? ' ' : ''}
@@ -445,7 +497,7 @@ export function HexCartogram({ wyoming, variant = 'base', districtResults, selec
 }
 
 /** One state: fills, seat lines, district casing and district lines, all clipped to it. */
-function StateTiles({ st, groups, highlight, dim, wSeat, wDistrict, wCasing, onHover, onLeave, onClick }: {
+function StateTiles({ st, groups, highlight, dim, wSeat, wDistrict, wCasing, onHover, onLeave, onClick, onDistrictDown }: {
   st: StateGeometry;
   groups: { party: string; d: string }[];
   highlight?: ReadonlySet<string>;
@@ -453,7 +505,8 @@ function StateTiles({ st, groups, highlight, dim, wSeat, wDistrict, wCasing, onH
   wSeat: number; wDistrict: number; wCasing: number;
   onHover: (districtId: string, e: React.MouseEvent) => void;
   onLeave: () => void;
-  onClick: () => void;
+  onClick: (e: React.MouseEvent) => void;
+  onDistrictDown: (districtId: string) => void;
 }) {
   const clip = st.clip ? `url(#hexclip-${st.abbr})` : undefined;
   return (
@@ -491,7 +544,8 @@ function StateTiles({ st, groups, highlight, dim, wSeat, wDistrict, wCasing, onH
       <g fill="transparent">
         {st.districts.map((did, i) => (
           <path key={did} d={st.districtPaths[i]}
-            onMouseMove={e => onHover(did, e)} onMouseLeave={onLeave} />
+            onMouseMove={e => onHover(did, e)} onMouseLeave={onLeave}
+            onPointerDown={() => onDistrictDown(did)} />
         ))}
       </g>
     </g>

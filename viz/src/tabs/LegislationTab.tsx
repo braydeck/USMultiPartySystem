@@ -1,4 +1,3 @@
-import { CLUSTER_TO_PARTY as CLUSTER_PARTY } from '../constants/parties';
 import { useUrlState } from '../hooks/useUrlState';
 
 import type { VoteModelRow, CandidateVoteRow, PresidentialElection } from '../types';
@@ -12,13 +11,6 @@ import { useMemo, useState } from 'react';
 import { PartyAgreement } from '../components/legislation/PartyAgreement';
 import { Card } from '@/components/ui/card';
 // House seat composition per scenario, for the coalition seat-stack (mirrors the tab's controls).
-import houseSeatsTurnout from '../data/houseSeatsTurnout.json';
-import houseSeatsTurnoutL5 from '../data/houseSeatsTurnoutL5.json';
-import houseSeatsTurnoutL10 from '../data/houseSeatsTurnoutL10.json';
-import houseSeatsTurnoutL15 from '../data/houseSeatsTurnoutL15.json';
-import houseSeatsTurnoutL20 from '../data/houseSeatsTurnoutL20.json';
-import houseSeatsTurnoutL25 from '../data/houseSeatsTurnoutL25.json';
-import houseSeatsTurnoutL30 from '../data/houseSeatsTurnoutL30.json';
 import fdHouseSeatsTurnout from '../data/fdHouseSeatsTurnout.json';
 import fdHouseSeatsTripleTurnout from '../data/fdHouseSeatsTripleTurnout.json';
 import depthNational from '../data/houseDepthNational.json';
@@ -92,11 +84,6 @@ interface Props {
   rawMultiElectionTurnout: PresidentialElection;
 }
 
-const CLUSTER_TO_PARTY: Record<number, string> = Object.fromEntries(
-  Object.entries(CLUSTER_PARTY).map(([k, p]) => [Number(k), p]),
-);
-const toSeatMap = (arr: { party: number; national: number }[]): Record<string, number> =>
-  Object.fromEntries(arr.map((r) => [CLUSTER_TO_PARTY[r.party], r.national]));
 /** The crossover House lists one row per variant candidate (`LBR_hi_so`, …), keyed by party code. */
 const crossoverSeatMap = (arr: { party: string; national: number }[]): Record<string, number> => {
   const out: Record<string, number> = {};
@@ -107,8 +94,6 @@ const crossoverSeatMap = (arr: { party: string; national: number }[]): Record<st
  *  resampling to split on. Keeps every senate map on the 102-seat basis. */
 const doubled = (m: Record<string, number>): Record<string, number> =>
   Object.fromEntries(Object.entries(m).map(([p, n]) => [p, n * 2]));
-const rmSeatStops = [houseSeatsTurnout, houseSeatsTurnoutL5, houseSeatsTurnoutL10, houseSeatsTurnoutL15,
-  houseSeatsTurnoutL20, houseSeatsTurnoutL25, houseSeatsTurnoutL30] as unknown as { party: number; national: number }[][];
 /** National seat totals under both House counting rules, per (depth × Wyoming rule × turnout stop).
  *  The 71 KB projection of housePartyList.json, bundled rather than fetched so the seat maps the
  *  coalition and whipped views need are on hand at first paint. */
@@ -125,11 +110,11 @@ const RESERVE_LABELS: Record<string, string> = { off: 'Off', on: 'On' };
 const BUDGET_ROWS = budgetPriorities as unknown as BudgetRow[];
 
 const LEGISLATION_FILES = ['houseVoteModel', 'senateVoteModel', 'pureMultiSenateCondorcet', 'pureMultiSenateIRV',
-  'rawMultiPresidentialElection', 'houseSeats', 'houseDepthNational', 'houseMmpNational', 'houseReserveNational'] as const;
+  'rawMultiPresidentialElection', 'houseDepthNational', 'houseMmpNational', 'houseReserveNational'] as const;
 type LegislationFiles = {
   houseVoteModel: ByStop<VoteModelRow[]>; senateVoteModel: ByStop<VoteModelRow[]>;
   pureMultiSenateCondorcet: ByStop<{ senatorParty: string }[]>; pureMultiSenateIRV: ByStop<{ senatorParty: string }[]>;
-  rawMultiPresidentialElection: ByStop<PresidentialElection>; houseSeats: ByStop<{ party: number; national: number }[]>;
+  rawMultiPresidentialElection: ByStop<PresidentialElection>;
   houseDepthNational: typeof DEPTH_NATIONAL; houseMmpNational: typeof MMP_NATIONAL; houseReserveNational: typeof RESERVE_NATIONAL;
 };
 
@@ -195,7 +180,7 @@ export function LegislationTab({ candidateVotes, houseVotes, senateVotes, fdElec
       return system === 'list' ? (reserveNat.list.seats ?? {}) : (reserveNat.stv.seats ?? {});
     }
     if (system === 'list') return houseNat?.listSeats ?? {};
-    if (isRawMulti) return houseNat?.stvSeats ?? toSeatMap(dzd ? dzd.houseSeats[part] : rmSeatStops[gi]);
+    if (isRawMulti) return houseNat?.stvSeats ?? {};
     return crossoverSeatMap((wyoming === 'triple' ? fdHouseSeatsTripleTurnout : fdHouseSeatsTurnout) as unknown as { party: string; national: number }[]);
   })();
   // DC's House seats in the chamber above. A dissolved field elects different members in DC, so it

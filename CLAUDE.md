@@ -201,15 +201,14 @@ Reading a script in `pipeline/` is not evidence the app uses it. Use
    `.set_index('caseid').loc[typ.caseid]`. The old `ITEMS_24` `notna()` mask selects 45,214 rows,
    not the 49,431 of the four-factor typology, so a positional join on it is silently wrong.
 
-5. **A below-quota floor is ordinary STV; ballot depth drives the variation above it.** When
-   the continuing candidates run down to the seats remaining, the engine elects them regardless
-   of quota (`run_pure_multi_house_stv.py:241`). That is the normal end-game and needs no
-   exhaustion. Depth explains the movement: 34.2% of seats below quota at top-3, 18.8 / 13.2 /
-   9.6, and a 7.9% floor at full ranking. Benchmark the floor before calling it high — one such
-   seat in each of the 150 districts would be 17.2%, so 7.9% (69 seats, 46% of districts) sits
-   well under the ordinary rate. Concentration is a plausible story for *which* districts sit at
-   the floor, untested as of 2026-09-12. These figures predate the 2026-10 rescore and the 2026-11-11 redraw; re-measure
-   before quoting.
+5. **Below-quota seats come from shallow ballots.** When the continuing candidates run down to
+   the seats remaining, the engine elects them regardless of quota (`run_pure_multi_house_stv.py:280`),
+   the ordinary STV end-game. How often that fills a seat below quota depends on ballot depth:
+   19.6% of seats at top-3 (171 of 873, in 122 of 154 districts), 4.2% at top-5 (37 seats), 0.8%
+   at top-7 (7 seats, 7 districts), and none at top-10 or full ranking. Benchmark a figure before
+   calling it high: one such seat in each of the 154 districts would be 17.6%. Measured 2026-12-15
+   at the 5% stop on the double map by `analysis/about/below_quota_by_depth.py` (CSV beside it;
+   DC-dropped shares are the same to a tenth); re-measure after any rebuild.
 
 6. **`id` is the correct FD axis label.** Do not re-run `rename_ae_to_es.py`.
 

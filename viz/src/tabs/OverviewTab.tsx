@@ -18,7 +18,7 @@ import { seatMapToHouseSeats } from '../components/house/PartyListView';
 import currentHouseBaseline from '../data/currentHouseBaseline.json';
 import { uncertaintyAt } from '../lib/uncertainty';
 import { useDcStatehood, rowsWithoutDC, uncertaintyWithoutDC } from '../lib/dc';
-import { configWithoutDC, dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
+import { configWithoutDC, defaultStvSeats } from '../lib/dcHouse';
 import { DEFAULT_STOP_INDEX } from '../lib/participationStops';
 import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, MINOR_HEADING, GROUP_LABEL, METRIC_VALUE, CARD_HINT, FOOTNOTE } from '../constants/typography';
 
@@ -29,7 +29,6 @@ interface Props {
   rawMultiSenateIRV: FDSenateSeat[];
   fdSenateCond: FDSenateSeat[];
   fdSenateIRV: FDSenateSeat[];
-  houseSeats: HouseSeat[];
   clusters: ClusterProfile[];
   fdProfiles: Record<string, FDCandidateProfile>;
   fptpStates: FPTPState[];
@@ -59,7 +58,6 @@ function DiveCard({ label, onClick }: { label: string; onClick: () => void }) {
 export function OverviewTab({
   rawMultiElection,
   rawMultiSenateCond, rawMultiSenateIRV,
-  houseSeats,
   clusters, fptpStates, stateMap, clusterSpreads,
   onNavigate,
 }: Props) {
@@ -93,7 +91,7 @@ export function OverviewTab({
   }, [hplDefault]);
   const wasted = hplDefault?.national;
   const election = gd?.top7?.['5'] ?? rawMultiElection;
-  const seats = houseSeats7 ?? (dc ? houseSeats : houseSeatsWithoutDC(houseSeats, dcHouse('stv', 'top7', 'double', '5')?.seats));
+  const seats = houseSeats7 ?? seatMapToHouseSeats(defaultStvSeats(dc));
 
   const condWinner = election.condorcetWinner; // e.g. "STY_1"
   const irvWinner  = election.irvWinner;

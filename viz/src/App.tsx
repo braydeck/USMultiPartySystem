@@ -17,8 +17,6 @@ import { StateLink } from './components/shared/StateLink';
 import { SocialLinks } from './components/SocialLinks';
 
 import senateVoteModelData from './data/senateVoteModel.json';
-import houseSeatsData from './data/houseSeats.json';
-import houseSeatsProbBasedData from './data/houseSeatsProbBased.json';
 import houseVoteModelData from './data/houseVoteModel.json';
 import candidateVoteModelData from './data/candidateVoteModel.json';
 import houseStateMapData from './data/houseStateMap.json';
@@ -36,7 +34,6 @@ import pureMultiSenateIRVTurnoutData from './data/pureMultiSenateIRVTurnout.json
 import pureMultiSenateCondorcetL5Data from './data/pureMultiSenateCondorcetTurnoutL5.json';
 import pureMultiSenateIRVL5Data from './data/pureMultiSenateIRVTurnoutL5.json';
 import rawMultiPresidentialElectionTurnoutData from './data/rawMultiPresidentialElectionTurnout.json';
-import houseSeatsTurnoutData from './data/houseSeatsTurnout.json';
 import houseStateMapTurnoutData from './data/houseStateMapTurnout.json';
 import districtStvResultsTurnoutData from './data/districtStvResultsTurnout.json';
 import houseVoteModelTurnoutData from './data/houseVoteModelTurnout.json';
@@ -67,7 +64,6 @@ import clusterSpreadsData from './data/clusterSpreads.json';
 import fdAttractionDriversData from './data/fdAttractionDrivers.json';
 import fdDistrictStvResultsData from './data/fdDistrictStvResults.json';
 import rcvResultsData from './data/rcvResults.json';
-import houseSeatsTripleData from './data/houseSeatsTriple.json';
 import fdHouseSeatsTripleData from './data/fdHouseSeatsTriple.json';
 import districtStvResultsTripleData from './data/districtStvResultsTriple.json';
 import fdDistrictStvResultsTripleData from './data/fdDistrictStvResultsTriple.json';
@@ -76,7 +72,7 @@ import districtCountyMapTripleData from './data/districtCountyMapTriple.json';
 
 
 import type {
-  PrimaryStateWinner, PrimaryStageShares, VoteModelRow, CandidateVoteRow, HouseSeat,
+  PrimaryStateWinner, PrimaryStageShares, VoteModelRow, CandidateVoteRow,
   HouseStateEntry, TransferMatrix, ClusterProfile,
   QuizQuestion, PresidentialElection,
   PrimarySankeyData,
@@ -290,7 +286,6 @@ export default function App() {
             rawMultiSenateIRV={pureMultiSenateIRVL5Data as unknown as FDSenateSeat[]}
             fdSenateCond={fdSenateCondorcetData as unknown as FDSenateSeat[]}
             fdSenateIRV={fdSenateIRVData as unknown as FDSenateSeat[]}
-            houseSeats={houseSeatsTurnoutData as HouseSeat[]}
             clusters={clusterProfilesData as ClusterProfile[]}
             fdProfiles={fdProfilesData as unknown as Record<string, FDCandidateProfile>}
             fptpStates={fptpDisproportionalityData as FPTPState[]}
@@ -345,8 +340,6 @@ export default function App() {
         )}
         {tab === 'house' && (
           <HouseTab
-            seats={houseSeatsData as HouseSeat[]}
-            seatsProbBased={houseSeatsProbBasedData as HouseSeat[]}
             transfers={transferMatrixData as unknown as TransferMatrix}
             stateMap={houseStateMapData as unknown as Record<string, HouseStateEntry>}
             clusters={clusterProfilesData as ClusterProfile[]}
@@ -361,13 +354,11 @@ export default function App() {
             clusterSpreads={clusterSpreadsData as { party: string; n: number; [key: string]: string | number }[]}
             fdAttractionDrivers={fdAttractionDriversData as { variant: string; party: string; axis: string; direction: string; attracted: string; attractedPct: number; factors: { factor: string; pct: number }[] }[]}
             fdDistrictResults={fdDistrictStvResultsData as unknown as Record<string, DistrictResult[]>}
-            seatsTriple={houseSeatsTripleData as HouseSeat[]}
             fdHouseSeatsTriple={fdHouseSeatsTripleData as unknown as FDHouseSeat[]}
             stateMapTriple={houseStateMapTripleData as unknown as Record<string, HouseStateEntry>}
             districtResultsTriple={districtStvResultsTripleData as unknown as Record<string, DistrictResult[]>}
             fdDistrictResultsTriple={fdDistrictStvResultsTripleData as unknown as Record<string, DistrictResult[]>}
             districtCountyMapTriple={districtCountyMapTripleData as Record<string, string[]>}
-            seatsTurnout={houseSeatsTurnoutData as HouseSeat[]}
             stateMapTurnout={houseStateMapTurnoutData as unknown as Record<string, HouseStateEntry>}
             districtResultsTurnout={districtStvResultsTurnoutData as unknown as Record<string, DistrictResult[]>}
           />
@@ -402,7 +393,6 @@ export default function App() {
           <QuizTab
             questions={quizQuestionsData as unknown as QuizQuestion[]}
             clusters={clusterProfilesData as ClusterProfile[]}
-            houseSeats={houseSeatsData as HouseSeat[]}
           />
         )}
       </main>
