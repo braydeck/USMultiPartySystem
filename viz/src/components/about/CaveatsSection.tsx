@@ -181,10 +181,12 @@ const ASSUMPTIONS: {
     body: 'The Legislation tab’s default treats every member as a draw from their party’s voters, so a party whose voters split 55 to 45 splits its votes about the same way. Members of Congress take more extreme positions than the voters they represent (Bafumi and Herron 2010), so real parties split less on a bill than this model’s do. The Whipped setting is the other bound: every member votes with the party’s majority.',
   },
   {
+    // Age and news-interest figures: analysis/about/returner_profile.py (returner_profile.csv).
+    // 55 vs 39 and 54% vs 30% are unweighted; "about 3 points" is weighted 47.4% vs 44.8%.
     label: 'Government Distrust is a floor',
     lede: 'The most distrustful voters are the least likely to have returned for the post-election wave the factor is built from.',
     bias: 'under', tag: 'Understates distrust',
-    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. The respondents who returned are about eleven years older and more politically engaged than the full 60,000. The post-election weights correct the demographic margins and leave the engagement gap. Government Distrust is built entirely from post-wave items (election fairness, trust in federal and state government). Among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation likely understates distrust, especially toward elections and state government.',
+    body: 'Scoring requires answers to at least half of each factor\'s items, which restricts the sample to the 49,431 respondents who returned for the post-election wave. The respondents who returned average 55 years old, against 39 for those who did not. 54% of them follow the news most of the time, against 30%. The post-election weights close the age gap with the full 60,000 and leave returners about 3 points more engaged. Government Distrust is built entirely from post-wave items (election fairness, trust in federal and state government). Among voters who did answer, the least engaged are the most distrustful. Read the scores as a floor: the simulation likely understates distrust, especially toward elections and state government.',
   },
   {
     label: 'Sincere voting',
