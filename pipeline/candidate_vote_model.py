@@ -3,7 +3,7 @@
 candidate_vote_model.py
 -----------------------
 Models how a representative candidate of each party would vote on each binary
-policy bill, from a per-bill logistic regression on the 5 EFA factor scores.
+policy bill, from a per-bill logistic regression on the 4 EFA factor scores (F1, F2, F4, F5).
 
 Unlike the chamber vote model (which aggregates observed per-party support over
 seats), this predicts a candidate's stance from the party's *ideological
