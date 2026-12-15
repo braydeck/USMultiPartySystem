@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useDcStatehood } from '../lib/dc';
 import { dcHouse, houseSeatsWithoutDC } from '../lib/dcHouse';
 import type { QuizQuestion as QuizQuestionType, ClusterProfile, HouseSeat } from '../types';
@@ -45,6 +45,9 @@ export function QuizTab({ questions: allQuestions, clusters, houseSeats }: Props
     chamber.map(h => [String(h.party), h.national])
   );
   const chamberTotal = chamber.reduce((a, h) => a + h.national, 0);
+
+  // The result is shorter than the last question's scroll position; start it at the heading, not under the sticky bar.
+  useEffect(() => { if (resultParty) window.scrollTo(0, 0); }, [resultParty]);
 
   function handleSelect(value: number) {
     if (Object.keys(answers).length === 0) track('quiz_started');

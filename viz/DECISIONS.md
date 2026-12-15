@@ -5,6 +5,16 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-14
 
+- **Electoral-college map state labels hide below 640px and the state shows on tap** (the labels render at about
+  3.5px on a phone). The map keeps its shape. Same tap pattern as the rule tables.
+- **About tab explains plurality + fusion** in Voting Systems, beside STV, IRV, Condorcet, List, MMP, and the
+  reserve; **DC statehood is listed in the tab guide** as a settings option, not explained. The distrust card is
+  replaced by the measured ordering: parties separate most on Cultural Conservatism (η² 0.75), then Security &
+  Order and Economic Conservatism (0.69), least on Government Distrust (0.23). Rejected: re-deriving the old
+  "Institutional Distrust cuts across the parties" card (the factor separates parties least).
+- **The TikTok item (CC24_340d) is dropped from "What sets X apart"** (quiz result and any other party
+  distinguisher list) but stays in factor loadings and factor influences. It is tied to a place and time that no
+  other item is, the same reason it left the quiz (2026-11-05). It stays in the factor model.
 - **Phone layout for the rule tables is P1** (`docs/design/rule_card_mockups.html`, Phone tab): below 640px the
   table keeps every rule and every measure as numbers only, and each rule opens on tap to its glyph, description,
   pills, and (Senate) chamber strip and cost. Sub-rows stay visible with their change. Baselines move into the

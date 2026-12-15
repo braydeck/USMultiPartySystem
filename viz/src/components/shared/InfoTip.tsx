@@ -51,6 +51,7 @@ export function InfoTip({ children, label = 'What this means', className }: {
             'text-3xs font-bold leading-none text-slate-600 normal-case tracking-normal align-[1px] ml-1 p-0',
             'hover:bg-slate-900 hover:text-white hover:border-slate-900 focus-visible:bg-slate-900 focus-visible:text-white',
             'focus-visible:border-slate-900 focus-visible:outline-none',
+            'relative before:absolute before:content-[""] before:-inset-[5px]',
             open && 'bg-slate-900 text-white border-slate-900', className)}>
           ?
         </button>

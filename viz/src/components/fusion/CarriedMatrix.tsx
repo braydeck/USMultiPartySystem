@@ -24,7 +24,7 @@ export function CarriedMatrix({ rows }: { rows: CarriedRow[] }) {
         style={{ gridTemplateColumns: `minmax(4.5rem, 10rem) repeat(${cols.length}, minmax(1.4rem, 1fr))` }}>
         <span className={TABLE_HEADER}>Winner</span>
         {cols.map(c => (
-          <span key={c} className="text-4xs sm:text-xs font-semibold text-center" style={{ color: color(c) }} title={name(c)}>{c}</span>
+          <span key={c} className="text-3xs sm:text-xs font-semibold text-center" style={{ color: color(c) }} title={name(c)}>{c}</span>
         ))}
         {rows.map(r => (
           <Row key={r.nominee} r={r} cols={cols} />
@@ -39,7 +39,7 @@ function Row({ r, cols }: { r: CarriedRow; cols: string[] }) {
     <>
       <span className="pr-2 min-w-0 leading-tight" title={name(r.nominee)}>
         <span className="block text-2xs sm:text-sm font-semibold truncate" style={{ color: color(r.nominee) }}>{name(r.nominee)}</span>
-        <span className="block text-4xs sm:text-2xs text-muted-foreground tabular-nums">
+        <span className="block text-3xs sm:text-2xs text-muted-foreground tabular-nums">
           {r.states} state{r.states === 1 ? '' : 's'}
         </span>
       </span>

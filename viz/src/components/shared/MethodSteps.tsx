@@ -91,7 +91,7 @@ function Majority({ c }: { c: string }) {
       <rect x="6" y="9" width="40" height="8" rx="1.5" fill={c} />
       <rect x="6" y="23" width="22" height="8" rx="1.5" fill="currentColor" fillOpacity=".45" />
       <line x1="32" x2="32" y1="4" y2="36" stroke="currentColor" strokeDasharray="2 2" />
-      <text x="34" y="38" fontSize="6" fill="currentColor">50%</text>
+      <text x="34" y="38" fontSize="10" fill="currentColor">50%</text>
     </Svg>
   );
 }

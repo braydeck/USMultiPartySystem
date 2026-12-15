@@ -22,7 +22,7 @@ function StepSlider<T extends string>({ label, value, options, onChange, ends, t
         <input type="range" min={0} max={options.length - 1} step={1} value={i}
           onChange={e => onChange(options[Number(e.target.value)])}
           className="w-full accent-indigo-600 cursor-pointer" aria-label={aria} />
-        <div className="flex justify-between text-4xs text-muted-foreground leading-none">
+        <div className="flex justify-between text-3xs text-muted-foreground leading-none">
           <span>{ends[0]}</span>
           <span>{ends[1]}</span>
         </div>

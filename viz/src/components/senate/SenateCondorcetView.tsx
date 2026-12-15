@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useRef, useLayoutEffect } from 'react';
 import { PARTY_COLORS, PARTY_NAMES, F5_ORDER_WFP as F5_ORDER } from '../../constants/parties';
 import { CondorcetMatrix } from '../presidential/CondorcetMatrix';
 import type { CondorcetMatchup } from '../../types';
@@ -58,8 +58,20 @@ export default function SenateCondorcetView({ data, states }: Props) {
     }));
   }, [selectedData]);
 
-  const cellSize = 58;
+  // Cells shrink to fit the container so the matrix never scrolls sideways on a phone.
+  const matrixRef = useRef<HTMLDivElement>(null);
+  const [avail, setAvail] = useState(0);
+  useLayoutEffect(() => {
+    const el = matrixRef.current;
+    if (!el) return;
+    const measure = () => setAvail(el.clientWidth);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [selectedState]);
   const labelW = 48;
+  const cellSize = avail > 0 ? Math.max(28, Math.min(58, Math.floor((avail - labelW) / Math.max(1, parties.length)) - 2)) : 58;
 
   return (
     <div className="space-y-4">
@@ -94,7 +106,7 @@ export default function SenateCondorcetView({ data, states }: Props) {
             hardest to beat one-on-one without winning the most seats, since it has to be on the ballot
             in enough states to convert that into a majority.
           </div>
-          <div className="flex justify-center" style={{ overflowX: 'auto' }}>
+          <div ref={matrixRef} className="flex justify-center w-full [contain:inline-size]">
             <div style={{ minWidth: labelW + parties.length * cellSize }}>
               {/* Column headers */}
               <div className="flex" style={{ paddingLeft: labelW }}>
@@ -129,7 +141,7 @@ export default function SenateCondorcetView({ data, states }: Props) {
                       if (!cell || cell.n === 0) {
                         return <div key={col} style={{ width: cellSize, height: cellSize - 2, flexShrink: 0, margin: 1 }}
                           className="bg-slate-50 rounded-sm flex items-center justify-center">
-                          <span className="text-4xs text-slate-300">—</span>
+                          <span className="text-3xs text-slate-300">—</span>
                         </div>;
                       }
                       const wins = cell.winRate > 0.5;
@@ -157,10 +169,10 @@ export default function SenateCondorcetView({ data, states }: Props) {
                           })}
                           onMouseLeave={() => setTip(null)}
                         >
-                          <span style={{ fontSize: CHART_TYPE.cellValue, fontWeight: 700, color: wins ? SIGNAL.yesStrong : SIGNAL.noStrong }}>
+                          <span style={{ fontSize: cellSize < 34 ? CHART_TYPE.seriesLabel : CHART_TYPE.cellValue, fontWeight: 700, color: wins ? SIGNAL.yesStrong : SIGNAL.noStrong }}>
                             {Math.round(cell.winRate * 100)}%
                           </span>
-                          <span style={{ fontSize: CHART_TYPE.inMark, color: wins ? SIGNAL.yesStrong : SIGNAL.noStrong, opacity: 0.7 }}>
+                          <span style={{ fontSize: CHART_TYPE.axisTick, color: wins ? SIGNAL.yesStrong : SIGNAL.noStrong, opacity: 0.7 }}>
                             n={cell.n}
                           </span>
                         </div>

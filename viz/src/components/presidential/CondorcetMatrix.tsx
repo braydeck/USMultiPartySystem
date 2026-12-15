@@ -49,7 +49,7 @@ export function CondorcetMatrix({ matchups, condorcetWinner, scale = 1 }: Props)
   const cellSize = Math.round(baseCellSize * scale);
   const labelW = Math.round(56 * scale);
   const labelFontSize = Math.round(CHART_TYPE.axisTick * scale);
-  const cellFontSize = Math.round(CHART_TYPE.inMark * scale);
+  const cellFontSize = Math.round(CHART_TYPE.axisTick * scale);
   const totalW = labelW + sorted.length * cellSize;
 
   return (

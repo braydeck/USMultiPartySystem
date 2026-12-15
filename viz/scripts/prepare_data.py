@@ -827,6 +827,11 @@ _KEYPOS_MIN_COHESION = 15.0
 _KEYPOS_FILL_MIN_COHESION = 20.0
 
 
+# Items that never appear in "What sets X apart" (they stay in factor loadings and influences).
+# CC24_340d: TikTok ban, tied to a place and time no other item is (ruled 2026-12-14).
+_KEYPOS_EXCLUDE = {"CC24_340d"}
+
+
 def compute_key_positions_vs_neighbors(rows, cid, cluster_factors, n=5):
     """Top-n policy positions this party holds *cohesively* and that *distinguish* it from its
     two nearest neighbors in factor space, at most one per domain (grouped via
@@ -862,7 +867,8 @@ def compute_key_positions_vs_neighbors(rows, cid, cluster_factors, n=5):
             return None
 
     binary_rows = [r for r in rows if r["type"] == "binary"
-                   and r.get("domain") not in _NON_POLICY_DOMAINS]
+                   and r.get("domain") not in _NON_POLICY_DOMAINS
+                   and r.get("variable") not in _KEYPOS_EXCLUDE]
     scored = []
     for r in binary_rows:
         pct = _fnum(r.get(f"c{cid}"))

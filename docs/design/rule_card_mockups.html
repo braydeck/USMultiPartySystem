@@ -108,6 +108,31 @@
   .mstat .k { font-size:9.5px; font-weight:700; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); }
   .mstat .v { font-size:16px; font-weight:700; font-variant-numeric:tabular-nums; }
   .msub { font-size:11.5px; color:var(--ink2); margin-top:8px; padding-top:8px; border-top:1px dashed var(--border); }
+
+  .heat { display:grid; grid-template-columns:repeat(9, 1fr); gap:2px; }
+  .heat > div { height:30px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; font-variant-numeric:tabular-nums; }
+  .phead { display:grid; grid-template-columns:repeat(9, 1fr); gap:2px; position:sticky; top:0; background:#fff; padding:4px 0 6px; z-index:2; }
+  .phead span { font-size:9.5px; font-weight:800; text-align:center; border-radius:4px; color:#fff; padding:1px 0; }
+  .item { padding:9px 0 10px; border-bottom:1px solid var(--border); }
+  .item summary { list-style:none; cursor:pointer; }
+  .item summary::-webkit-details-marker { display:none; }
+  .itxt { font-size:12.5px; font-weight:600; line-height:1.3; margin-bottom:6px; display:flex; gap:6px; align-items:baseline; }
+  .itxt .us { margin-left:auto; flex:none; font-size:11px; font-weight:600; color:var(--muted); white-space:nowrap; }
+  .tagc { font-size:9.5px; font-weight:700; color:var(--muted); background:#f1f5f9; border-radius:4px; padding:0 4px; }
+  .idet { font-size:11.5px; color:var(--ink2); margin-top:7px; line-height:1.45; }
+  .strip { position:relative; height:46px; margin:4px 0 2px; }
+  .strip .ax { position:absolute; left:0; right:0; top:22px; height:2px; background:#e2e8f0; }
+  .strip .us { position:absolute; top:12px; width:2px; height:22px; background:#0f172a; }
+  .strip .dot { position:absolute; width:12px; height:12px; border-radius:50%; border:2px solid #fff; transform:translateX(-50%); }
+  .tri { display:grid; gap:2px; }
+  .tri > div { height:34px; border-radius:4px; display:flex; align-items:center; justify-content:center; font-size:11.5px; font-weight:700; }
+  .tri .rl, .tri .cl { font-size:10px; font-weight:800; background:none; }
+  .rank { display:grid; grid-template-columns:110px 1fr 30px; gap:6px; align-items:center; font-size:12.5px; padding:4px 0; }
+  .rank .bar { height:12px; border-radius:3px; background:#f1f5f9; position:relative; overflow:hidden; }
+  .rank .bar i { position:absolute; left:0; top:0; bottom:0; border-radius:3px; }
+  .chips { display:flex; flex-wrap:wrap; gap:4px; margin-bottom:10px; }
+  .chips button { font:inherit; font-size:11px; font-weight:700; border:1px solid var(--border); background:#fff; border-radius:999px; padding:3px 9px; cursor:pointer; }
+  .chips button.on { color:#fff; }
 </style>
 </head>
 <body>
@@ -119,11 +144,13 @@
     <button data-t="house" class="on">House</button>
     <button data-t="senate">Senate</button>
     <button data-t="phone">Phone</button>
+    <button data-t="phone2">Phone: Parties, Legislation</button>
   </nav>
 
   <div id="house"></div>
   <div id="senate" hidden></div>
   <div id="phone" hidden></div>
+  <div id="phone2" hidden></div>
 </main>
 <div id="tip"></div>
 
@@ -581,6 +608,70 @@ function phoneB() {
     <div class="phones">${house}${senate}</div></section>`;
 }
 document.getElementById('phone').append(...[phoneA(), phoneB()].map(el));
+const SH = [[0,[30,42,74]],[25,[91,96,112]],[50,[154,148,115]],[75,[214,195,90]],[100,[242,223,58]]];
+const shade = (v) => { for (let i = 1; i < SH.length; i++) if (v <= SH[i][0]) { const [a, ca] = SH[i-1], [b, cb] = SH[i], t = (v - a) / (b - a); return `rgb(${ca.map((c, k) => Math.round(c + (cb[k] - c) * t)).join(',')})`; } return 'rgb(242,223,58)'; };
+const ink = (v) => v < 45 ? '#fff' : '#1e293b';
+const ITEMS = [
+  { q:'Forgive up to $20k of student loan debt per person', tags:['SO','EC'], us:53, v:[100,98,94,37,85,95,12,32,1], c:'DSA,PRG,LBR,STY,OAO,CON,NAT', d:'DSA,PRG,LBR,STY,OAO,CON,NAT' },
+  { q:'Raise corporate income tax from 21% to 28%', tags:[], us:57, v:[98,98,89,76,60,79,41,31,8], c:'DSA,PRG,LBR,CUP,NAT', d:'DSA,PRG,LBR,LP,NAT' },
+  { q:'Extend the 2017 tax cuts', tags:['CC'], us:64, v:[14,7,33,42,75,60,81,53,96], c:'DSA,PRG,CON,NAT', d:'DSA,PRG,LBR,NAT' },
+  { q:'Allow rates on $400k+ earners to rise to 35%', tags:['CC','EC'], us:64, v:[99,98,92,80,73,90,54,38,13], c:'DSA,PRG,LBR,CUP,OAO,CON,NAT', d:'DSA,PRG,LBR,LP,NAT' },
+  { q:'Spend $150B/yr on infrastructure', tags:['EC'], us:80, v:[99,99,96,89,75,97,77,38,63], c:'DSA,PRG,LBR,CUP,STY,OAO,CON', d:'LP' },
+];
+const names = (csv) => csv.split(',').map(k => NAME[k]).join(', ').replace(/, ([^,]*)$/, ', and $1');
+const phead = () => `<div class="phead">${ORDER.map(k => `<span style="background:${PARTY[k]}">${k}</span>`).join('')}</div>`;
+
+function partiesQ1() {
+  const body = ITEMS.map(it => `<details class="item"><summary>
+      <div class="itxt"><span>${it.tags.map(t => `<span class="tagc">${t}</span> `).join('')}${it.q}</span><span class="us">US ${it.us}%</span></div>
+      <div class="heat">${it.v.map(v => `<div style="background:${shade(v)};color:${ink(v)}">${v}</div>`).join('')}</div></summary>
+      <div class="idet"><b>United:</b> ${names(it.c)}.<br><b>Far from the US:</b> ${names(it.d)}.</div></details>`).join('');
+  return `<div class="phone"><div class="ph-h">Taxes &amp; Economy <span class="tagc" style="font-size:10.5px">5 diverge</span></div>
+    <div style="font-size:11.5px;color:var(--ink2);margin:0 0 6px">% of each party’s voters who support. Tap a position for which parties are united on it.</div>
+    ${phead()}${body}
+    <div style="display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:8px">${[0,25,50,75,100].map(v => `<i style="width:14px;height:10px;border-radius:2px;background:${shade(v)}"></i>`).join('')} 0% → 100% support</div></div>`;
+}
+function partiesQ2() {
+  const body = ITEMS.map(it => `<div class="item"><div class="itxt"><span>${it.q}</span></div>
+      <div class="strip"><div class="ax"></div><div class="us" style="left:${it.us}%" title="US ${it.us}%"></div>
+      ${it.v.map((v, i) => `<div class="dot" style="left:${v}%;top:${(i % 3) * 13 + 4}px;background:${PARTY[ORDER[i]]}" title="${ORDER[i]} ${v}%"></div>`).join('')}</div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--muted)"><span>0%</span><span>US ${it.us}%</span><span>100%</span></div></div>`).join('');
+  return `<div class="phone"><div class="ph-h">Taxes &amp; Economy</div>
+    <div style="font-size:11.5px;color:var(--ink2);margin:0 0 6px">Each dot is a party’s support. The line is the US average.</div>${body}
+    <div class="legend" style="margin-top:8px;font-size:10.5px">${ORDER.map(p => `<span><i class="sw" style="background:${PARTY[p]}"></i>${p}</span>`).join('')}</div></div>`;
+}
+const AG = { DSA:{PRG:92,LBR:88,CUP:68,STY:63,OAO:69,CON:42,LP:53,NAT:26}, PRG:{LBR:93,CUP:75,STY:69,OAO:75,CON:48,LP:57,NAT:32}, LBR:{CUP:80,STY:75,OAO:81,CON:54,LP:64,NAT:38},
+  CUP:{STY:85,OAO:88,CON:73,LP:74,NAT:56}, STY:{OAO:88,CON:78,LP:78,NAT:61}, OAO:{CON:72,LP:70,NAT:55}, CON:{LP:80,NAT:83}, LP:{NAT:71} };
+const ag = (a, b) => AG[a]?.[b] ?? AG[b]?.[a];
+function legL1() {
+  const cols = ORDER.slice(0, 8), rows = ORDER.slice(1);
+  const cells = [`<div></div>`, ...cols.map(c => `<div class="cl" style="color:${PARTY[c]}">${c}</div>`)];
+  rows.forEach((r, i) => { cells.push(`<div class="rl" style="color:${PARTY[r]}">${r}</div>`); cols.forEach((c, j) => cells.push(j <= i ? `<div style="background:${shade(ag(r, c))};color:${ink(ag(r, c))}">${ag(r, c)}</div>` : `<div style="background:none"></div>`)); });
+  return `<div class="phone"><div class="ph-h">How often parties vote together</div>
+    <div style="font-size:11.5px;color:var(--ink2);margin:0 0 8px">100 minus the average gap in support across the 37 bills. Each pair appears once.</div>
+    <div class="tri" style="grid-template-columns:34px repeat(8, 1fr)">${cells.join('')}</div>
+    <div style="display:flex;gap:6px;align-items:center;font-size:10.5px;color:var(--muted);margin-top:8px">${[0,25,50,75,100].map(v => `<i style="width:14px;height:10px;border-radius:2px;background:${shade(v)}"></i>`).join('')} 0 opposite → 100 identical</div></div>`;
+}
+function legL2() {
+  const pick = 'STY';
+  const others = ORDER.filter(k => k !== pick).map(k => [k, ag(pick, k)]).sort((a, b) => b[1] - a[1]);
+  return `<div class="phone"><div class="ph-h">How often parties vote together</div>
+    <div class="chips">${ORDER.map(k => `<button class="${k === pick ? 'on' : ''}" style="${k === pick ? `background:${PARTY[k]};border-color:${PARTY[k]}` : ''}">${k}</button>`).join('')}</div>
+    <div style="font-size:11.5px;color:var(--ink2);margin:0 0 6px">${NAME[pick]} votes with:</div>
+    ${others.map(([k, v]) => `<div class="rank"><span style="font-weight:600">${NAME[k]}</span><span class="bar"><i style="width:${v}%;background:#475569"></i></span><span style="text-align:right;font-weight:700;font-variant-numeric:tabular-nums">${v}</span></div>`).join('')}</div>`;
+}
+function phone2() {
+  return `<section class="variant"><div class="vhead"><span class="vtag">Q1</span><h2>Parties, positions by party: each position on its own line, nine cells under it</h2></div>
+    <p class="vnote">The position text moves above its row, so the nine party cells get the full width (no sideways scroll, 11.5px numbers). Party header stays pinned. US average moves beside the text. The C/M/D badges become a sentence that opens on tap.</p>
+    <div class="phones">${partiesQ1()}${partiesQ2()}</div>
+    <p class="vnote" style="margin-top:10px"><b>Right, Q2:</b> one dot per party on a 0-100 line, US as a tick. Shows spread at a glance, but close parties overlap and party identity rests on color.</p></section>
+    <section class="variant"><div class="vhead"><span class="vtag">L1</span><h2>Legislation, how often parties vote together: lower triangle</h2></div>
+    <p class="vnote">The matrix is symmetric with an empty diagonal, so the phone shows each pair once: 8 columns instead of 9 and 36 cells instead of 81, wide enough for 11.5px numbers with no scroll.</p>
+    <div class="phones">${legL1()}${legL2()}</div>
+    <p class="vnote" style="margin-top:10px"><b>Right, L2:</b> pick a party, see the other eight ranked. Easiest to read for one party, but loses the whole-chamber picture.</p></section>`;
+}
+document.getElementById('phone2').append(...[...el(`<div>${phone2()}</div>`).children]);
+
 
 
 document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
@@ -588,6 +679,7 @@ document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => {
   document.getElementById('house').hidden = b.dataset.t !== 'house';
   document.getElementById('senate').hidden = b.dataset.t !== 'senate';
   document.getElementById('phone').hidden = b.dataset.t !== 'phone';
+  document.getElementById('phone2').hidden = b.dataset.t !== 'phone2';
 });
 document.addEventListener('click', (e) => { const b = e.target.closest('.info'); document.querySelectorAll('.info.open').forEach(x => { if (x !== b) x.classList.remove('open'); }); if (b) b.classList.toggle('open'); });
 const tip = document.getElementById('tip');

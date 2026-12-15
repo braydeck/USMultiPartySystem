@@ -78,7 +78,7 @@ export function StagedSankey({ data }: Props) {
         .attr('y', 14)
         .attr('text-anchor', 'middle')
         .attr('fill', '#64748b')
-        .attr('font-size', 9)
+        .attr('font-size', 10)
         .attr('font-weight', '600')
         .attr('letter-spacing', '0.05em')
         .text(label.toUpperCase());
@@ -144,7 +144,7 @@ export function StagedSankey({ data }: Props) {
       .attr('fill', (d: ExtNode) => getBlendColor((d as unknown as SNode).label))
       .attr('font-size', (d: ExtNode) => {
         const sn = d as unknown as SNode;
-        return sn.stageIdx === 4 ? 11 : 9;
+        return sn.stageIdx === 4 ? 11 : 10;
       })
       .attr('font-weight', (d: ExtNode) => {
         const sn = d as unknown as SNode;

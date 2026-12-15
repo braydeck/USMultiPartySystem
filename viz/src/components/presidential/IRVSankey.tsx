@@ -59,13 +59,13 @@ export function IRVSankey({ rounds, irvWinner }: Props) {
     // whole width: at 600px+ they are the sizes this was tuned at, and they ease down to
     // roughly half that by 320px. The flow keeps at least half the width either way.
     const narrow = Math.max(0, Math.min(1, (600 - width) / 280));
-    const padL = Math.round(56 - 24 * narrow);
+    const padL = Math.round(56 - 14 * narrow);
     const padR = Math.round(80 - 36 * narrow);
     const padT = 36, padB = 16;
     // Labels follow the same ramp; below ~360px the round headers would collide otherwise.
-    const fontEnd = 11 - 2 * narrow;
-    const fontStart = 9 - 1.5 * narrow;
-    const fontHeader = 9 - 1.5 * narrow;
+    const fontEnd = 11 - 1 * narrow;
+    const fontStart = 10;
+    const fontHeader = 10;
 
     // Build display labels (CON_1 → CON when sole numbered variant)
     const allCodes = new Set<string>();

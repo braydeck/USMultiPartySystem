@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { PARTY_COLORS, PARTY_NAMES, getContrastText, buildDisplayLabels } from '../../constants/parties';
 import { Button } from '@/components/ui/button';
 import type { SenateWinnowData, SenateWinnowFinalist } from '../../types';
-import { DENSE_LABEL } from '../../constants/typography';
+const DENSE_LABEL = 'text-3xs text-muted-foreground uppercase tracking-wider';
 
 interface Props {
   data: SenateWinnowData;
@@ -78,7 +78,7 @@ function WinnowBar({ party, label, sublabel, firstChoice, sources, total, quotaP
                     borderLeft: seg.own ? undefined : '1px solid rgba(255,255,255,0.6)',
                   }}>
                   {seg.pct >= MIN_LABEL_PCT && (
-                    <span className="text-4xs font-bold truncate px-1 chip-text"
+                    <span className="text-3xs font-bold truncate px-1 chip-text"
                       style={{ color: getContrastText(segColor) }}>
                       {seg.own ? 'Own' : seg.party} {seg.pct.toFixed(1)}
                     </span>
@@ -178,7 +178,7 @@ export function SenateWinnowCard({ data }: Props) {
               Slots
             </div>
             <div className="flex-1 min-w-0 relative h-3">
-              <div className="absolute text-4xs font-semibold text-muted-foreground -translate-x-1/2 whitespace-nowrap"
+              <div className="absolute text-3xs font-semibold text-muted-foreground -translate-x-1/2 whitespace-nowrap"
                 style={{ left: `${(quota / AXIS_MAX) * 100}%` }}>
                 quota
               </div>
@@ -200,7 +200,7 @@ export function SenateWinnowCard({ data }: Props) {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-24 shrink-0" />
-            <div className="flex-1 min-w-0 relative text-4xs text-muted-foreground h-4">
+            <div className="flex-1 min-w-0 relative text-3xs text-muted-foreground h-4">
               {axisTicks.map(t => {
                 const frac = (t / AXIS_MAX) * 100;
                 return (

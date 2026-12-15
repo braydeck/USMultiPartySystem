@@ -85,7 +85,7 @@ export function SlateRangeCard({ gi, nDraws }: { gi: number; nDraws: number }) {
         <span />
         <div className="flex gap-1 mb-1">
           {GAP_STOPS.map((g, i) => (
-            <span key={g} className={`flex-1 text-center text-4xs tabular-nums ${i === gi
+            <span key={g} className={`flex-1 text-center text-3xs tabular-nums ${i === gi
               ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>{g}%</span>
           ))}
         </div>

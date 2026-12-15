@@ -1,6 +1,6 @@
 import { useCallback, useMemo, type ReactNode } from 'react';
 import { PARTY_NAMES, getContrastText } from '../../constants/parties';
-import { HexStateCartogram, type StateFill } from '../shared/HexStateCartogram';
+import { HexStateCartogram, stateName, type StateFill } from '../shared/HexStateCartogram';
 import { dealTiles, f5FillOrder, partyOf, tileColor } from '../../lib/stateTiles';
 import type { Cartogram } from '../../lib/hexCartogram';
 import { largestRemainder } from '../../lib/ecAllocation';
@@ -185,8 +185,8 @@ export function CartogramPanel({ view, children }: { view: CartogramView; childr
 
   const tooltip = (abbr: string) => (
     <>
-      <span className="font-semibold">{abbr}</span>
-      {evByAbbr && ` — ${evByAbbr[abbr] ?? 0} elector${evByAbbr[abbr] === 1 ? '' : 's'}`}
+      <span className="font-semibold">{stateName(abbr)}</span>
+      {evByAbbr && ` · ${evByAbbr[abbr] ?? 0} elector${evByAbbr[abbr] === 1 ? '' : 's'}`}
       <div className="flex flex-wrap gap-1 mt-1">
         {splitFor(abbr).map(c => (
           <span key={c} className="px-1 rounded text-3xs font-bold text-white"

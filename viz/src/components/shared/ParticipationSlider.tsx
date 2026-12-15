@@ -29,7 +29,7 @@ export function ParticipationSlider({ value, onChange }: Props) {
         <div className="relative h-1 rounded bg-amber-200/70">
           <div className="absolute inset-y-0 left-0 rounded bg-emerald-400/70" style={{ width: '58.33%' }} />
         </div>
-        <div className="flex justify-between text-4xs text-muted-foreground leading-none">
+        <div className="flex justify-between text-3xs text-muted-foreground leading-none">
           <span>Observed</span>
           <span className="font-semibold text-foreground">{value}% · {ZONE[value]}</span>
           <span>Stress</span>

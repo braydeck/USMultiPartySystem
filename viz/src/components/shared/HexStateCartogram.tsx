@@ -6,6 +6,8 @@ import {
   type Cartogram, type CartogramBasis, type StateGeometry,
 } from '../../lib/hexCartogram';
 import { CARD_HINT, FOOTNOTE } from '../../constants/typography';
+import { US_STATES } from '../house/StateDrilldown';
+import { useIsPhone } from '../../hooks/useIsPhone';
 
 /**
  * The shell every state-level hex cartogram shares: loading, zoom, label placement, state
@@ -30,6 +32,9 @@ const MAX_MAP_VH = 68;
 
 /** A fixed heavy stroke is wider than Alaska's panhandle, so taper the outline by size. */
 const stateTaper = (tiles: number) => Math.min(1, Math.max(0.4, Math.sqrt(tiles / 10)));
+
+/** Full state name for a tooltip heading; falls back to the code. */
+export const stateName = (abbr: string) => US_STATES.find(s => s.abbr === abbr)?.name ?? abbr;
 
 /** Tile groups for one state: a merged path per party, so a recolour rewrites a few paths. */
 export interface StateFill {
@@ -57,7 +62,13 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
   const [loaded, setLoaded] = useState<{ basis: CartogramBasis; cg: Cartogram } | null>(null);
   const [err, setErr] = useState(false);
   const cg = loaded?.basis === basis ? loaded.cg : null;
+  // `hover` follows a mouse; `tapped` is the touch equivalent, toggled by a tap and cleared by
+  // tapping elsewhere. Everything below reads the one that is live as `active`.
   const [hover, setHover] = useState<{ abbr: string; x: number; y: number } | null>(null);
+  const [tapped, setTapped] = useState<{ abbr: string; x: number; y: number } | null>(null);
+  const active = hover ?? tapped;
+  const phone = useIsPhone();
+  const pointerType = useRef('mouse');
   const [width, setWidth] = useState(1000);
   const boxRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -75,7 +86,9 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
   useEffect(() => {
     const el = boxRef.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width || 1000));
+    const ro = new ResizeObserver(([e]) => {
+      setWidth(e.contentRect.width || 1000);
+    });
     ro.observe(el);
     return () => ro.disconnect();
   }, []);
@@ -131,6 +144,15 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
     d3.select(svgRef.current).call(z).on('dblclick.zoom', null);
   }, [view]);
 
+  useEffect(() => {
+    if (!tapped) return;
+    const away = (e: PointerEvent) => {
+      if (!boxRef.current?.contains(e.target as Node)) setTapped(null);
+    };
+    document.addEventListener('pointerdown', away);
+    return () => document.removeEventListener('pointerdown', away);
+  }, [tapped]);
+
   const resetZoom = useCallback(() => {
     if (!svgRef.current || !zoomRef.current) return;
     d3.select(svgRef.current).transition().duration(500)
@@ -156,7 +178,7 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
 
   return (
     <div className="flex flex-col md:flex-row gap-4">
-      <div className="shrink-0 md:w-44 md:pt-1">{sidebar(hover?.abbr ?? null)}</div>
+      <div className="shrink-0 md:w-44 md:pt-1">{sidebar(active?.abbr ?? null)}</div>
 
       <div className="flex-1 min-w-0">
         <div className="mx-auto w-full" style={{ maxWidth: maxW }}>
@@ -167,6 +189,14 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
                 style={{ left: Math.min(hover.x + 12, width - 220), top: hover.y - 8 }}
                 role="status" aria-live="polite">
                 {tooltip(hover.abbr)}
+              </div>
+            )}
+            {/* Touch readout: pinned to the half of the map away from the tapped point, so the
+                finger and the readout never sit on the state, and inside the box by construction. */}
+            {!hover && tapped && (
+              <div className={`absolute left-2 z-10 bg-white border border-border rounded px-2 py-1 text-xs text-foreground shadow-md pointer-events-none ${tapped.y > (boxRef.current?.clientHeight ?? 0) / 2 ? 'top-2 max-w-[calc(100%-9rem)]' : 'bottom-2 max-w-[calc(100%-1rem)]'}`}
+                role="status" aria-live="polite">
+                {tooltip(tapped.abbr)}
               </div>
             )}
             <div className="absolute top-2 right-2 z-10 flex gap-1">
@@ -181,7 +211,9 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
             </div>
             <svg ref={svgRef} viewBox={`${view.x} ${view.y} ${view.w} ${view.h}`}
               style={{ width: '100%', height: 'auto', display: 'block', cursor: 'grab' }}
-              onMouseLeave={() => setHover(null)}>
+              onPointerDown={e => { pointerType.current = e.pointerType; }}
+              onClick={() => setTapped(null)}
+              onPointerLeave={e => { if (e.pointerType === 'mouse') setHover(null); }}>
               <defs>
                 {cg.states.filter(s => s.clip).map(s => (
                   <clipPath key={s.abbr} id={`hsc-${basis}-${s.abbr}`}><path d={s.outline} /></clipPath>
@@ -192,27 +224,36 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
                 {cg.states.map(st => (
                   <StateTiles key={st.abbr} st={st} basis={basis}
                     groups={fillByAbbr[st.abbr]?.groups ?? []} wSeat={wSeat}
-                    dim={hover !== null && hover.abbr !== st.abbr}
+                    dim={active !== null && active.abbr !== st.abbr}
                     onHover={e => {
+                      if (e.pointerType !== 'mouse') return;
                       const r = boxRef.current?.getBoundingClientRect();
                       setHover({ abbr: st.abbr, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
                     }}
-                    onLeave={() => setHover(null)} />
+                    onLeave={e => { if (e.pointerType === 'mouse') setHover(null); }}
+                    onTap={e => {
+                      if (pointerType.current === 'mouse') return;
+                      e.stopPropagation();
+                      const r = boxRef.current?.getBoundingClientRect();
+                      setTapped(t => t?.abbr === st.abbr ? null
+                        : { abbr: st.abbr, x: e.clientX - (r?.left ?? 0), y: e.clientY - (r?.top ?? 0) });
+                    }} />
                 ))}
 
                 {/* Outlines last and unclipped: clipping them would halve the stroke. */}
                 <g fill="none" stroke={C_STATE} strokeLinejoin="round" strokeLinecap="round" pointerEvents="none">
                   {cg.states.map(st => (
                     <path key={st.abbr} d={st.outline}
-                      strokeWidth={wStateBase * stateTaper(st.seatCount) * (hover?.abbr === st.abbr ? 1.9 : 1)}
-                      opacity={hover !== null && hover.abbr !== st.abbr ? 0.35 : 1}
+                      strokeWidth={wStateBase * stateTaper(st.seatCount) * (active?.abbr === st.abbr ? 1.9 : 1)}
+                      opacity={active !== null && active.abbr !== st.abbr ? 0.35 : 1}
                       vectorEffect="non-scaling-stroke" />
                   ))}
                 </g>
 
+                {/* Under 640px the labels would render near 3.5px, so the state shows on tap instead. */}
                 <g pointerEvents="none">
-                  {labels.map(l => (
-                    <g key={l.abbr} opacity={hover !== null && hover.abbr !== l.abbr ? 0.4 : 1}>
+                  {!phone && labels.map(l => (
+                    <g key={l.abbr} opacity={active !== null && active.abbr !== l.abbr ? 0.4 : 1}>
                       {l.leader && (
                         <line x1={l.leader[0]} y1={l.leader[1]} x2={l.leader[2]} y2={l.leader[3]}
                           stroke="#94a3b8" strokeWidth={Math.max(0.6, wStateBase * 0.4)} vectorEffect="non-scaling-stroke" />
@@ -230,6 +271,7 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
               </g>
             </svg>
           </div>
+          {phone && <p className={`${CARD_HINT} mt-2`}>Tap a state for details.</p>}
           <p className={`${FOOTNOTE} mt-2`}>
             {footnote}{' '}
             Cartogram concept and state outlines:{' '}
@@ -244,14 +286,15 @@ export function HexStateCartogram({ basis, fills, sidebar, tooltip, footnote, ar
 }
 
 /** One state: tile fills and the hex texture, clipped to the state outline. */
-function StateTiles({ st, basis, groups, wSeat, dim, onHover, onLeave }: {
+function StateTiles({ st, basis, groups, wSeat, dim, onHover, onLeave, onTap }: {
   st: StateGeometry;
   basis: CartogramBasis;
   groups: { party: string; d: string; color: string }[];
   wSeat: number;
   dim: boolean;
-  onHover: (e: React.MouseEvent) => void;
-  onLeave: () => void;
+  onHover: (e: React.PointerEvent) => void;
+  onLeave: (e: React.PointerEvent) => void;
+  onTap: (e: React.MouseEvent) => void;
 }) {
   const clip = st.clip ? `url(#hsc-${basis}-${st.abbr})` : undefined;
   return (
@@ -264,7 +307,7 @@ function StateTiles({ st, basis, groups, wSeat, dim, onHover, onLeave }: {
         strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
       <g fill="transparent">
         {st.districtPaths.map((d, i) => (
-          <path key={i} d={d} onMouseMove={onHover} onMouseLeave={onLeave} />
+          <path key={i} d={d} onPointerMove={onHover} onPointerLeave={onLeave} onClick={onTap} />
         ))}
       </g>
     </g>

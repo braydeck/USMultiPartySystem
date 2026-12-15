@@ -12,7 +12,7 @@ import type { SeatInterval } from '../../lib/uncertainty';
  *  of strips needs one key above the group, not one per strip. */
 export function RangeKey() {
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-4xs text-muted-foreground">
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-3xs text-muted-foreground">
       <span className="flex items-center gap-1.5">
         <span className="w-5 h-2.5 rounded-sm bg-foreground/25" />
         95% of resamples
@@ -89,7 +89,7 @@ export function SeatRangeStrip({ seats, order, label, max: maxOverride, chamber 
       })}
       <div className="flex items-center gap-2">
         <span className="w-10 shrink-0" />
-        <div className="flex-1 flex justify-between text-4xs text-muted-foreground">
+        <div className="flex-1 flex justify-between text-3xs text-muted-foreground">
           <span>0</span><span>{max} seats</span>
         </div>
         <span className="w-24 shrink-0" />

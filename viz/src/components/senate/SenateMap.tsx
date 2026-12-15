@@ -149,7 +149,7 @@ export function SenateMap({ seats, states }: Props) {
               onMouseEnter={() => setTooltip(tooltipFor('DC', dc, u))}
               onMouseLeave={() => setTooltip(null)}
             >
-              <div className="text-center text-4xs font-bold text-muted-foreground mb-0.5 leading-none">DC</div>
+              <div className="text-center text-3xs font-bold text-muted-foreground mb-0.5 leading-none">DC</div>
               <div
                 className="rounded border border-slate-300 w-12 h-7"
                 style={{

@@ -4,7 +4,7 @@ import { PARTY_COLORS, PARTY_NAMES, getContrastText } from '../../constants/part
 import { IRVSankey } from '../presidential/IRVSankey';
 import type { SenateIrvRoundsData, SenateCoalitionAverage } from '../../types';
 import type { StateUncertainty } from '../../lib/uncertainty';
-import { DENSE_LABEL } from '../../constants/typography';
+const DENSE_LABEL = 'text-3xs text-muted-foreground uppercase tracking-wider';
 
 interface Props {
   data: SenateIrvRoundsData;
@@ -79,7 +79,7 @@ function CoalitionBar({ avg, onTip }: {
                   }}
                 >
                   {seg.pct >= MIN_LABEL_PCT && (
-                    <span className="text-4xs font-bold truncate px-1 chip-text"
+                    <span className="text-3xs font-bold truncate px-1 chip-text"
                       style={{ color: getContrastText(segColor) }}>
                       {seg.own ? 'Own' : seg.party} {seg.pct.toFixed(1)}
                     </span>
@@ -176,7 +176,7 @@ export function SenateCoalitionCard({ data, states }: Props) {
               Seats
             </div>
             <div className="flex-1 min-w-0 relative h-3">
-              <div className="absolute text-4xs font-semibold text-muted-foreground -translate-x-1/2 whitespace-nowrap"
+              <div className="absolute text-3xs font-semibold text-muted-foreground -translate-x-1/2 whitespace-nowrap"
                 style={{ left: `${MAJORITY}%` }}>
                 50% majority
               </div>
@@ -193,7 +193,7 @@ export function SenateCoalitionCard({ data, states }: Props) {
               name — a justify-between row would drift with each label's own width. */}
           <div className="flex items-center gap-2">
             <div className="w-24 shrink-0" />
-            <div className="flex-1 min-w-0 relative h-4 text-4xs text-muted-foreground">
+            <div className="flex-1 min-w-0 relative h-4 text-3xs text-muted-foreground">
               {[0, 25, 50, 75, 100].map(t => (
                 <span key={t}
                   className="absolute whitespace-nowrap"
@@ -208,7 +208,7 @@ export function SenateCoalitionCard({ data, states }: Props) {
           </div>
           <div className="flex items-center gap-2">
             <div className="w-24 shrink-0" />
-            <div className="flex-1 min-w-0 text-4xs text-muted-foreground">
+            <div className="flex-1 min-w-0 text-3xs text-muted-foreground">
               Share of the state electorate
             </div>
           </div>

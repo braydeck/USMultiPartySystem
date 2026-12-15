@@ -1,6 +1,6 @@
 import { useCallback, useMemo } from 'react';
 import { PARTY_NAMES } from '../../constants/parties';
-import { HexStateCartogram, type StateFill } from '../shared/HexStateCartogram';
+import { HexStateCartogram, stateName, type StateFill } from '../shared/HexStateCartogram';
 import { dealTiles, f5FillOrder, partyOf, tileColor } from '../../lib/stateTiles';
 import { largestRemainder } from '../../lib/ecAllocation';
 import type { Cartogram } from '../../lib/hexCartogram';
@@ -169,8 +169,8 @@ export function PrimaryShareCartogram({ stageShares, stage, primaryData }: Props
     const codes = splitFor(abbr);
     return (
       <>
-        <span className="font-semibold">{abbr}</span>
-        {codes.length === 0 && <span className="text-muted-foreground"> — pod {state?.pod}, votes later</span>}
+        <span className="font-semibold">{stateName(abbr)}</span>
+        {codes.length === 0 && <span className="text-muted-foreground"> · pod {state?.pod}, votes later</span>}
         <div className="flex flex-wrap gap-1 mt-1">
           {codes.map(c => (
             <span key={c} className="px-1 rounded text-3xs font-bold text-white"

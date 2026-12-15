@@ -88,7 +88,7 @@ export function PartyFlowBars({ rows, axes, extras = [] }: {
                       </span>
                     )}
                     {s.share >= 0.05 && s.share < 0.10 && (
-                      <span className="text-4xs font-semibold chip-text" style={{ color: getContrastText(c) }}>
+                      <span className="text-3xs font-semibold chip-text" style={{ color: getContrastText(c) }}>
                         {pct(s.share)}%
                       </span>
                     )}

@@ -62,7 +62,7 @@ function StopColumn({ dist, order, stop, active }: {
             title={`${name(c)} wins ${pct(dist[c] ?? 0)} of resamples at ${stop}% gap closed`} />
         ))}
       </div>
-      <span className={`text-4xs tabular-nums ${active
+      <span className={`text-3xs tabular-nums ${active
         ? 'font-semibold text-foreground' : 'text-muted-foreground'}`}>{stop}</span>
     </div>
   );

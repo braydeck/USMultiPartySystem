@@ -176,7 +176,7 @@ function WinnerBar({ w, onTip }: {
                 }}
               >
                 {widthPct > 12 && (
-                  <span className="text-4xs font-bold truncate px-0.5 chip-text"
+                  <span className="text-3xs font-bold truncate px-0.5 chip-text"
                     style={{ color: getContrastText(seg.color), textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
                     {seg.label} {seg.pct.toFixed(1)}%
                   </span>
@@ -186,7 +186,7 @@ function WinnerBar({ w, onTip }: {
           })}
         </div>
       </div>
-      <span className="text-4xs font-bold text-muted-foreground shrink-0 w-10 text-right">
+      <span className="text-3xs font-bold text-muted-foreground shrink-0 w-10 text-right">
         {w.retained.toFixed(1)}%
       </span>
     </div>
@@ -246,7 +246,7 @@ function EliminatedRow({ e, onTip }: { e: BucketEliminated; onTip: (t: TooltipIn
                   }}
                 >
                   {d.pct > 12 && (
-                    <span className="text-4xs font-bold truncate px-0.5 chip-text"
+                    <span className="text-3xs font-bold truncate px-0.5 chip-text"
                       style={{ color: getContrastText(destColor), textShadow: '0 1px 2px rgba(0,0,0,0.5)' }}>
                       {d.code} {d.pct.toFixed(0)}%
                     </span>
@@ -260,7 +260,7 @@ function EliminatedRow({ e, onTip }: { e: BucketEliminated; onTip: (t: TooltipIn
                 style={{ width: `${remainder}%`, backgroundColor: '#94a3b8', opacity: 0.3 }}
               >
                 {remainder > 8 && (
-                  <span className="text-4xs text-muted-foreground">exh {remainder.toFixed(0)}%</span>
+                  <span className="text-3xs text-muted-foreground">exh {remainder.toFixed(0)}%</span>
                 )}
               </div>
             )}

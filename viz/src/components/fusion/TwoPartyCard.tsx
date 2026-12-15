@@ -32,7 +32,7 @@ function Stack({ parts }: { parts: { label: string; v: number; fill: string; tag
   return (
     <div className="flex h-4 flex-1 overflow-hidden rounded-sm bg-muted">
       {parts.filter(x => x.v > 0).map(x => (
-        <div key={x.label} className="flex items-center justify-center text-4xs font-semibold tabular-nums"
+        <div key={x.label} className="flex items-center justify-center text-3xs font-semibold tabular-nums"
           style={{ width: `${x.v}%`, backgroundColor: x.fill, color: getContrastText(x.fill) }} title={`${x.label}: ${x.v.toFixed(1)}%`}>
           {x.tag && x.v >= 14 ? `${x.tag} ${Math.round(x.v)}` : x.v >= 9 ? `${Math.round(x.v)}` : ''}
         </div>

@@ -206,7 +206,7 @@ export default function FinalistJourneys({ data, sankeyData }: Props) {
                   />
                   {/* Pct label inside or outside bar */}
                   <span
-                    className="absolute top-0 h-full flex items-center text-4xs font-semibold"
+                    className="absolute top-0 h-full flex items-center text-3xs font-semibold"
                     style={{
                       left: `${Math.min((snap.pct / globalMax) * 100 + 1, 95)}%`,
                       color: '#475569',
@@ -217,7 +217,7 @@ export default function FinalistJourneys({ data, sankeyData }: Props) {
                 </div>
 
                 {/* Annotation */}
-                <div className="text-4xs text-muted-foreground w-44 shrink-0 truncate">
+                <div className="text-3xs text-muted-foreground w-44 shrink-0 truncate">
                   {snap.delta < -1 && snap.surplusTo.length > 0 && (
                     <span>
                       <span className="text-amber-500">↗</span> surplus → {snap.surplusTo.join(', ')}

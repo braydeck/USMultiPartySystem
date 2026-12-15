@@ -251,7 +251,7 @@ function SingleRace({ meta: rawMeta, voters }: { meta: SRMeta; voters: SRVoters 
           Party makeup · {coalitionLabel}
         </h4>
         <p className={`${CARD_HINT} -mt-1`}>
-          First-choice party of this electorate — the pool each candidate draws from.
+          First-choice party of this electorate: the pool each candidate draws from.
         </p>
         <PartyStackBar shares={breakdown} height={30} />
       </Card>

@@ -140,7 +140,7 @@ export function QuizResult({ cluster, seats, totalSeats, shared, ranking, onReta
             })}
           </div>
           <div className="text-xs text-muted-foreground mt-2">
-            Estimated by placing your answers in the model's 5-factor space and comparing to each party's distribution (a soft classification, like the model uses, from this {''}quiz subset).
+            Estimated by placing your answers in the model's four-factor space and comparing to each party's distribution (a soft classification, like the model uses, from this {''}quiz subset).
           </div>
         </div>
       )}

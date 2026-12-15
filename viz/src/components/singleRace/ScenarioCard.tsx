@@ -105,7 +105,7 @@ export function ScenarioCard(props: Props) {
             Each slider converts unlikely voters into active ones, shifting the projected result above.
           </p>
         </div>
-        <div className="flex items-center gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
           <MobSlider label={aCand.party} color={aColor} value={aMobRate} onChange={setAMobRate} />
           <MobSlider label={bCand.party} color={bColor} value={bMobRate} onChange={setBMobRate} />
         </div>
@@ -159,7 +159,7 @@ function MobSlider({ label, color, value, onChange }: {
 }) {
   return (
     <div className="flex-1 flex items-center gap-2">
-      <label className="text-3xs font-semibold uppercase tracking-wider shrink-0" style={{ color }}>
+      <label className="text-3xs font-semibold uppercase tracking-wider shrink-0 min-w-[8.5rem] sm:min-w-0" style={{ color }}>
         {label} mobilize
       </label>
       <input
