@@ -10,33 +10,27 @@ and what the app displays. Treat them as ground truth for public-facing claims.
 
 ## House party sizes ("seats won", "largest party")
 
-**Source:** `viz/src/data/houseSeats.json` (= `data/outputs/pure_multi/house/stv_seat_summary.csv`)
-This is the **party-line** (a.k.a. `rawMulti` / pure_multi) STV result — the viz's default House view.
+**Source:** `viz/src/data/houseDepthNational.json`, `["top7"]["double"]["5"]["national"]["stvSeats"]` (ballot depth 7, double magnitude, 5% turnout gap: the app defaults; built by `viz/scripts/prepare_data.py` from the depth-7 House runs).
+This is the **party-line** (a.k.a. `rawMulti` / pure_multi) STV result, the House tab's default view. The old `houseSeats*.json` files (full-ranking counts) were retired 2026-12-15. `python pipeline/print_canonical_numbers.py` prints this table.
 
 | Party | Seats | Seat % | Pop % |
 |-------|------:|------:|------:|
-| Conservative | 202 | 23.1% | 19.2% |
-| Labor | 158 | 18.1% | 14.1% |
-| Solidarity | 129 | 14.8% | 12.4% |
-| Libertarian | 104 | 11.9% | 9.0% |
-| Liberal | 92 | 10.5% | 9.2% |
-| Civic Union Party | 89 | 10.2% | 8.6% |
-| Nationalist | 43 | 4.9% | 9.8% |
-| DSA | 26 | 3.0% | 6.0% |
-| Order and Opportunity Party | 15 | 1.7% | 6.2% |
-| Progressive | 15 | 1.7% | 5.6% |
+| Nationalist | 185 | 21.2% | 18.0% |
+| Conservative | 177 | 20.3% | 17.6% |
+| Labor | 143 | 16.4% | 11.7% |
+| Solidarity | 137 | 15.7% | 22.1% |
+| Civic Union | 115 | 13.2% | 10.8% |
+| Progressive | 72 | 8.2% | 6.1% |
+| Order and Opportunity | 40 | 4.6% | 7.5% |
+| DSA | 3 | 0.3% | 3.3% |
+| Libertarian | 1 | 0.1% | 2.9% |
 
-**Conservative is the largest party (202).** Total = 873 across all nine parties. The crossover-field House result
-is `fdHouseSeats.json` (a different scenario — candidates shift on one axis).
+**Nationalist is the largest party (185).** Total = 873 with DC counted as a state (871 with DC's district dropped, the app default: Labor 142, Progressive 71). Pop % is `populationShareRange.json` `population.shares[code].point`. The crossover-field House result is `fdHouseSeats.json` (a different scenario, candidates shift on one axis).
 
-### `clusterProfiles.json` → `seatsHouse` is now safe to quote
-It used to hold a cluster *population baseline* (CON=164, SD=166, STY=160), which is what made
-older write-ups call SD the largest party. `prepare_data.py` now sources it from
-`pure_multi/house/stv_seat_summary.csv`, the same run the House tab shows, so it is identical
-to `houseSeats.json` for all nine parties. Verified 2026-09-12.
+### `clusterProfiles.json` carries no seat counts
+`seatsHouse` (the full-ranking run, Solidarity 221) was removed 2026-12-15. Quote `houseDepthNational.json` for seats won.
 
-One naming difference between the two files: cluster 8 is `DSA` in `houseSeats.json` and
-`Democratic Socialists` in `clusterProfiles.json`. Join on `party` (the code), not `partyName`.
+Party codes join across files on `party` (the code), not `partyName`: cluster 8 is `DSA` in some files and `Democratic Socialists` in `clusterProfiles.json`.
 
 *The `canonical` / `canonical_triple` directories are kept for their inputs:* the pure_multi
 and factor_deviation runs read their `ballots_checkpoint.parquet` + `district_apportionment.csv`.

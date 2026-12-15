@@ -4,9 +4,9 @@
 WHY THIS EXISTS
 ---------------
 Write-ups kept drifting from the simulation because authors hand-transcribed numbers
-from the wrong file. The most common mistake: using `clusterProfiles.json` -> `seatsHouse`
-(a cluster *population baseline*, where SD=166 looks "largest") instead of the actual STV
-election result the viz displays (`houseSeats.json`, where CON=202 is the largest party).
+from the wrong file. The most common mistake was `clusterProfiles.json` -> `seatsHouse` (since
+removed; once a cluster *population baseline*, where SD=166 looked "largest") instead of the actual STV
+election result the viz displays (`houseDepthNational.json` at the app defaults, where NAT=185 is the largest party).
 
 The viz's data files are the single source of truth for anything public-facing. Run this
 script and copy numbers from its output instead of reading the JSON by hand.
@@ -27,13 +27,22 @@ def load(name):
 
 
 def house_party_line():
-    rows = sorted(load("houseSeats.json"), key=lambda r: -r["national"])
-    print("HOUSE — party-line / pure_multi (the viz default 'party-line' view)")
-    print("  source: viz/src/data/houseSeats.json  (<- data/outputs/pure_multi/house/stv_seat_summary.csv)")
-    print(f"  {'Party':18s} {'Seats':>5s} {'Seat%':>6s} {'Pop%':>6s}")
-    for r in rows:
-        print(f"  {r['partyName']:18s} {r['national']:5d} {r['pctNational']:6.1f} {r['pctPopulation']:6.1f}")
-    print(f"  TOTAL {sum(r['national'] for r in rows)} seats. Largest = {rows[0]['partyName']} ({rows[0]['national']}).")
+    nat = load("houseDepthNational.json")["top7"]["double"]["5"]["national"]
+    seats = nat["stvSeats"]
+    pop = load("populationShareRange.json")["population"]["shares"]
+    names = {r["party"]: r["partyName"] for r in load("clusterProfiles.json")}
+    dc = load("dcHouseSeats.json")["stv"]["top7"]["double"]["5"]["seats"]
+    total = sum(seats.values())
+    rows = sorted(seats.items(), key=lambda kv: -kv[1])
+    print("HOUSE — STV, party-line / pure_multi (the viz default House view: top7, double, 5% turnout gap)")
+    print("  source: viz/src/data/houseDepthNational.json  top7 > double > 5 > national > stvSeats")
+    print(f"  {'Party':8s} {'Seats':>5s} {'Seat%':>6s} {'Pop%':>6s}   (DC-dropped seats)")
+    for code, n in rows:
+        dropped = n - dc.get(code, 0)
+        print(f"  {code:8s} {n:5d} {100 * n / total:6.1f} {pop[code]['point']:6.1f}   ({dropped})")
+    dc_total = sum(dc.values())
+    print(f"  TOTAL {total} seats with DC counted as a state; {total - dc_total} with DC's district dropped (the app default). "
+          f"Largest = {rows[0][0]} ({rows[0][1]}).")
     print()
 
 
@@ -54,9 +63,7 @@ def senate():
 
 def caveats():
     print("FIELD NOTES for 'seats won':")
-    print("  - clusterProfiles.json -> seatsHouse is now SAFE: prepare_data sources it from")
-    print("    pure_multi/house/stv_seat_summary.csv, so it matches houseSeats.json for all ten.")
-    print("    (It used to be a cluster POPULATION baseline, which is what made old docs say SD=166.)")
+    print("  - clusterProfiles.json carries no seat counts (seatsHouse was removed 2026-12-15); use houseDepthNational.json.")
     print("    (The canonical* DIRS are kept on purpose: pure_multi/factor_deviation read their")
     print("     ballots_checkpoint + district_apportionment, and the viz transfer matrix sources from them.")
     print("     Their outdated seat summaries were deleted 2026-09-12.)")

@@ -166,7 +166,7 @@ def main() -> int:
                 print(f"    {prefix + ' ' if prefix else ''}{' '.join(argv)}")
         print("\n" + "=" * 72)
         print(f"{sum(len(c) for _, _, c in plan)} commands. Re-run with --run to execute.")
-        print("Afterwards: diff viz/src/data/houseSeats*.json and uncertainty*.json, confirm the")
+        print("Afterwards: diff viz/src/data/houseDepthNational.json and uncertainty*.json, confirm the")
         print("chamber still totals 873, and check the OG cards — they print seat counts.")
         return 0
 

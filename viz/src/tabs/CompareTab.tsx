@@ -870,7 +870,7 @@ export function CompareTab({ clusters, fdProfiles, clusterSpreads }: Props) {
     () => currentParties.filter(c => selected.includes(c.party)), [currentParties, selected]);
   const constellationNodes = useMemo((): ConstellationNode[] =>
     (F5_ORDER.filter(code => clusters.some(c => c.party === code)).map(code => {
-      const c = clusters.find(x => x.party === code) as unknown as Record<string, number> & { seatsHouse?: number };
+      const c = clusters.find(x => x.party === code) as unknown as Record<string, number>;
       return {
         id: code, label: code, seats: DEFAULT_HOUSE_SEATS[code] ?? 0,
         F1: c.z_F1 ?? 0, F2: c.z_F2 ?? 0, F3: c.z_F3 ?? 0, F4: c.z_F4 ?? 0, F5: c.z_F5 ?? 0,

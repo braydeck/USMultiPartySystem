@@ -115,7 +115,7 @@ Produced by **Dirichlet Process Gaussian Mixture Model (DPGMM)** clustering on 5
 | C8 | DSA | DSA | Progressive left; far left on security, high electoral skepticism | ~6% |
 | C9 | PRG | Progressive | Progressive elite; urban, far left across most dimensions | ~5% |
 
-**House seat counts (party-line, canonical, 873 total):** CON=202, LBR=158, STY=129, LP=104, LIB=93, CUP=89, NAT=43, DSA=25, OAO=15, PRG=15. Conservative is the largest party. Source: `viz/src/data/houseSeats.json` — see **[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)**. *(Do not quote `clusterProfiles.json` `seatsHouse` for seat counts — it's a population baseline, not seats won.)*
+**House seat counts (party-line, app defaults: depth 7, double, 5% gap, 873 total with DC):** NAT=185, CON=177, LBR=143, STY=137, CUP=115, PRG=72, OAO=40, DSA=3, LP=1. Nationalist is the largest party. Source: `viz/src/data/houseDepthNational.json`; see **[docs/DATA_SOURCES.md](docs/DATA_SOURCES.md)**.
 
 ---
 

@@ -168,30 +168,6 @@ def _lf_prob_pass(seat_counts: dict, cluster_by_var: dict, majority: int = 26) -
     return results
 
 
-# ---------- houseSeats.json ----------
-def build_house_seats(src_csv=None, out_name="houseSeats.json",
-                      pop_shares=None):
-    if src_csv is None:
-        src_csv = OUTPUTS / "pure_multi" / "house" / "stv_seat_summary.csv"
-    if pop_shares is None:
-        pop_shares = _national_pop_shares_10()
-    rows = read_csv(src_csv)
-    out = []
-    for r in rows:
-        cluster = int(r["party"])
-        out.append({
-            "party": cluster,
-            "partyName": r["party_name"],
-            "urban": int(r["URBAN"]),
-            "suburban": int(r["SUBURBAN"]),
-            "rural": int(r["RURAL"]),
-            "national": int(r["NATIONAL"]),
-            "pctNational": float(r["pct_national"]),
-            "pctPopulation": pop_shares.get(cluster, 0.0),
-        })
-    write_json(out, out_name)
-
-
 def build_house_transfers():
     """Compute transfer preference matrix from party ballots."""
     ballot_path = PURE_MULTI_DIR / "party_ballots.csv"
@@ -303,26 +279,6 @@ def build_fd_variant_attraction():
 
     out.sort(key=lambda x: -x["crossPct"])
     write_json(out, "fdVariantAttraction.json")
-
-
-def build_house_seats_gauss():
-    """Gaussian reference run — reads the _gauss suffix file."""
-    rows = read_csv(OUTPUTS / "pure_multi" / "house" / "stv_seat_summary_gauss.csv")
-    pop_shares = _national_pop_shares_10()
-    out = []
-    for r in rows:
-        cluster = int(r["party"])
-        out.append({
-            "party": cluster,
-            "partyName": r["party_name"],
-            "urban": int(r["URBAN"]),
-            "suburban": int(r["SUBURBAN"]),
-            "rural": int(r["RURAL"]),
-            "national": int(r["NATIONAL"]),
-            "pctNational": float(r["pct_national"]),
-            "pctPopulation": pop_shares.get(cluster, 0.0),
-        })
-    write_json(out, "houseSeatsProbBased.json")
 
 
 # ---------- houseVoteModel.json ----------
@@ -987,16 +943,6 @@ def build_cluster_profiles(out_name="clusterProfiles.json",
         for fk, v in fac.items():
             clusters[cid][fk] = v
         cluster_factors[cid] = dict(fac)
-
-    # Seat counts: source from the pure-multi (party-line) house run — the same run
-    # the House tab shows — so the party cards match the rest of the app (not the
-    # coalition diagnostic, which uses a different apportionment).
-    pm_house = OUTPUTS / "pure_multi" / "house" / "stv_seat_summary.csv"
-    if pm_house.exists():
-        for r in read_csv(pm_house):
-            cid = str(int(r["party"]))
-            if cid in clusters:
-                clusters[cid]["seatsHouse"] = int(r["NATIONAL"])
 
     # Compute percentile ranks AND z-scores (SDs from population mean)
     efa_path = Path(__file__).parent.parent.parent / "data" / "processed" / "efa_factor_scores.csv"
@@ -2782,30 +2728,6 @@ def build_rcv_results():
 # Triple Wyoming data builders
 # ══════════════════════════════════════════════════════════════════════════════
 
-def build_house_seats_triple(src_dir=PURE_MULTI_TRIPLE_DIR, out_name="houseSeatsTriple.json"):
-    path = src_dir / "house" / "stv_seat_summary.csv"
-    if not path.exists():
-        print(f"  Skipping {out_name} (not found: {path})")
-        write_json([], out_name)
-        return
-    rows = read_csv(path)
-    pop_shares = _national_pop_shares_10()
-    out = []
-    for r in rows:
-        cluster = int(r["party"])
-        out.append({
-            "party": cluster,
-            "partyName": r["party_name"],
-            "urban": int(r["URBAN"]),
-            "suburban": int(r["SUBURBAN"]),
-            "rural": int(r["RURAL"]),
-            "national": int(r["NATIONAL"]),
-            "pctNational": float(r["pct_national"]),
-            "pctPopulation": pop_shares.get(cluster, 0.0),
-        })
-    write_json(out, out_name)
-
-
 def build_fd_house_seats_triple(src_dir=FD_TRIPLE_DIR, out_name="fdHouseSeatsTriple.json"):
     path = src_dir / "house" / "stv_seat_summary.csv"
     if not path.exists():
@@ -2923,7 +2845,7 @@ def build_district_county_map_triple():
 
 def _national_pop_shares_10() -> dict:
     """FIRST-CHOICE national population share per cluster across all 10 clusters (sums to ~100).
-    Used for WFP houseSeats pctPopulation and, via _compute_state_pop_shares, houseStateMap.
+    Used via _compute_state_pop_shares for houseStateMap.
 
     Each respondent contributes their whole weight to their modal cluster. This used to sum the
     posterior matrix, spreading one respondent across all ten clusters in proportion to their
@@ -3224,7 +3146,6 @@ def _build_turnout_variant(d, suffix, prefix=""):
     dormant scenario into a subdirectory of src/data without changing the file names."""
     build_raw_multi_presidential_election(src_dir=d, out_name=f"{prefix}rawMultiPresidentialElection{suffix}.json")
     build_pure_multi_senate(src_dir=d, cond_name=f"{prefix}pureMultiSenateCondorcet{suffix}.json", irv_name=f"{prefix}pureMultiSenateIRV{suffix}.json")
-    build_house_seats(src_csv=d / "house" / "stv_seat_summary.csv", out_name=f"{prefix}houseSeats{suffix}.json")
     build_house_state_map(src_dir=d, out_name=f"{prefix}houseStateMap{suffix}.json")
     build_district_stv_results(src_csv=d / "house" / "stv_results_by_district.csv", out_name=f"{prefix}districtStvResults{suffix}.json")
     build_senate_vote_model_wfp(d, out_name=f"{prefix}senateVoteModel{suffix}.json")
@@ -3558,7 +3479,6 @@ def build_turnout_crossover_triple():
         build_fd_senate(fd, f"fdSenateCondorcet{sfx}.json", f"fdSenateIRV{sfx}.json")
         build_fd_house_seats(fd, f"fdHouseSeats{sfx}.json")
         build_fd_district_stv_results(fd, f"fdDistrictStvResults{sfx}.json")
-        build_house_seats_triple(pmt, f"houseSeatsTriple{sfx}.json")
         build_district_stv_results_triple(pmt, f"districtStvResultsTriple{sfx}.json")
         build_fd_house_seats_triple(fdt, f"fdHouseSeatsTriple{sfx}.json")
         build_fd_district_stv_results_triple(fdt, f"fdDistrictStvResultsTriple{sfx}.json")
@@ -3587,7 +3507,7 @@ if __name__ == "__main__":
     _run(build_candidate_vote_model)
 
     for fn in (
-        build_house_seats, build_house_transfers, build_fd_variant_attraction,
+        build_house_transfers, build_fd_variant_attraction,
         build_house_state_map, build_transfer_matrix,
         build_cluster_profiles,
         build_current_party_profiles,
@@ -3597,11 +3517,11 @@ if __name__ == "__main__":
         build_fd_profiles, build_pure_multi_primary, build_pure_multi_primary_sankey,
         build_pure_multi_primary_buckets, build_pure_multi_senate,
         build_senate_buckets, build_senate_condorcet, build_senate_irv_rounds,
-        build_raw_multi_presidential_election, build_house_seats_gauss,
+        build_raw_multi_presidential_election,
         build_fptp_disproportionality, build_district_stv_results,
         build_fd_district_stv_results, build_district_county_map,
         build_county_tiers, build_rcv_results,
-        build_house_seats_triple, build_fd_house_seats_triple,
+        build_fd_house_seats_triple,
         build_house_state_map_triple, build_district_stv_results_triple,
         build_fd_district_stv_results_triple, build_district_county_map_triple,
         build_turnout_scenario,

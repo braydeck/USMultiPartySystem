@@ -162,7 +162,6 @@ export interface ClusterProfile {
   pctile_F3?: number;
   pctile_F4: number;
   pctile_F5: number;
-  seatsHouse: number;
   variables: Record<string, ClusterVariable>;
   keyPositions?: KeyPosition[];
 }

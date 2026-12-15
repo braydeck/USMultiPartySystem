@@ -235,9 +235,9 @@ def run_combo(combo: tuple, parity: bool = False) -> dict:
                 os.environ["BALLOT_DEPTH"] = "0"
 
             # ── per-stop families (prepare_data._build_turnout_variant + the rank-7 rebuilds) ──
-            names = ["rawMultiPresidentialElection", "houseSeats", "houseStateMap", "districtStvResults",
+            names = ["rawMultiPresidentialElection", "houseStateMap", "districtStvResults",
                      "senateIrvRounds", "senateCondorcet", "senateBuckets", "pureMultiPrimary",
-                     "pureMultiPrimaryBuckets", "pureMultiPrimaryStageShares", "houseSeatsTriple",
+                     "pureMultiPrimaryBuckets", "pureMultiPrimaryStageShares",
                      "districtStvResultsTriple", "pureMultiSenateCondorcet", "pureMultiSenateIRV",
                      "houseVoteModel", "senateVoteModel"]
             stops = {n: {} for n in names}
@@ -245,7 +245,6 @@ def run_combo(combo: tuple, parity: bool = False) -> dict:
                 k, sfx = str(part), stop_suffix(part)
                 d, d7 = tree("pure_multi", part), tree("pure_multi", part, 7)
                 stops["rawMultiPresidentialElection"][k] = cap(pdm.build_raw_multi_presidential_election, src_dir=d)
-                stops["houseSeats"][k] = cap(pdm.build_house_seats, src_csv=d / "house" / "stv_seat_summary.csv")
                 stops["houseStateMap"][k] = cap(pdm.build_house_state_map, src_dir=d)
                 stops["districtStvResults"][k] = cap(pdm.build_district_stv_results,
                                                      src_csv=d / "house" / "stv_results_by_district.csv")
@@ -255,7 +254,6 @@ def run_combo(combo: tuple, parity: bool = False) -> dict:
                 stops["pureMultiPrimary"][k] = cap(pdm.build_pure_multi_primary, d)
                 stops["pureMultiPrimaryBuckets"][k] = cap(pdm.build_pure_multi_primary_buckets, d)
                 stops["pureMultiPrimaryStageShares"][k] = cap(pdm.build_pure_multi_primary_state_shares, d, "x")
-                stops["houseSeatsTriple"][k] = cap(pdm.build_house_seats_triple, tree("pure_multi_triple", part))
                 stops["districtStvResultsTriple"][k] = cap(pdm.build_district_stv_results_triple,
                                                            tree("pure_multi_triple", part))
                 senate = {}

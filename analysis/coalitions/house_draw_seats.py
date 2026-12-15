@@ -7,7 +7,7 @@ majority needs each draw's seats together. This reruns the House alone (analysis
 double map, depth 7, 5% turnout gap. Draw seeds 42 + d, as bootstrap_house.py uses.
 Job 0 is the observed anchor (published parties, full sample); it must equal
 the published default-view anchor (viz/src/data/uncertaintyTurnoutL5.json house.seats observed)
-or the run stops. (houseSeatsTurnoutL5.json is the full-ranking count, not depth 7.)
+or the run stops. (the retired houseSeatsTurnoutL5.json was the full-ranking count, not depth 7.)
 Writes analysis/coalitions/outputs/house_draw_seats_l5.csv: draw (-1 = observed), one column per party.
 """
 import argparse
