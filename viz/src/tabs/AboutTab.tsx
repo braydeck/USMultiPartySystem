@@ -57,7 +57,6 @@ const SINGLE_SEAT_SYSTEMS = [
     name: 'FPTP',
     full: 'First Past the Post',
     used: "Today's system (comparison baseline) · Single Race",
-    color: '#64748b',
     how: 'Whoever wins the most votes in a single-member district takes the seat outright, even without a majority. Every other vote in that district elects no one.',
     why: 'Every chamber in this app is compared against this rule. It produces the two-party equilibrium and the disproportionality shown throughout.',
   },
@@ -65,7 +64,6 @@ const SINGLE_SEAT_SYSTEMS = [
     name: 'Condorcet',
     full: 'Condorcet Method',
     used: 'Presidential General · Senate',
-    color: '#a16207',
     how: 'Every candidate faces every other in a head-to-head matchup. The candidate who beats everyone else wins. If no one does, a tiebreak applies.',
     // 29 of 49: Senate IRV winner differs from the Condorcet winner at the default settings (CondorcetFailureCard rows).
     why: 'Elects the candidate a majority prefers to each rival. In the simulated Senate at the default settings, IRV elects a different party in 29 of the 49 states that have such a candidate.',
@@ -74,7 +72,6 @@ const SINGLE_SEAT_SYSTEMS = [
     name: 'IRV',
     full: 'Instant-Runoff Voting',
     used: 'Presidential General · Senate',
-    color: '#16a34a',
     how: 'Voters rank candidates. The last-place candidate is eliminated each round and their ballots move to the next choice. Counting ends when one candidate holds a majority of the ballots still counting.',
     why: 'A voter can rank a small party first and still count toward a later choice. The winner holds a majority of the ballots left in the final round.',
   },
@@ -82,7 +79,6 @@ const SINGLE_SEAT_SYSTEMS = [
     name: 'Fusion',
     full: 'Plurality with Fusion',
     used: 'Presidency · Senate',
-    color: '#475569',
     how: "Each party keeps its own ballot line, and several parties can endorse the same nominee. A voter marks one line. The votes on every line that endorses a nominee add up, and the nominee with the most votes wins. Before the election, the two lines whose voters sit closest together in the four-factor space merge, and merging repeats until no two lines are close enough. A party stays on a line only when more than half its voters rank that line's nominee above the strongest rival line's nominee.",
     // Default settings (national scope, overlap floor 21, pull 100, best-fit nominee, next-choice model),
     // national row of viz/public/data/fusion/fusionL5.json: 'DSA|STY:CUP,LBR,OAO,LP,PRG|CON:NAT'.
@@ -95,7 +91,6 @@ const PROPORTIONAL_SYSTEMS = [
     name: 'STV',
     full: 'Single Transferable Vote',
     used: 'House · Presidential Primary · Senate first round',
-    color: '#1d4ed8',
     how: 'Voters rank candidates. Once a candidate passes the Droop quota, votes ÷ (seats + 1), the votes above that quota transfer to next choices at reduced value, so no ballot is ever counted twice. Ballots of eliminated candidates transfer at full value. Counting continues until every seat is filled.',
     why: 'A party with a quota of votes wins a seat, so seat shares follow vote shares in multi-seat races.',
   },
@@ -103,7 +98,6 @@ const PROPORTIONAL_SYSTEMS = [
     name: 'Party List',
     full: 'Open Party List',
     used: 'House',
-    color: '#0369a1',
     how: "Candidate votes are pooled by party within each multi-member district. Seats are allocated to parties by the Sainte-Laguë (Webster) divisor method, then filled by each party's top vote-getters.",
     why: "Party List turns vote shares into proportional seat shares without STV's ranked transfers. The House tab shows it beside STV as a second proportional method.",
   },
@@ -111,7 +105,6 @@ const PROPORTIONAL_SYSTEMS = [
     name: 'MMP',
     full: 'Mixed-Member Proportional',
     used: 'House',
-    color: '#0f766e',
     how: "Each current congressional district elects one member by plurality. The rest of each state's fixed delegation is filled with top-off seats, given to parties by Sainte-Laguë with their district wins counted against their statewide entitlement. One vote counts for both the district race and the statewide share.",
     why: 'Keeps one member per district. A voter whose party runs third or lower locally can switch to a top-two candidate, and the House tab measures what that switching costs.',
   },
@@ -119,7 +112,6 @@ const PROPORTIONAL_SYSTEMS = [
     name: 'Reserve',
     full: 'State Reserve Seats',
     used: 'House, added to STV or Party List',
-    color: '#7c3aed',
     // pipeline/build_house_reserve.py: reserve seats are carved from the state's total, filled by
     // state-level Sainte-Lague seeded with district results; HouseRuleTable.tsx reserveDef for the size rule.
     how: "States with 10 or more seats fill about a fifth of them statewide, and the districts elect the rest by STV or Party List. The reserve seats are carved from the state's total, so the House stays the same size. They go to parties by Sainte-Laguë at the state level, counting each party's district wins against its statewide entitlement.",
@@ -657,13 +649,11 @@ export function AboutTab() {
           {SINGLE_SEAT_SYSTEMS.map(vs => (
             <Card key={vs.name} className="overflow-hidden">
               <div
-                className="px-5 py-4 border-b"
-                style={{ backgroundColor: vs.color + '10', borderBottomColor: vs.color + '30' }}
+                className="px-5 py-4 border-b border-border bg-muted/50"
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="text-sm font-bold font-mono px-2.5 py-1 rounded"
-                    style={{ backgroundColor: vs.color + '20', color: vs.color }}
+                    className="text-sm font-bold font-mono px-2.5 py-1 rounded border border-border bg-slate-100 text-slate-700"
                   >
                     {vs.name}
                   </span>
@@ -690,13 +680,11 @@ export function AboutTab() {
           {PROPORTIONAL_SYSTEMS.map(vs => (
             <Card key={vs.name} className="overflow-hidden">
               <div
-                className="px-5 py-4 border-b"
-                style={{ backgroundColor: vs.color + '10', borderBottomColor: vs.color + '30' }}
+                className="px-5 py-4 border-b border-border bg-muted/50"
               >
                 <div className="flex items-center gap-3">
                   <span
-                    className="text-sm font-bold font-mono px-2.5 py-1 rounded"
-                    style={{ backgroundColor: vs.color + '20', color: vs.color }}
+                    className="text-sm font-bold font-mono px-2.5 py-1 rounded border border-border bg-slate-100 text-slate-700"
                   >
                     {vs.name}
                   </span>

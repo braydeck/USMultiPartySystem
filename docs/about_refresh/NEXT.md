@@ -32,7 +32,7 @@ Nothing open.
 - `houseSeatsTurnout*.json` are read by `App.tsx`, `LegislationTab.tsx`, and `HouseTab.tsx`, so no deletion is proposed; the main line traces the 181-against-185 disagreement.
 - `CLAUDE.md` says the candidate vote model uses 5 factors; `candidate_vote_params.csv` has four, and the docstring of `pipeline/candidate_vote_model.py` still says 5.
 - The bundled `houseSeatsTurnout*.json` are not top-7 and disagree with `houseDepthNational.json` (stop 5: Nationalist 181 against 185). Check nothing displayed reads them.
-- Party List's system color `#0369a1` equals Labor's party color in the About tab's Voting Systems cards.
+- Done 2026-12-15: the About Voting Systems cards use neutral ink (the `RuleTableParts.tsx` tokens, per the 2026-12-11 rule-table ruling); the per-system colors are gone. Checked at 390 and 1280 px in light mode. The lab-only `SCENARIOS` cards keep their colors.
 - `viz/DECISIONS.md` entry to log: About tab House resample copy is computed from the bootstrap payload, since refit-party draws widen the bands to tens of seats.
 
 ## Running
