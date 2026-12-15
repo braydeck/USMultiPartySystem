@@ -5,11 +5,13 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-14
 
+- **About tab House resample copy is computed from the bootstrap payload**, not typed, because draws that refit
+  the parties widen the seat bands to tens of seats. Logged from the About refresh (`docs/about_refresh/NEXT.md`).
 - **Electoral-college map state labels hide below 640px and the state shows on tap** (the labels render at about
   3.5px on a phone). The map keeps its shape. Same tap pattern as the rule tables.
 - **About tab explains plurality + fusion** in Voting Systems, beside STV, IRV, Condorcet, List, MMP, and the
   reserve; **DC statehood is listed in the tab guide** as a settings option, not explained. The distrust card is
-  replaced by the measured ordering: parties separate most on Cultural Conservatism (η² 0.75), then Security &
+  replaced by the measured ordering: parties separate most on Cultural Conservatism (η² 0.74; 0.7447 unrounded, and the 0.75 first written here was a double rounding), then Security &
   Order and Economic Conservatism (0.69), least on Government Distrust (0.23). Rejected: re-deriving the old
   "Institutional Distrust cuts across the parties" card (the factor separates parties least).
 - **The TikTok item (CC24_340d) is dropped from "What sets X apart"** (quiz result and any other party
