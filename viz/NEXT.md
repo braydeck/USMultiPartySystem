@@ -1,4 +1,4 @@
-# NEXT: STV app, main line   (written 2026-12-12 by the session that moved every STV count to the exact Droop quota, built the House and Senate rule tables, and measured strategic MMP and Senate fit)
+# NEXT: STV app, main line   (written 2026-12-15 by the session that built the House and Senate rule tables, laid the site out for phones, and made houseDepthNational.json the one STV seat source)
 
 ## Where it stands
 - Every STV count uses the exact Droop quota, votes ÷ (seats + 1) plus a negligible margin (`droop_quota()` in `pipeline/pure_only/run_pure_multi_house_stv.py`). All trees, bootstraps and the 510-file dissolve store are rebuilt, and the store is uploaded to R2 (79f0802b). `SPLIT_THRESHOLD_PP` stays 21 after re-measuring. Senate Condorcet failures are still 29 of 49.
@@ -6,13 +6,18 @@
 - The Senate tab's top cards are replaced by a table (`src/components/senate/SenateRuleTable.tsx`). Fit is the average place voters give their senators' party among all nine (`src/data/senateFit.json` from `analysis/senate_fit/senate_fit.py`). The "FPTP today vs. multi-party Senate" panel is unchanged. Presidency keeps `RuleCards`.
 - Strategic MMP (`pipeline/build_house_mmp_strategic.py` → `public/data/houseMmpStrategic.json`) is measured against sincere first choices. The 2024 House baseline comes from the Clerk's statistics (`pipeline/build_current_house_baseline.py` → `src/data/currentHouseBaseline.json`).
 - `wasted_votes.py` has its own stale-check group and rebuild step; its outputs reproduce byte-identically.
-- Verified on 79f0802b: `check_stale.py` all groups current, 113 tests, `tsc -b`, build, and Playwright at 1280 and 390 px. Unverified: dark mode for the new tables.
-- Rulings: `viz/DECISIONS.md` 2026-12-10 and 2026-12-11 sections; `docs/framework.md` (exact Droop, strategic MMP measure, Senate representation paragraph; synced to the theory repo as f330185).
+- Unverified: dark mode for the rule tables and the phone layouts.
+- Phones (2026-12-14/15, 38bf79b0 through 88ddfbe7): every tab measures 390 px wide at 390. Rule tables use the P1 phone grid; Parties positions use Q1; the Legislation and Party Overlap matrices are full 9×9 with codes as row labels; the electoral-college and House maps hide labels below 640 px and show the state on tap; Chamber composition and the coalition-formation chart draw text at 10.5 px or more (the coalition chart crops to the data and places labels by collision, desktop too).
+- One STV seat source (88ddfbe7, deba11bf): every displayed STV seat count reads `src/data/houseDepthNational.json` through `defaultStvSeats` (`src/lib/dcHouse.ts`) or the House tab's depth selector. `houseSeats*`, `houseSeatsTurnout*`, `houseSeatsTriple*`, `houseSeatsProbBased` and `clusterProfiles.seatsHouse` are deleted along with their writers; copies stay in the dissolve store and R2, unread. The quiz reads 137 of 871 for Solidarity.
+- Below-quota seats: STV 171 / 37 / 7 / 0 / 0 of 873 at top-3 / 5 / 7 / 10 / full (`analysis/about/below_quota_by_depth.py`, CLAUDE.md trap 5). Party List 436 of 873 and MMP top-off 112 of 437 against a Droop quota (`analysis/about/below_quota_partylist.py`); those count rounding seats, not exhausted ballots, and are not shown on the site.
+- Verified on deba11bf: `check_stale.py` all groups current (stamp at 88ddfbe7 working tree), dissolve `--check` reproduces 110 payloads, 113 tests, `tsc -b`, build.
+- Rulings: `viz/DECISIONS.md` 2026-12-10 through 2026-12-15 sections; `docs/framework.md` (exact Droop, strategic MMP measure, Senate representation paragraph; synced to the theory repo as f330185).
 - Design mockups: `docs/design/rule_card_mockups.html` (House C4 and Senate C3 are the built designs).
 
 ## Waiting on the researcher
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `src/components/shared/PartyProfileCard.tsx`).
-- About tab: five questions in `docs/about_refresh/NEXT.md` (η² rounding, one citation, three unsourced claims).
+- About tab: open questions in `docs/about_refresh/NEXT.md`.
+- Below-quota figure on the site: keep it STV-only (proposed) or show Party List's with its own definition.
 
 ## Next steps
 1. Presidency: decide whether its rule cards move to the table design. Check first; don't remove them unasked.
@@ -37,7 +42,9 @@
 - Never hand-edit `data/outputs/.verified.json`. `check_stale.py --regenerate` (about 85 min with the wasted-vote step) is the only way to write it, and it has no per-group option.
 - After any dissolve-store rebuild, run `pipeline/upload_dissolve_store.sh` without asking.
 - Wasted votes use one definition for every House row: a vote is wasted when it helped elect no one in its district and, under a statewide count, its first-choice party won no seat in the state. STV + reserve is 4.3% under it. The first-choice-only 8.6% is rejected.
-- No floors or "closest possible" benchmarks on the rule tables. Senate fit columns anchor on "Party at random: 5th".
+- No floors or "closest possible" benchmarks on the rule tables. Senate fit reads as a rank ("3.8th of 9") under a key line that says a party picked at random averages 5th.
+- Don't reintroduce a second STV seat file: read `houseDepthNational.json`.
+- The TikTok item (CC24_340d) is out of "What sets X apart" (`_KEYPOS_EXCLUDE` in `prepare_data.py`) but stays in factor loadings and influences.
 - Senate fit uses all nine parties, not the five-finalist ballot. Senate representation is never shown as party seat shares.
 - Rule tables use neutral colors (system colors collide with party colors). Definitions sit behind the "?" (`InfoTip`), never in notes under a table.
 - Strategic MMP disproportionality is measured against sincere first choices, not counted votes.
