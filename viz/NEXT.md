@@ -1,4 +1,4 @@
-# NEXT: STV app, main line   (written 2026-12-15 by the session that built the House and Senate rule tables, laid the site out for phones, and made houseDepthNational.json the one STV seat source)
+# NEXT: STV app, main line   (written 2026-12-16 by the session that built the House and Senate rule tables, laid the site out for phones, made houseDepthNational.json the one STV seat source, and added each rule's own measure to the framework)
 
 ## Where it stands
 - Every STV count uses the exact Droop quota, votes ÷ (seats + 1) plus a negligible margin (`droop_quota()` in `pipeline/pure_only/run_pure_multi_house_stv.py`). All trees, bootstraps and the 510-file dissolve store are rebuilt, and the store is uploaded to R2 (79f0802b). `SPLIT_THRESHOLD_PP` stays 21 after re-measuring. Senate Condorcet failures are still 29 of 49.
@@ -11,13 +11,13 @@
 - One STV seat source (88ddfbe7, deba11bf): every displayed STV seat count reads `src/data/houseDepthNational.json` through `defaultStvSeats` (`src/lib/dcHouse.ts`) or the House tab's depth selector. `houseSeats*`, `houseSeatsTurnout*`, `houseSeatsTriple*`, `houseSeatsProbBased` and `clusterProfiles.seatsHouse` are deleted along with their writers; copies stay in the dissolve store and R2, unread. The quiz reads 137 of 871 for Solidarity.
 - Below-quota seats: STV 171 / 37 / 7 / 0 / 0 of 873 at top-3 / 5 / 7 / 10 / full (`analysis/about/below_quota_by_depth.py`, CLAUDE.md trap 5). Party List 436 of 873 and MMP top-off 112 of 437 against a Droop quota (`analysis/about/below_quota_partylist.py`); those count rounding seats, not exhausted ballots, and are not shown on the site.
 - Verified on deba11bf: `check_stale.py` all groups current (stamp at 88ddfbe7 working tree), dissolve `--check` reproduces 110 payloads, 113 tests, `tsc -b`, build.
-- Rulings: `viz/DECISIONS.md` 2026-12-10 through 2026-12-15 sections; `docs/framework.md` (exact Droop, strategic MMP measure, Senate representation paragraph; synced to the theory repo as f330185).
+- Framework (3037e990, theory repo 12a1a89): each House rule answers to its own measure (seats out of line is Party List's, wasted votes is STV's; the House table's column "?" says so); fixed slates hide STV's candidate-level choice; STV's ballot carries each voter's position relative to every party, in order not strength.
+- Rulings: `viz/DECISIONS.md` 2026-12-10 through 2026-12-16 sections; `docs/framework.md` (exact Droop, strategic MMP measure, Senate representation paragraph; synced to the theory repo as f330185).
 - Design mockups: `docs/design/rule_card_mockups.html` (House C4 and Senate C3 are the built designs).
 
 ## Waiting on the researcher
 - Economy endpoint: "Less social spending" or "Lower taxes and spending" (`ENDPOINTS` in `src/components/shared/PartyProfileCard.tsx`).
 - About tab: open questions in `docs/about_refresh/NEXT.md`.
-- Below-quota figure on the site: keep it STV-only (proposed) or show Party List's with its own definition.
 
 ## Next steps
 1. Presidency: decide whether its rule cards move to the table design. Check first; don't remove them unasked.
@@ -44,6 +44,8 @@
 - Wasted votes use one definition for every House row: a vote is wasted when it helped elect no one in its district and, under a statewide count, its first-choice party won no seat in the state. STV + reserve is 4.3% under it. The first-choice-only 8.6% is rejected.
 - No floors or "closest possible" benchmarks on the rule tables. Senate fit reads as a rank ("3.8th of 9") under a key line that says a party picked at random averages 5th.
 - Don't reintroduce a second STV seat file: read `houseDepthNational.json`.
+- The framework's Cox M+1 sentence ("districts of four to nine seats") stays as written (ruled 2026-12-16). Don't propose rewording it.
+- Below-quota is an STV measure only; Party List's count stays off the site.
 - The TikTok item (CC24_340d) is out of "What sets X apart" (`_KEYPOS_EXCLUDE` in `prepare_data.py`) but stays in factor loadings and influences.
 - Senate fit uses all nine parties, not the five-finalist ballot. Senate representation is never shown as party seat shares.
 - Rule tables use neutral colors (system colors collide with party colors). Definitions sit behind the "?" (`InfoTip`), never in notes under a table.

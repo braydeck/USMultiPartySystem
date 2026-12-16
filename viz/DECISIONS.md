@@ -3,6 +3,10 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-16
+
+- **Framework Cox M+1 sentence stays as written** ("districts of four to nine seats"). Only 6 of 154 double-map districts have 2 seats, all in the smallest states. Rejected: checking or rewording it.
+
 ## 2026-12-15
 
 - **Each House rule answers to its own measure** (framework, "Each House rule answers to its own
