@@ -3,6 +3,23 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-17
+
+- **Coalition formation chart greys out absorbed parties** ("How the Coalitions Formed", fusion views).
+  At each step every member of a coalition except its receiving party drains toward light slate (dot, shell,
+  label) at 70%, with no ring (a ring was first chosen, then dropped on the final settings). The receiving
+  party is the chart's existing coalition color rule: the nominee once the coalition matches a final ballot
+  line, else its largest member (no nominee exists until formation ends). Absorbed shells keep normal
+  shell opacity when today's parties are off. Rejected: plain opacity, tinting to the receiving party's
+  color (repeats the spokes), hollow dots (busy where small parties cluster), a stronger absorbed-shell fade.
+- **Today's parties toggle steps the rest of the chart back** (full strength, no separate control): every
+  party shell drops out, absorbed dots go to 30% and their labels to 40%, receiving and lone-party dots to
+  70%, spokes, merger arrows and merged-from outlines dim. Coalition shells, diamonds and the Democrat and
+  Republican shells stay as they are, so the coalitions' overlap with today's parties reads first.
+- **Democrat and Republican shells at full color in this chart** (#1d4ed8, #b91c1c; fill 8%), not the muted
+  status-quo palette, which disappeared into Solidarity's violet. The global `DEM`/`REP` colors are unchanged.
+  Rejected: muted palette. Known cost: Republican red sits near Conservative's; the dash and rim label separate them.
+
 ## 2026-12-16
 
 - **Framework Cox M+1 sentence stays as written** ("districts of four to nine seats"). Only 6 of 154 double-map districts have 2 seats, all in the smallest states. Rejected: checking or rewording it.

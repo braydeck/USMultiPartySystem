@@ -17,6 +17,15 @@ const TODAY = [['Democrats', 'DEM'], ['Republicans', 'REP']] as const;
 const R2_HALF = 2 * Math.LN2;
 const name = (p: string) => PARTY_NAMES[p] ?? p;
 const color = (p: string) => PARTY_COLORS[p] ?? '#64748b';
+// Today's shells use full-strength colors here; the muted global DEM/REP colors vanish into Solidarity's violet.
+const TODAY_COLOR: Record<string, string> = { DEM: '#1d4ed8', REP: '#b91c1c' };
+const ABSORB_FADE = 0.7; // how far an absorbed party drains toward light slate
+const ABSORB_GREY = '#cbd5e1';
+const mix = (a: string, b: string, t: number) => {
+  const rgb = (h: string) => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const A = rgb(a), B = rgb(b);
+  return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join('');
+};
 
 type Vec3 = [number, number, number];
 function rotation(yaw: number, pitch: number): Vec3[] {
@@ -90,6 +99,13 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
 
   const coalitions = lines.filter(L => L.length > 1);
   const alone = lines.filter(L => L.length === 1).map(L => L[0]);
+  // Every member of a coalition except its lead is absorbed; it stays drawn, greyed.
+  const absorbed = new Map<string, string>();
+  for (const L of coalitions) { const lead = leadOf(L, data, finalLines); for (const p of L) if (p !== lead) absorbed.set(p, lead); }
+  // With today's parties on, everything but the coalitions and today's shells steps back.
+  const F = today ? 1 : 0;
+  const greyOf = (p: string) => mix(color(p), ABSORB_GREY, ABSORB_FADE);
+  const labelGrey = mix('#1e293b', '#94a3b8', ABSORB_FADE);
   const last = step > 0 ? steps[step - 1] : null;
   const before = step > 0 ? parts[step - 1] : null;
   const changed = last && before
@@ -132,7 +148,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
     const placed: Box[] = [];
     const hit = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
     const dots: { x: number; y: number; r: number }[] = [];
-    const items: { key: string; text: string; x: number; y: number; rot: number; fill: string; weight: number; leader?: [number, number, number, number] }[] = [];
+    const items: { key: string; text: string; x: number; y: number; rot: number; fill: string; weight: number; opacity?: number; leader?: [number, number, number, number] }[] = [];
 
     // Axis titles: each pole goes to the frame edge its end points toward, then slides along the edge off other titles.
     const cx = vb.x + vb.w / 2, cy = vb.y + vb.h / 2;
@@ -167,19 +183,20 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
     }
 
     // Marks that labels must stay off: party dots, coalition diamonds, identifier squares.
-    const anchors: { key: string; text: string; x: number; y: number; r: number; fill: string }[] = [];
+    const anchors: { key: string; text: string; x: number; y: number; r: number; fill: string; opacity: number; weight: number }[] = [];
     for (const p of parties) {
       const at = project(sub(data.shapes[p]).c);
       const r = 3 + 9 * Math.sqrt((data.support[p] ?? 0) / 25);
       dots.push({ x: at.x, y: at.y, r: r + 1 });
-      anchors.push({ key: `p-${p}`, text: p, x: at.x, y: at.y, r, fill: '#1e293b' });
+      const gone = absorbed.has(p);
+      anchors.push({ key: `p-${p}`, text: p, x: at.x, y: at.y, r, fill: gone ? labelGrey : '#1e293b', opacity: gone ? 1 - 0.6 * F : 1, weight: gone ? 500 : 700 });
     }
     for (const L of coalitions) { const at = project(sub(shapeOf(L)).c); dots.push({ x: at.x, y: at.y, r: 7 }); }
     if (today) for (const { g, c, s: sh } of todayShapes) {
       const at = project(sub(sh).c);
       dots.push({ x: at.x, y: at.y, r: 6 });
       const { e } = outline(sh);
-      anchors.push({ key: `t-${g}`, text: g, x: at.x, y: at.y + (g === 'Republicans' ? -1 : 1) * Math.max(e.ry, e.rx) * px * 0.85, r: 0, fill: color(c) });
+      anchors.push({ key: `t-${g}`, text: g, x: at.x, y: at.y + (g === 'Republicans' ? -1 : 1) * Math.max(e.ry, e.rx) * px * 0.85, r: 0, fill: TODAY_COLOR[c] ?? color(c), opacity: 1, weight: 700 });
     }
     const hitDot = (b: Box) => dots.some(d => {
       const nx = Math.max(b[0], Math.min(d.x, b[2])), ny = Math.max(b[1], Math.min(d.y, b[3]));
@@ -201,7 +218,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
       }
       if (!best) best = { box: [a.x - w / 2, a.y - f - a.r, a.x + w / 2, a.y - a.r], x: a.x, y: a.y - a.r - f / 2, k: 0 };
       placed.push(best.box);
-      items.push({ key: a.key, text: a.text, x: best.x, y: best.y, rot: 0, fill: a.fill, weight: 700,
+      items.push({ key: a.key, text: a.text, x: best.x, y: best.y, rot: 0, fill: a.fill, weight: a.weight, opacity: a.opacity,
         leader: best.k > 0 ? [a.x, a.y, best.x, best.y] : undefined });
     }
     return { vb, f, items, phone: fitted };
@@ -221,8 +238,8 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
       <p className={`${CARD_HINT} mb-3 max-w-3xl`}>
         The national race, one merger at a time. Each faint shell holds the middle half of a party's voters on the
         three factors parties differ on most; each bold shell is a coalition, recomputed from all its voters when
-        another party joins. Step through the mergers, and drag to rotate. Today's parties adds dashed shells for
-        voters who call themselves Democrats or Republicans.
+        another party joins. A party that joins a coalition turns grey; the coalition takes its lead party's color. Step through the mergers, and drag to rotate. Today's parties adds dashed shells for
+        voters who call themselves Democrats or Republicans, and the rest of the chart steps back so the overlap reads first.
       </p>
       <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
         <div className="min-w-0 flex-1">
@@ -252,8 +269,9 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
 
             {parties.map(p => {
               const { at, e } = outline(data.shapes[p]);
+              const gone = absorbed.has(p), c = gone ? greyOf(p) : color(p);
               return <ellipse key={p} cx={at.x} cy={at.y} rx={e.rx * px} ry={e.ry * px} transform={`rotate(${-e.angle} ${at.x} ${at.y})`}
-                fill={color(p)} fillOpacity={0.04} stroke={color(p)} strokeOpacity={0.3} strokeWidth={1} />;
+                fill={c} fillOpacity={0.04 * (1 - F)} stroke={c} strokeOpacity={0.3 * (1 - (gone ? F : 0.85 * F))} strokeWidth={1} />;
             })}
 
             {today && todayShapes.map(({ g, c, s }) => {
@@ -261,7 +279,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
               return (
                 <g key={g}>
                   <ellipse cx={at.x} cy={at.y} rx={e.rx * px} ry={e.ry * px} transform={`rotate(${-e.angle} ${at.x} ${at.y})`}
-                    fill={color(c)} fillOpacity={0.06} stroke={color(c)} strokeWidth={2} strokeDasharray="7,4" />
+                    fill={TODAY_COLOR[c] ?? color(c)} fillOpacity={0.08} stroke={TODAY_COLOR[c] ?? color(c)} strokeWidth={2} strokeDasharray="7,4" />
                 </g>
               );
             })}
@@ -269,7 +287,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
             {changed.map(L => {
               const { at, e } = outline(shapeOf(L));
               return <ellipse key={`was-${L.join()}`} cx={at.x} cy={at.y} rx={e.rx * px} ry={e.ry * px} transform={`rotate(${-e.angle} ${at.x} ${at.y})`}
-                fill="none" stroke="#334155" strokeOpacity={0.6} strokeWidth={1.2} strokeDasharray="5,4" />;
+                fill="none" stroke="#334155" strokeOpacity={0.6 * (1 - 0.75 * F)} strokeWidth={1.2} strokeDasharray="5,4" />;
             })}
 
             {coalitions.map(L => {
@@ -281,7 +299,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
                     fill={color(lead)} fillOpacity={0.1} stroke={color(lead)} strokeWidth={2} />
                   {L.map(p => {
                     const m = project(sub(data.shapes[p]).c);
-                    return <line key={p} x1={m.x} y1={m.y} x2={at.x} y2={at.y} stroke={color(lead)} strokeOpacity={0.55} strokeWidth={1} />;
+                    return <line key={p} x1={m.x} y1={m.y} x2={at.x} y2={at.y} stroke={color(lead)} strokeOpacity={0.55 * (1 - 0.8 * F)} strokeWidth={1} />;
                   })}
                 </g>
               );
@@ -291,18 +309,19 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
               const from = project(sub(shapeOf(L)).c);
               const to = project(sub(shapeOf([...changed[0], ...changed[1]])).c);
               return Math.hypot(to.x - from.x, to.y - from.y) > 6
-                ? <line key={`arrow-${L.join()}`} x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="#334155" strokeWidth={1.5} markerEnd="url(#cf-arrow)" />
+                ? <line key={`arrow-${L.join()}`} x1={from.x} y1={from.y} x2={to.x} y2={to.y} stroke="#334155" strokeOpacity={1 - 0.6 * F} strokeWidth={1.5} markerEnd="url(#cf-arrow)" />
                 : null;
             })}
 
-            {parties.map(p => ({ p, at: project(sub(data.shapes[p]).c) })).sort((a, b) => a.at.depth - b.at.depth).map(({ p, at }) => {
+            {parties.map(p => ({ p, at: project(sub(data.shapes[p]).c), lead: absorbed.get(p) }))
+              .sort((a, b) => (Number(!!b.lead) - Number(!!a.lead)) || (a.at.depth - b.at.depth)).map(({ p, at, lead }) => {
               const r = 3 + 9 * Math.sqrt((data.support[p] ?? 0) / 25);
               return (
                 <g key={p}>
-                  <title>{`${name(p)}: ${data.support[p]?.toFixed(1)}% of voters' favorite`}</title>
-                  <circle cx={at.x} cy={at.y} r={r} fill={color(p)} stroke="#fff" strokeWidth={1.5} />
-                  {!layout && <text x={at.x} y={at.y - r - 3} textAnchor="middle" fontSize={CHART_TYPE.axisTick} fontWeight={700}
-                    fill="#1e293b" stroke="#f8fafc" strokeWidth={3} paintOrder="stroke">{p}</text>}
+                  <title>{`${name(p)}: ${data.support[p]?.toFixed(1)}% of voters' favorite${lead ? `, endorsing ${name(lead)}` : ''}`}</title>
+                  <circle cx={at.x} cy={at.y} r={r} fill={lead ? greyOf(p) : color(p)} fillOpacity={lead ? 1 - 0.7 * F : 1 - 0.3 * F} stroke="#fff" strokeWidth={1.5} />
+                  {!layout && <text x={at.x} y={at.y - r - 3} textAnchor="middle" fontSize={CHART_TYPE.axisTick} fontWeight={lead ? 500 : 700}
+                    fill={lead ? labelGrey : '#1e293b'} fillOpacity={lead ? 1 - 0.6 * F : 1} stroke="#f8fafc" strokeWidth={3} paintOrder="stroke">{p}</text>}
                 </g>
               );
             })}
@@ -320,8 +339,8 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
               const lx = at.x, ly = at.y + (g === 'Republicans' ? -1 : 1) * Math.max(e.ry, e.rx) * px * 0.85;
               return (
                 <g key={`lab-${g}`}>
-                  <rect x={at.x - 4} y={at.y - 4} width={8} height={8} fill={color(c)} stroke="#fff" strokeWidth={1} />
-                  {!layout && <text x={lx} y={ly} textAnchor="middle" fontSize={CHART_TYPE.axisTick} fontWeight={700} fill={color(c)}
+                  <rect x={at.x - 4} y={at.y - 4} width={8} height={8} fill={TODAY_COLOR[c] ?? color(c)} stroke="#fff" strokeWidth={1} />
+                  {!layout && <text x={lx} y={ly} textAnchor="middle" fontSize={CHART_TYPE.axisTick} fontWeight={700} fill={TODAY_COLOR[c] ?? color(c)}
                     stroke="#fff" strokeWidth={3.5} paintOrder="stroke">{g}</text>}
                 </g>
               );
@@ -333,7 +352,7 @@ export function CoalitionFormation({ data, cell }: { data: FusionData; cell: Fus
                 ))}
                 {layout.items.map(i => (
                   <text key={i.key} x={i.x} y={i.y} textAnchor="middle" dominantBaseline="central" fontSize={layout.f} fontWeight={i.weight}
-                    fill={i.fill} stroke="#fff" strokeWidth={3} paintOrder="stroke"
+                    fill={i.fill} fillOpacity={i.opacity} stroke="#fff" strokeWidth={3} paintOrder="stroke"
                     transform={i.rot ? `rotate(${i.rot} ${i.x} ${i.y})` : undefined}>{i.text}</text>
                 ))}
               </g>
