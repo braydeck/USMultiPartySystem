@@ -148,7 +148,7 @@ export function PrimaryTab({
   return (
     <div className="space-y-8">
       <div>
-        <h2 className={`${PAGE_TITLE} mb-1`}>Presidential Primary</h2>
+        <h2 className={`${PAGE_TITLE} mb-1`}>Presidential Qualifying Round</h2>
         <p className="text-muted-foreground text-sm">
           A 4-round STV simulation across regional pods. A crowded field collapses into a final set of survivors
           through elimination rounds.
@@ -156,7 +156,7 @@ export function PrimaryTab({
       </div>
 
       {/* Sticky controls */}
-      <StickyControlBar label="Primary settings">
+      <StickyControlBar label="Qualifying round settings">
         {controlBarExtra}
         {SHOW_CROSSOVER && !dzd && (
           <ToggleGroup label="Scenario"
@@ -200,13 +200,13 @@ export function PrimaryTab({
           </span>
         ))}
       </div>
-      {/* Primary Winnowing — bucket composition */}
+      {/* Qualifying round winnowing — bucket composition */}
       {(() => {
         const buckets = pipeline === 'rawMulti' ? rmBuckets : factorDevBuckets;
         return buckets?.stages?.[stageIdx] ? (
           <Card className="p-4">
             <h4 className={`${CARD_HEADING} mb-1`}>
-              Primary Winnowing
+              Qualifying Round Winnowing
             </h4>
             <p className={`${CARD_HINT} mb-3`}>
               Each bar shows where a survivor&apos;s votes came from. Darkest = own first-choice supporters.

@@ -221,8 +221,8 @@ function steps(method: StepMethod, office: 'president' | 'senate' | 'house', sco
   if (method === 'stv' || method === 'list' || method === 'mmp') return houseSteps(method, reserve);
   const c = COLOR[method];
   const rank = office === 'president'
-    ? 'Voters rank the five finalists from the primary.'
-    : "A first round cuts each state's field to five finalists, and voters rank all five.";
+    ? 'Voters rank the five finalists from the qualifying round.'
+    : "A qualifying round cuts each state's field to five finalists, and voters rank all five.";
   if (method === 'condorcet') return [
     [<RankedBallot c={c} />, rank],
     [<Pairs c={c} />, 'Every pair of finalists goes head to head: each ballot counts for whichever of the two it ranks higher.'],

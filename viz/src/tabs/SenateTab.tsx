@@ -95,6 +95,8 @@ type SenateFiles = {
 };
 import { delegationSeats } from '../lib/senateDelegations';
 import { PAGE_TITLE, CARD_HEADING, FIELD_LABEL, CARD_HINT } from '../constants/typography';
+import { TabIntro } from '../components/shared/TabIntro';
+import { SENATE_INTRO } from '../constants/tabIntros';
 import { SenateRuleTable } from '../components/senate/SenateRuleTable';
 import { MethodSteps } from '../components/shared/MethodSteps';
 
@@ -304,6 +306,8 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
         <h2 className={`${PAGE_TITLE} mb-1`}>Senate</h2>
       </div>
 
+      <TabIntro {...SENATE_INTRO} />
+
       <SenateRuleTable active={fusionOn ? 'fusion' : method} chambers={ruleTableChambers}
         atDefaults={part === '5' && rawMultiOn && !dzd} fusionAtDefaults={fusionAtDefaults} dcOn={dc} />
 
@@ -437,7 +441,7 @@ export function SenateTab({ condorcetRawMultiTurnout, irvRawMultiTurnout,
             How the Field Narrows to Five Finalists
           </h4>
           <p className={`${CARD_HINT} mb-3`}>
-            Before either method picks a senator, a five-seat STV round cuts the state&apos;s full
+            Before either method picks a senator, the five-seat STV qualifying round cuts the state&apos;s full
             candidate field to five. Its Droop quota is {winnowStops[gi].quotaPct.toFixed(1)}%, not a
             majority, so these tallies sit on a much lower scale than the winning coalitions above
             and say which candidates survived, not who won.

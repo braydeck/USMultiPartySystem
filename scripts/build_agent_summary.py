@@ -181,7 +181,7 @@ def main() -> None:
     # ── Presidency ───────────────────────────────────────────────────────────
     w("## Presidency")
     w("")
-    w(f"Sources: primary from `viz/public/data/primaryDepth.json` [{depth}]; general from "
+    w(f"Sources: qualifying round from `viz/public/data/primaryDepth.json` [{depth}]; runoff from "
       f"`viz/public/data/generalDepth.json` [{depth}] (identical to `rawMultiPresidentialElection{S.stop_suffix(stop)}.json` "
       "at the default); top-two reduction from `viz/public/data/topTwo.json`; per-state elector rules "
       "computed here with a port of `viz/src/lib/ecAllocation.ts` over `irvStateWinners`, weights "
@@ -191,7 +191,7 @@ def main() -> None:
     pr = S.primary(depth, stop)
     last = pr["stagesOrder"][-1]
     survivors = [c["code"] for c in pr["candidates"] if c["stages"].get(last, {}).get("status") == "surviving"]
-    w(f"### Primary ({len(pr['candidates'])} candidates, stages "
+    w(f"### Qualifying round ({len(pr['candidates'])} candidates, stages "
       + " → ".join(pr["stageLabels"][s] for s in pr["stagesOrder"]) + f"; turnout {stop}%)")
     w("")
     w(f"Finalists: {', '.join(sorted(survivors, key=lambda c: order.index(S.party_of(c))))}. "
@@ -216,7 +216,7 @@ def main() -> None:
     w("")
 
     # General per stop
-    w("### General: winners and finalists by turnout stop")
+    w("### Runoff: winners and finalists by turnout stop")
     w("")
     rows = []
     for s in d["stops"]:
@@ -483,7 +483,7 @@ def main() -> None:
     lines = lambda L: "; ".join(n + (f" ← {', '.join(ms[1:])}" if len(ms) > 1 else "") for n, ms in L.items())  # noqa: E731
     w("Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → "
       "`viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout "
-      "weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and "
+      "weights as the runoff). Every party starts alone; the two lines whose factor-space shapes (weighted mean and "
       "covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the "
       "floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for "
       "the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank "

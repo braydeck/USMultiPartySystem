@@ -189,8 +189,8 @@ export function PrimaryShareCartogram({ stageShares, stage, primaryData }: Props
       fills={fills}
       sidebar={sidebar}
       tooltip={tooltip}
-      ariaLabel="Primary vote share cartogram"
-      subject="primary vote map"
+      ariaLabel="Qualifying round vote share cartogram"
+      subject="qualifying round vote map"
       footnote={'States sized by population. Hexes apportioned by first vote share.'}
     />
   );

@@ -51,7 +51,7 @@ def main() -> None:
             if c["party"] != p:
                 continue
             if c["stages"].get(last, {}).get("status") == "surviving":
-                return f"{c['code']} reaches the general"
+                return f"{c['code']} reaches the runoff"
             for s in pr["stagesOrder"]:
                 if c["stages"].get(s, {}).get("status") == "eliminated_this_round":
                     idx = pr["stagesOrder"].index(s)
@@ -121,8 +121,8 @@ def main() -> None:
              f"{h['stvSeats'].get(p, 0)} / {h['listSeats'].get(p, 0)} / {mm['mmpSeats'].get(p, 0)} of {t_h}"],
             [f"Senate seats ({stop}% gap): Condorcet / IRV",
              f"{sen['cond'].get(p, 0)} / {sen['irv'].get(p, 0)} of {n_sen}"],
-            ["Presidential primary", primary_fate(p)],
-            ["General: first choice %, head-to-head W–L",
+            ["Presidential qualifying round", primary_fate(p)],
+            ["Runoff: first choice %, head-to-head W–L",
              f"{f1(fc[code])}%, {wl[0]}–{wl[1]}" if wl else "not a finalist"],
             ["Closest on bills (free vote / whipped)",
              ", ".join(f"{q} {pos[p][q]:.0f} / {whip[p][q]:.0f}" for q in partners)],

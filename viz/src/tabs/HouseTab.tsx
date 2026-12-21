@@ -96,6 +96,8 @@ import fdDistTri20 from '../data/fdDistrictStvResultsTripleTurnoutL20.json';
 import fdDistTri25 from '../data/fdDistrictStvResultsTripleTurnoutL25.json';
 import fdDistTri30 from '../data/fdDistrictStvResultsTripleTurnoutL30.json';
 import { PAGE_TITLE, CARD_HEADING, MINOR_HEADING, METRIC_VALUE, CARD_HINT } from '../constants/typography';
+import { TabIntro } from '../components/shared/TabIntro';
+import { houseIntro } from '../constants/tabIntros';
 import { HouseRuleTable } from '../components/house/HouseRuleTable';
 import { MethodSteps } from '../components/shared/MethodSteps';
 import { RepresentedByChoice } from '../components/house/RepresentedByChoice';
@@ -636,6 +638,8 @@ export function HouseTab({ transfers, clusters, fptpStates, districtCountyMap, f
       <div>
         <h2 className={`${PAGE_TITLE} mb-1`}>House of Representatives</h2>
       </div>
+
+      <TabIntro {...houseIntro(wyoming, dc)} />
 
       <HouseRuleTable wyoming={wyoming} system={system} dcOn={dc}
         atDefaults={part === '5' && depth === 'top7' && scenario === 'rawMulti' && !dzd} />

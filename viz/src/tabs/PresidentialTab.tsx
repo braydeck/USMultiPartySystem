@@ -50,6 +50,8 @@ import { MethodSteps } from '../components/shared/MethodSteps';
 import { SIGNAL } from '../lib/bam';
 import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
 import { loadScenario, type ByStop } from '../lib/dissolve';
+import { TabIntro } from '../components/shared/TabIntro';
+import { PRESIDENCY_INTRO } from '../constants/tabIntros';
 import { DissolveMenu } from '../components/shared/DissolveMenu';
 
 const GENERAL_FILES = ['rawMultiPresidentialElection'] as const;
@@ -262,8 +264,10 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
   return (
     <div className="space-y-8">
       <div>
-        <h2 className={`${PAGE_TITLE} mb-1`}>Presidential General Election</h2>
+        <h2 className={`${PAGE_TITLE} mb-1`}>Presidential Runoff</h2>
       </div>
+
+      <TabIntro {...PRESIDENCY_INTRO} />
 
       <InstructiveBallotSteps />
 

@@ -63,7 +63,7 @@ const SINGLE_SEAT_SYSTEMS = [
   {
     name: 'Condorcet',
     full: 'Condorcet Method',
-    used: 'Presidential General · Senate',
+    used: 'Presidential runoff · Senate runoff',
     how: 'Every candidate faces every other in a head-to-head matchup. The candidate who beats everyone else wins. If no one does, a tiebreak applies.',
     // 29 of 49: Senate IRV winner differs from the Condorcet winner at the default settings (CondorcetFailureCard rows).
     why: 'Elects the candidate a majority prefers to each rival. In the simulated Senate at the default settings, IRV elects a different party in 29 of the 49 states that have such a candidate.',
@@ -71,7 +71,7 @@ const SINGLE_SEAT_SYSTEMS = [
   {
     name: 'IRV',
     full: 'Instant-Runoff Voting',
-    used: 'Presidential General · Senate',
+    used: 'Presidential runoff · Senate runoff',
     how: 'Voters rank candidates. The last-place candidate is eliminated each round and their ballots move to the next choice. Counting ends when one candidate holds a majority of the ballots still counting.',
     why: 'A voter can rank a small party first and still count toward a later choice. The winner holds a majority of the ballots left in the final round.',
   },
@@ -90,7 +90,7 @@ const PROPORTIONAL_SYSTEMS = [
   {
     name: 'STV',
     full: 'Single Transferable Vote',
-    used: 'House · Presidential Primary · Senate first round',
+    used: 'House · Presidential qualifying round · Senate qualifying round',
     how: 'Voters rank candidates. Once a candidate passes the Droop quota, votes ÷ (seats + 1), the votes above that quota transfer to next choices at reduced value, so no ballot is ever counted twice. Ballots of eliminated candidates transfer at full value. Counting continues until every seat is filled.',
     why: 'A party with a quota of votes wins a seat, so seat shares follow vote shares in multi-seat races.',
   },
@@ -164,7 +164,7 @@ const STEPS = [
   {
     n: 5, color: '#a16207',
     title: 'Elections',
-    body: 'The same ballots run through every count the app shows. STV elects the House and cuts the presidential primary and each state\'s Senate field to five finalists. IRV and Condorcet pick the Senate and presidential winners from those finalists. Party List and MMP are the House\'s other two rules, and a state reserve of about a fifth of seats can be added to STV or Party List. Plurality with fusion counts the Senate and the presidency under today\'s winner-take-all rule, with parties sharing nominees.',
+    body: 'The same ballots run through every count the app shows. STV elects the House and cuts the presidential qualifying round and each state\'s Senate field to five finalists. IRV and Condorcet pick the Senate and presidential winners from those finalists. Party List and MMP are the House\'s other two rules, and a state reserve of about a fifth of seats can be added to STV or Party List. Plurality with fusion counts the Senate and the presidency under today\'s winner-take-all rule, with parties sharing nominees.',
   },
 ];
 
@@ -343,8 +343,8 @@ export function AboutTab() {
                 { tab: 'Party Quiz', desc: 'Answer the actual CES survey questions and see which of the nine parties your factor scores land closest to.', group: '' },
                 { tab: 'Overview', desc: 'A proportional government at a glance: how each chamber\'s composition shifts from winner-take-all to STV, a population-vs-voters breakdown, and a turnout-robustness check across the whole model.', group: '' },
                 { tab: 'Parties', desc: `The nine parties as an ideological constellation and individual profiles, plus a policy-by-policy comparison across up to 4 parties${SHOW_CROSSOVER ? ' or crossover candidates' : ''}.`, group: '' },
-                { tab: 'Presidency', desc: 'A four-stage STV primary cuts 27 candidates to 5 finalists. The general election counts those five by IRV, Condorcet, or plurality with fusion.', group: 'Scenarios' },
-                { tab: 'Senate',   desc: 'Two senators per state, 100 seats in all. An STV first round cuts each state\'s field to five finalists, then IRV, Condorcet, or plurality with fusion picks the winner.', group: 'Scenarios' },
+                { tab: 'Presidency', desc: 'A four-stage STV qualifying round cuts 27 candidates to 5 finalists. The runoff counts those five by IRV, Condorcet, or plurality with fusion.', group: 'Scenarios' },
+                { tab: 'Senate',   desc: 'Two senators per state, 100 seats in all. An STV qualifying round cuts each state\'s field to five finalists, then IRV, Condorcet, or plurality with fusion picks the winner.', group: 'Scenarios' },
                 { tab: 'House',    desc: '871 seats in districts of 2 to 9 members, counted by STV, Party List, or MMP, with an optional state reserve of about a fifth of seats.', group: 'Scenarios' },
                 { tab: 'Single Race', desc: 'One real congressional district counted first-past-the-post, with sliders that move opinion and turnout.', group: 'Scenarios' },
                 { tab: 'Legislation', desc: 'Which bills pass the simulated House and Senate. In one model each party\'s members vote at the rate that party\'s voters support the bill. A second model predicts each vote from the party\'s factor positions.', group: 'Scenarios' },
@@ -509,7 +509,7 @@ export function AboutTab() {
               </div>
               <p className={`${CARD_HINT} mt-2.5`}>
                 Each further quota adds another candidate, capped at half the district&apos;s seats plus one.
-                A party can nominate too many candidates and split its vote, or too few and leave surplus votes unused. A party polling under one local quota runs a single candidate in a district of any size. The Senate&apos;s first round cuts each
+                A party can nominate too many candidates and split its vote, or too few and leave surplus votes unused. A party polling under one local quota runs a single candidate in a district of any size. The Senate&apos;s qualifying round cuts each
                 state&apos;s field to five finalists and sizes slates by the same rule with five seats. Parties
                 run one to three candidates each, about 11 per state (9 to 13).
                 {/* Senate field at the 5% stop: n_candidates_in_race in

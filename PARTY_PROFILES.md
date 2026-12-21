@@ -1,6 +1,6 @@
 # Party profiles: the nine parties
 
-Generated 2026-12-11 by `scripts/build_party_profiles.py`. Do not edit by hand. 49,431 CES 2024 respondents, 9 parties from a DPGMM on 4 EFA factors. Scenario: field rawMulti, depth top7, turnout gap 5%, double magnitude (873 House seats, 102 Senate seats). Parties run left to right by how often they vote together.
+Generated 2026-12-20 by `scripts/build_party_profiles.py`. Do not edit by hand. 49,431 CES 2024 respondents, 9 parties from a DPGMM on 4 EFA factors. Scenario: field rawMulti, depth top7, turnout gap 5%, double magnitude (873 House seats, 102 Senate seats). Parties run left to right by how often they vote together.
 
 Prose is the app's copy (`viz/src/constants/parties.ts`). Numbers: shares from `partyPopulation.json`, factors from `clusterProfiles.json` and `factorLoadings.json`, House from `houseDepthNational.json` and `houseMmpNational.json`, Senate from `uncertainty*.json` (two-per-state delegations), presidency from `generalDepth.json` and `primaryDepth.json`, agreement from `candidateVoteModel.json`, partial fit from `crossPartyAffinity.json`. For the full tables see `docs/AGENT_SUMMARY.md`.
 
@@ -46,7 +46,7 @@ Signature positions (% of members who support; gap vs the nation in points):
 | --- | ---: | ---: |
 | Increase border patrols | 0.9 | -58.6 |
 | Decrease police by 10%, increase other funding | 100.0 | +42.7 |
-| Ban TikTok unless China sells to a US company | 11.2 | -29.9 |
+| Renew post-9/11 surveillance programs | 7.7 | -14.7 |
 | Increase state spending on welfare | 93.8 | +25.6 |
 | Require able-bodied Medicaid recipients under 64 to work | 9.9 | -18.4 |
 
@@ -55,8 +55,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 3.3% / 3.8% |
 | House seats (double, 5% gap): STV / list / MMP | 3 / 13 / 31 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 0 of 102 |
-| Presidential primary | best candidate DSA_1 cut at Retail |
-| General: first choice %, head-to-head W–L | not a finalist |
+| Presidential qualifying round | best candidate DSA_1 cut at Retail |
+| Runoff: first choice %, head-to-head W–L | not a finalist |
 | Closest on bills (free vote / whipped) | PRG 92 / 95, LBR 88 / 92 |
 | Own-party share of members' posterior | 80% |
 | Members' partial fit goes mostly to | PRG, LBR |
@@ -90,8 +90,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 6.1% / 8.7% |
 | House seats (double, 5% gap): STV / list / MMP | 72 / 67 / 68 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 1 of 102 |
-| Presidential primary | best candidate PRG_1 cut at Pod BD |
-| General: first choice %, head-to-head W–L | not a finalist |
+| Presidential qualifying round | best candidate PRG_1 cut at Pod BD |
+| Runoff: first choice %, head-to-head W–L | not a finalist |
 | Closest on bills (free vote / whipped) | LBR 93 / 97, DSA 92 / 95 |
 | Own-party share of members' posterior | 74% |
 | Members' partial fit goes mostly to | LBR, OAO |
@@ -125,8 +125,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 11.7% / 13.4% |
 | House seats (double, 5% gap): STV / list / MMP | 143 / 130 / 119 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 4 / 23 of 102 |
-| Presidential primary | LBR_1 reaches the general |
-| General: first choice %, head-to-head W–L | 26.7%, 1–3 |
+| Presidential qualifying round | LBR_1 reaches the runoff |
+| Runoff: first choice %, head-to-head W–L | 26.7%, 1–3 |
 | Closest on bills (free vote / whipped) | PRG 93 / 97, DSA 88 / 92 |
 | Own-party share of members' posterior | 72% |
 | Members' partial fit goes mostly to | CUP, STY |
@@ -160,8 +160,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 10.8% / 11.3% |
 | House seats (double, 5% gap): STV / list / MMP | 115 / 112 / 98 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 17 / 3 of 102 |
-| Presidential primary | CUP_1 reaches the general |
-| General: first choice %, head-to-head W–L | 13.6%, 3–1 |
+| Presidential qualifying round | CUP_1 reaches the runoff |
+| Runoff: first choice %, head-to-head W–L | 13.6%, 3–1 |
 | Closest on bills (free vote / whipped) | OAO 88 / 78, STY 85 / 73 |
 | Own-party share of members' posterior | 68% |
 | Members' partial fit goes mostly to | STY, LBR |
@@ -195,8 +195,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 22.1% / 11.7% |
 | House seats (double, 5% gap): STV / list / MMP | 137 / 127 / 112 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 37 / 16 of 102 |
-| Presidential primary | STY_1 reaches the general |
-| General: first choice %, head-to-head W–L | 16.7%, 4–0 |
+| Presidential qualifying round | STY_1 reaches the runoff |
+| Runoff: first choice %, head-to-head W–L | 16.7%, 4–0 |
 | Closest on bills (free vote / whipped) | OAO 88 / 89, CUP 85 / 73 |
 | Own-party share of members' posterior | 78% |
 | Members' partial fit goes mostly to | CON, CUP |
@@ -230,8 +230,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 7.5% / 6.3% |
 | House seats (double, 5% gap): STV / list / MMP | 40 / 42 / 58 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 1 of 102 |
-| Presidential primary | best candidate OAO_1 cut at Pod C |
-| General: first choice %, head-to-head W–L | not a finalist |
+| Presidential qualifying round | best candidate OAO_1 cut at Pod C |
+| Runoff: first choice %, head-to-head W–L | not a finalist |
 | Closest on bills (free vote / whipped) | CUP 88 / 78, STY 88 / 89 |
 | Own-party share of members' posterior | 63% |
 | Members' partial fit goes mostly to | STY, CUP |
@@ -265,8 +265,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 17.6% / 19.0% |
 | House seats (double, 5% gap): STV / list / MMP | 177 / 168 / 160 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 44 / 48 of 102 |
-| Presidential primary | CON_1 reaches the general |
-| General: first choice %, head-to-head W–L | 19.1%, 2–2 |
+| Presidential qualifying round | CON_1 reaches the runoff |
+| Runoff: first choice %, head-to-head W–L | 19.1%, 2–2 |
 | Closest on bills (free vote / whipped) | NAT 83 / 89, LP 80 / 73 |
 | Own-party share of members' posterior | 71% |
 | Members' partial fit goes mostly to | NAT, STY |
@@ -291,7 +291,7 @@ Signature positions (% of members who support; gap vs the nation in points):
 | --- | ---: | ---: |
 | Increase state spending on law enforcement | 11.1 | -49.4 |
 | Increase state spending on transportation & infrastructure | 20.0 | -34.9 |
-| Ban TikTok unless China sells to a US company | 31.7 | -28.7 |
+| Renew post-9/11 surveillance programs | 22.3 | -9.6 |
 | Forgive up to $20k of student loan debt per person | 31.5 | -11.3 |
 | Grant legal status to long-term undocumented immigrants | 33.7 | -8.8 |
 
@@ -300,8 +300,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 2.9% / 1.7% |
 | House seats (double, 5% gap): STV / list / MMP | 1 / 1 / 8 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 0 of 102 |
-| Presidential primary | best candidate LP_1 cut at Retail |
-| General: first choice %, head-to-head W–L | not a finalist |
+| Presidential qualifying round | best candidate LP_1 cut at Retail |
+| Runoff: first choice %, head-to-head W–L | not a finalist |
 | Closest on bills (free vote / whipped) | CON 80 / 73, STY 78 / 41 |
 | Own-party share of members' posterior | 75% |
 | Members' partial fit goes mostly to | STY, CON |
@@ -335,8 +335,8 @@ Signature positions (% of members who support; gap vs the nation in points):
 | Population / 2024 voter share | 18.0% / 24.0% |
 | House seats (double, 5% gap): STV / list / MMP | 185 / 213 / 219 of 873 |
 | Senate seats (5% gap): Condorcet / IRV | 0 / 10 of 102 |
-| Presidential primary | NAT_1 reaches the general |
-| General: first choice %, head-to-head W–L | 23.9%, 0–4 |
+| Presidential qualifying round | NAT_1 reaches the runoff |
+| Runoff: first choice %, head-to-head W–L | 23.9%, 0–4 |
 | Closest on bills (free vote / whipped) | CON 83 / 89, LP 71 / 84 |
 | Own-party share of members' posterior | 80% |
 | Members' partial fit goes mostly to | CON, LP |

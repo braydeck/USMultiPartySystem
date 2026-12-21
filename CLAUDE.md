@@ -99,7 +99,7 @@ adds ideologically shifted variant candidates and is reachable only via `?lab=cr
 | **Overview** | Headline results, turnout robustness, the case for the whole thing |
 | **Party Quiz** | Answer real CES items, get scored on the 4 factors, land in a party |
 | **Parties** | Party platforms, factor positions, comparison against today's DEM/IND/REP |
-| **Presidency** | *Primary:* 27 candidates (9 parties × 3) through a 4-stage rolling-electorate STV winnow (Retail 27→12, Pod A 12→9, Pod C 9→7, Pod B/D 7→5). *General:* national IRV, per-state IRV, and Ranked Pairs Condorcet over the 5 finalists, plus an electoral-college cartogram and a top-two reduction. *Count: Plurality + fusion* swaps in party endorsements, a plurality per state and the college under current law |
+| **Presidency** | *Qualifying round* (formerly the primary; never "primary" in copy): 27 candidates (9 parties × 3) through a 4-stage rolling-electorate STV winnow (Retail 27→12, Pod A 12→9, Pod C 9→7, Pod B/D 7→5). *Runoff:* national IRV, per-state IRV, and Ranked Pairs Condorcet over the 5 finalists, plus an electoral-college cartogram and a top-two reduction. *Count: Plurality + fusion* swaps in party endorsements, a plurality per state and the college under current law |
 | **Senate** | Two stages per state: a rank-7 STV winnow of ~11 candidates (9 to 13, Droop-sized slates) to 5 finalists, then IRV or Condorcet over those 5 **fully ranked**. No depth toggle. *Method: Plurality + fusion* elects by plurality with party endorsements instead |
 | **House** | Four systems on the same ballots: **STV** (multi-member, Droop quota, weighted inclusive Gregory), **Party List** (Sainte-Laguë), **MMP** (compensatory, real 119th districts + per-state top-off), and a **~20% per-state reserve** tier layered on STV or List. Toggles: system, magnitude, depth, turnout, reserve |
 | **Single Race** | FPTP head-to-head in a real 119th district, with opinion and turnout sliders |
@@ -116,8 +116,8 @@ FINDINGS; it does not feed the app.
 Spec 1, roughly 59% weighted national). The `part` URL param picks a gap stop: 0, 5, 10, 15,
 20, 25, 30. Default 5%. Every stop is a parallel `_turnout` / `_lNN` output tree.
 
-**Ballot depth** is 3 / 5 / 7 / 10 / rank-all, default 7, exposed on House STV and the Primary.
-Senate, presidential general, and Legislation are baked at rank-7.
+**Ballot depth** is 3 / 5 / 7 / 10 / rank-all, default 7, exposed on House STV and the qualifying round.
+Senate, presidential runoff, and Legislation are baked at rank-7.
 
 ## Where numbers come from
 

@@ -20,6 +20,7 @@
 - About tab: open questions in `docs/about_refresh/NEXT.md`.
 
 ## Next steps
+0. Tab intros: Legislation, Parties, Overview, and Alaska and Maine drafts are with the researcher (2026-12-20 conversation); build them with `TabIntro` once marked up. The House Districts line does not follow the system toggle (MMP uses 436 real districts); needs a ruling if it should.
 1. Add `analysis/presidency_fit/presidency_fit.py` to `pipeline/check_stale.py` as its own group (`src/data/presidencyFit.json` drifts silently otherwise). The Presidency table and instructive-ballot steps shipped in 1e1f0da8.
 2. Re-check whether the Senate winner files still disagree at non-default stops. Two pairs to compare: `senateIrvRoundsTurnoutL*` vs `pureMultiSenateIRVTurnoutL*`, and `senateCondorcetTurnout*` vs `pureMultiSenateCondorcetTurnout*`. Trace each file to its writer first.
 3. `--fixed-parties` in the three bootstrap scripts: check it still runs on hybrid ballots.

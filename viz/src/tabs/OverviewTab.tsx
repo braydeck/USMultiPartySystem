@@ -150,7 +150,7 @@ export function OverviewTab({
               <span className="text-sm font-semibold text-foreground">The Solution</span>
               <span className="text-xs text-muted-foreground group-hover:text-indigo-500 transition-colors">Read ↗</span>
             </div>
-            <p className={`${FOOTNOTE} mt-1 leading-relaxed`}>A proportional House, consensus single-winner elections, an open national primary, and public financing.</p>
+            <p className={`${FOOTNOTE} mt-1 leading-relaxed`}>A proportional House, consensus single-winner elections, an open national qualifying round, and public financing.</p>
           </a>
           <a href="https://braydendecker.substack.com/p/the-simulation-a-multiparty-america"
             target="_blank" rel="noopener noreferrer"

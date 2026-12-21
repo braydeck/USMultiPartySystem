@@ -5,6 +5,21 @@ Rulings on what the app shows and how, newest first. Typology and pipeline rulin
 
 ## 2026-12-20
 
+- **"Qualifying round" and "Runoff" replace "primary" and "general"** on the Presidency and Senate. Both
+  offices hold the same two rounds: an STV qualifying round cuts the field to five, and a ranked runoff picks
+  one. The rounds are official stages of the national election, not party primaries run by the federal
+  government. Renamed app-wide 2026-12-20; RCV case-study copy keeps real primaries.
+- **Why the House is doubled, for the intro copy:** 435 seats since 1913, the most residents per member of
+  any OECD democracy (about 760,000), and a Congress short of members and staff to write law and oversee the
+  executive. Capacity, representation, and the balance of power.
+- **Tab intros: a one-line lede plus a three-part strip** ("Constitutional requirement", "What this page
+  does", "Why"; citations behind the "?"), built on Presidency (runoff view), Senate, and House
+  (`src/components/shared/TabIntro.tsx`, copy in `src/constants/tabIntros.ts`). The runoff favors, never
+  "ensures", the most acceptable candidate: IRV elects Conservative over the Condorcet winner at the defaults.
+  "Every vote matters" was rejected for the House (Party List wastes 20.9%). Legislation, Parties, Overview, and
+  Alaska and Maine drafts await the researcher. The URL keeps `view=primary`/`general` as aliases of
+  `qualifying`/`runoff`.
+
 - **The Presidency's rule cards become a comparison table built like the Senate's**
   (`src/components/presidency/PresidencyRuleTable.tsx`): rule with description and pills, ballot glyph, rank
   from all voters, winner, and cost pips. Rank is the average place voters give the president's party among all

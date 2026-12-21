@@ -1,6 +1,6 @@
 # Agent summary: the nine-party simulation
 
-Generated 2026-12-11 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
+Generated 2026-12-20 by `scripts/build_agent_summary.py` from the site's payloads. Do not edit by hand; rerun the script after the pipeline. Party order is left to right (`pipeline/party_codes.LEFT_RIGHT`, from `data/processed/party_order.csv`).
 
 | Setting | Value | Source |
 | --- | --- | --- |
@@ -52,14 +52,14 @@ Profiles (tagline from the app; positions are the party's top differentiators: %
 
 | Party | Tagline | Top positions |
 | --- | --- | --- |
-| **DSA** | Against police, border enforcement, and surveillance; the youngest and most secular party | Increase border patrols 1% (-59); Decrease police by 10%, increase other funding 100% (+43); Ban TikTok unless China sells to a US company 11% (-30) |
+| **DSA** | Against police, border enforcement, and surveillance; the youngest and most secular party | Increase border patrols 1% (-59); Decrease police by 10%, increase other funding 100% (+43); Renew post-9/11 surveillance programs 8% (-15) |
 | **PRG** | The professional left: progressive across the board, the most politically active, and pro-Ukraine | School voucher subsidies 3% (-18); Extend the 2017 tax cuts 7% (-17); Increase border patrols 67% (+40) |
 | **LBR** | Progressive on rights, climate, and taxes; three in ten cross over on tax cuts and vouchers | Increase state spending on transportation & infrastructure 78% (-15); Renew post-9/11 surveillance programs 25% (+11); Halt new oil and gas leases on federal lands 81% (-15) |
 | **CUP** | Socially liberal and pro-police; funds public services and resists aid paid to individuals | Prohibit women traveling to another state for abortion 8% (-18); Increase state spending on welfare 20% (-34); Decrease police by 10%, increase other funding 8% (-19) |
 | **STY** | The working-class middle: economically left, culturally traditional, and least engaged in politics | Make abortion illegal in all circumstances 17% (+11); Spend $150B/yr on infrastructure 75% (-21); Increase spending on mental health & school safety 90% (-8) |
 | **OAO** | Spends on health care, schools, and police alike, and trusts government the most | Increase state spending on transportation & infrastructure 92% (+33); Increase state spending on law enforcement 88% (+40); Forgive up to $20k of student loan debt per person 95% (+34) |
 | **CON** | United on borders, police, energy, and tax cuts; split on abortion, guns, and climate | Build a wall between the U.S. and Mexico 93% (+24); Increase fossil fuel production in the U.S. 90% (+20); Require background checks on all gun sales 94% (+6) |
-| **LP** | Distrusts elections and government, opposes public spending of every kind, and wants out of foreign wars | Increase state spending on law enforcement 11% (-49); Increase state spending on transportation & infrastructure 20% (-35); Ban TikTok unless China sells to a US company 32% (-29) |
+| **LP** | Distrusts elections and government, opposes public spending of every kind, and wants out of foreign wars | Increase state spending on law enforcement 11% (-49); Increase state spending on transportation & infrastructure 20% (-35); Renew post-9/11 surveillance programs 22% (-10) |
 | **NAT** | Conservative on every issue at near-unanimity, and the most politically engaged right | Prevent government from banning gas stoves 94% (+25); Repeal the Affordable Care Act 91% (+36); Always allow abortion as a matter of personal choice 10% (-37) |
 
 ## House
@@ -147,9 +147,9 @@ Laakso–Taagepera on seats, STV double top7 at 5%, from the per-district winner
 
 ## Presidency
 
-Sources: primary from `viz/public/data/primaryDepth.json` [top7]; general from `viz/public/data/generalDepth.json` [top7] (identical to `rawMultiPresidentialElectionTurnoutL5.json` at the default); top-two reduction from `viz/public/data/topTwo.json`; per-state elector rules computed here with a port of `viz/src/lib/ecAllocation.ts` over `irvStateWinners`, weights `houseStateMap.json` seats + 2.
+Sources: qualifying round from `viz/public/data/primaryDepth.json` [top7]; runoff from `viz/public/data/generalDepth.json` [top7] (identical to `rawMultiPresidentialElectionTurnoutL5.json` at the default); top-two reduction from `viz/public/data/topTwo.json`; per-state elector rules computed here with a port of `viz/src/lib/ecAllocation.ts` over `irvStateWinners`, weights `houseStateMap.json` seats + 2.
 
-### Primary (27 candidates, stages Retail → Pod A → Pod C → Pod BD; turnout 5%)
+### Qualifying round (27 candidates, stages Retail → Pod A → Pod C → Pod BD; turnout 5%)
 
 Finalists: LBR_1, CUP_1, STY_1, CON_1, NAT_1. Cells are the vote % held after each stage's STV count; survivors are elected at the quota, so they tie by construction. ✗ marks the stage a candidate was cut.
 
@@ -183,7 +183,7 @@ Finalists: LBR_1, CUP_1, STY_1, CON_1, NAT_1. Cells are the vote % held after ea
 | STY_2 | 0.0 ✗ |  |  |  |
 | STY_3 | 0.0 ✗ |  |  |  |
 
-### General: winners and finalists by turnout stop
+### Runoff: winners and finalists by turnout stop
 
 | Stop | Finalists (national first-choice %) | Condorcet | IRV | FPTP (first choice) |
 | --- | --- | --- | --- | --- |
@@ -590,7 +590,7 @@ Source: `viz/src/data/budgetPriorities.json` (`pipeline/build_budget_priorities.
 
 ## Further analyses
 
-Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the general). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line if it would pass there (nominees and that line's strongest rival recomputed), staying put if not. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 100%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
+Fusion + plurality (`analysis/fusion/fusion_plurality.py` with `analysis/fusion/coalitions.py` → `viz/src/data/fusionPlurality.json`, write-up `docs/analysis/fusion_plurality.md`; same ballots and 5% turnout weights as the runoff). Every party starts alone; the two lines whose factor-space shapes (weighted mean and covariance of their voters, recomputed as parties join) overlap most merge, until no two lines overlap by the floor setting (no majority target; the most votes wins). Voters vote their own party's line, which counts for the nominee it endorses (endorsement pull 100%). A party stays on its line when more than half its voters rank the line's nominee above the strongest rival line's nominee, and otherwise moves to that rival's line if it would pass there (nominees and that line's strongest rival recomputed), staying put if not. Each line nominates the member most acceptable to its own voters (best average ballot position, or best shape fit). By default coalitions form nationally and run in every Senate race (a toggle lets each state form its own); they form again in every resample. Defaults: national coalitions, overlap floor 21, fit nominee, rank vote for voters without a candidate, endorsement pull 100%. Coalitions are the seat-holding lines that clear 52 of 102, not fixed blocs.
 
 | Measure | Value |
 | --- | ---: |
