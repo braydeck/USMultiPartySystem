@@ -43,10 +43,10 @@ import {
   ecWeights, allocateEC, contingentVote, nationalFirstChoice,
   EC_METHODS, type ECMethod, type ECTally,
 } from '../lib/ecAllocation';
-import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, GROUP_LABEL, FIELD_LABEL, CARD_HINT, MINOR_HEADING } from '../constants/typography';
-import { RuleCards, type Rule } from '../components/shared/RuleCards';
+import { PAGE_TITLE, SECTION_HEADING, CARD_HEADING, GROUP_LABEL, FIELD_LABEL, CARD_HINT } from '../constants/typography';
+import { InstructiveBallotSteps } from '../components/presidency/InstructiveBallotSteps';
+import { PresidencyRuleTable } from '../components/presidency/PresidencyRuleTable';
 import { MethodSteps } from '../components/shared/MethodSteps';
-import { SYSTEM_COLORS } from '../constants/parties';
 import { SIGNAL } from '../lib/bam';
 import { useScenarioFiles, useLazyData, fetchJson } from '../hooks/useDissolve';
 import { loadScenario, type ByStop } from '../lib/dissolve';
@@ -67,48 +67,6 @@ interface Props {
 }
 
 const PRES_LABELS = PIPELINE_LABELS;
-
-// The three counting rules the page switches between. The instructive ballot is the frame the two
-// ranked rules run inside, so it sits above these as a banner rather than as a fourth card.
-const PRESIDENCY_RULES: Rule[] = [
-  {
-    key: 'condorcet',
-    term: 'Condorcet',
-    color: SYSTEM_COLORS.Condorcet,
-    what: 'Elects whoever beats every rival head-to-head.',
-    pros: ['Rewards broad acceptability: a candidate many voters rank second can beat one with more first choices.'],
-    cons: ['Leans to the center: a compromise candidate can beat a party with a strong but narrow base.'],
-    cost: 0,
-  },
-  {
-    key: 'irv',
-    term: 'IRV',
-    color: SYSTEM_COLORS.IRV,
-    what: 'Drops the last-place candidate each round and moves those ballots to their next choice, until one holds a majority.',
-    pros: [
-      "A party's voters keep a say after its candidate is out.",
-      'Rewards a strong first-choice base.',
-    ],
-    cons: ['Can knock out a broadly preferred candidate early, before transfers reach them.'],
-    cost: 1,
-  },
-  {
-    key: 'fusion',
-    term: 'Plurality + fusion',
-    color: SYSTEM_COLORS.Fusion,
-    what: "Parties endorse shared nominees, and a nominee's votes on every endorsing party's line add up. Most votes wins.",
-    pros: [
-      "Uses today's one-mark ballot.",
-      'Each party keeps its own line, so the count shows which parties carried the winner.',
-    ],
-    cons: [
-      'Works only if parties agree on shared nominees before the election. The fusion counts here assume they do.',
-      // Default lines at every stop: DSA | STY:CUP,LBR,OAO,LP,PRG | CON:NAT (viz/public/data/fusion/fusionL*.json).
-      'Folds most parties into a few broad lines. At the default setting there are two coalitions, and Democratic Socialists run alone.',
-    ],
-    cost: 3,
-  },
-];
 
 /** The two ranked counting rules, in the order the page presents them. FPTP and plurality with
  *  fusion sit lower on the page, under results without ranked ballots. */
@@ -307,16 +265,14 @@ export function PresidentialTab({ factorDev, rawMulti, rawMultiTurnout,
         <h2 className={`${PAGE_TITLE} mb-1`}>Presidential General Election</h2>
       </div>
 
-      <div className="rounded-lg border border-border bg-card px-3 py-2.5 flex flex-col sm:flex-row sm:items-baseline gap-x-3 gap-y-1">
-        <h4 className={`${MINOR_HEADING} shrink-0`}>Instructive Ballot</h4>
-        <p className={`${CARD_HINT} leading-snug`}>
-          The ranked counts use it: each ballot tells the electors to count the vote for whichever of the
-          top two finalists the voter ranked higher, and states apportion electors proportionally. The
-          Electoral College stays intact, and the election is not thrown to the House.
-        </p>
-      </div>
+      <InstructiveBallotSteps />
 
-      <RuleCards rules={PRESIDENCY_RULES} active={fusionOn ? ['fusion'] : ['condorcet', 'irv']} />
+      <PresidencyRuleTable active={fusionOn ? ['fusion'] : ['condorcet', 'irv']} stop={part}
+        ranked={{
+          condorcet: { party: data.condorcetWinner.split('_')[0], share: ud?.president.cond.dist[data.condorcetWinner.split('_')[0]] ?? (ud ? 0 : undefined) },
+          irv: { party: data.irvWinner.split('_')[0], share: ud?.president.irv.dist[data.irvWinner.split('_')[0]] ?? (ud ? 0 : undefined) },
+        }}
+        houseStateMap={houseStateMap} fusionAvailable={fusionAvailable} fullField={!!dzd || scenario !== 'rawMulti'} />
 
       <StickyControlBar label="Presidency settings">
         {controlBarExtra}

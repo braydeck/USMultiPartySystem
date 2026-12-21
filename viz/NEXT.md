@@ -20,7 +20,7 @@
 - About tab: open questions in `docs/about_refresh/NEXT.md`.
 
 ## Next steps
-1. Presidency: decide whether its rule cards move to the table design. Check first; don't remove them unasked.
+1. Presidency rule table and Instructive Ballot diagram built 2026-12-20 (uncommitted until the researcher reviews them); see DECISIONS 2026-12-20.
 2. Re-check whether the Senate winner files still disagree at non-default stops. Two pairs to compare: `senateIrvRoundsTurnoutL*` vs `pureMultiSenateIRVTurnoutL*`, and `senateCondorcetTurnout*` vs `pureMultiSenateCondorcetTurnout*`. Trace each file to its writer first.
 3. `--fixed-parties` in the three bootstrap scripts: check it still runs on hybrid ballots.
 4. Compute the turnout card's fixed headings from the data (`src/components/shared/TurnoutRobustnessCard.tsx`).

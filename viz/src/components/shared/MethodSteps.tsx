@@ -21,7 +21,7 @@ const TERM: Record<StepMethod, string> = {
 
 // ---- Diagrams: 64 × 40, neutral strokes in currentColor, the rule's colour for what matters. ----
 
-const Svg = ({ children, label }: { children: ReactNode; label: string }) => (
+export const Svg = ({ children, label }: { children: ReactNode; label: string }) => (
   <svg viewBox="0 0 64 40" className="w-16 h-10 shrink-0 text-muted-foreground" role="img" aria-label={label}>
     {children}
   </svg>
@@ -243,6 +243,22 @@ function steps(method: StepMethod, office: 'president' | 'senate' | 'house', sco
   ];
 }
 
+/** Three numbered steps across (stacked on phones), each a badge, a small diagram and its text. */
+export function NumberedSteps({ steps, color }: { steps: [ReactNode, ReactNode][]; color: string }) {
+  return (
+    <ol className="grid gap-3 sm:grid-cols-3">
+      {steps.map(([art, text], i) => (
+        <li key={i} className="flex items-start gap-2">
+          <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full text-3xs font-bold flex items-center justify-center text-white"
+            style={{ backgroundColor: color }}>{i + 1}</span>
+          {art}
+          <span className={`${CARD_HINT} leading-snug`}>{text}</span>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export function MethodSteps({ methods, office, scope = 'national', reserve = false }: {
   methods: StepMethod[];
   office: 'president' | 'senate' | 'house';
@@ -255,16 +271,7 @@ export function MethodSteps({ methods, office, scope = 'national', reserve = fal
       {methods.map((m, mi) => (
         <div key={m} className={mi > 0 ? 'pt-4 border-t border-border/50' : undefined}>
           <h4 className={`${MINOR_HEADING} mb-2`} style={{ color: COLOR[m] }}>How {TERM[m]} works</h4>
-          <ol className="grid gap-3 sm:grid-cols-3">
-            {steps(m, office, scope, reserve).map(([art, text], i) => (
-              <li key={i} className="flex items-start gap-2">
-                <span className="shrink-0 mt-0.5 w-5 h-5 rounded-full text-3xs font-bold flex items-center justify-center text-white"
-                  style={{ backgroundColor: COLOR[m] }}>{i + 1}</span>
-                {art}
-                <span className={`${CARD_HINT} leading-snug`}>{text}</span>
-              </li>
-            ))}
-          </ol>
+          <NumberedSteps steps={steps(m, office, scope, reserve)} color={COLOR[m]} />
         </div>
       ))}
     </Card>

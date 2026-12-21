@@ -1,0 +1,83 @@
+{
+ "provenance": "analysis/presidency_fit/presidency_fit.py: turnout-weighted mean place of each party among all nine on voters' hybrid ballots (1 own party, 9 last), all 49,431 respondents including DC",
+ "partyAtRandom": 5,
+ "stops": {
+  "0": {
+   "DSA": 7.239,
+   "PRG": 5.913,
+   "LBR": 4.844,
+   "CUP": 4.085,
+   "STY": 3.855,
+   "OAO": 4.461,
+   "CON": 4.373,
+   "LP": 4.705,
+   "NAT": 5.524
+  },
+  "5": {
+   "DSA": 7.25,
+   "PRG": 5.928,
+   "LBR": 4.843,
+   "CUP": 4.082,
+   "STY": 3.823,
+   "OAO": 4.445,
+   "CON": 4.38,
+   "LP": 4.697,
+   "NAT": 5.553
+  },
+  "10": {
+   "DSA": 7.26,
+   "PRG": 5.941,
+   "LBR": 4.842,
+   "CUP": 4.079,
+   "STY": 3.793,
+   "OAO": 4.43,
+   "CON": 4.386,
+   "LP": 4.69,
+   "NAT": 5.58
+  },
+  "15": {
+   "DSA": 7.269,
+   "PRG": 5.953,
+   "LBR": 4.841,
+   "CUP": 4.075,
+   "STY": 3.765,
+   "OAO": 4.416,
+   "CON": 4.392,
+   "LP": 4.683,
+   "NAT": 5.605
+  },
+  "20": {
+   "DSA": 7.278,
+   "PRG": 5.965,
+   "LBR": 4.84,
+   "CUP": 4.072,
+   "STY": 3.738,
+   "OAO": 4.403,
+   "CON": 4.398,
+   "LP": 4.676,
+   "NAT": 5.629
+  },
+  "25": {
+   "DSA": 7.287,
+   "PRG": 5.976,
+   "LBR": 4.84,
+   "CUP": 4.07,
+   "STY": 3.713,
+   "OAO": 4.39,
+   "CON": 4.403,
+   "LP": 4.67,
+   "NAT": 5.651
+  },
+  "30": {
+   "DSA": 7.295,
+   "PRG": 5.986,
+   "LBR": 4.839,
+   "CUP": 4.067,
+   "STY": 3.69,
+   "OAO": 4.379,
+   "CON": 4.408,
+   "LP": 4.665,
+   "NAT": 5.672
+  }
+ }
+}

@@ -3,6 +3,21 @@
 Rulings on what the app shows and how, newest first. Typology and pipeline rulings live in
 `analysis/efa/exploration/listwise_check/DECISIONS.md` and CLAUDE.md.
 
+## 2026-12-20
+
+- **The Presidency's rule cards become a comparison table built like the Senate's**
+  (`src/components/presidency/PresidencyRuleTable.tsx`): rule with description and pills, ballot glyph, rank
+  from all voters, winner, and cost pips. Rank is the average place voters give the president's party among all
+  nine, read at the live turnout stop for the live winner (`src/data/presidencyFit.json` from
+  `analysis/presidency_fit/presidency_fit.py`, DC respondents included). The winner column carries the
+  resample win share in place of the Senate's chamber strip. Rejected: a home-state rank (a president has one
+  national electorate) and an IRV-only head-to-head column (Condorcet's winner wins it by definition).
+- **The Instructive Ballot banner becomes three numbered steps in the method-steps design**
+  (`InstructiveBallotSteps.tsx`, sharing `NumberedSteps` with `MethodSteps.tsx`): rank and name two finalists,
+  the ballot counts for the higher-ranked finalist, the state splits its electors so one finalist holds a
+  majority. Neutral slate (not a counting rule) and generic candidates, because Condorcet and IRV find the
+  two finalists differently. Rejected: a paragraph over a separate diagram strip (left half the row empty).
+
 ## 2026-12-17
 
 - **Coalition formation chart greys out absorbed parties** ("How the Coalitions Formed", fusion views).
